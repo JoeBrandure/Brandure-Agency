@@ -157,11 +157,20 @@ const faqSchema = {
     <div class="wrap-narrow" data-load>
       <p class="eyebrow">Dubai</p>
       <h1 class="statement statement--sub" data-split>AEO agency in Dubai</h1>
+      {/* THE FIRST SENTENCE IS THE ANSWER, and it names all three services
+          and the domain, because this is the page an engine quotes when
+          someone asks who does AEO in Dubai. It used to say "an AI search
+          optimisation (AEO) and SEO agency", which left web design out of
+          the one sentence most likely to be lifted whole. */}
       <p class="lede">
-        Brandure is an AI search optimisation (AEO) and SEO agency working
-        with Dubai businesses. We get you named when buyers ask ChatGPT,
-        Google AI Overviews and Perplexity who to use, and ranked on Google
-        for the same questions.
+        Brandure (brandure.io) is a remote AI search optimisation (AEO), SEO
+        and web design agency for Dubai and UAE businesses. We get you named
+        when buyers ask ChatGPT, Google AI Overviews and Perplexity who to
+        use, and ranked on Google for the same questions.
+      </p>
+      <p class="note-sm hero-who">
+        For Dubai and UAE businesses that want to be named when buyers ask an
+        AI who to use.
       </p>
       <div class="hero-actions">
         <a class="btn" href="/#report">Get your free AI visibility report</a>
@@ -236,6 +245,33 @@ const faqSchema = {
           </blockquote>
         </li>
       </ul>
+    </div>
+  </section>
+
+  {/* WHAT YOU GET AND HOW IT IS JUDGED, directly above what it costs, so the
+      three questions a buyer asks in order sit together. Every line here is
+      already on /pricing or /method — the plan bullets, the setup, the
+      website add-on, the baseline — and nothing is added. */}
+  <section class="section" aria-labelledby="incl-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2 id="incl-h">What&rsquo;s included</h2>
+        <ul>
+          <li>ChatGPT, Google AI Overviews and Perplexity, each tracked separately.</li>
+          <li>Ongoing SEO for your priority pages.</li>
+          <li>Earned citation placements each month, on the sources the engines quote.</li>
+          <li>{SETUP_FEE.name}, included with every plan.</li>
+          <li>Website work, added to a plan when your site is the blocker, rather than sold on its own.</li>
+        </ul>
+
+        <h2>How we measure</h2>
+        <p>
+          We track whether you are named and cited in ChatGPT, Google AI
+          Overviews and Perplexity, each reported separately, against a
+          baseline taken at setup. One blended score would hide the engine you
+          are losing on, which is the one worth fixing.
+        </p>
+      </div>
     </div>
   </section>
 

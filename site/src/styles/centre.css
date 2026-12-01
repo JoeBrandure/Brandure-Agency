@@ -32,6 +32,15 @@
   max-width: 54ch;
   text-wrap: pretty;
 }
+/* The "who it's for" line under a landing page's lede. Smaller than the lede
+   but on the same axis: without this it keeps the block's left edge while
+   everything above it is centred, and reads as a caption come adrift. */
+.hero .hero-who {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 48ch;
+  text-wrap: pretty;
+}
 .hero .eyebrow { justify-content: center; }
 /* The eyebrow's rule was a lead-in from the left edge. Centred, it needs a
    partner on the right or the label sits visibly off-axis. */

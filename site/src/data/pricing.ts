@@ -183,6 +183,20 @@ export const PRICING_FAQS = [
     q: 'Do prices include VAT?',
     a: 'No. UAE prices exclude 5% VAT and UK prices exclude 20% VAT.',
   },
+  {
+    /* THE QUESTION A BUYER TYPES, answered from PLANS and SETUP_FEE rather
+       than written out, so it cannot quote a price this file has stopped
+       charging. Last, because the four above are about what you get; this one
+       is the summary someone lands on from a search. */
+    q: 'How much does an AEO agency cost in the UK and UAE?',
+    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each including the {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}.',
+    money: [
+      { aed: 6500, gbp: 1400, usd: 1800 },
+      { aed: 12000, gbp: 2600, usd: 3300 },
+      { aed: 3500, gbp: 750, usd: 950 },
+    ],
+    link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai page' },
+  },
 ] as const;
 
 export const WEB_FAQS = [
@@ -241,7 +255,16 @@ export const DEFAULT_CURRENCY = 'usd' as const;
  * string; the page itself renders the same answer through Price so it follows
  * the switch.
  */
-export const faqText = (f: { a: string; money?: readonly Money[] }) =>
-  f.money
+export const faqText = (f: {
+  a: string;
+  money?: readonly Money[];
+  link?: { href: string; text: string };
+}) => {
+  let out = f.money
     ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)]).both)
     : f.a;
+  /* The link flattens to its anchor text: that is what a reader sees once the
+     <a> is stripped, so the schema answer stays the visible answer. */
+  if (f.link) out = out.replace('{link}', f.link.text);
+  return out;
+};

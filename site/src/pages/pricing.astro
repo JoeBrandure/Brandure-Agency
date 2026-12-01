@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PACKAGES, FREE_OFFER } from '../data/content';
-import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, money } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, faqText, money } from '../data/pricing';
+import FaqAnswer from '../components/FaqAnswer.astro';
 import PriceBuilder from '../components/PriceBuilder.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
@@ -26,6 +27,11 @@ import { allServiceSchemas } from '../lib/schema';
  */
 
 const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
+
+/* Named rather than indexed, so the answer block below reads as the plans and
+   not as PLANS[0] and PLANS[1]. */
+const core = PLANS.find((p) => p.key === 'core')!;
+const growth = PLANS.find((p) => p.key === 'growth')!;
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -117,7 +123,7 @@ const faqSchema = {
   mainEntity: PRICING_FAQS.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: faqText(f) },
   })),
 };
 ---
@@ -156,6 +162,30 @@ const faqSchema = {
       a centred heading, and the heading staying centred matters more than the
       row of vertical space this costs. */}
   <div class="pr-curbar"><CurrencySwitch /></div>
+
+  {/* THE QUESTION THIS PAGE IS THE ANSWER TO, in the form an engine can lift:
+      heading, then the figures in one short block. It sits under the switch
+      rather than above it so a reader can set their currency before reading a
+      price, and above the builder because a buyer who wants the number should
+      not have to operate anything to get it.
+
+      Every figure is a <Price>, so this cannot drift from the builder below
+      or from the plan cards; VAT_TERMS carries the VAT line and the term. */}
+  <section class="section section--tight" aria-labelledby="cost-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2 id="cost-h">How much does an AEO agency cost?</h2>
+        <p>
+          Brandure prices AI search optimisation (AEO), SEO and web design as
+          one monthly plan: {core.name} at <Price m={core.monthly} /> a month
+          and {growth.name} at <Price m={growth.monthly} /> a month, each
+          including the {SETUP_FEE.name} at <Price m={SETUP_FEE.price} />.
+          Website work is added to a plan rather than sold on its own.
+        </p>
+        <p class="note-sm">{VAT_TERMS}</p>
+      </div>
+    </div>
+  </section>
 
   {/* 2 · THE BUILDER, immediately. This is what the page is for. */}
   <PriceBuilder />
@@ -298,7 +328,13 @@ const faqSchema = {
         {PRICING_FAQS.map((f) => (
           <details>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p>
+              <FaqAnswer
+                a={f.a}
+                money={'money' in f ? f.money : undefined}
+                link={'link' in f ? f.link : undefined}
+              />
+            </p>
           </details>
         ))}
       </div>

@@ -17,16 +17,20 @@ import Price from './Price.astro';
 interface Props {
   a: string;
   money?: readonly Money[];
+  /** Fills a {link} slot. The schema keeps `text` and drops the href, so the
+   *  marked-up answer and the visible one stay the same string. */
+  link?: { href: string; text: string };
 }
-const { a, money } = Astro.props;
+const { a, money, link } = Astro.props;
 
-/* Split on the placeholders, keeping them, so text and prices interleave in
-   source order: ['New or rebuilt pages are ', '{0}', ' each. …']. */
-const parts = money?.length ? a.split(/(\{\d+\})/g) : [a];
+/* Split on the placeholders, keeping them, so text, prices and the link
+   interleave in source order: ['New or rebuilt pages are ', '{0}', ' each. …']. */
+const parts = money?.length || link ? a.split(/(\{\d+\}|\{link\})/g) : [a];
 ---
 
 {
   parts.map((part) => {
+    if (part === '{link}') return link ? <a href={link.href}>{link.text}</a> : part;
     const slot = /^\{(\d+)\}$/.exec(part);
     if (!slot || !money) return part;
     const m = money[Number(slot[1])];

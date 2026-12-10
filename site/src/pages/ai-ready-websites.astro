@@ -6,6 +6,7 @@ import { SITE } from '../consts';
 import { PLANS, SETUP_FEE, ADDONS, WEB_FAQS, faqText } from '../data/pricing';
 import FaqAnswer from '../components/FaqAnswer.astro';
 import { webServiceSchema } from '../lib/schema';
+import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 
 /* AI-READY WEBSITES. Copy as approved; this file decides structure only.
  *
@@ -58,7 +59,7 @@ const faqSchema = {
 <BaseLayout
   title="AEO, SEO and web design for your website | Brandure"
   fullTitle
-  description="Brandure builds sites as part of AEO, SEO and web design for UK and UAE businesses, so ChatGPT, Google AI Overviews and Perplexity can read them."
+  description={PAGE_DESCRIPTIONS['/ai-ready-websites']}
   {/* webServiceSchema is emitted here as well as on /, /service and /pricing.
       This is its canonical page — its own url field points here — so a reader
       who lands only on this page can resolve the #service-web the WebPage

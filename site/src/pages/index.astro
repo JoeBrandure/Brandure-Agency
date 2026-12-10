@@ -16,6 +16,7 @@ const WEB_PAGE = ADDONS.find((a) => a.key === 'page')!;
 import { FAQS, FAQS_HOME, PROBLEMS, STAGES, PRIZE } from '../data/content';
 import { getCollection } from 'astro:content';
 import { listable, sortDate, tagFor } from '../lib/research';
+import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 
 
 const pieces = listable(await getCollection('research')).slice(0, 3);
@@ -43,7 +44,7 @@ const faqSchema = {
 <BaseLayout
   title="Brandure | AEO, SEO and web design agency, UK & UAE"
   fullTitle
-  description="Brandure is a remote AI search (AEO), SEO and web design agency for UK and UAE businesses, getting you named by ChatGPT, Google AI Overviews & Perplexity."
+  description={PAGE_DESCRIPTIONS['/']}
   schemas={[...allServiceSchemas, faqSchema]}
 >
   <!-- Every engine mark, defined once; the marks below reference it. -->

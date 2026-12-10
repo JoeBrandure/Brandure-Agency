@@ -10,6 +10,7 @@ import CurrencySwitch from '../components/CurrencySwitch.astro';
 import { SCAN } from '../data/method';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
+import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 
 /* SERVICES IS THE COMMERCIAL PAGE. What we sell, why it exists, and why this
    buyer needs it now. It shows SCAN and refuses to explain it.
@@ -150,7 +151,7 @@ const FITS = [
 <BaseLayout
   title="AEO, SEO and web design services in one plan | Brandure"
   fullTitle
-  description="AI search optimisation (AEO), SEO and web design as one plan for UK and UAE businesses. Core at AED 6,500 a month or Growth at AED 12,000, plus setup."
+  description={PAGE_DESCRIPTIONS['/services']}
   schemas={[webPageSchema, ...allServiceSchemas, servicesCatalogSchema, faqSchema]}
 >
   <!-- 1. Hero. The three parts in the H1, and three ways straight down to

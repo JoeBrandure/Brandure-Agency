@@ -8,6 +8,7 @@ import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
+import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 
 /* PRICING EXISTS BECAUSE THE NUMBERS WERE NOT ADDRESSABLE.
  *
@@ -130,7 +131,7 @@ const faqSchema = {
 <BaseLayout
   title="AEO, SEO and web design pricing, UK and UAE | Brandure"
   fullTitle
-  description="Brandure's AEO, SEO and web design plans start at AED 6,500 or £1,400 a month, plus AED 3,500 or £750 setup, for UK and UAE businesses. Excludes VAT."
+  description={PAGE_DESCRIPTIONS['/pricing']}
   schemas={[webPageSchema, ...allServiceSchemas, catalogSchema, faqSchema]}
 >
   {/* 1 · SHORT HERO. The old hero ran a lede explaining the page; a buyer who

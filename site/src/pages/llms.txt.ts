@@ -2,6 +2,8 @@ import { getCollection } from 'astro:content';
 import { listable, sortDate, tagFor } from '../lib/research';
 import { SITE } from '../consts';
 import { GUIDE_ORDER, GUIDE_BLURBS } from '../data/guides';
+import { PAGE_DESCRIPTIONS } from '../data/descriptions';
+import { PLANS, SETUP_FEE, TERM_AND_EXIT, money } from '../data/pricing';
 import type { APIContext } from 'astro';
 
 /**
@@ -28,6 +30,20 @@ export async function GET(_context: APIContext) {
     return d.titleTag ? d.titleTag.replace(/\s*\|\s*Brandure$/, '') : d.title;
   };
 
+  /* The /pricing entry carries its meta and then the figures the meta has no
+     room for. Every one is read from data/pricing.ts, the list the page
+     itself renders, so llms.txt cannot quote a price the site does not
+     charge — check-prices.mjs guards the page, and this shares its source.
+     Only what /pricing states: the three currencies, the term and review,
+     and the free report. The page does not say anywhere a reader can see
+     that the currency prices are fixed rather than converted — that is a
+     code comment in pricing.astro — so it is not claimed here. */
+  const pricingDetail =
+    `Core is ${money(PLANS[0].monthly).both} a month, Growth ` +
+    `${money(PLANS[1].monthly).both}, and the ${SETUP_FEE.name} ` +
+    `${money(SETUP_FEE.price).both}. ${TERM_AND_EXIT} A free AI visibility ` +
+    `report is offered to anyone not ready to buy.`;
+
   const body = `# ${SITE.name}
 
 > ${SITE.description}
@@ -42,24 +58,16 @@ ${SITE.identityLine}
 
 ## Pages
 
-- [Home](${SITE.url}/): Brandure is a remote AI search (AEO), SEO and web
-  design agency for UK and UAE businesses, getting you named by ChatGPT,
-  Google AI Overviews & Perplexity.
-- [Services](${SITE.url}/services): AI search optimisation (AEO), SEO and web
-  design as one plan for UK and UAE businesses. Core at AED 6,500 a month or
-  Growth at AED 12,000, plus setup.
+- [Home](${SITE.url}/): ${PAGE_DESCRIPTIONS['/']}
+- [Services](${SITE.url}/services): ${PAGE_DESCRIPTIONS['/services']}
 - [AEO agency in Dubai](${SITE.url}/aeo-agency-dubai): the Dubai landing page —
   what AI search optimisation looks like for a UAE business, local prices in
   AED, and how the work runs. UAE clients are served remotely.
 - [AEO agency in the UK](${SITE.url}/aeo-agency-uk): the UK landing page — what
   AI search optimisation looks like for a UK business, prices in GBP, and how
   the work runs. UK clients are served remotely.
-- [AI-ready websites](${SITE.url}/ai-ready-websites): Brandure builds sites as
-  part of AEO, SEO and web design for UK and UAE businesses, so ChatGPT, Google
-  AI Overviews and Perplexity can read them.
-- [Pricing](${SITE.url}/pricing): Brandure's AEO, SEO and web design plans
-  start at AED 6,500 or £1,400 a month, plus AED 3,500 or £750 setup, for UK
-  and UAE businesses. Excludes VAT.
+- [AI-ready websites](${SITE.url}/ai-ready-websites): ${PAGE_DESCRIPTIONS['/ai-ready-websites']}
+- [Pricing](${SITE.url}/pricing): ${PAGE_DESCRIPTIONS['/pricing']} ${pricingDetail}
 - [Method](${SITE.url}/method): SCAN — surface, cause, act, net. The four stages
   behind every engagement, and why we hold some of your questions back so you
   can see how much of any improvement was actually us.

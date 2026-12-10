@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 /**
  * Slugs of research pieces marked `placeholder: true`, read from frontmatter
@@ -108,6 +109,81 @@ function externalLinkRel() {
   };
 }
 
+/**
+ * <lastmod>, FROM EACH PAGE'S LAST COMMIT.
+ *
+ * Every sitemap URL shipped without a lastmod, so a crawler had nothing to
+ * tell it which pages had moved. The honest source is git: the last commit
+ * that touched the file a URL is built from. A single build-time date on
+ * every URL would be worse than nothing — it claims the whole site changed
+ * on every deploy — so when the date cannot be established the URL simply
+ * goes without one.
+ *
+ * Netlify's default clone is shallow, where `git log` can only see the tip
+ * and every page would collapse to the deploy commit. netlify.toml unshallows
+ * before building; if that ever stops working, EVERY date here comes back
+ * identical, which is the one case this deliberately refuses to publish.
+ */
+const gitRoot = (() => {
+  try {
+    return execFileSync('git', ['rev-parse', '--show-toplevel'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    return null;
+  }
+})();
+
+function gitLastmod(fileFromRepoRoot) {
+  if (!gitRoot) return null;
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', fileFromRepoRoot], {
+      cwd: gitRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return iso || null;
+  } catch {
+    return null;
+  }
+}
+
+/* The file each URL is actually built from. Guides and research pieces map to
+   their Markdown, never to [slug].astro: the template is older than the
+   content and would date every piece to the same commit. /faq and /pricing
+   take the later of the page and the data module that holds their answers,
+   because an answer changing is the page changing. */
+const PAGE_SOURCES = {
+  '/': ['site/src/pages/index.astro'],
+  '/about': ['site/src/pages/about.astro'],
+  '/aeo-agency-dubai': ['site/src/pages/aeo-agency-dubai.astro'],
+  '/aeo-agency-uk': ['site/src/pages/aeo-agency-uk.astro'],
+  '/ai-ready-websites': ['site/src/pages/ai-ready-websites.astro'],
+  '/faq': ['site/src/pages/faq.astro', 'site/src/data/content.ts'],
+  '/guides': ['site/src/pages/guides/index.astro'],
+  '/method': ['site/src/pages/method.astro'],
+  '/pricing': ['site/src/pages/pricing.astro', 'site/src/data/pricing.ts'],
+  '/privacy': ['site/src/pages/privacy.astro'],
+  '/research': ['site/src/pages/research/index.astro'],
+  '/services': ['site/src/pages/services.astro'],
+};
+const collectionSource = (p) => {
+  const guide = p.match(/^\/guides\/(.+)$/);
+  if (guide) return [`site/src/content/guides/${guide[1]}.md`];
+  const piece = p.match(/^\/research\/(.+)$/);
+  if (piece) return [`site/src/content/research/${piece[1]}.md`];
+  return null;
+};
+
+function lastmodFor(url) {
+  const path = new URL(url).pathname.replace(/\/$/, '') || '/';
+  const files = PAGE_SOURCES[path] ?? collectionSource(path);
+  if (!files) return undefined;
+  const dates = files.map(gitLastmod).filter(Boolean).sort();
+  return dates.length ? dates[dates.length - 1] : undefined;
+}
+
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
@@ -137,6 +213,10 @@ export default defineConfig({
         // sitemap would ask a crawler to fetch a page we then tell it to drop.
         if (p === '/thanks' || p === '/thanks-call') return false;
         return !excluded.has(p);
+      },
+      serialize(item) {
+        const lastmod = lastmodFor(item.url);
+        return lastmod ? { ...item, lastmod } : item;
       },
     }),
     rootSlashInSitemap(),

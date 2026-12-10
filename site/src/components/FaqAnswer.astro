@@ -17,20 +17,34 @@ import Price from './Price.astro';
 interface Props {
   a: string;
   money?: readonly Money[];
-  /** Fills a {link} slot. The schema keeps `text` and drops the href, so the
-   *  marked-up answer and the visible one stay the same string. */
+  /** Fills the {link}, {link2} and {link3} slots. The schema keeps each
+   *  `text` and drops the href, so the marked-up answer and the visible one
+   *  stay the same string. */
   link?: { href: string; text: string };
+  link2?: { href: string; text: string };
+  link3?: { href: string; text: string };
 }
-const { a, money, link } = Astro.props;
+const { a, money, link, link2, link3 } = Astro.props;
+const links: Record<string, { href: string; text: string } | undefined> = {
+  '{link}': link,
+  '{link2}': link2,
+  '{link3}': link3,
+};
 
 /* Split on the placeholders, keeping them, so text, prices and the link
    interleave in source order: ['New or rebuilt pages are ', '{0}', ' each. …']. */
-const parts = money?.length || link ? a.split(/(\{\d+\}|\{link\})/g) : [a];
+const parts =
+  money?.length || link || link2 || link3
+    ? a.split(/(\{\d+\}|\{link\d*\})/g)
+    : [a];
 ---
 
 {
   parts.map((part) => {
-    if (part === '{link}') return link ? <a href={link.href}>{link.text}</a> : part;
+    if (part in links) {
+      const l = links[part];
+      return l ? <a href={l.href}>{l.text}</a> : part;
+    }
     const slot = /^\{(\d+)\}$/.exec(part);
     if (!slot || !money) return part;
     const m = money[Number(slot[1])];

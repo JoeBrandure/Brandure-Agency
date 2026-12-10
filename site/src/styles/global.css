@@ -1011,7 +1011,20 @@ figcaption {
   .site-header .brandure-logo, .site-footer .brandure-logo { height: 20px; }
 }
 .header-right { display: flex; align-items: center; gap: 0.6rem; justify-self: end; }
-.site-nav { display: flex; gap: 1.5rem; font-size: var(--small); justify-self: center; }
+/* EIGHT ITEMS WRAP RATHER THAN OVERFLOW. The two market pages joined the nav
+   on 2026-12-08, and eight nowrap items on one row pushed past the viewport
+   between 48rem and 64rem, where the three-track grid squeezes the middle
+   column. The row wraps and stays centred instead; the gap tightens a step in
+   that band so wrapping is the exception rather than the rule. No item is
+   dropped and there is no hamburger. */
+.site-nav {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  row-gap: 0.35rem; column-gap: 1.5rem;
+  font-size: var(--small); justify-self: center;
+}
+@media (min-width: 48rem) and (max-width: 68rem) {
+  .site-nav { column-gap: 0.9rem; }
+}
 .site-nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { text-decoration: none; }
 .header-cta { display: none; padding: 0.5rem 1.1rem; border-radius: var(--pill); font-size: var(--small); }

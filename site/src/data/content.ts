@@ -97,7 +97,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 /* The only answer on the site that renders links. Written once as HTML, with
    the schema's plain text derived from it rather than typed out twice. */
 const REVIEWS_ANSWER =
-  'Client testimonials are on our <a href="/">homepage</a>. Independent reviews of Brandure (brandure.io) are collected on <a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and <a href="https://clutch.co/profile/brandure-0">Clutch</a>. Brandure was founded by Joe Hickman and works remotely with businesses in the UK and the United Arab Emirates.';
+  'Client testimonials are on our <a href="/">homepage</a>. Independent reviews of Brandure are collected on <a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and <a href="https://clutch.co/profile/brandure-0">Clutch</a>. Brandure was founded by Joe Hickman and works remotely with businesses in the UK and the United Arab Emirates.';
 
 export const FAQS = [
   /* ---- The basics ---- */
@@ -115,7 +115,7 @@ export const FAQS = [
   {
     group: 'The basics',
     q: 'What does Brandure do?',
-    a: 'Brandure (brandure.io) is a remote agency for UK and UAE businesses. We do three things: AI search optimisation (AEO), which gets you named and cited when people ask ChatGPT, Google AI Overviews and Perplexity who to use; SEO, so you rank on Google for the same questions; and web design, building sites that AI engines and search engines can read easily. We measure each engine separately.',
+    a: 'Brandure is a remote agency for UK and UAE businesses. We do three things: AI search optimisation (AEO), which gets you named and cited when people ask ChatGPT, Google AI Overviews and Perplexity who to use; SEO, so you rank on Google for the same questions; and web design, building sites that AI engines and search engines can read easily. We measure each engine separately.',
   },
   {
     group: 'The basics',

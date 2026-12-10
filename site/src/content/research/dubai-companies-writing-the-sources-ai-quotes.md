@@ -1,7 +1,7 @@
 ---
 title: "The Dubai companies writing the articles AI quotes about them"
 titleTag: "Dubai companies writing the articles AI quotes | Brandure"
-description: "A 33-answer Dubai test found companies' own 'best of' articles still ground Perplexity's answers but not ChatGPT's — and those positions are losable."
+description: "A 33-answer Dubai test found companies' own “best of” articles still ground Perplexity's answers, while ChatGPT cites third-party sources instead."
 summary: "A 33-answer test in Dubai found companies' own 'best of' articles still ground Perplexity's answers but not ChatGPT's, and that self-published list positions are lost to competitors running the same play."
 piece: 1
 researchDate: 2026-09-10

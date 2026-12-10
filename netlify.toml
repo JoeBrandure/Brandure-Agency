@@ -9,7 +9,10 @@
 # The check is a no-op on a full clone.
 [build]
   base = "site"
-  command = "if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi && npm run build"
+  # A TOML literal string (single quotes), so the shell's own double quotes
+  # need no escaping. As a basic string this was invalid TOML and the deploy
+  # failed at "Reading and parsing configuration files" before any build step.
+  command = 'if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi && npm run build'
   publish = "dist"
 
 [build.environment]

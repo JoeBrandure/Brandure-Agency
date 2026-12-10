@@ -1,6 +1,6 @@
 ---
 title: "How to choose an AEO agency: 8 things to check"
-meta_description: "Eight checks before hiring an AEO agency: pricing, contract and exit terms, per-engine reporting, baselines, earned placements and the red flags."
+meta_description: "Eight checks before hiring an AEO, SEO and web design agency: pricing, contracts, per-engine reporting, baselines, earned placements and Brandure's fit."
 summary: "Eight checks before hiring an AEO agency: pricing, contract and exit terms, per-engine reporting, baselines, earned placements, entity work, timelines and red flags."
 slug: how-to-choose-an-aeo-agency
 byline: Brandure
@@ -19,6 +19,8 @@ AEO is sold in a handful of models: a monthly retainer, a one-off audit, a fixed
 The useful question is what sits inside the fee. Ask for the split between measurement, on-site work and off-site work, and whether link building, original research or PR are extra. HubSpot notes these are often add-ons.
 
 If most of the fee is a tracking dashboard you could subscribe to yourself, you're paying a reseller margin, not buying a service.
+
+For typical UK figures, see [how much AEO costs in the UK](/guides/aeo-cost-uk). For typical UAE figures, see [how much AEO costs in the UAE](/guides/aeo-cost-uae).
 
 ## 2. How long is the contract, and what happens when you leave?
 
@@ -119,6 +121,8 @@ No. No agency controls what an AI engine names. A credible agency commits to pro
 
 **Do I need separate agencies for SEO and AEO?**
 Not necessarily. Most engines search the web before answering commercial questions, so the two overlap. What you need is someone who measures and reports each AI engine separately. Our [guide to answer engine optimisation](/guides/answer-engine-optimisation-uk-uae-guide) explains how the engines differ.
+
+Once you have the checks, compare current UK agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk).
 
 ---
 

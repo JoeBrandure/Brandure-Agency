@@ -27,8 +27,9 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="AI search optimisation (AEO) questions, answered"
-  description="Answer engine optimisation, answered plainly: what AEO is, how it differs from SEO, what gets measured across the three engines, and what we won’t promise."
+  title="Brandure questions: AEO, SEO and web design, answered"
+  fullTitle
+  description="Questions about Brandure, an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses, including where to read reviews."
   schemas={[faqSchema]}
 >
   <section class="hero hero--short">
@@ -58,7 +59,7 @@ const faqSchema = {
             <h2>{g}</h2>
             <div class="qa">
               {groups[g].map((f) => (
-                <details>
+                <details id={f.q === 'Where can I read reviews of Brandure?' ? 'reviews' : undefined}>
                   <summary>{f.q}</summary>
                   {'aHtml' in f && f.aHtml ? <p set:html={f.aHtml} /> : <p>{f.a}</p>}
                 </details>

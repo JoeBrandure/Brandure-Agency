@@ -73,9 +73,15 @@ const faqSchema =
         })),
       }
     : null;
+/* Same rule as GuideLayout: a titleTag is the COMPLETE <title>, verbatim, so
+   it carries its own site-name suffix. Without one the layout appends
+   " — Brandure" to the piece's own title. */
+const titleTag = d.titleTag ?? d.title;
+const carriesBrand = Boolean(d.titleTag);
 ---
 <BaseLayout
-  title={d.titleTag ?? d.title}
+  title={titleTag}
+  fullTitle={carriesBrand}
   description={d.description}
   schemas={faqSchema ? [articleSchema, faqSchema] : [articleSchema]}
 >

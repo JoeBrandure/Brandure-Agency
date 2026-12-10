@@ -128,9 +128,9 @@ const faqSchema = {
 };
 ---
 <BaseLayout
-  title="Pricing | Brandure: AEO agency for UK & UAE businesses"
+  title="AEO, SEO and web design pricing, UK and UAE | Brandure"
   fullTitle
-  description="AEO pricing: Core at AED 6,500 a month, Growth at AED 12,000, plus AED 3,500 setup. Six-month term, and you can leave at the 90-day review. Excludes VAT."
+  description="Brandure's AEO, SEO and web design plans start at AED 6,500 or £1,400 a month, plus AED 3,500 or £750 setup, for UK and UAE businesses. Excludes VAT."
   schemas={[webPageSchema, ...allServiceSchemas, catalogSchema, faqSchema]}
 >
   {/* 1 · SHORT HERO. The old hero ran a lede explaining the page; a buyer who
@@ -147,7 +147,7 @@ const faqSchema = {
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
     <div class="wrap" data-load>
-      <h1 class="statement statement--sub" data-split>Pricing</h1>
+      <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
       <p class="lede">
         Pick a plan, add what you need, and see your total before we talk.
         Prices exclude VAT.
@@ -311,8 +311,10 @@ const faqSchema = {
       <p class="center-row mt-1 note-sm">
         <span>
           How our prices compare with other agencies:{' '}
-          <a class="textlink" href="/guides/aeo-cost-uae">UAE</a> &middot;{' '}
-          <a class="textlink" href="/guides/aeo-cost-uk">UK</a>
+          <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a> &middot;{' '}
+          <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>.
+          {' '}For a side-by-side of UK agencies, see{' '}
+          <a class="textlink" href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.
         </span>
       </p>
     </div>
@@ -333,6 +335,8 @@ const faqSchema = {
                 a={f.a}
                 money={'money' in f ? f.money : undefined}
                 link={'link' in f ? f.link : undefined}
+                link2={'link2' in f ? f.link2 : undefined}
+                link3={'link3' in f ? f.link3 : undefined}
               />
             </p>
           </details>

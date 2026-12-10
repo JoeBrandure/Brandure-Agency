@@ -84,12 +84,18 @@ const organizationSchema = {
   },
   areaServed: SITE.areaServed.map((c) => ({ '@type': 'Country', identifier: c })),
   telephone: SITE.phone,
-  /* NO address. Brandure is a remote agency: it serves the UK and the UAE and
-     keeps no premises in either, so the node says where the work is sold and
-     not where anyone sits. The two PostalAddress entries that used to be here
-     — a Dubai locality and a UK one — came off on 2026-11-19 because they
-     asserted offices that do not exist. areaServed below is the claim that
-     survives, and it is the true one. */
+  /* LOCALITY ONLY, no street address. Two PostalAddress entries — a Dubai
+     locality and a UK one — came off on 2026-11-19 because they asserted
+     offices that do not exist. A single locality went back on 2026-12-08:
+     "Dubai as our base" is visible copy on /about and /aeo-agency-dubai, so
+     the schema may say the same thing. There is still no street address
+     anywhere on the site, and areaServed below remains the claim about where
+     the work is sold. */
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Dubai',
+    addressCountry: 'AE',
+  },
   /* Deduplicated at build time rather than trusted to stay unique by hand. */
   sameAs: [...new Set(SITE.sameAs)],
   /* All three services this agency sells, each under the name it is sold

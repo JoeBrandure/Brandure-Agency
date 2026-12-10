@@ -1,7 +1,7 @@
 ---
 title: "The Dubai companies writing the articles AI quotes about them"
-titleTag: "Dubai companies writing the articles AI quotes"
-description: "A 33-answer Dubai test found companies' own 'best of' articles still ground Perplexity's answers but not ChatGPT's — and those positions are losable."
+titleTag: "Dubai companies writing the articles AI quotes | Brandure"
+description: "A 33-answer Dubai test found companies' own “best of” articles still ground Perplexity's answers, while ChatGPT cites third-party sources instead."
 summary: "A 33-answer test in Dubai found companies' own 'best of' articles still ground Perplexity's answers but not ChatGPT's, and that self-published list positions are lost to competitors running the same play."
 piece: 1
 researchDate: 2026-09-10
@@ -113,5 +113,7 @@ The list is where the position starts. Third-party coverage keeps it on ChatGPT,
 - **Screenshots:** recaptured after the logged run. Answers shift between runs, so every number here comes from the run log.
 
 ---
+
+Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. There is more on [About Brandure](/about).
 
 **Holding the slot is ongoing work.** If a competitor's article is currently defining your category, or you hold the position and want to keep it, [book a 15-minute call](https://calendly.com/joe-brandure/15min) and we'll go through who is writing your category's answer.

@@ -8,6 +8,16 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
 }
+/* --header-h is 4.5rem, which is the header on a wide screen. Below 48rem the
+   nav sits on its own row under the logo and wraps, so the real header is
+   125-132px, and 153px at 320px where eight items need three rows. An anchor
+   padded for 72px therefore arrived behind it: /faq#reviews landed with the
+   question ~48px up inside the header. 9.75rem clears the widest case.
+   Scoped to scroll-padding so the sticky offsets that also derive from
+   --header-h are left exactly as they are. */
+@media (max-width: 47.99rem) {
+  html { scroll-padding-top: 9.75rem; }
+}
 
 body {
   margin: 0;
@@ -1011,7 +1021,20 @@ figcaption {
   .site-header .brandure-logo, .site-footer .brandure-logo { height: 20px; }
 }
 .header-right { display: flex; align-items: center; gap: 0.6rem; justify-self: end; }
-.site-nav { display: flex; gap: 1.5rem; font-size: var(--small); justify-self: center; }
+/* EIGHT ITEMS WRAP RATHER THAN OVERFLOW. The two market pages joined the nav
+   on 2026-12-08, and eight nowrap items on one row pushed past the viewport
+   between 48rem and 64rem, where the three-track grid squeezes the middle
+   column. The row wraps and stays centred instead; the gap tightens a step in
+   that band so wrapping is the exception rather than the rule. No item is
+   dropped and there is no hamburger. */
+.site-nav {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  row-gap: 0.35rem; column-gap: 1.5rem;
+  font-size: var(--small); justify-self: center;
+}
+@media (min-width: 48rem) and (max-width: 68rem) {
+  .site-nav { column-gap: 0.9rem; }
+}
 .site-nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { text-decoration: none; }
 .header-cta { display: none; padding: 0.5rem 1.1rem; border-radius: var(--pill); font-size: var(--small); }
@@ -1028,7 +1051,13 @@ figcaption {
   .header-bar { grid-template-columns: 1fr auto; row-gap: 0.625rem; }
   .wordmark    { grid-row: 1; grid-column: 1; }
   .header-right { grid-row: 1; grid-column: 2; }
-  .site-nav    { grid-row: 2; grid-column: 1 / -1; justify-self: start; gap: 1.1rem; font-size: var(--label); }
+  /* column-gap and row-gap split. `gap: 1.1rem` set both, so the two
+     wrapped nav rows sat 17.6px apart and the header grew to 132px on a
+     phone — the eight-item nav needs two rows at this width. The rows
+     only need the base rule's 0.35rem; the horizontal rhythm is what
+     1.1rem was for. */
+  .site-nav    { grid-row: 2; grid-column: 1 / -1; justify-self: start;
+                 column-gap: 1.1rem; row-gap: 0.4rem; font-size: var(--label); }
 }
 /* The CTA is the point of the header, so it stays visible on a phone too —
    only the very narrowest widths drop it. */

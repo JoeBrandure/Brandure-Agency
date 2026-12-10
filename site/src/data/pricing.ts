@@ -189,13 +189,15 @@ export const PRICING_FAQS = [
        charging. Last, because the four above are about what you get; this one
        is the summary someone lands on from a search. */
     q: 'How much does an AEO agency cost in the UK and UAE?',
-    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each including the {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}.',
+    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each including the {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
     money: [
       { aed: 6500, gbp: 1400, usd: 1800 },
       { aed: 12000, gbp: 2600, usd: 3300 },
       { aed: 3500, gbp: 750, usd: 950 },
     ],
     link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai page' },
+    link2: { href: '/guides/aeo-cost-uk', text: 'how much AEO costs in the UK' },
+    link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
   },
 ] as const;
 
@@ -259,6 +261,8 @@ export const faqText = (f: {
   a: string;
   money?: readonly Money[];
   link?: { href: string; text: string };
+  link2?: { href: string; text: string };
+  link3?: { href: string; text: string };
 }) => {
   let out = f.money
     ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)]).both)
@@ -266,5 +270,7 @@ export const faqText = (f: {
   /* The link flattens to its anchor text: that is what a reader sees once the
      <a> is stripped, so the schema answer stays the visible answer. */
   if (f.link) out = out.replace('{link}', f.link.text);
+  if (f.link2) out = out.replace('{link2}', f.link2.text);
+  if (f.link3) out = out.replace('{link3}', f.link3.text);
   return out;
 };

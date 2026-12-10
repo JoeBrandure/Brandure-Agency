@@ -145,10 +145,16 @@ const faqSchema =
    than hardcoded per page, so a future guide gets the same treatment without
    anyone remembering this rule. */
 const SUFFIX = ` — ${SITE.name}`;
-const useFullTitle = (d.title + SUFFIX).length > 70;
+/* A titleTag is the COMPLETE <title>, used verbatim, for a page whose H1 is
+   the wrong length or wording for a result page — so it carries its own
+   " | Brandure" or goes without. Where there is no titleTag the old rule
+   stands: append the suffix unless that pushes the tag past what a result
+   page shows. */
+const titleTag = d.titleTag ?? d.title;
+const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
 ---
 <BaseLayout
-  title={d.title}
+  title={titleTag}
   fullTitle={useFullTitle}
   description={summary}
   ogImage={ogImage}

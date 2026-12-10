@@ -3,9 +3,16 @@
 # The Astro site lives in site/. Everything else in this repo is the agency's
 # system of record and is not part of the deploy.
 
+# UNSHALLOW BEFORE BUILDING. The sitemap's <lastmod> comes from the last
+# commit that touched each page's source file, and Netlify's default clone is
+# shallow — git log would see only the tip and date every page to the deploy.
+# The check is a no-op on a full clone.
 [build]
   base = "site"
-  command = "npm run build"
+  # A TOML literal string (single quotes), so the shell's own double quotes
+  # need no escaping. As a basic string this was invalid TOML and the deploy
+  # failed at "Reading and parsing configuration files" before any build step.
+  command = 'if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi && npm run build'
   publish = "dist"
 
 [build.environment]

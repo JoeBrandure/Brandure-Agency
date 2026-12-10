@@ -318,15 +318,46 @@ for (const view of ['desktop', 'mobile']) {
         const covered = await page.evaluate(async () => {
           const docH = document.body.scrollHeight;
           const bad = [];
+          const header = document.querySelector('.site-header');
           const targets = [...document.querySelectorAll('h1, h2, h3, p')].filter((e) => e.offsetWidth);
+          /* Settle before hit-testing. The smart header slides away on a 380ms
+             transition and the sticky bars below it move on the same curve,
+             so a hit test 70ms after the jump reads a frame mid-slide: the
+             bar is caught halfway across text it does not rest on. That is
+             what made this check fail on one run in three. Poll the watched
+             elements until two reads agree, capped, so a stop where nothing
+             is moving costs 20ms rather than the old flat 70ms. */
+          const watched = [header, ...document.querySelectorAll('.mth-track, .faq-nav, .sticky-head')].filter(Boolean);
+          const positions = () => watched.map((e) => Math.round(e.getBoundingClientRect().top)).join(',');
+          const settle = async () => {
+            await new Promise((r) => setTimeout(r, 70));   /* let the scroll handler react */
+            let prev = positions();
+            for (let i = 0; i < 30; i++) {
+              await new Promise((r) => setTimeout(r, 20));
+              const now = positions();
+              if (now === prev) return;
+              prev = now;
+            }
+          };
           for (let y = 0; y < docH; y += Math.max(240, Math.round(innerHeight * 0.6))) {
             window.scrollTo({ top: y, behavior: 'instant' });
-            await new Promise((r) => setTimeout(r, 70));
+            await settle();
+            /* The header's band, measured, not the 90px this used to assume.
+               That constant was written when the header was about 90px tall;
+               it is 104px on a phone today and 132px with the eight-item nav
+               wrapped onto two rows, so text the header is legitimately in
+               front of was being read as text the header had covered. Worse,
+               the smart header slides away on a 380ms transition and this
+               loop waits 70ms, so a scroll stop can land mid-slide: the
+               failure was intermittent, and got likelier as the band grew.
+               Measuring per stop is honest about where the header is right
+               now, and the floor keeps it no more lenient than before. */
+            const band = Math.max(90, header ? Math.round(header.getBoundingClientRect().bottom) : 0);
             for (const t of targets) {
               const r = t.getBoundingClientRect();
               /* Only text that is meant to be readable right now: fully
                  inside the viewport, below the header's own band. */
-              if (r.top < 90 || r.bottom > innerHeight - 10 || r.width < 40) continue;
+              if (r.top < band || r.bottom > innerHeight - 10 || r.width < 40) continue;
               const el = document.elementFromPoint(r.left + Math.min(20, r.width / 2), r.top + r.height / 2);
               if (!el || t.contains(el) || el === t) continue;
               if (getComputedStyle(el).position === 'sticky' || el.closest('.mth-track, .faq-nav, .sticky-head')) {

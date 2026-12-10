@@ -7,7 +7,7 @@ import Price from '../components/Price.astro';
 import { SITE } from '../consts';
 /* PLANS and `money` went with the removed schema node: the visible plan
    cards render from PlanCards, which imports PLANS itself. */
-import { SETUP_FEE, ADDONS, TERM_AND_EXIT } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT, money } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
 /* The shared Service node: one definition, emitted here as on / and
    /pricing, pointing at the one priced catalog on /pricing. */
@@ -31,10 +31,19 @@ const url = `${SITE.url}/aeo-agency-dubai`;
 const page = ADDONS.find((a) => a.key === 'page')!;
 const tom = TESTIMONIALS.find((t) => t.brand === 'Lurio')!;
 
+/* THE COST ANSWER, ONCE. It is the bottom FAQ's answer and the body answer
+   under "How much does an AEO agency cost in Dubai?", so the two cannot say
+   different things, and the figures interpolate from data/pricing.ts rather
+   than being typed in. */
+const DUBAI_COST_ANSWER =
+  `Most Dubai businesses pay between AED 5,000 and AED 20,000 a month, depending on how many services and questions are tracked. ` +
+  `Brandure's plans are ${money(PLANS[0].monthly).aed} or ${money(PLANS[1].monthly).aed} a month, ` +
+  `plus a one-off ${money(SETUP_FEE.price).aed} setup, excluding VAT.`;
+
 const FAQS = [
   {
     q: 'How much does an AEO agency cost in Dubai?',
-    a: "Most Dubai businesses pay between AED 5,000 and AED 20,000 a month, depending on how many services and questions are tracked. Brandure's plans are AED 6,500 or AED 12,000 a month, plus a one-off AED 3,500 setup, excluding VAT.",
+    a: DUBAI_COST_ANSWER,
   },
   {
     q: 'How long does AEO take to work in Dubai?',
@@ -63,7 +72,7 @@ const FAQS = [
    would have left the schema describing the page in words the page no longer
    used. Trimmed to 155 characters with the answer still first. */
 const pageDescription =
-  'Brandure is an AEO agency in Dubai, getting businesses named in ChatGPT, Google AI Overviews and Perplexity. SEO and AI-ready websites included.';
+  'Brandure is an AI search optimisation (AEO), SEO and web design agency in Dubai. Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity.';
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -119,7 +128,7 @@ const faqSchema = {
 };
 ---
 <BaseLayout
-  title="AEO Agency in Dubai | AI Search & SEO | Brandure"
+  title="AEO, SEO and web design agency in Dubai | Brandure"
   fullTitle
   description={pageDescription}
   schemas={[webPageSchema, breadcrumbSchema, serviceSchema, faqSchema]}
@@ -179,6 +188,34 @@ const faqSchema = {
       <div class="hero-actions">
         <a class="btn" href="/#report">Get your free AI visibility report</a>
         <a class="btn btn--violet" href="/pricing">Build your plan</a>
+      </div>
+    </div>
+  </section>
+
+  {/* B2: the entity block. One clean definition of who Brandure is on the
+      commercial page, not only on /about. No street address: none is claimed
+      anywhere on the site, and the Organization schema carries the locality
+      only. */}
+  <section class="section">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2>Who Brandure is</h2>
+        <p>
+          Brandure is a remote AEO (AI search optimisation), SEO and web design
+          agency serving the UAE and the UK, with Dubai as its base. We help
+          businesses get named and cited in the answers ChatGPT, Google AI
+          Overviews and Perplexity give their buyers, and ranked on Google for
+          the same questions. Brandure was founded by Joe Hickman.
+        </p>
+        <p>
+          We work with businesses across Dubai and the wider UAE, and with UK
+          businesses, entirely remotely: tracking, citations, SEO and website
+          work are done remotely and calls are on phone or video.
+        </p>
+        <p class="note-sm">
+          Phone: {SITE.phoneDisplay} &middot; Email:
+          {' '}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
       </div>
     </div>
   </section>
@@ -275,6 +312,18 @@ const faqSchema = {
           baseline taken at setup. One blended score would hide the engine you
           are losing on, which is the one worth fixing.
         </p>
+      </div>
+    </div>
+  </section>
+
+  {/* The question GSC shows this page ranking for, answered in the body
+      rather than only in the FAQ at the foot of the page. Same answer string
+      as that FAQ. */}
+  <section class="section section--tight" aria-labelledby="cost-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2 id="cost-h">How much does an AEO agency cost in Dubai?</h2>
+        <p>{DUBAI_COST_ANSWER}</p>
       </div>
     </div>
   </section>

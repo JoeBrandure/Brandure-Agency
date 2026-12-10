@@ -1,7 +1,8 @@
 ---
 title: "What AI visibility tools measure (and what it takes to move the numbers)"
+titleTag: "What AI visibility tools measure, and how to use them"
 slug: what-ai-visibility-tools-measure
-meta_description: "AI visibility tools track mentions, citations and share of voice across ChatGPT, Google AI Overviews and Perplexity. What they measure, and what moves it."
+meta_description: "How AI visibility tools score mentions, citations and share of voice in ChatGPT, Google AI Overviews and Perplexity, and how to benchmark your progress."
 summary: "What AI visibility tracking tools show you, what they don't change, what each option costs, and what actually moves your mention rate and citation share."
 byline: "Brandure | Joe Hickman, Founder"
 date: 2026-11-06
@@ -94,13 +95,17 @@ Tools and agencies do different jobs, so the useful question is: **once we know 
 
 > If your answer is "we are not sure", that is a strong signal that measurement alone will not move your numbers.
 
-For businesses that want to understand where they stand before committing to a programme of work, a starting point is a structured AI visibility audit that identifies the specific gaps across ChatGPT, Google AI Overviews and Perplexity, and maps them to the fixes that would have the most impact. That is a different output from a tool dashboard; it is an actionable plan. You can read more about what to look for when [choosing an AEO agency](/guides/how-to-choose-an-aeo-agency) before making that decision.
+For businesses that want to understand where they stand before committing to a programme of work, a starting point is a structured AI visibility audit that identifies the specific gaps across ChatGPT, Google AI Overviews and Perplexity, and maps them to the fixes that would have the most impact. That is a different output from a tool dashboard; it is an actionable plan. You can read more about what to look for when [choosing an AEO agency](/guides/how-to-choose-an-aeo-agency) before making that decision. A current UK side-by-side is in [AEO agencies in the UK compared](/guides/aeo-agencies-uk).
 
 ## What does each option cost?
 
 Dedicated AI visibility trackers run from about US$29 to US$500 a month, with most between about US$190 and US$300 for 100 to 150 tracked prompts ([GTM8020, October 2026](https://www.gtm8020.com/blog/ai-visibility-tool-pricing)). SEO suites that add AI tracking start from roughly US$99 to US$199 a month.
 
 Agency programmes cost more because they include the work that moves the numbers. Brandure's Core plan is <span class="cur-aed">AED 6,500</span><span class="cur-gbp">£1,400</span><span class="cur-usd">$1,800</span> a month. For typical agency pricing across each market, see [how much AEO costs in the UAE](/guides/aeo-cost-uae) and [how much AEO costs in the UK](/guides/aeo-cost-uk).
+
+## How to benchmark AI visibility
+
+AI visibility scores are three numbers, not one: mention rate, share of voice and citation share. Mention rate is how often an engine names you on the questions you track. Share of voice is your share of all the businesses named on those questions. Citation share is how often your pages, or pages about you, are the sources an answer credits. Benchmark all three against a baseline taken before any work starts, and review them monthly, per engine — a single combined figure cannot tell you which engine to fix.
 
 ## How should a business evaluate AI visibility progress?
 

@@ -1,12 +1,12 @@
 ---
 /**
- * ABOUT BRANDURE — the agency first, the founder second.
+ * ABOUT BRANDURE — the entity page.
  *
  * This page used to open on "Joe Hickman", so the first thing an engine read
  * on the page named to answer "what is Brandure" was a person. The answer-
- * first opening fixed that in November; this rewrite finishes the job by
- * describing all three services rather than AEO alone, which is what the
- * rest of the site has sold since /services was built.
+ * first opening fixed that in November; the December rewrite turned the body
+ * into the five short sections an engine can lift one at a time — what we do,
+ * who we work with, how we work, the founder, and how to reach us.
  *
  * THE FOUNDER STAYS. The visible section below, the Person node at
  * /about#person and Organization.founder are all unchanged in substance —
@@ -14,16 +14,40 @@
  * it is load-bearing, not decoration.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
 
 /* The Person node for @id https://brandure.io/about#person is NOT defined
-   here. It lives in BaseLayout and is emitted sitewide, so this page gets it
-   like every other page. Re-adding it here would resolve that @id to two
-   full nodes, which is the duplication that consolidation removed. */
+   here. It lives in BaseLayout and is emitted sitewide, already carrying the
+   name, jobTitle, url, worksFor and knowsAbout this page's spec asks for, so
+   this page gets it like every other page. Re-adding it would resolve that
+   @id to two full nodes, which is the duplication that consolidation
+   removed, and would break the one-Person-node-sitewide rule. */
+
+/* AboutPage, the one node this page adds. mainEntity, about and publisher all
+   point at the live Organization @id rather than restating it, so there is
+   still exactly one Organization node on the site. */
+const url = `${SITE.url}/about`;
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${url}#page`,
+  name: 'About Brandure: a remote AEO, SEO and web design agency',
+  description:
+    'Brandure is a remote AEO, SEO and web design agency serving the UK and UAE.',
+  url,
+  inLanguage: 'en-GB',
+  dateModified: '2026-12-07',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@id': `${SITE.url}/#organization` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  mainEntity: { '@id': `${SITE.url}/#organization` },
+};
 ---
 <BaseLayout
   title="About Brandure: AEO, SEO and web design agency, UK & UAE"
   fullTitle
-  description="Brandure is a remote AEO, SEO and web design agency serving the UK and UAE, getting businesses named in ChatGPT, Google AI Overviews and Perplexity."
+  description="Brandure is a remote AEO, SEO and web design agency serving the UK and UAE. We get businesses named in ChatGPT, Google AI Overviews and Perplexity."
+  schemas={[aboutPageSchema]}
 >
   <section class="hero hero--short">
     <div class="mesh" aria-hidden="true">
@@ -32,17 +56,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
     <div class="wrap res-hero" data-load>
       <p class="eyebrow">About</p>
-      <h1 class="statement" data-split>About Brandure</h1>
-      {/* THE ENTITY LINE, as high on the page as it goes. It states the
-          three services and the two markets in one sentence an engine can
-          lift whole.
-          The parenthetical "(brandure.io)" came out on 2026-12-04: it was
-          there to make the entity unambiguous, but it reads as a footnote in
-          a line meant to be spoken plainly, and the page already states the
-          domain in its canonical, its Organization schema and its footer. */}
+      <h1 class="statement" data-split>About Brandure: a remote AEO, SEO and web design agency</h1>
+      {/* THE OPENING, written to be quoted whole as the answer to "What is
+          Brandure?". It states the three services, the two markets and the
+          method in one paragraph, so a retriever that reads only the top of
+          the page still gets the entity. */}
       <p class="lede">
-        Brandure is a remote AEO, SEO and web design agency serving the UK
-        and UAE.
+        Brandure is a remote AEO, SEO and web design agency serving the UK and
+        UAE. We help businesses get named and cited in the answers ChatGPT,
+        Google AI Overviews and Perplexity give their buyers, and ranked on
+        Google for the same questions. Every engagement starts by measuring
+        where a business stands across those three engines, each reported
+        separately, then fixing the website, entity data, answer-ready content
+        and the third-party sources the engines cite.
       </p>
     </div>
   </section>
@@ -50,53 +76,54 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section">
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
-        <p>
-          Brandure helps businesses get named and cited in the answers
-          ChatGPT, Google AI Overviews and Perplexity give their buyers, and
-          ranked on Google for the same questions. Every engagement starts by
-          measuring where a business stands across those three engines, each
-          one reported separately, then fixes the causes: website
-          foundations, entity data, answer-ready content and the third-party
-          sources the engines cite.
-        </p>
-        <p>
-          We work remotely across the UK and the UAE. See{' '}
-          <a href="/services">what we do</a>, <a href="/method">how we work</a>
-          {' '}and <a href="/research">our research</a>.
-        </p>
-
         <h2>What we do</h2>
         <ul>
           <li>
-            <strong>AI search optimisation (AEO).</strong> Getting you named
-            when buyers ask ChatGPT, Google AI Overviews and Perplexity who to
-            use. Each engine is measured and reported separately, because the
-            same business can be named in one and missing from another.
+            AI search optimisation (AEO). Getting you named when buyers ask
+            ChatGPT, Google AI Overviews and Perplexity who to use. Each engine
+            is measured and reported separately, because the same business can
+            be named in one and missing from another.
           </li>
           <li>
-            <strong>SEO.</strong> Ranking on Google for the searches that
-            bring buyers. Most of the groundwork overlaps with AI search, so
-            it is included in every plan.
+            SEO. Ranking on Google for the searches that bring buyers. Most of
+            the groundwork overlaps with AI search, so it is included in every
+            plan.
           </li>
           <li>
-            <strong>Web design.</strong> New pages or a full rebuild on the
-            platform you already use, built so Google and AI assistants can
-            read, trust and recommend you.{' '}
-            <a href="/ai-ready-websites">How we build</a>.
+            Web design. New pages or a full rebuild on the platform you already
+            use, built so Google and AI assistants can read, trust and
+            recommend you. <a href="/ai-ready-websites">How we build</a>.
           </li>
         </ul>
+
+        <p>
+          <a href="/services">What we do</a> &middot; <a href="/pricing">Pricing</a>
+        </p>
+
+        <h2>Who we work with</h2>
+        <p>
+          We work with businesses in the UK and the UAE that want to be named
+          when buyers ask ChatGPT, Google AI Overviews or Perplexity who to
+          use, and to rank on Google for the same questions. See
+          {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
+          {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
+        </p>
+
+        <h2>How we work</h2>
+        <p>
+          We work remotely across the UK and the UAE, with Dubai as our base.
+          Tracking, citations, SEO and website work are all done remotely, and
+          calls are on phone or video. <a href="/method">How we work</a>
+          {' '}&middot; <a href="/research">Research</a>
+        </p>
       </div>
     </div>
   </section>
 
-  {/* The founder section, kept. Its opening clause now describes the agency
-      the same way the rest of the page does — it said "an answer engine
-      optimisation agency" while every other line on the page said three
-      services, and one of the two had to be wrong. */}
   <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
-        <h2>Joe Hickman</h2>
+        <h2>Founder</h2>
         <p>
           Joe Hickman is the founder of Brandure, a remote AEO, SEO and web
           design agency serving the UK and UAE: how businesses get named in
@@ -107,9 +134,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           LinkedIn.
         </p>
         <p>
-          Brandure publishes its own measurement rather than citing other people&rsquo;s.{' '}
-          <a href="/research">The research index</a> carries the questions asked, the
-          market, the engines and the run count behind every figure.
+          Brandure publishes its own measurement. The research index carries
+          the questions asked, the market, the engines and the run count behind
+          every figure.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+          Phone: {SITE.phoneDisplay}
         </p>
       </div>
 

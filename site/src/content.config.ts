@@ -149,6 +149,11 @@ const guides = defineCollection({
          `description`. Both are accepted and the layout reads whichever is
          present, rather than rewriting supplied front matter to match a house
          style that is itself only a few weeks old. */
+      /* THE <title> ONLY, where the H1 is the wrong length or wording for a
+         result page. Same field and same rule as the research collection:
+         if the value already ends in the site name it is used verbatim,
+         otherwise the layout appends " — Brandure". */
+      titleTag: z.string().optional(),
       meta_description: z.string().optional(),
       description: z.string().optional(),
 

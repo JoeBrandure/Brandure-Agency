@@ -72,8 +72,9 @@ const faqSchema = {
 };
 ---
 <BaseLayout
-  title="SCAN: our AI search optimisation (AEO) method"
-  description="SCAN — surface, cause, act, net. The four stages behind every AEO engagement, and why we hold questions back so you can see what actually moved."
+  title="The SCAN method for AEO, SEO and web design | Brandure"
+  fullTitle
+  description="How Brandure delivers AEO, SEO and web design work: SCAN — surface, cause, act, net — measured in ChatGPT, Google AI Overviews and Perplexity."
   schemas={[schema, serviceSchema, faqSchema]}
 >
   <!-- Every engine mark, defined once; the marks below reference it. -->
@@ -302,7 +303,25 @@ const faqSchema = {
   </section>
 
   {/* 6c. Social proof, directly before the ask. The two quotes confirmed as
-      the clients' own words; see the note in src/data/testimonials.ts. */}
+      the clients' own words; see the note in src/data/testimonials.ts. The
+      heading above it answers the "Brandure reviews" query this page already
+      ranks for, and points at the independent profiles rather than restating
+      them here. */}
+  <section class="section section--tight">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2>Brandure reviews</h2>
+        <p>
+          Client testimonials are below, in their own words. Independent
+          reviews are collected on
+          {' '}<a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and
+          {' '}<a href="https://clutch.co/profile/brandure-0">Clutch</a>, and the same
+          answer is on our <a href="/faq#reviews">questions page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <Testimonials
     picks={['Little Lockets London', 'Williams International']}
     lede="Two clients, in their own words."

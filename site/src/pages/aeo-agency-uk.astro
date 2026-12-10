@@ -79,10 +79,25 @@ const FAQS = [
     q: 'Do you need to be in the UK to work with Brandure?',
     a: 'No. We work with UK businesses remotely. Tracking, citations, SEO and website work are all done remotely, and calls are on video. We work across the UK and the UAE.',
   },
+  {
+    /* Mirrors the comparison table above, so the answer and the table cannot
+       say different things. Figures interpolate from data/pricing.ts. */
+    q: 'How do I choose an AEO agency in the UK?',
+    a:
+      `Ask whether the agency reports ChatGPT, Google AI Overviews and Perplexity separately, takes a baseline before it starts, ` +
+      `earns placements on third-party sources, includes SEO, publishes its prices and states exit terms. ` +
+      `Brandure's answers to each are in the table above: per-engine reporting, a baseline at setup, 2 or 4 earned placements a month, ` +
+      `SEO in every plan, prices from ${money(PLANS[0].monthly).gbp} a month and a 90-day review.`,
+  },
 ];
 
+/* The three website add-ons the choose-an-agency table quotes. */
+const pageAddon = ADDONS.find((a) => a.key === 'page')!;
+const rebuild10 = ADDONS.find((a) => a.key === 'rebuild10')!;
+const rebuild20 = ADDONS.find((a) => a.key === 'rebuild20')!;
+
 const pageDescription =
-  'Brandure is an AEO agency for UK businesses, getting you named in ChatGPT, Google AI Overviews and Perplexity. SEO and AI-ready websites included.';
+  'Brandure is an AI search optimisation (AEO), SEO and web design agency for UK businesses. Get named in ChatGPT, Google AI Overviews and Perplexity.';
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -119,7 +134,7 @@ const faqSchema = {
 };
 ---
 <BaseLayout
-  title="AEO Agency UK | AI Search & SEO | Brandure"
+  title="AEO, SEO and web design agency in the UK | Brandure"
   fullTitle
   description={pageDescription}
   schemas={[webPageSchema, breadcrumbSchema, serviceSchema, faqSchema]}
@@ -152,11 +167,18 @@ const faqSchema = {
     <div class="wrap-narrow" data-load>
       <p class="eyebrow">United Kingdom</p>
       <h1 class="statement statement--sub" data-split>AEO agency in the UK</h1>
+      {/* The opening names all three services; it used to stop at AEO and
+          SEO. Prices interpolate from data/pricing.ts rather than being typed
+          in, so this paragraph cannot quote a figure /pricing does not. */}
       <p class="lede">
-        Brandure is an AI search optimisation (AEO) and SEO agency working with
-        UK businesses. We get you named when buyers ask ChatGPT, Google AI
-        Overviews and Perplexity who to use, and ranked on Google for the same
-        questions.
+        Brandure is a remote AEO (AI search optimisation), SEO and web design
+        agency for UK businesses, working across the UK and UAE. We get your
+        business named and cited when buyers ask ChatGPT, Google AI Overviews
+        and Perplexity who to use, and ranked on Google for the same questions.
+        Plans start at {money(PLANS[0].monthly).gbp} a month (Core) or
+        {' '}{money(PLANS[1].monthly).gbp} a month (Growth), plus a one-off
+        {' '}{money(SETUP_FEE.price).gbp} AI search and SEO setup, excluding
+        20% VAT.
       </p>
       <div class="hero-actions">
         <a class="btn" href="/#report">Get your free AI visibility report</a>
@@ -192,6 +214,76 @@ const faqSchema = {
           AEO costs in the UK</a> at each level.
         </p>
         <p><a href="/research">Read our research &rarr;</a></p>
+
+        {/* B1(b): the choose-an-agency table. Every figure interpolates from
+            data/pricing.ts — Core, Growth, setup, per-page and both rebuild
+            tiers — so the table cannot quote a price /pricing does not. */}
+        <h2>How to choose an AEO agency in the UK</h2>
+        <p>
+          Use these eight questions to compare any agency, including us. Here
+          is how Brandure answers each.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>What to look for</th><th>Why it matters</th><th>How Brandure answers</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Reporting per engine</td>
+                <td>ChatGPT, Google AI Overviews and Perplexity often name different businesses for the same question</td>
+                <td>ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month</td>
+              </tr>
+              <tr>
+                <td>A baseline before work starts</td>
+                <td>You can only judge progress against where you began</td>
+                <td>Your visibility baseline is taken during the 10-working-day setup</td>
+              </tr>
+              <tr>
+                <td>Earned third-party citations</td>
+                <td>Most AI citations come from sites other than yours</td>
+                <td>2 earned citation placements a month on Core, 4 on Growth</td>
+              </tr>
+              <tr>
+                <td>SEO and AEO together</td>
+                <td>The groundwork overlaps, and you still need to rank on Google</td>
+                <td>Technical SEO at setup and ongoing SEO for your priority pages are in both plans</td>
+              </tr>
+              <tr>
+                <td>Web design when the site is the blocker</td>
+                <td>Pages that engines can&rsquo;t read or trust hold results back</td>
+                <td>
+                  Website work is added to a plan: {money(pageAddon.price).gbp} per page,
+                  or a rebuild of up to 10 pages for {money(rebuild10.price).gbp} and up
+                  to 20 pages for {money(rebuild20.price).gbp}
+                </td>
+              </tr>
+              <tr>
+                <td>Published prices</td>
+                <td>You can budget before you talk to anyone</td>
+                <td>
+                  Core {money(PLANS[0].monthly).gbp} a month, Growth {money(PLANS[1].monthly).gbp} a month,
+                  setup {money(SETUP_FEE.price).gbp} one-off; all exclude 20% VAT
+                </td>
+              </tr>
+              <tr>
+                <td>Exit terms</td>
+                <td>You should know what happens if nothing moves</td>
+                <td>Six-month initial term with a 90-day review; if your citation share hasn&rsquo;t moved against your baseline by day 90 you can end the engagement, then it&rsquo;s rolling monthly</td>
+              </tr>
+              <tr>
+                <td>What the reporting contains</td>
+                <td>Reports should show results, not activity</td>
+                <td>Mention rate, share of voice and AI-referred traffic, per engine</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <a href="/pricing">See the full price list</a> &middot;
+          {' '}<a href="/guides/aeo-cost-uk">How much AEO costs in the UK</a> &middot;
+          {' '}<a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>
+        </p>
 
         <h2>What we do for UK businesses</h2>
         <ul>

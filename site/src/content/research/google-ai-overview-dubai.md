@@ -1,7 +1,7 @@
 ---
 title: "Google's AI Overview is already in your Dubai category. You can't pick what it cites."
-titleTag: "Google's AI Overview in Dubai: 4 of 7 categories"
-description: "Google's AI Overview covered four of seven Dubai categories in August and September, naming the same brands every run while rotating its source."
+titleTag: "Google AI Overviews in Dubai: 4 of 7 categories | Brandure"
+description: "Google AI Overviews covered four of seven Dubai categories in August and September, naming the same brands every run while rotating the source cited."
 summary: "Google's AI Overview covered four of seven Dubai categories in August and again in September. Across three identical runs it named the same three manufacturers every time and cited a different set of sources on each one."
 piece: 3
 researchDate: 2026-09-10
@@ -121,5 +121,7 @@ ChatGPT and Perplexity keep citing pages that rank on Google, and the AI Overvie
 - **Screenshots:** recaptured after the logged run under the same conditions. AI answers can shift between runs, so every number in this article comes from the run log, and the screenshots illustrate the pattern.
 
 ---
+
+Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Where to read reviews is answered on our [questions page](/faq#reviews).
 
 **Check your own category in two minutes.** Search for the best [your category] in Dubai, signed out, from your market. If an AI Overview appears above the organic results, that layer is deciding who gets named before anyone scrolls, and the sources it cites are where to start. If you want a second opinion on what you find, email [joe@brandure.io](mailto:joe@brandure.io) with the screenshot.

@@ -155,6 +155,11 @@ export const NAV = [
      item gives a reader deep in /research one obvious way back. */
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
+  /* Market pages were footer-only. They now sit next to Services, which is
+     the general service page, so a UK or Dubai visitor can reach them from
+     the primary nav. */
+  { href: '/aeo-agency-uk', label: 'AEO agency UK' },
+  { href: '/aeo-agency-dubai', label: 'AEO agency Dubai' },
   /* Pricing sits next to Service from 2026-10-31. It is the page buyers go
      looking for, and it was last in a six-item row. */
   { href: '/pricing', label: 'Pricing' },

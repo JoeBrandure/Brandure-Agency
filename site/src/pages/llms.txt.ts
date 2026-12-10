@@ -60,10 +60,9 @@ ${SITE.identityLine}
 - [Method](${SITE.url}/method): SCAN — surface, cause, act, net. The four stages
   behind every engagement, and why we hold some of your questions back so you
   can see how much of any improvement was actually us.
-- [FAQ](${SITE.url}/faq): Answer engine optimisation, answered plainly: what it
-  is, how it differs from SEO, what gets measured across ChatGPT, Google AI
-  Overviews and Perplexity, what actually moves a position, and what we won’t
-  promise.
+- [FAQ](${SITE.url}/faq): Questions about Brandure, an AI search optimisation
+  (AEO), SEO and web design agency for UK and UAE businesses, including where
+  to read reviews.
 - [Research](${SITE.url}/research): index of published measurement.
 - [Guides](${SITE.url}/guides): practical guides to answer engine optimisation
   for UK and UAE businesses.

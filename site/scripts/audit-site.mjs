@@ -320,9 +320,28 @@ for (const view of ['desktop', 'mobile']) {
           const bad = [];
           const header = document.querySelector('.site-header');
           const targets = [...document.querySelectorAll('h1, h2, h3, p')].filter((e) => e.offsetWidth);
+          /* Settle before hit-testing. The smart header slides away on a 380ms
+             transition and the sticky bars below it move on the same curve,
+             so a hit test 70ms after the jump reads a frame mid-slide: the
+             bar is caught halfway across text it does not rest on. That is
+             what made this check fail on one run in three. Poll the watched
+             elements until two reads agree, capped, so a stop where nothing
+             is moving costs 20ms rather than the old flat 70ms. */
+          const watched = [header, ...document.querySelectorAll('.mth-track, .faq-nav, .sticky-head')].filter(Boolean);
+          const positions = () => watched.map((e) => Math.round(e.getBoundingClientRect().top)).join(',');
+          const settle = async () => {
+            await new Promise((r) => setTimeout(r, 70));   /* let the scroll handler react */
+            let prev = positions();
+            for (let i = 0; i < 30; i++) {
+              await new Promise((r) => setTimeout(r, 20));
+              const now = positions();
+              if (now === prev) return;
+              prev = now;
+            }
+          };
           for (let y = 0; y < docH; y += Math.max(240, Math.round(innerHeight * 0.6))) {
             window.scrollTo({ top: y, behavior: 'instant' });
-            await new Promise((r) => setTimeout(r, 70));
+            await settle();
             /* The header's band, measured, not the 90px this used to assume.
                That constant was written when the header was about 90px tall;
                it is 104px on a phone today and 132px with the eight-item nav

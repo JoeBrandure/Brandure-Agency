@@ -4,22 +4,36 @@ import ReportForm from '../components/ReportForm.astro';
 import PromptRotator from '../components/PromptRotator.astro';
 import EngineSprite from '../components/EngineSprite.astro';
 import StatsBand from '../components/StatsBand.astro';
-import LogoStrip from '../components/LogoStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
 import { PLANS, ADDONS } from '../data/pricing';
 import Price from '../components/Price.astro';
-import CurrencySwitch from '../components/CurrencySwitch.astro';
+import { FAQS, FAQS_HOME, PROBLEMS, STAGES } from '../data/content';
+import { PAGE_DESCRIPTIONS } from '../data/descriptions';
+import { DASHBOARD } from '../data/dashboard';
+import { CASE_STUDIES } from '../data/case-studies';
+import { getCollection } from 'astro:content';
+import { listable } from '../lib/research';
 
 const WEB_PAGE = ADDONS.find((a) => a.key === 'page')!;
-import { FAQS, FAQS_HOME, PROBLEMS, STAGES, PRIZE } from '../data/content';
-import { getCollection } from 'astro:content';
-import { listable, sortDate, tagFor } from '../lib/research';
-import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 
+/* The research line under the stats band. `titleTag` is each piece's short
+   form — the `title` fields run 61 to 85 characters, which is a paragraph in
+   a one-line row — less the brand suffix, which belongs in a browser tab
+   rather than in a list of three links. Read from the collection, so a
+   retitled piece cannot leave a stale label here. */
+const PIECES = listable(await getCollection('research'))
+  .slice(0, 3)
+  .map((p) => ({
+    id: p.id,
+    short: (p.data.titleTag ?? p.data.title).replace(/\s*[|—–-]\s*Brandure$/, ''),
+  }));
 
-const pieces = listable(await getCollection('research')).slice(0, 3);
+/* The first problem card carried the headline and the two sentences the panel
+   below now uses. The other three cards are gone; this one's words are not,
+   so they are still read from the same place rather than retyped here. */
+const LEDE_PROBLEM = PROBLEMS[0];
 
 /* Defined once in src/lib/schema.ts and emitted here, on /service and on
    /pricing, so the three pages cannot describe the service differently. */
@@ -27,8 +41,7 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   /* The only anonymous entity node left on the site, given an @id here so the
-     home page's FAQ is a thing that can be referred to, like /faq#faq is.
-     Out of this task's scope but one line, and it was the last one. */
+     home page's FAQ is a thing that can be referred to, like /faq#faq is. */
   '@id': `${SITE.url}/#faq`,
   /* Only the questions actually present on this page. The full set is
      marked up on /faq. */
@@ -38,7 +51,6 @@ const faqSchema = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 };
-
 ---
 
 <BaseLayout
@@ -50,8 +62,8 @@ const faqSchema = {
   <!-- Every engine mark, defined once; the marks below reference it. -->
   <EngineSprite />
 
-  <!-- 1. Hero — statement centred, case figures in a row beneath (centre.css) -->
-  <section class="hero">
+  <!-- 1 — HERO -->
+  <section class="hero hero--tight">
     <div class="mesh" aria-hidden="true">
       <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
@@ -60,25 +72,10 @@ const faqSchema = {
     <div class="wrap hero-grid">
       <div data-load class="is-in">
         <h1 class="statement" data-split>Turning AI Search from a blind spot into a revenue channel.</h1>
-        <p class="lede">
-          AI search optimisation, SEO and websites built for both, for
-          businesses in the UK and UAE.
-        </p>
-        {/* THE ENTITY SENTENCE, under the subline that sells. The subline says
-            what we do; this says what we are, in the plain form an engine
-            quotes back when someone asks what Brandure is. Same muted colour
-            as the subline, a step smaller, so it reads as the footnote to the
-            claim above rather than competing with it.
-
-            .note-sm for the size and colour, .hero-who for the centring —
-            both already exist, the pair added to /aeo-agency-dubai on
-            2026-12-01. Without .hero-who it would keep the block's left edge
-            while everything above it is centred.
-
-            The parenthetical "(brandure.io)" came out on 2026-12-04, as it
-            did on /about and /aeo-agency-dubai: it reads as a footnote in a
-            line meant to be spoken plainly, and the domain is already in the
-            canonical, the Organization schema and the footer. */}
+        {/* THE ENTITY SENTENCE. What we are, in the plain form an engine quotes
+            back when someone asks what Brandure is. The selling subline that
+            used to sit above it went in the phase 2 rebuild: the page now
+            answers that question with the dashboard directly below. */}
         <p class="note-sm hero-who">
           Brandure is a remote AI search optimisation (AEO), SEO and web
           design agency for UK and UAE brands.
@@ -89,260 +86,258 @@ const faqSchema = {
           <a class="btn btn--violet" href="/pricing">Build your plan</a>
         </div>
       </div>
-
     </div>
   </section>
 
-  {/* THE CLIENT RESULTS ARE GONE. Four percentages — 92% more AI answer
-      appearances and the rest — were Joe's own figures with no engine, date
-      range or base beside them. This agency's whole argument is that an
-      unsourced number is worth nothing, so the band now carries market
-      figures that each link to the study they came from. The client quotes
-      stay; the percentages do not.
+  <!-- 2 — CONCEPT DASHBOARD. Values and date come from data/dashboard.ts. -->
+  <section class="section section--tight" aria-labelledby="dash-h">
+    <div class="wrap" data-reveal>
+      <p class="dash__label" id="dash-h">{DASHBOARD.label}</p>
 
-      ITS OWN SECTION, NOT A HERO COLUMN. Dropped into the hero's right-hand
-      column it inherited that column's centre, which put the heading 387px
-      off the page axis — the audit caught it before this was looked at. The
-      band is full width and centred on the axis, like every other section. */}
-  <section class="section section--tight" aria-labelledby="market-h">
-    <div class="wrap">
-      {/* No terms line here. The band is shared with /aeo-agency-dubai,
-          which states the terms in its own price section; the home page now
-          states them nowhere and sends the reader to /services#buy. */}
-      <StatsBand as="h2" id="market-h" terms={false} />
+      <div class="card dash">
+        <div class="dash__tiles">
+          {DASHBOARD.tiles.map((t) => (
+            <div class="dash__tile">
+              <span class="dash__n">{t.n}</span>
+              <span class="dash__l">{t.l}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="dash__bars">
+          <p class="dash__bt">{DASHBOARD.barsTitle}</p>
+          <ul class="dash__list">
+            {DASHBOARD.bars.map((b) => (
+              <li class="dash__row">
+                <span class="dash__eng">{b.engine}</span>
+                <span class="dash__track">
+                  {/* Widths are relative to 20%, so three figures around 12–13%
+                      read as three different bars rather than three full ones. */}
+                  <span class="dash__fill" style={`width:${(b.pct / 20) * 100}%`}></span>
+                </span>
+                <span class="dash__pct">{b.pct.toFixed(1)}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="dash__note">{DASHBOARD.footnote}</p>
+        <p class="dash__src">{DASHBOARD.source}</p>
+      </div>
     </div>
   </section>
 
-  {/* 1b. Three ways in. AI search leads and is emphasised; SEO and websites
-       are what most people arrive looking for. Prices are "from" figures in
-       the visitor's currency, using the same spans as everywhere else. */}
-  <section class="section section--tight" aria-labelledby="ways-h">
+  <!-- 3 — CASE STUDY ROW. Headlines come from the same record the case study
+       pages and /case-studies read, so a card cannot describe a page the page
+       does not describe itself. -->
+  <section class="section section--tight" aria-labelledby="cases-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 id="ways-h">Three ways we get you found.</h2>
+        <h2 id="cases-h">Real results</h2>
+        <p class="lede">Two stories, with the numbers.</p>
       </div>
-      {/* A CARD IS NOT A LINK ANY MORE. It was <a class="card way">, and the
-          Dubai link added inside the first one was a link inside a link —
-          which HTML forbids, so the parser closed the card at the inner <a>.
-          The card became four grid items: a truncated card, the Dubai link, a
-          loose "." and the orphaned price line, which is why the row showed
-          "Based in Dubai —" with nothing after it and pushed the other two
-          cards onto a second row.
 
-          Each card is a plain element now, with its heading as the link and a
-          pseudo-element stretching that link over the whole card. The card is
-          still one click target, and a second link inside it is simply a
-          second link. */}
-      {/* All three now point at their own section on /services, which is the
-          page that describes them. They used to point at three different
-          places — /service, /service#seo and /ai-ready-websites — which is
-          what made "what does Brandure actually do" a three-page answer. */}
-      <div class="ways" data-stagger>
-        <div class="card way">
-          <span class="way__k"><a class="way__main" href="/services#ai-search">AI Search (AEO)</a></span>
-          <span class="way__d">Get named when buyers ask ChatGPT, Google&rsquo;s AI Overviews and Perplexity.</span>
-          <span class="way__d">Based in Dubai. See our <a class="way__in" href="/aeo-agency-dubai">AEO agency in Dubai</a> page.</span>
-          <span class="way__d">Working with UK businesses. See our <a class="way__in" href="/aeo-agency-uk">AEO agency in the UK</a> page.</span>
-          <span class="way__p">Plans from <strong><Price m={PLANS[0].monthly} /></strong> a month</span>
+      <ul class="hcases" data-stagger>
+        {CASE_STUDIES.map((c, i) => (
+          <li class="card card--link hcase">
+            <a href={`/case-studies/${c.slug}`}>
+              <span class="hcase__shot">
+                <img src={c.image} alt={c.imageAlt} width={c.width} height={c.height}
+                     loading="lazy" decoding="async" />
+              </span>
+              <span class="hcase__k">{i === 0 ? 'Client' : 'Our own site'}</span>
+              <span class="hcase__n">{i === 0 ? 'Little Lockets London' : 'MoneyVS'}</span>
+              <span class="hcase__d">{c.headline}</span>
+              <span class="hcase__go">Read the story &rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="center-row mt-2"><a class="textlink" href="/case-studies">All case studies &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- 4 — THE PROBLEM, on the navy band -->
+  <section class="section section--inv" aria-labelledby="prob-h">
+    <div class="wrap" data-reveal>
+      <div class="prob">
+        <div class="prob__text">
+          <p class="prob__k">THE PROBLEM</p>
+          <h2 id="prob-h">{LEDE_PROBLEM.t}</h2>
+          <p class="lede">{LEDE_PROBLEM.p}</p>
+          <p class="lede">{LEDE_PROBLEM.e}</p>
+          <ul class="prob__chips">
+            <li>It doesn&rsquo;t know who you are</li>
+            <li>It can&rsquo;t find you anywhere it trusts</li>
+            <li>It prefers a competitor</li>
+          </ul>
         </div>
-        <div class="card way">
-          <span class="way__k"><a class="way__main" href="/services#seo">SEO</a></span>
-          <span class="way__d">Rank on Google for the searches that bring buyers.</span>
-          {/* "Included in every plan" was in the description AND again as a
-              bare "Included" here. It belongs in this slot, where the other
-              two cards carry their price, and in the same words the card on
-              /services uses. */}
-          <span class="way__p">Included in every plan</span>
-        </div>
-        <div class="card way">
-          <span class="way__k"><a class="way__main" href="/services#websites">Websites</a></span>
-          <span class="way__d">New pages or a full rebuild on your platform, so Google and AI can read you.</span>
-          <span class="way__p">Pages from <strong><Price m={WEB_PAGE.price} /></strong></span>
-        </div>
+
+        {/* An illustration, labelled as one. No engine is named on it, and the
+            businesses in it are A, B and C: an invented answer attributed to a
+            real engine would be the thing this agency argues against. */}
+        <figure class="chat">
+          <figcaption class="chat__k">Illustration, not a real answer</figcaption>
+          <div class="chat__q">Who are the best [your category] in [your city]?</div>
+          <div class="chat__a">
+            <p>Here are three well-regarded options:</p>
+            <ol>
+              <li>Competitor A</li>
+              <li>Competitor B</li>
+              <li>Competitor C</li>
+            </ol>
+          </div>
+          <p class="chat__f">Your business isn&rsquo;t on the list.</p>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 2. Logo strip — inverted band, pill label -->
-  <LogoStrip />
-
-  <!-- 3. The problem — centred intro, 2x2 cause-and-effect grid -->
-  <section class="section">
+  <!-- 5 — SERVICES -->
+  <section class="section" aria-labelledby="svc-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2>From AI Search guesswork to growth you can actually measure.</h2>
-        <p class="lede">
-          Most marketing teams are stretched across enough channels as it is;
-          AI Search landed on top of that, with no dashboard, no benchmark and
-          nobody able to explain it.
-        </p>
-        <p class="lede section-head__kick">Any of these sound familiar? You&rsquo;re not alone.</p>
+        <h2 id="svc-h">AEO, SEO and web design, in one plan.</h2>
+        <p class="lede">Each one has a concept panel. Statuses and layouts are examples.</p>
       </div>
 
-      <div class="problem-grid" data-stagger>
-        {PROBLEMS.map((p) => (
-          <div class:list={['card', 'problem', `problem--${p.accent}`]}>
-            <span class="problem__n" aria-hidden="true">{p.n}</span>
-            <h3>{p.t}</h3>
-            <p class="problem__p">{p.p}</p>
-            <div class="problem__effect">
-              <span class="problem__k">The effect</span>
-              <p>{p.e}</p>
+      <div class="svcs" data-stagger>
+        <!-- a) AI Search (AEO) -->
+        <div class="card svc">
+          <h3 class="svc__h"><a class="svc__main" href="/services#ai-search">AI Search (AEO)</a></h3>
+          <p class="svc__d">Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity.</p>
+
+          <div class="panel">
+            <p class="panel__k">Concept panel</p>
+            <ul class="panel__rows">
+              {[
+                { e: 'ChatGPT', named: true },
+                { e: 'Google AI Overviews', named: false },
+                { e: 'Perplexity', named: true },
+              ].map((r) => (
+                <li class="panel__row">
+                  <span class="panel__e">{r.e}</span>
+                  <span class:list={['panel__dot', r.named && 'is-on']} aria-hidden="true"></span>
+                  <span class="panel__s">{r.named ? 'Named' : 'Not named'}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p class="svc__d">Based in Dubai. See our <a href="/aeo-agency-dubai">AEO agency in Dubai</a> page.</p>
+          <p class="svc__d">Working with UK businesses. See our <a href="/aeo-agency-uk">AEO agency in the UK</a> page.</p>
+          <p class="svc__p">Plans from <strong><Price m={PLANS[0].monthly} all /></strong> a month</p>
+        </div>
+
+        <!-- b) SEO -->
+        <div class="card svc">
+          <h3 class="svc__h"><a class="svc__main" href="/services#seo">SEO</a></h3>
+          <p class="svc__d">Rank on Google for the searches that bring buyers.</p>
+
+          <div class="panel">
+            <p class="panel__k">Concept panel</p>
+            <div class="chartframe" role="img" aria-label="An empty rankings chart frame, with position on the vertical axis and weeks on the horizontal, carrying no data">
+              <span class="chartframe__y">Position</span>
+              <span class="chartframe__plot"><span class="chartframe__empty">concept panel, no data</span></span>
+              <span class="chartframe__x">Weeks</span>
             </div>
           </div>
+
+          <p class="svc__p">Included in every plan</p>
+        </div>
+
+        <!-- c) Web design -->
+        <div class="card svc">
+          <h3 class="svc__h"><a class="svc__main" href="/services#websites">Web design</a></h3>
+          <p class="svc__d">New pages or a full rebuild on your platform, so Google and AI can read you.</p>
+
+          <div class="panel">
+            <p class="panel__k">Concept panel</p>
+            <ul class="panel__check">
+              <li>Clear page title</li>
+              <li>Readable without scripts</li>
+              <li>Structured data on every key page</li>
+              <li>Fast to load</li>
+            </ul>
+          </div>
+
+          <p class="svc__p">Pages from <strong><Price m={WEB_PAGE.price} all /></strong></p>
+        </div>
+      </div>
+
+      <p class="center-row mt-2"><a class="textlink" href="/pricing">See full pricing &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- 6 — STATS. The four figures, their wording and their sources are
+       untouched; the band draws a scale beside each one here only. -->
+  <section class="section section--tight" aria-labelledby="market-h">
+    <div class="wrap">
+      <StatsBand
+        as="h2"
+        id="market-h"
+        terms={false}
+        scales
+        heading="Ranking on Google isn’t enough any more."
+      />
+
+      {/* /research lost its four home-page links when the teaser went. This
+          row puts them back in one line, which is what the teaser was for. */}
+      <p class="rsrow">
+        <span class="rsrow__k">From our research:</span>
+        {PIECES.map((p) => (
+          <a class="textlink" href={`/research/${p.id}`}>{p.short}</a>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 3b. The prize. One number and what it means for the reader.
-       THE SOURCE BLOCK WAS REMOVED ON JOE'S INSTRUCTION, 2026-08-29. It is
-       still carried in PRIZE.source and PRIZE.caveat and is still the only
-       reason the figure is on the site at all — it is not ours, it is Muck
-       Rack's, and they sell PR software. Anyone editing this number must read
-       those two fields before touching the claim. If the citation is wanted
-       back on a page, /research is the place for it. -->
-  <section class="section section--tight">
-    <div class="wrap" data-reveal>
-      {/* Not a card any more. Once the source block came off, the box had a
-          third of its width doing nothing. A statistic this size does not need
-          a container to be read as one — the number is the container. */}
-      <figure class="prize">
-        <div class="prize__stat">
-          <span class="prize__n"><span data-count={PRIZE.n}>{PRIZE.n}</span><span class="prize__s">{PRIZE.suffix}</span></span>
-          <p class="prize__claim">{PRIZE.claim}</p>
-        </div>
-        <p class="prize__point">{PRIZE.point}</p>
-      </figure>
-    </div>
-  </section>
-
-  {/* 4. The four stages, as one line. The full block — four cards on a drawn
-       spine, with a week label and a sentence each — now lives once, on
-       /services#ai-search. It was the clearest duplication on the site: the
-       same four stages were told at length here, again on /services, and in
-       full on /method, so a reader met SCAN three times before being told
-       what it costs. The letters stay, because they are the shape of the
-       thing and the strip is what makes the link worth following. */}
-  <section class="section section--tight">
-    <div class="wrap" data-reveal>
-      <div class="scanline">
-        <p class="scanline__t">
-          <span class="scanline__ks" aria-hidden="true">
-            {STAGES.map((st) => <span class:list={['scanline__k', `stages--${st.a}`]}>{st.n}</span>)}
-          </span>
-          <span class="scanline__s">Every engagement runs the same four stages. We call it SCAN.</span>
-        </p>
-        <a class="btn btn--ghost" href="/services#ai-search">See the four stages</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Gradient CTA card, directly above pricing.
-       REWRITTEN WHEN IT MOVED HERE, 2026-08-29. It used to sit between the
-       problem grid and the demo, where "We fix all four" pointed back at the
-       four problems and its lede was the first statement of the method. In
-       this position it landed under "Delivering it in four stages" and read as
-       a promise about the stages, with a lede restating the four cards
-       immediately above it. Its job here is different: hand the reader into
-       the prices, and say what the free entry point is. -->
-  <section class="section section--tight">
-    <div class="wrap" data-reveal>
-      <div class="cta-card">
-        <span class="cta-card__glint" aria-hidden="true"><span class="cta-card__sheen"></span></span>
-        <div>
-          <h2>Every engagement starts with the same free measurement.</h2>
-          <p class="lede">
-            We measure it, tell you which of the three causes is keeping you out
-            of the answer, and hand you the report. Nothing about it commits you
-            to the prices below.
-          </p>
-        </div>
-        <a class="btn cta-card__btn" href="#report">Get a free visibility report</a>
-      </div>
-    </div>
-  </section>
-
-  {/* 6. Pricing, as one line. Both plan cards — name, price, setup fee, lede
-       and three teaser bullets each — are on /services#buy in full, and the
-       same two cards were being rendered here from the same PACKAGES array.
-       A home page does not need to re-state a price list it links to; it
-       needs to say what the entry point costs and get out of the way. The
-       terms stay on the page that takes the booking. */}
-  <section class="section section--sunk" id="pricing">
-    <div class="wrap" data-reveal>
-      <CurrencySwitch />
-      <div class="pteas">
-        {/* All three currencies, not the switched one: this line is the
-            home page's whole statement of what a plan costs, and it is the
-            form the price list calls the one every crawler should be able to
-            quote. The switch above still drives the three cards further up. */}
-        <p class="pteas__t">
-          Plans from <strong><Price m={PLANS[0].monthly} all /></strong> a
-          month. SEO included. Website work added when you need it.
-        </p>
-        <a class="btn" href="/services#buy">See the plans</a>
-      </div>
-      <p class="center-row mt-1">
-        <a class="textlink" href="/pricing">Full pricing &rarr;</a>
+        <a class="textlink rsrow__all" href="/research">All research &rarr;</a>
       </p>
     </div>
   </section>
 
-  <!-- 7. Six surfaces. Real prompts by sector, rotating.
-       This was four bracketed placeholder rows. A placeholder prompt shows the
-       table's shape and nothing else; a real one shows what the product is,
-       which is the point of the section. -->
-  <section class="section">
+  <!-- 7 — SECTOR EXAMPLE. One responsive table, engines named in full. -->
+  <section class="section" aria-labelledby="sect-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 class="statement statement--sub">Providing everything you need to grow through AI Search.</h2>
-        <p class="lede">
-          One question. Three different answers. Across three engines. Different
-          companies named each time, built from different sources. Pick a sector
-          and see.
-        </p>
+        <h2 id="sect-h">One question. Three different answers.</h2>
+        <p class="lede">Pick a sector and see.</p>
       </div>
-      <PromptRotator />
+      <PromptRotator single fullEngineNames />
     </div>
   </section>
 
-  <!-- 8. Research teaser -->
-  <section class="section">
+  <!-- 8 — SCAN. Stages, timings and descriptions come from the same record
+       /method reads, so the strip cannot describe a stage differently. -->
+  <section class="section section--tight" aria-labelledby="scan-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2>We publish what we measure</h2>
-        <p class="lede">Method attached to every piece, so you can check it or run it yourself instead of taking our word for it.</p>
+        <h2 id="scan-h">Every engagement runs the same four stages.</h2>
       </div>
-      <div class="grid grid--3" data-stagger>
-        {pieces.map((p) => (
-          <a class="card card--link card--tilt" href={`/research/${p.id}`}>
-            <p class="meta">
-              <time datetime={sortDate(p).toISOString().slice(0, 10)}>{sortDate(p).toISOString().slice(0, 10)}</time>
-              <span class="tag">{tagFor(p)}</span>
-              {p.data.placeholder && <span class="tag tag--draft">Placeholder</span>}
-            </p>
-            <h3>{p.data.title}</h3>
-            <p class="note-sm mb-0">{p.data.summary ?? p.data.description}</p>
-          </a>
+      <ol class="scan" data-stagger>
+        {STAGES.map((st) => (
+          <li class:list={['card', 'scan__c', `stages--${st.a}`]}>
+            <span class="scan__k" aria-hidden="true">{st.n}</span>
+            <h3 class="scan__t">{st.t}</h3>
+            <p class="scan__w">{st.w}</p>
+            <p class="scan__d">{st.d}</p>
+          </li>
         ))}
-      </div>
-      <p class="center-row mt-2"><a class="textlink" href="/research">All research &rarr;</a></p>
+      </ol>
+      <p class="center-row mt-2"><a class="textlink" href="/method">How we work &rarr;</a></p>
     </div>
   </section>
 
-  <!-- 8b. Client quotes, between the research teaser and the questions. -->
+  <!-- 9 — TESTIMONIALS, unchanged -->
   <Testimonials />
 
-  <!-- 9. Objections — a subset. The full set lives on /faq. -->
+  <!-- 10 — FAQ, then the closing call to action -->
   <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
         <h2>Questions people ask us</h2>
       </div>
       <div class="qa" data-stagger>
-        {FAQS_HOME.map((f, i) => (
-          <details open={i === 0}>
+        {FAQS_HOME.map((f) => (
+          <details>
             <summary>{f.q}</summary>
             {'aHtml' in f && f.aHtml ? <p set:html={f.aHtml} /> : <p>{f.a}</p>}
           </details>
@@ -351,104 +346,25 @@ const faqSchema = {
       <p class="center-row mt-2">
         <a class="btn btn--ghost" href="/faq">See all {FAQS.length} questions</a>
       </p>
+      {/* The home page carried no link to /guides before this rebuild, only
+          the nav item. The longer answers live there, so the question block
+          is where a reader is most likely to want them. */}
+      <p class="center-row mt-1"><a class="textlink" href="/guides">Read the guides &rarr;</a></p>
     </div>
   </section>
 
-  {/* The second pricing teaser that used to sit here is gone. It said "Plans
-      from X a month" and sent the reader to /pricing, which is now word for
-      word what the pricing section above does — one sentence, said twice on
-      one page. The hero still carries "Build your plan". */}
-
-  <!-- 10. CTA — INVERTED band, full section -->
   <section class="section" id="report">
     <div class="wrap">
       <div class="hero-grid">
         <div data-reveal>
           {/* THIS BLOCK IS THE CANONICAL FORM SECTION. It is repeated verbatim
-              on /service and /faq — same heading, same lede — because the ask
-              is the same ask and three different framings of it read as three
-              different offers. Change it here and change it there. */}
+              on /service and /faq — same heading — because the ask is the same
+              ask and three different framings of it read as three offers. */}
           <h2 class="statement statement--sub" data-split>Find out what AI Search is telling your buyers right now.</h2>
-          <p class="lede">
-            Your category across all three engines. Who gets named, in what
-            order, and where each answer came from. It is a top-level read,
-            it is free, and there is no obligation attached to it.
-          </p>
+          <p class="lede">Your category across all three engines. Free, no obligation.</p>
         </div>
         <ReportForm id="report-form" />
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  /* Three ways in. Existing .card surface, existing type scale; the lead card
-     is marked with the accent border already used for a selected plan rather
-     than a new treatment. */
-  .ways { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-  @media (min-width: 46rem) { .ways { grid-template-columns: repeat(3, 1fr); } }
-  .way {
-    position: relative;
-    display: grid; gap: 0.45rem; align-content: start;
-    padding: 1.25rem 1.3rem; color: inherit;
-    border: 1px solid var(--border);
-    transition: border-color 140ms ease, transform 140ms ease;
-  }
-  /* NEUTRAL AT REST, ACCENT ON HOVER AND ON KEYBOARD FOCUS. The lead card
-     carried a permanent 2px accent border, which on a row of three
-     equal choices read as "this one is already selected". The border width
-     stays 2px in both states so nothing reflows when it lights up. */
-  .way { border-width: 2px; border-color: var(--border); }
-  .way:hover,
-  .way:has(.way__main:focus-visible) {
-    border-color: var(--accent); transform: translateY(-2px);
-  }
-  .way__k { font-family: var(--font-display); font-weight: 700; font-size: var(--h3); letter-spacing: -0.015em; }
-  /* The heading's link covers the card, so the whole card is still one target
-     and the link still has a real name for a screen reader. */
-  .way__main { color: inherit; text-decoration: none; }
-  .way__main::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .way:has(.way__main:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .way__main:focus-visible { outline: none; }
-  /* Sits above that overlay so it is clickable in its own right. */
-  .way__in { position: relative; z-index: 1; }
-  .way__d { font-size: var(--small); color: var(--muted); }
-  .way__p { font-size: var(--small); margin-top: 0.25rem; }
-
-  .pteas {
-    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
-    justify-content: space-between;
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--surface-sunk); padding: 1.1rem 1.35rem;
-  }
-  /* The pricing strip sits on a sunk section, so the sunk fill it was given
-     for the plain surface would have disappeared into it. */
-  #pricing .pteas { background: var(--surface-card); }
-  .pteas__t { margin: 0; max-width: 46ch; }
-
-  /* The SCAN line that replaced the four-card stage block. Same shape as
-     .pteas — a sentence, then one way out — with the four letters in their
-     own hues standing in for the cards that used to carry them. */
-  .scanline {
-    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
-    justify-content: space-between;
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--surface-card); padding: 1.1rem 1.35rem;
-  }
-  /* max-width:none because the flex row sets its own: the four letters plus a
-     52ch sentence overflowed the cap and pushed the sentence onto its own
-     line, which is the one thing a single-line strip must not do. */
-  .scanline__t { margin: 0; max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
-  .scanline__s { max-width: 62ch; }
-  .scanline__ks { display: inline-flex; gap: 0.3rem; flex: none; }
-  .scanline__k {
-    display: grid; place-items: center;
-    width: 1.75rem; height: 1.75rem; border-radius: var(--radius-sm);
-    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
-    color: #fff; background: var(--sa);
-  }
-  .scanline__k.stages--cobalt { --sa: var(--cobalt-deep); }
-  .scanline__k.stages--violet { --sa: var(--violet); }
-  .scanline__k.stages--teal   { --sa: var(--teal); }
-  .scanline__k.stages--deep   { --sa: var(--cobalt-deep); }
-</style>

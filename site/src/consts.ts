@@ -160,6 +160,11 @@ export const NAV = [
      the primary nav. */
   { href: '/aeo-agency-uk', label: 'AEO agency UK' },
   { href: '/aeo-agency-dubai', label: 'AEO agency Dubai' },
+  /* Case studies joined the nav in phase 2 of the redesign, between the
+     market pages and Pricing: it is the page a reader wants immediately
+     after "do you work in my market" and immediately before "what does it
+     cost". Nine items now, and the row wraps below 68rem. */
+  { href: '/case-studies', label: 'Case studies' },
   /* Pricing sits next to Service from 2026-10-31. It is the page buyers go
      looking for, and it was last in a six-item row. */
   { href: '/pricing', label: 'Pricing' },

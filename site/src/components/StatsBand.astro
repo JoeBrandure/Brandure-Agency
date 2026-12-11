@@ -29,13 +29,31 @@ interface Props {
    *  a price and the home page no longer carries one. /aeo-agency-dubai keeps
    *  it on and also states them in its own price section. */
   terms?: boolean;
+  /** Override the band's own heading. The home page asks a different question
+   *  of the same four figures; the market pages keep MARKET_BAND.heading. */
+  heading?: string;
+  /** Draw a scale beside each figure. Off by default, so /aeo-agency-dubai and
+   *  /aeo-agency-uk render exactly what they rendered before. */
+  scales?: boolean;
 }
-const { as = 'h2', ctaHref = MARKET_BAND.ctaHref, id, terms = true } = Astro.props;
+const { as = 'h2', ctaHref = MARKET_BAND.ctaHref, id, terms = true, heading, scales = false } =
+  Astro.props;
 const Heading = as;
+
+/* One scale per figure, keyed by the stat's own value so a scale cannot end
+   up beside the wrong number. `kind` picks the shape: paired bars for the two
+   percentages that compare two states, blocks for the 4.4x multiple, and a
+   hundred-dot field for the 93%. */
+const SCALES: Record<string, any> = {
+  '47': { kind: 'bars', a: { l: 'No AI answer', v: 100 }, b: { l: 'AI answer', v: 53 } },
+  '35': { kind: 'bars', a: { l: 'Not named', v: 100 }, b: { l: 'Named', v: 135 } },
+  '4.4': { kind: 'blocks', a: { l: 'Google visitor', v: 1 }, b: { l: 'AI visitor', v: 4.4 } },
+  '93': { kind: 'dots', filled: 93 },
+};
 ---
 
 <div class="section-head" data-reveal>
-  <Heading id={id}>{MARKET_BAND.heading}</Heading>
+  <Heading id={id}>{heading ?? MARKET_BAND.heading}</Heading>
 </div>
 
 <div class="metric-grid stat-band" data-stagger>
@@ -48,6 +66,41 @@ const Heading = as;
           {s.suffix && <span class="metric__suffix">{s.suffix}</span>}
         </span>
         <p class="metric__l">{s.label}</p>
+        {scales && SCALES[s.n] && (
+          <div class="scale" aria-hidden="true">
+            {SCALES[s.n].kind === 'bars' && (
+              <div class="scale__bars">
+                {[SCALES[s.n].a, SCALES[s.n].b].map((x: any, i: number) => (
+                  <div class="scale__row">
+                    <span class="scale__l">{x.l}</span>
+                    <span class="scale__track">
+                      <span class:list={['scale__fill', i === 1 && 'scale__fill--b']}
+                            style={`width:${(x.v / Math.max(SCALES[s.n].a.v, SCALES[s.n].b.v)) * 100}%`}></span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {SCALES[s.n].kind === 'blocks' && (
+              <div class="scale__blocks">
+                {[SCALES[s.n].a, SCALES[s.n].b].map((x: any, i: number) => (
+                  <div class="scale__blk">
+                    <span class:list={['scale__sq', i === 1 && 'scale__sq--b']}
+                          style={`--side:${Math.sqrt(x.v / 4.4) * 100}%`}></span>
+                    <span class="scale__l">{x.l}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {SCALES[s.n].kind === 'dots' && (
+              <div class="scale__dots">
+                {Array.from({ length: 100 }).map((_, i) => (
+                  <span class:list={['scale__dot', i < SCALES[s.n].filled && 'is-on']}></span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         <p class="figure__src stat-band__src">
           {s.external ? (
             <a href={s.href} target="_blank" rel="noopener">{s.source}</a>
@@ -78,6 +131,25 @@ const Heading = as;
   .stat-band :global(.metric) { text-align: center; align-items: center; }
   .stat-band :global(.metric__l) { text-align: center; margin-inline: auto; max-width: 24ch; }
   .stat-band__src { text-align: center; margin: 0.5rem auto 0; max-width: none; }
+
+  /* The scales. Each is drawn from the figure beside it, so there is no
+     second set of numbers to keep in step — the 4.4x blocks take their side
+     from sqrt(value/4.4) because the claim is about area, not width. */
+  .scale { margin: 0.75rem auto 0; max-width: 15rem; width: 100%; }
+  .scale__bars { display: grid; gap: 0.35rem; }
+  .scale__row { display: grid; grid-template-columns: 1fr; gap: 0.15rem; text-align: left; }
+  .scale__l { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); }
+  .scale__track { height: 8px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
+  .scale__fill { display: block; height: 100%; border-radius: 999px; background: var(--border); }
+  .scale__fill--b { background: var(--cobalt); }
+  .scale__blocks { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; height: 4.5rem; }
+  .scale__blk { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+  .scale__sq { display: block; width: var(--side); aspect-ratio: 1; background: var(--border); border-radius: 3px; min-width: 10px; }
+  .scale__blk { width: 4.5rem; justify-content: flex-end; }
+  .scale__sq--b { background: var(--cobalt); }
+  .scale__dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
+  .scale__dot { aspect-ratio: 1; border-radius: 50%; background: var(--surface-sunk); }
+  .scale__dot.is-on { background: var(--cobalt); }
 
   .stat-band__foot {
     display: flex; flex-direction: column; align-items: center;

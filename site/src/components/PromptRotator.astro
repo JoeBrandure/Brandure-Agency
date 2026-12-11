@@ -12,6 +12,26 @@ import { TRACKED_MARKS } from '../data/engines';
  * separately they fell out of step and three cells ended up under no header.
  * A second rendering of the same facts is exactly where that happens again.
  */
+interface Props {
+  /** One responsive table instead of a wide table plus a phone-card copy.
+   *  The home page asks for a single rendering; /method keeps both, so the
+   *  default is the behaviour that page already had. */
+  single?: boolean;
+  /** Spell the engines out in the column headers. "Google AIO" is the short
+   *  form in data/engines.ts, and the home page names the engines in full. */
+  fullEngineNames?: boolean;
+}
+const { single = false, fullEngineNames = false } = Astro.props;
+
+/* data/engines.ts has `name: 'Google AI Overview'`, singular. The site writes
+   it plural everywhere a reader sees it, so the full-name variant spells it
+   out here rather than editing the shared record, which /method also reads. */
+const FULL_NAME: Record<string, string> = {
+  chatgpt: 'ChatGPT',
+  google: 'Google AI Overviews',
+  perplexity: 'Perplexity',
+};
+
 const SETS = PROMPT_SETS.map((s) => ({
   ...s,
   rows: s.rows.map((row) => {
@@ -46,7 +66,7 @@ const SETS = PROMPT_SETS.map((s) => ({
  */
 ---
 
-<div class="rotator" data-rotator>
+<div class:list={['rotator', single && 'rotator--single']} data-rotator>
   <div class="rotator__bar">
     <div class="rotator__tabs" role="tablist" aria-label="Example prompt sets by sector">
       {SETS.map((s, i) => (
@@ -90,7 +110,11 @@ const SETS = PROMPT_SETS.map((s) => ({
               <th scope="col">Prompt</th>
               <th scope="col" class="col-intent">Intent</th>
               {TRACKED_MARKS.map((e) => (
-                <th scope="col" class="col-engine"><EngineMark slug={e.slug} short /></th>
+                <th scope="col" class="col-engine">
+                  {fullEngineNames
+                    ? <span class="col-engine__full">{FULL_NAME[e.slug] ?? e.name}</span>
+                    : <EngineMark slug={e.slug} short />}
+                </th>
               ))}
               <th scope="col" class="col-score">Named</th>
             </tr>
@@ -99,14 +123,14 @@ const SETS = PROMPT_SETS.map((s) => ({
             {s.rows.map((row) => (
               <tr>
                 <th scope="row"><span class="row-label">{row.prompt}</span></th>
-                <td class="col-intent"><span class="intent">{row.intent}</span></td>
+                <td class="col-intent" data-h={single ? 'Intent' : undefined}><span class="intent">{row.intent}</span></td>
                 {row.cells.map((cell) => (
-                  <td class={`cell cell--${cell.status}`}>
+                  <td class={`cell cell--${cell.status}`} data-h={single ? (FULL_NAME[cell.engine.slug] ?? cell.engine.name) : undefined}>
                     <StatusCell status={cell.status} />
                     {cell.citation && <span class="cite">{cell.citation}</span>}
                   </td>
                 ))}
-                <td class="col-score">
+                <td class="col-score" data-h={single ? 'Named' : undefined}>
                   <span class="score" style={`--score:${row.named / row.cells.length}`}>
                     <span class="score__n">{row.named}<span class="score__of">/{row.cells.length}</span></span>
                     <span class="score__bar" aria-hidden="true"><span></span></span>
@@ -127,7 +151,7 @@ const SETS = PROMPT_SETS.map((s) => ({
           A definition list per card, not a grid of divs: each row is a name
           and its value, so a screen reader reads "ChatGPT: Cited, Legal 500
           profile" rather than six unlabelled fragments. */}
-      <ul class="qcards" role="list">
+      {!single && <ul class="qcards" role="list">
         {s.rows.map((row) => (
           <li>
             <article class="qcard">
@@ -154,7 +178,7 @@ const SETS = PROMPT_SETS.map((s) => ({
             </article>
           </li>
         ))}
-      </ul>
+      </ul>}
     </section>
   ))}
 

@@ -2436,7 +2436,7 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
 .qcards { display: none; }
 
 @media (max-width: 47.99rem) {
-  .rotator .table-scroll { display: none; }
+  .rotator:not(.rotator--single) .table-scroll { display: none; }
   .qcards {
     display: grid; gap: 0.7rem;
     list-style: none; margin: 0; padding: 0;
@@ -3069,3 +3069,217 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 /* The two captures are 16:9 and ~1.94:1, so left alone the cards' chips and
    headlines start at different heights. One ratio for both thumbnails. */
 .cs-ix__shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+
+
+/* THE SINGLE-TABLE VARIANT (the home page). One <table> in the DOM at every
+   width: the rows are not re-rendered as cards below the breakpoint, they
+   reflow. Each cell carries its column name in data-h and prints it as its
+   own label once the header row is gone.
+
+   It reflows rather than scrolling because the audit forbids the engine
+   matrix scrolling sideways on a phone, and it is right to: at 390px the
+   scroller is 348px and the prompt column takes 320 of them, so a reader
+   swipes three engines through a 28px slot. The two-view variant on /method
+   solves that with a card copy; this one solves it without a second copy. */
+@media (max-width: 47.99rem) {
+  .rotator--single .table-scroll { overflow: visible; }
+  /* .surface-table carries min-width: 64rem and table-layout: fixed for the
+     wide view. Both have to go here or the reflowed rows keep the table's
+     1,024px box and the page scrolls sideways — which is what the audit
+     caught. */
+  .rotator--single .surface-table { min-width: 0; table-layout: auto; }
+  .rotator--single .surface-table,
+  .rotator--single .surface-table tbody,
+  .rotator--single .surface-table tr,
+  .rotator--single .surface-table th,
+  .rotator--single .surface-table td { display: block; width: auto; }
+  .rotator--single .surface-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rotator--single .surface-table tr {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.85rem 0.95rem; margin-bottom: 0.7rem; background: var(--surface-card);
+  }
+  .rotator--single .surface-table tr > th[scope='row'] {
+    position: static; font-size: var(--small); margin-bottom: 0.5rem;
+    border: 0; padding: 0; background: none;
+  }
+  .rotator--single .surface-table td {
+    display: grid; grid-template-columns: minmax(8rem, 10rem) 1fr;
+    gap: 0.75rem; align-items: baseline;
+    border: 0; padding: 0.3rem 0; text-align: left;
+  }
+  .rotator--single .surface-table td::before {
+    content: attr(data-h);
+    font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  }
+}
+/* ===========================================================================
+   HOME PAGE, PHASE 2
+
+   Concept dashboard, case-study row, the problem panel, the service panels
+   and the SCAN strip. Every chart here is markup sized from its own figure —
+   the dashboard bars take their width from `pct`, so a bar cannot disagree
+   with the number printed beside it.
+   ======================================================================== */
+
+.hero--tight { padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
+
+/* --- concept dashboard --------------------------------------------------- */
+.dash__label {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  letter-spacing: var(--ls-label); margin: 0 0 0.7rem; max-width: 86ch;
+}
+.dash { display: grid; gap: 1.5rem; }
+.dash__tiles { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .dash__tiles { grid-template-columns: repeat(3, 1fr); } }
+.dash__tile {
+  display: flex; flex-direction: column; gap: 0.2rem;
+  border-left: 3px solid var(--cobalt); padding-left: 0.9rem;
+}
+.dash__n {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); line-height: 1.05;
+  color: var(--cobalt); font-variant-numeric: tabular-nums;
+}
+.dash__l { font-size: var(--small); color: var(--muted); }
+.dash__bt { font-size: var(--small); font-weight: 600; margin: 0 0 0.6rem; max-width: none; }
+.dash__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.dash__row {
+  display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr auto;
+  gap: 0.75rem; align-items: center; font-size: var(--small);
+}
+.dash__eng { color: var(--muted); }
+.dash__track { height: 10px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
+.dash__fill {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--cobalt-deep), var(--cobalt));
+}
+.dash__pct { font-variant-numeric: tabular-nums; font-weight: 600; }
+.dash__note, .dash__src {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  margin: 0; max-width: none;
+}
+.dash__src { margin-top: -0.9rem; }
+@media (max-width: 30rem) {
+  .dash__row { grid-template-columns: 1fr auto; }
+  .dash__track { grid-column: 1 / -1; order: 3; }
+}
+
+/* --- case-study row ------------------------------------------------------ */
+.hcases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+@media (min-width: 52rem) { .hcases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hcase { padding: 0; overflow: hidden; }
+.hcase > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
+.hcase__shot { display: block; border-bottom: 1px solid var(--border); }
+.hcase__shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.hcase__k {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--cobalt-deep);
+  letter-spacing: var(--ls-label); text-transform: uppercase; margin: 1.1rem 1.25rem 0.35rem;
+}
+.hcase__n { font-family: var(--font-display); font-weight: 700; font-size: var(--h3); margin: 0 1.25rem 0.4rem; }
+.hcase__d { font-size: var(--small); color: var(--muted); margin: 0 1.25rem; }
+.hcase__go { color: var(--cobalt); font-size: var(--small); margin: 0.9rem 1.25rem 1.25rem auto; }
+
+/* --- the problem --------------------------------------------------------- */
+.prob { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 58rem) { .prob { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; } }
+.prob__k {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--accent-inv);
+  letter-spacing: var(--ls-label); margin: 0 0 0.7rem;
+}
+.prob__chips { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.prob__chips li {
+  border: 1px solid color-mix(in srgb, var(--ink-inv) 28%, transparent);
+  border-radius: 999px; padding: 0.3rem 0.8rem;
+  font-size: var(--small); color: var(--ink-inv); max-width: none;
+}
+.chat {
+  margin: 0; border-radius: var(--radius);
+  background: color-mix(in srgb, #fff 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink-inv) 22%, transparent);
+  padding: 1.1rem 1.2rem; display: grid; gap: 0.8rem;
+}
+.chat__k {
+  font-family: var(--font-mono); font-size: var(--label);
+  color: var(--muted-inv); letter-spacing: var(--ls-label);
+}
+.chat__q {
+  background: color-mix(in srgb, #fff 12%, transparent);
+  border-radius: var(--radius-sm); padding: 0.7rem 0.85rem;
+  color: var(--ink-inv); font-size: var(--small);
+}
+.chat__a {
+  background: color-mix(in srgb, #fff 16%, transparent);
+  border-radius: var(--radius-sm); padding: 0.7rem 0.85rem; color: var(--ink-inv);
+}
+.chat__a p { margin: 0 0 0.4rem; font-size: var(--small); max-width: none; }
+.chat__a ol { margin: 0; padding-left: 1.2rem; font-size: var(--small); }
+.chat__a li { margin-bottom: 0.15rem; }
+.chat__f {
+  margin: 0; font-family: var(--font-mono); font-size: var(--label);
+  color: var(--accent-inv); max-width: none;
+}
+
+/* --- service panels ------------------------------------------------------ */
+.svcs { display: grid; gap: 1.25rem; }
+@media (min-width: 58rem) { .svcs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.svc { display: flex; flex-direction: column; gap: 0.6rem; position: relative; }
+.svc__h { font-size: var(--h3); margin: 0; }
+.svc__main { color: inherit; text-decoration: none; }
+.svc__main::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.svc__d { font-size: var(--small); color: var(--muted); margin: 0; max-width: none; }
+/* A link inside the card sits above the heading's overlay so it is clickable
+   in its own right — the nested-link bug this layout had before. */
+.svc__d a { position: relative; z-index: 1; }
+.svc__p { font-size: var(--small); margin: auto 0 0; }
+.panel {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-sunk); padding: 0.85rem 0.9rem; margin: 0.3rem 0;
+}
+.panel__k {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  letter-spacing: var(--ls-label); margin: 0 0 0.6rem; max-width: none;
+}
+.panel__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.panel__row { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6rem; align-items: center; font-size: var(--small); }
+.panel__e { color: var(--muted); min-width: 0; }
+.panel__dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); }
+.panel__dot.is-on { background: var(--cobalt); border-color: var(--cobalt); }
+.panel__s { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); }
+.panel__check { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: var(--small); }
+.panel__check li { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; align-items: start; max-width: none; }
+.panel__check li::before { content: '✓'; color: var(--cobalt); font-weight: 700; }
+.chartframe {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto;
+  gap: 0.4rem; height: 7rem;
+}
+.chartframe__y, .chartframe__x {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+}
+.chartframe__y { writing-mode: vertical-rl; transform: rotate(180deg); place-self: center; }
+.chartframe__plot {
+  border-left: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  display: grid; place-items: center;
+}
+.chartframe__empty { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); }
+.chartframe__x { grid-column: 2; text-align: center; }
+
+/* --- SCAN strip ---------------------------------------------------------- */
+.scan { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: none; }
+@media (min-width: 58rem) { .scan { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.scan__c { display: flex; flex-direction: column; gap: 0.35rem; }
+.scan__k {
+  display: grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: var(--radius-sm); color: #fff; background: var(--sa, var(--cobalt));
+  font-family: var(--font-display); font-weight: 700; margin-bottom: 0.35rem;
+}
+.scan__c.stages--cobalt { --sa: var(--cobalt-deep); }
+.scan__c.stages--violet { --sa: var(--violet); }
+.scan__c.stages--teal   { --sa: var(--teal); }
+.scan__c.stages--deep   { --sa: var(--cobalt-deep); }
+.scan__t { font-size: var(--h3); margin: 0; }
+.scan__w { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); margin: 0; }
+.scan__d { font-size: var(--small); color: var(--muted); margin: 0; max-width: none; }
+
+/* The full engine name in a column header wraps rather than widening the
+   column past the prompt it sits beside. */
+.col-engine__full { font-size: var(--label); line-height: 1.2; display: inline-block; max-width: 7rem; }

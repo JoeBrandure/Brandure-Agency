@@ -2830,3 +2830,201 @@ html[data-cur-js] .price-all .cur-usd { display: none; }
 html[data-cur-js][data-cur='aed'] .price-all .cur-aed,
 html[data-cur-js][data-cur='gbp'] .price-all .cur-gbp,
 html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
+
+/* ===========================================================================
+   CASE STUDIES  (/case-studies, and the two study pages)
+
+   Phase 1 of the redesign. Charts here are inline SVG or plain boxes sized
+   from the figure — no chart library, and no screenshots of a tracking tool.
+   Every bar width and every ring arc is computed from the number it shows, so
+   a chart cannot drift from its own caption.
+   ======================================================================== */
+
+.cs-chip {
+  font-family: var(--font-mono); font-size: var(--label);
+  letter-spacing: var(--ls-label); text-transform: uppercase;
+  color: var(--cobalt-deep);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.25rem 0.7rem; display: inline-block; margin: 0 0 1rem; max-width: none;
+}
+.cs-h1 { max-width: 22ch; margin: 0 0 1rem; }
+.cs-sub { font-size: var(--small); color: var(--muted); max-width: 60ch; margin: 0 0 1.6rem; }
+
+/* The own-site disclosure. It is the first thing a reader needs on a study of
+   our own property, so it is a highlighted box rather than a footnote. */
+.cs-own {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt);
+  background: var(--surface-sunk);
+  border-radius: var(--r-sm, 8px);
+  padding: 0.85rem 1rem; margin: 0 0 1.1rem; max-width: 60ch;
+  font-size: var(--small);
+}
+
+/* Two columns: words left, capture right. One column on a phone, with the
+   capture after the words. */
+.cs-intro { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 60rem) {
+  .cs-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem; }
+  .cs-intro--flip { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+.cs-intro__text > h2 { font-size: var(--h3); margin: 0 0 0.5rem; }
+.cs-intro__text > h2 + p, .cs-intro__text > h2 + ul { margin-top: 0; }
+.cs-intro__text > p + h2, .cs-intro__text > ul + h2 { margin-top: 1.5rem; }
+.cs-did { margin: 0; padding-left: 1.1rem; }
+.cs-did li { margin-bottom: 0.45rem; }
+.cs-intro--flip .cs-intro__text { display: grid; gap: 1rem; align-content: start; }
+
+/* --- the browser frame ------------------------------------------------- */
+.shot { margin: 0; }
+.shot__frame {
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  background: var(--surface); box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.5);
+}
+.shot__bar {
+  display: flex; align-items: center; gap: 0.35rem;
+  padding: 0.5rem 0.7rem; background: var(--surface-sunk);
+  border-bottom: 1px solid var(--border);
+}
+.shot__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.shot__frame img { display: block; width: 100%; height: auto; }
+.shot__cap {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  margin: 0.6rem 0 0; max-width: none;
+}
+
+/* --- lead numbers ------------------------------------------------------- */
+.cs-lead__sub { font-size: var(--small); color: var(--muted); max-width: 70ch; margin: 0 0 1.5rem; }
+.cs-pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 46rem) { .cs-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .cs-pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-pair {
+  border: 1px solid var(--border); border-radius: var(--r-sm, 8px);
+  padding: 1rem; background: var(--surface);
+}
+.cs-pair__label { font-size: var(--small); color: var(--muted); margin: 0 0 0.75rem; max-width: none; }
+.cs-pair__values { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: end; }
+.cs-pair__v { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.cs-pair__when {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  letter-spacing: var(--ls-label);
+}
+.cs-pair__n {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem); line-height: 1.1;
+  color: var(--cobalt); font-variant-numeric: tabular-nums;
+}
+/* The Day 0 value is the reference, not the result, so it sits back a step. */
+.cs-pair__n--before { color: var(--muted); }
+
+/* --- source lines and footnotes ---------------------------------------- */
+.cs-src, .cs-note, .cs-cap, .cs-meta {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  max-width: 78ch;
+}
+.cs-src { margin: 1.1rem 0 0; }
+.cs-note { margin: 0.5rem 0 0; }
+.cs-cap { margin: 0.6rem 0 0; }
+.cs-meta { margin: 0 0 0.6rem; }
+
+/* --- chart cards -------------------------------------------------------- */
+.cs-cards { display: grid; gap: 1.25rem; }
+@media (min-width: 52rem) { .cs-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 52rem) { .cs-cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 76rem) { .cs-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-card { display: flex; flex-direction: column; }
+.cs-card .cs-src { margin-top: auto; padding-top: 1.1rem; }
+.cs-card__t { font-size: var(--small); margin: 0 0 1rem; max-width: none; }
+.cs-card__h { font-size: var(--h3); margin: 0 0 0.4rem; }
+.cs-big {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); line-height: 1.05;
+  color: var(--cobalt); margin: 0 0 0.5rem; max-width: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- horizontal bars ---------------------------------------------------- */
+.cs-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.cs-bar {
+  display: grid; grid-template-columns: minmax(6.5rem, 9rem) 1fr auto;
+  align-items: center; gap: 0.7rem; font-size: var(--small);
+}
+.cs-bar__l { color: var(--muted); }
+.cs-bar__track { height: 10px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
+.cs-bar__fill {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--cobalt-deep), var(--cobalt));
+}
+.cs-bar__n { font-variant-numeric: tabular-nums; font-weight: 600; }
+.cs-bar__n--none {
+  font-family: var(--font-mono); font-size: var(--label);
+  font-weight: 400; color: var(--muted);
+}
+
+/* --- the hundred-block grid --------------------------------------------- */
+.cs-grid100 {
+  display: grid; grid-template-columns: repeat(10, 1fr);
+  gap: 3px; max-width: 15rem;
+}
+.cs-blk { aspect-ratio: 1; border-radius: 2px; background: var(--surface-sunk); }
+.cs-blk.is-on { background: var(--cobalt); }
+
+/* --- the dot rows ------------------------------------------------------- */
+.cs-dots { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+.cs-dotrow {
+  display: grid; grid-template-columns: 1fr auto auto;
+  gap: 0.5rem 0.9rem; align-items: center; font-size: var(--small);
+}
+.cs-dotrow__q { min-width: 0; }
+.cs-dotrow__dots { display: flex; gap: 4px; }
+.cs-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--border); }
+.cs-dot.is-on { background: var(--cobalt); border-color: var(--cobalt); }
+.cs-dotrow__n {
+  font-family: var(--font-mono); font-size: var(--label); color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 34rem) {
+  .cs-dotrow { grid-template-columns: 1fr auto; }
+  .cs-dotrow__q { grid-column: 1 / -1; }
+}
+
+/* --- the two dated columns ---------------------------------------------- */
+.cs-cols { display: flex; align-items: flex-end; gap: 1.5rem; height: 9rem; }
+.cs-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 0.35rem; height: 100%; flex: 0 0 5rem; }
+.cs-col__bar {
+  width: 100%; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--cobalt), var(--cobalt-deep));
+}
+.cs-col__bar--before { background: var(--border); }
+.cs-col__n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cs-col__when { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); white-space: nowrap; }
+
+/* --- the ring ----------------------------------------------------------- */
+.cs-ring { max-width: 9rem; }
+.cs-ring svg { width: 100%; height: auto; display: block; }
+.cs-ring__track { fill: none; stroke: var(--surface-sunk); stroke-width: 14; }
+.cs-ring__arc { fill: none; stroke: var(--cobalt); stroke-width: 14; stroke-linecap: round; }
+.cs-ring__t {
+  font-family: var(--font-display); font-weight: 700; font-size: 20px;
+  fill: var(--ink);
+}
+
+/* --- quote -------------------------------------------------------------- */
+.cs-quote__q { margin: 0; border: 0; padding: 0; }
+.cs-quote__q p { font-size: var(--lede); line-height: var(--lh-lede); margin: 0; max-width: 42ch; }
+.cs-quote__who { font-size: var(--small); color: var(--muted); margin: 1rem 0 0; }
+
+/* --- closing ------------------------------------------------------------ */
+.cs-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.cs-close__t { font-size: var(--h3); margin: 0; }
+
+/* --- the index ---------------------------------------------------------- */
+.cs-index { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+@media (min-width: 52rem) { .cs-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-ix { padding: 0; overflow: hidden; }
+.cs-ix > a { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
+.cs-ix__shot { display: block; border-bottom: 1px solid var(--border); }
+.cs-ix__shot img { display: block; width: 100%; height: auto; }
+.cs-ix .cs-chip { margin: 1.25rem 1.25rem 0.75rem; }
+.cs-ix__h { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--h3); line-height: 1.25; margin: 0 1.25rem; }
+.cs-ix__go { display: block; color: var(--cobalt); font-size: var(--small); margin: 0.9rem 1.25rem 1.25rem; }

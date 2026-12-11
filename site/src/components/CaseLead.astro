@@ -1,0 +1,57 @@
+---
+/**
+ * The lead numbers block: four before/after pairs, each showing the two dated
+ * values side by side.
+ *
+ * Deliberately has no percentage badge, no arrow and no computed delta. Two of
+ * the four rows are counts taken from question sets of different sizes, so a
+ * single "+44%" next to them would be arithmetic presented as a result. The
+ * footnote says so, and the pair shows both dated values and lets the reader
+ * do the comparison the footnote recommends.
+ */
+interface Pair {
+  label: string;
+  before: string;
+  after: string;
+}
+interface Props {
+  heading: string;
+  subheading: string;
+  beforeLabel: string;
+  afterLabel: string;
+  pairs: Pair[];
+  source: string;
+  footnote: string;
+  id?: string;
+}
+const { heading, subheading, beforeLabel, afterLabel, pairs, source, footnote, id = 'lead' } =
+  Astro.props;
+---
+
+<section class="section section--tight cs-lead" aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <h2 id={`${id}-h`}>{heading}</h2>
+    <p class="cs-lead__sub">{subheading}</p>
+
+    <ul class="cs-pairs">
+      {pairs.map((p) => (
+        <li class="cs-pair">
+          <p class="cs-pair__label">{p.label}</p>
+          <div class="cs-pair__values">
+            <div class="cs-pair__v">
+              <span class="cs-pair__when">{beforeLabel}</span>
+              <span class="cs-pair__n cs-pair__n--before">{p.before}</span>
+            </div>
+            <div class="cs-pair__v">
+              <span class="cs-pair__when">{afterLabel}</span>
+              <span class="cs-pair__n">{p.after}</span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="cs-src">{source}</p>
+    <p class="cs-note">{footnote}</p>
+  </div>
+</section>

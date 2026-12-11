@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrowserFrame from '../../components/BrowserFrame.astro';
+import CaseLead from '../../components/CaseLead.astro';
+import { SITE } from '../../consts';
+import { CASE_STUDIES } from '../../data/case-studies';
+
+const cs = CASE_STUDIES[0];
+const url = `${SITE.url}/case-studies/${cs.slug}`;
+
+/* Article, with author and publisher as references to the Person and
+   Organization BaseLayout already emits sitewide. No new @ids. */
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: cs.headline,
+  description:
+    'Google AI Overviews named Little Lockets in 38 of 70 answers, UK, 13–19 Nov 2026, with visibility, share of voice, mentions and citations measured from Day 0.',
+  url,
+  mainEntityOfPage: url,
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+  image: [`${SITE.url}${cs.image}`],
+  inLanguage: 'en-GB',
+  author: { '@id': `${SITE.url}/about#person` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  isPartOf: { '@id': `${SITE.url}/#website` },
+};
+
+/* Four buying questions, seven daily answers each. `named` is how many of the
+   seven named Little Lockets, so the dots are generated from the figure rather
+   than hand-placed — 27 of 28 is the sum, not a second number to keep in step. */
+const QUESTIONS = [
+  { q: 'Where can I order a memorial charm for a bouquet?', named: 7 },
+  { q: 'Where to buy a personalised bouquet charm', named: 7 },
+  { q: 'Where to find a keepsake charm for a bridal bouquet', named: 7 },
+  { q: 'Bouquet charms for weddings', named: 6 },
+];
+
+/* Answers naming Little Lockets out of 70 per engine. The bar width is a
+   share of 70, so Perplexity's nil reads as an empty track rather than a
+   missing row. */
+const ENGINES = [
+  { name: 'Google AI Overviews', n: 38 },
+  { name: 'ChatGPT', n: 9 },
+  { name: 'Perplexity', n: 0 },
+];
+const OUT_OF = 70;
+---
+
+<BaseLayout
+  title="Little Lockets AEO, SEO and web design case study"
+  description="Google AI Overviews named Little Lockets in 38 of 70 answers in the UK, 13–19 Nov 2026, and 6.3% of visits came from ChatGPT. Measured per engine."
+  schemas={[articleSchema]}
+>
+  <article class="cs">
+    <!-- 1 — chip, headline, where they started / what we did, image -->
+    <section class="section cs-top">
+      <div class="wrap">
+        <p class="cs-chip">{cs.chip}</p>
+        <h1 class="cs-h1">{cs.headline}</h1>
+        <p class="cs-sub">
+          Client: Little Lockets London, handmade wedding and memorial charms, UK.
+          Services: AEO, SEO and web design.
+        </p>
+
+        <div class="cs-intro">
+          <div class="cs-intro__text">
+            <h2>Where they started</h2>
+            <p>
+              When brides asked AI where to buy a bouquet charm, the answers mostly
+              pointed to the big marketplaces. Little Lockets&rsquo; own site was rarely
+              the source, and its homepage description still used an old trading name.
+            </p>
+
+            <h2>What we did</h2>
+            <ul class="cs-did">
+              <li>
+                Measured first: the questions their customers ask, tracked separately in
+                ChatGPT, Google AI Overviews and Perplexity.
+              </li>
+              <li>Fixed the name and gave every profile the same description.</li>
+              <li>
+                Added question-and-answer sections and a buying guide to the pages that
+                matter most.
+              </li>
+              <li>
+                Added product data with star ratings, which the owners pasted into Shopify
+                from a step-by-step card.
+              </li>
+            </ul>
+          </div>
+
+          <div class="cs-intro__shot">
+            <BrowserFrame
+              src={cs.image}
+              alt={cs.imageAlt}
+              width={cs.width}
+              height={cs.height}
+              caption="Real capture of the client's Bouquet Charms page, 11 Dec 2026"
+              eager
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 — lead numbers -->
+    <CaseLead
+      heading="Day 0 to now"
+      subheading="Unbranded questions, all engines (ChatGPT, Google AI Overviews and Perplexity). Day 0 = Tue 10 Nov 2026 (read of 4–10 Nov). Latest = 3–9 Dec 2026."
+      beforeLabel="Day 0, 10 Nov"
+      afterLabel="3–9 Dec"
+      pairs={[
+        { label: 'Visibility (share of answers naming Little Lockets)', before: '9.1%', after: '11.3%' },
+        { label: 'Share of voice', before: '3.8%', after: '4.1%' },
+        { label: 'Mentions', before: '111', after: '160' },
+        { label: 'Citations of Little Lockets pages', before: '86', after: '115' },
+      ]}
+      source="Brandure AI search tracking, unbranded questions, all engines."
+      footnote="The set of tracked questions grew from 164 to 195 between these reads, so mention and citation counts aren't like-for-like. Visibility, a share of answers, is the fairer comparison."
+    />
+
+    <!-- 3 — chart cards -->
+    <section class="section section--tight" aria-labelledby="charts-h">
+      <div class="wrap">
+        <h2 id="charts-h" class="sr-only">By engine, and where the visits came from</h2>
+        <div class="cs-cards cs-cards--2">
+          <div class="card cs-card">
+            <p class="cs-big">38 of 70</p>
+            <p class="cs-card__t">
+              Answers naming Little Lockets, out of 70 per engine (10 buying questions, UK,
+              13–19 Nov 2026).
+            </p>
+            <ul class="cs-bars">
+              {ENGINES.map((e) => (
+                <li class="cs-bar">
+                  <span class="cs-bar__l">{e.name}</span>
+                  <span class="cs-bar__track">
+                    <span class="cs-bar__fill" style={`width:${(e.n / OUT_OF) * 100}%`}></span>
+                  </span>
+                  <span class="cs-bar__n">{e.n}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="cs-src">Brandure AI search tracking, 13–19 Nov 2026.</p>
+          </div>
+
+          <div class="card cs-card">
+            <p class="cs-big">6.3%</p>
+            <p class="cs-card__t">
+              of all visits came from ChatGPT: 80 of 1,261 visits, 27 Oct – 23 Nov 2026.
+            </p>
+            <div class="cs-grid100" role="img" aria-label="A grid of 100 blocks with 6 filled, showing that about 6 of every 100 visits came from ChatGPT">
+              {Array.from({ length: 100 }).map((_, i) => (
+                <span class:list={['cs-blk', i < 6 && 'is-on']}></span>
+              ))}
+            </div>
+            <p class="cs-cap">Of every 100 visits, about 6 came from ChatGPT.</p>
+            <p class="cs-src">Google Analytics, client property.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 — real example and quote -->
+    <section class="section section--tight" aria-labelledby="eg-h">
+      <div class="wrap">
+        <div class="cs-cards cs-cards--2">
+          <div class="card cs-card">
+            <h2 id="eg-h" class="cs-card__h">
+              Real example: four buying questions, Google AI Overviews, UK, 13–19 Nov 2026
+            </h2>
+            <p class="cs-cap">
+              One dot per daily answer. Filled = named Little Lockets. 27 of 28 answers.
+            </p>
+            <ul class="cs-dots">
+              {QUESTIONS.map((row) => (
+                <li class="cs-dotrow">
+                  <span class="cs-dotrow__q">{row.q}</span>
+                  <span class="cs-dotrow__dots" role="img" aria-label={`${row.named} of 7 answers named Little Lockets`}>
+                    {Array.from({ length: 7 }).map((_, i) => (
+                      <span class:list={['cs-dot', i < row.named && 'is-on']}></span>
+                    ))}
+                  </span>
+                  <span class="cs-dotrow__n">{row.named} of 7</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="card cs-card cs-quote">
+            <blockquote class="cs-quote__q">
+              <p>
+                &ldquo;Our SEO agency could not explain why we were missing from AI answers.
+                This was the first time anyone showed us the actual sources the answers were
+                built from.&rdquo;
+              </p>
+            </blockquote>
+            <p class="cs-quote__who"><strong>Joanne</strong>, Co-Founder, Little Lockets London</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 — closing -->
+    <section class="section section--tight" aria-labelledby="close-h">
+      <div class="wrap cs-close">
+        <h2 id="close-h" class="cs-close__t">Services: AEO, SEO and web design.</h2>
+        <a class="btn" href="/#report">Get your free AI visibility report</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

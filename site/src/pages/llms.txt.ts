@@ -3,6 +3,7 @@ import { listable, sortDate, tagFor } from '../lib/research';
 import { SITE } from '../consts';
 import { GUIDE_ORDER, GUIDE_BLURBS } from '../data/guides';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
+import { CASE_STUDIES } from '../data/case-studies';
 import { PLANS, SETUP_FEE, TERM_AND_EXIT, money } from '../data/pricing';
 import type { APIContext } from 'astro';
 
@@ -74,6 +75,8 @@ ${SITE.identityLine}
 - [FAQ](${SITE.url}/faq): Questions about Brandure, an AI search optimisation
   (AEO), SEO and web design agency for UK and UAE businesses, including where
   to read reviews.
+- [Case studies](${SITE.url}/case-studies): real AI search results, measured in ChatGPT, Google AI Overviews and Perplexity.
+${CASE_STUDIES.map((c) => `- [${c.chipName}](${SITE.url}/case-studies/${c.slug}): ${c.headline}`).join('\n')}
 - [Research](${SITE.url}/research): index of published measurement.
 - [Guides](${SITE.url}/guides): practical guides to answer engine optimisation
   for UK and UAE businesses.

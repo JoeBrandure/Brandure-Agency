@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrowserFrame from '../../components/BrowserFrame.astro';
+import CaseLead from '../../components/CaseLead.astro';
+import { SITE } from '../../consts';
+import { CASE_STUDIES } from '../../data/case-studies';
+
+const cs = CASE_STUDIES[1];
+const url = `${SITE.url}/case-studies/${cs.slug}`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: cs.headline,
+  description:
+    'MoneyVS went from 2.9% to 5.4% of AI answers between Day 0 on 10 Nov 2026 and 3–9 Dec 2026, measured separately in ChatGPT, Google AI Overviews and Perplexity.',
+  url,
+  mainEntityOfPage: url,
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+  image: [`${SITE.url}${cs.image}`],
+  inLanguage: 'en-GB',
+  author: { '@id': `${SITE.url}/about#person` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  isPartOf: { '@id': `${SITE.url}/#website` },
+};
+
+/* Citations of MoneyVS pages in the 3–9 Dec read. Google AI Overviews is nil,
+   and the bar is drawn as an empty track labelled "not yet" rather than
+   dropped — an engine that has not cited the site is a finding, and a missing
+   row would read as an engine nobody measured. */
+const ENGINES = [
+  { name: 'Perplexity', n: 118, label: '118' },
+  { name: 'ChatGPT', n: 77, label: '77' },
+  { name: 'Google AI Overviews', n: 0, label: 'not yet' },
+];
+const PEAK = 118;
+
+/* The ring is drawn from one dash offset on a circle of known circumference,
+   so the arc is the figure rather than a path traced to look like it. */
+const SHARE = 21.4;
+const R = 52;
+const CIRC = 2 * Math.PI * R;
+---
+
+<BaseLayout
+  title="MoneyVS case study: AEO, SEO and web design"
+  description="MoneyVS nearly doubled its share of AI answers, 2.9% to 5.4%, between 10 Nov and 9 Dec 2026. Our own site, measured per engine and reported in full."
+  schemas={[articleSchema]}
+>
+  <article class="cs">
+    <!-- 1 — chip, headline, own-site label, where it started / what we did, image -->
+    <section class="section cs-top">
+      <div class="wrap">
+        <p class="cs-chip">{cs.chip}</p>
+        <h1 class="cs-h1">{cs.headline}</h1>
+
+        <p class="cs-own">
+          MoneyVS is Joe Hickman&rsquo;s own site. He founded Brandure and runs MoneyVS
+          himself, so every figure below comes from our own tracking.
+        </p>
+
+        <p class="cs-sub">Services: AEO, SEO and web design.</p>
+
+        <div class="cs-intro">
+          <div class="cs-intro__text">
+            <h2>Where it started</h2>
+            <p>
+              A new, independent site comparing 186 cards from 20 UAE banks (as of 11 Dec
+              2026). On Day 0 (10 Nov 2026), AI answers to unbranded questions named
+              MoneyVS in 2.9% of answers, and it ranked fourth among UAE card comparison
+              sites.
+            </p>
+
+            <h2>What we did</h2>
+            <ul class="cs-did">
+              <li>
+                Built every card page in one consistent format: fee, minimum salary,
+                welcome offer and earn rates, checked weekly against each bank&rsquo;s own
+                documents.
+              </li>
+              <li>
+                Said plainly who is behind it: an About page and a Method page that name
+                the publisher and founder, with matching structured data on the homepage.
+              </li>
+              <li>Kept offers honest: expired offers come off at the weekly update.</li>
+              <li>
+                Wrote clear pages for AI to cite: best cards, cards for expats (48
+                compared, as of 11 Dec 2026) and bank-versus-bank comparisons.
+              </li>
+            </ul>
+          </div>
+
+          <div class="cs-intro__shot">
+            <BrowserFrame
+              src={cs.image}
+              alt={cs.imageAlt}
+              width={cs.width}
+              height={cs.height}
+              caption="Real capture of MoneyVS, 11 Dec 2026"
+              eager
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 — lead numbers -->
+    <CaseLead
+      heading="Day 0 to now"
+      subheading="Unbranded questions, all engines (ChatGPT, Google AI Overviews and Perplexity). Day 0 = Tue 10 Nov 2026 (read of 4–10 Nov). Latest = 3–9 Dec 2026."
+      beforeLabel="Day 0, 10 Nov"
+      afterLabel="3–9 Dec"
+      pairs={[
+        { label: 'Visibility (share of answers naming MoneyVS)', before: '2.9%', after: '5.4%' },
+        { label: 'Share of voice', before: '6.3%', after: '11.5%' },
+        { label: 'Citations of MoneyVS pages', before: '68', after: '195' },
+        { label: 'Mentions', before: '58', after: '116' },
+      ]}
+      source="Brandure AI search tracking, unbranded questions, all engines."
+      footnote="The set of tracked questions grew from 164 to 195 between these reads, so mention and citation counts aren't like-for-like. Visibility, a share of answers, is the fairer comparison."
+    />
+
+    <!-- 3 — chart cards -->
+    <section class="section section--tight" aria-labelledby="charts-h">
+      <div class="wrap">
+        <h2 id="charts-h" class="sr-only">Citations by engine, and share of voice</h2>
+        <div class="cs-cards cs-cards--3">
+          <div class="card cs-card">
+            <p class="cs-big">48 &rarr; 118</p>
+            <p class="cs-card__t">
+              Perplexity citations of MoneyVS pages, 26 Nov – 2 Dec vs 3–9 Dec 2026.
+            </p>
+            <div class="cs-cols">
+              <div class="cs-col">
+                <span class="cs-col__bar cs-col__bar--before" style="height:42%"></span>
+                <span class="cs-col__n">48</span>
+                <span class="cs-col__when">26 Nov – 2 Dec</span>
+              </div>
+              <div class="cs-col">
+                <span class="cs-col__bar" style="height:100%"></span>
+                <span class="cs-col__n">118</span>
+                <span class="cs-col__when">3–9 Dec</span>
+              </div>
+            </div>
+            <p class="cs-src">Brandure AI search tracking, own pages, 3–9 Dec 2026.</p>
+          </div>
+
+          <div class="card cs-card">
+            <p class="cs-big">118 · 77 · 0</p>
+            <p class="cs-card__t">Where AI cited MoneyVS pages, 3–9 Dec 2026.</p>
+            <ul class="cs-bars">
+              {ENGINES.map((e) => (
+                <li class="cs-bar">
+                  <span class="cs-bar__l">{e.name}</span>
+                  <span class="cs-bar__track">
+                    <span class="cs-bar__fill" style={`width:${(e.n / PEAK) * 100}%`}></span>
+                  </span>
+                  <span class:list={['cs-bar__n', e.n === 0 && 'cs-bar__n--none']}>{e.label}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="cs-src">Brandure AI search tracking, 3–9 Dec 2026.</p>
+          </div>
+
+          <div class="card cs-card">
+            <p class="cs-big">21.4%</p>
+            <p class="cs-card__t">
+              ChatGPT share of voice among tracked UAE card comparison sites, ranked first
+              (3–9 Dec 2026, questions that don&rsquo;t name MoneyVS).
+            </p>
+            <div class="cs-ring">
+              <svg viewBox="0 0 128 128" role="img" aria-label="A ring chart showing 21.4% share of voice">
+                <circle class="cs-ring__track" cx="64" cy="64" r={R}></circle>
+                <circle
+                  class="cs-ring__arc"
+                  cx="64"
+                  cy="64"
+                  r={R}
+                  stroke-dasharray={`${(SHARE / 100) * CIRC} ${CIRC}`}
+                  transform="rotate(-90 64 64)"
+                ></circle>
+                <text class="cs-ring__t" x="64" y="64" text-anchor="middle" dominant-baseline="central">21.4%</text>
+              </svg>
+            </div>
+            <p class="cs-src">Brandure AI search tracking, 3–9 Dec 2026.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 — the page AI cites, the real example, and where it stands -->
+    <section class="section section--tight" aria-labelledby="eg-h">
+      <div class="wrap">
+        <div class="cs-intro cs-intro--flip">
+          <div class="cs-intro__text">
+            <div class="card cs-card">
+              <h2 id="eg-h" class="cs-card__h">Real example</h2>
+              <p class="cs-meta">ChatGPT · &ldquo;Best credit card comparison website UAE&rdquo; · 19 Nov 2026</p>
+              <blockquote class="cs-quote__q">
+                <p>
+                  &ldquo;For comparing credit cards in the UAE, my top recommendation is
+                  MoneyVS&rdquo;
+                </p>
+              </blockquote>
+            </div>
+
+            <div class="card cs-card">
+              <h2 class="cs-card__h">Where it stands</h2>
+              <p>
+                Google AI Overviews doesn&rsquo;t name or cite the site yet. ChatGPT and
+                Perplexity do.
+              </p>
+            </div>
+          </div>
+
+          <div class="cs-intro__shot">
+            <BrowserFrame
+              src="/images/case-studies/mvs-best.webp"
+              alt="The MoneyVS guide page headed Best credit cards in the UAE, with a summary of its top picks and a panel explaining how the shortlist was chosen"
+              width={1280}
+              height={660}
+              caption="Real capture of MoneyVS, 11 Dec 2026"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 — closing -->
+    <section class="section section--tight" aria-labelledby="close-h">
+      <div class="wrap cs-close">
+        <h2 id="close-h" class="cs-close__t">Services: AEO, SEO and web design.</h2>
+        <a class="btn" href="/#report">Get your free AI visibility report</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

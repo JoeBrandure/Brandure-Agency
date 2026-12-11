@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+import { CASE_STUDIES } from '../../data/case-studies';
+
+const url = `${SITE.url}/case-studies`;
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${url}#page`,
+  name: 'Case studies',
+  description:
+    'Real AI search results, measured in ChatGPT, Google AI Overviews and Perplexity.',
+  url,
+  inLanguage: 'en-GB',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  hasPart: CASE_STUDIES.map((c) => ({
+    '@type': 'Article',
+    '@id': `${SITE.url}/case-studies/${c.slug}#article`,
+    headline: c.headline,
+    url: `${SITE.url}/case-studies/${c.slug}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Case studies: AEO, SEO and web design results"
+  description="Real AI search results for a client and for our own site, measured in ChatGPT, Google AI Overviews and Perplexity, with the dates and counts shown."
+  schemas={[collectionSchema]}
+>
+  <section class="section cs-top">
+    <div class="wrap">
+      <h1>Case studies</h1>
+      <p class="lede">
+        Real AI search results, measured in ChatGPT, Google AI Overviews and Perplexity.
+      </p>
+
+      <ul class="cs-index">
+        {CASE_STUDIES.map((c) => (
+          <li class="card card--link cs-ix">
+            <a href={`/case-studies/${c.slug}`}>
+              <span class="cs-ix__shot">
+                <img
+                  src={c.image}
+                  alt={c.imageAlt}
+                  width={c.width}
+                  height={c.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="cs-chip">{c.chip}</span>
+              <span class="cs-ix__h">{c.headline}</span>
+              <span class="cs-ix__go">Read the case study &rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

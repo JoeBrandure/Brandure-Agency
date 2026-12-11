@@ -1,0 +1,41 @@
+---
+/**
+ * A screen capture in a light browser frame — the chrome bar with three dots
+ * from the mock-ups.
+ *
+ * The chrome is markup, not baked into the image, so the captures stay what
+ * they are: unedited captures of a live site. Cropping one to remove a chat
+ * launcher is a crop; drawing a browser onto it would be a composite, and the
+ * caption underneath says "real capture".
+ *
+ * The dots are decorative and carry no meaning, so they are one aria-hidden
+ * element rather than three focusable ones.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  /** The first image on the page is the LCP candidate and loads eagerly. */
+  eager?: boolean;
+}
+const { src, alt, width, height, caption, eager = false } = Astro.props;
+---
+
+<figure class="shot">
+  <div class="shot__frame">
+    <div class="shot__bar" aria-hidden="true">
+      <span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span>
+    </div>
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
+  <figcaption class="shot__cap">{caption}</figcaption>
+</figure>

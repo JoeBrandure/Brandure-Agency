@@ -100,6 +100,21 @@
 # Piece 3 was rebuilt on 2026-11-25 around its AI Overview findings and
 # renamed with it, so the published URL had to change. The old one has been
 # live and linked since September, so it redirects rather than 404s.
+# The sample case-study scaffolding at /work is gone, replaced by the real
+# pages at /case-studies. It was noindex and unlinked, but it was live and
+# shared, so the path is kept as a redirect rather than left to 404.
+[[redirects]]
+  from = "/work"
+  to = "/case-studies"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work/*"
+  to = "/case-studies"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/research/gemini-routes-into-google-feeds-dubai"
   to = "/research/google-ai-overview-dubai"

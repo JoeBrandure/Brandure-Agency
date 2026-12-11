@@ -3028,3 +3028,44 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 .cs-ix .cs-chip { margin: 1.25rem 1.25rem 0.75rem; }
 .cs-ix__h { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--h3); line-height: 1.25; margin: 0 1.25rem; }
 .cs-ix__go { display: block; color: var(--cobalt); font-size: var(--small); margin: 0.9rem 1.25rem 1.25rem; }
+
+/* The numbers block has to be reachable in about one screen on a desktop, so
+   the hero section is tightened at the bottom and the lead block at the top,
+   and "Day 0 to now" is sized as a section heading rather than a second
+   display line competing with the H1. Without this the first pair sat around
+   1,190px down a 900px viewport. */
+.cs-top { padding-bottom: clamp(1.75rem, 2.5vw, 2.5rem); }
+.cs-lead { padding-top: clamp(1.5rem, 2vw, 2.25rem); }
+.cs-lead > .wrap > h2 { font-size: var(--h3); margin: 0 0 0.35rem; }
+.cs-h1 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3rem); line-height: 1.1; }
+
+/* All four pairs put their two values on the same baseline, whatever their
+   label wraps to. */
+.cs-pair { display: flex; flex-direction: column; }
+.cs-pair__values { margin-top: auto; }
+
+/* Getting the numbers block up to about one screen. The headline was set at
+   22ch, which ran the longer of the two to four lines before the own-site box
+   and the two-column block had even started. Wider measure, one step smaller,
+   less padding above the chip, and a text column wide enough that the "What we
+   did" bullets stop wrapping every line. */
+.cs-top { padding-top: clamp(1.75rem, 3vw, 2.75rem); }
+.cs-h1 { font-size: clamp(1.8rem, 1rem + 2.1vw, 2.6rem); max-width: 30ch; margin-bottom: 0.9rem; }
+.cs-own { margin-bottom: 0.9rem; padding: 0.7rem 0.9rem; }
+.cs-sub { margin-bottom: 1.2rem; }
+.cs-did li { margin-bottom: 0.3rem; }
+@media (min-width: 60rem) {
+  .cs-intro { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 2.25rem; }
+  .cs-intro--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+}
+/* Final trim on the seam between the hero and the numbers. The MoneyVS page
+   carries the own-site disclosure that the other does not, which is ~90px the
+   Little Lockets page never spends, so it is the one that sets this gap. */
+.cs-top { padding-bottom: clamp(1.4rem, 1.9vw, 1.75rem); }
+.cs-lead { padding-top: clamp(1.2rem, 1.6vw, 1.5rem); }
+/* Narrower than tall, so the two dated values read as columns rather than two
+   squares sitting next to each other. */
+.cs-col { flex: 0 0 3.5rem; }
+/* The two captures are 16:9 and ~1.94:1, so left alone the cards' chips and
+   headlines start at different heights. One ratio for both thumbnails. */
+.cs-ix__shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }

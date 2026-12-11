@@ -13,8 +13,22 @@ import { FAQS, FAQS_HOME, PROBLEMS, STAGES } from '../data/content';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 import { DASHBOARD } from '../data/dashboard';
 import { CASE_STUDIES } from '../data/case-studies';
+import { getCollection } from 'astro:content';
+import { listable } from '../lib/research';
 
 const WEB_PAGE = ADDONS.find((a) => a.key === 'page')!;
+
+/* The research line under the stats band. `titleTag` is each piece's short
+   form — the `title` fields run 61 to 85 characters, which is a paragraph in
+   a one-line row — less the brand suffix, which belongs in a browser tab
+   rather than in a list of three links. Read from the collection, so a
+   retitled piece cannot leave a stale label here. */
+const PIECES = listable(await getCollection('research'))
+  .slice(0, 3)
+  .map((p) => ({
+    id: p.id,
+    short: (p.data.titleTag ?? p.data.title).replace(/\s*[|—–-]\s*Brandure$/, ''),
+  }));
 
 /* The first problem card carried the headline and the two sentences the panel
    below now uses. The other three cards are gone; this one's words are not,
@@ -265,8 +279,18 @@ const faqSchema = {
         id="market-h"
         terms={false}
         scales
-        heading="Ranking on Google isn't enough any more."
+        heading="Ranking on Google isn’t enough any more."
       />
+
+      {/* /research lost its four home-page links when the teaser went. This
+          row puts them back in one line, which is what the teaser was for. */}
+      <p class="rsrow">
+        <span class="rsrow__k">From our research:</span>
+        {PIECES.map((p) => (
+          <a class="textlink" href={`/research/${p.id}`}>{p.short}</a>
+        ))}
+        <a class="textlink rsrow__all" href="/research">All research &rarr;</a>
+      </p>
     </div>
   </section>
 

@@ -90,7 +90,7 @@ export const TESTIMONIALS: Testimonial[] = [
     /* REAL. Supplied by Joe on 2026-10-31 and the first quote in this file
        that is the client's own words rather than ours. The note at the top of
        the file still stands for the other five. */
-    quote: "New website is amazing, we're already seeing an uptick in leads from both Google and ChatGPT references now which we never had before.",
+    quote: "New website is amazing, we’re already seeing an uptick in leads from both Google and ChatGPT references now which we never had before.",
     name: 'Marc',
     role: 'Founder',
     brand: 'Williams International',

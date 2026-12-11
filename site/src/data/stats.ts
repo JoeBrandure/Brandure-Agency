@@ -33,7 +33,7 @@ export const MARKET_STATS: Stat[] = [
     n: '47',
     suffix: '%',
     prefix: '',
-    label: "fewer clicks on Google's normal results when an AI answer appears above them",
+    label: "fewer clicks on Google’s normal results when an AI answer appears above them",
     source: 'Pew Research, Jul 2025',
     href: 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/',
     external: true,
@@ -41,7 +41,7 @@ export const MARKET_STATS: Stat[] = [
   {
     n: '35',
     suffix: '%',
-    label: "more clicks for brands that are named in Google's AI answer",
+    label: "more clicks for brands that are named in Google’s AI answer",
     source: 'Seer Interactive, Sep 2025',
     href: 'https://www.seerinteractive.com/news/inc-cites-aio-ctr-research',
     external: true,

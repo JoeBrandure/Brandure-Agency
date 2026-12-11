@@ -3283,3 +3283,19 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 /* The full engine name in a column header wraps rather than widening the
    column past the prompt it sits beside. */
 .col-engine__full { font-size: var(--label); line-height: 1.2; display: inline-block; max-width: 7rem; }
+
+/* The research line under the stats band: one row on a desktop, wrapping on
+   a phone. Separators are drawn between items rather than typed, so the last
+   one cannot be left dangling when the row wraps. */
+.rsrow {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0.35rem 0.9rem; justify-content: center;
+  margin: 1.5rem 0 0; max-width: none;
+  font-size: var(--label);
+}
+/* --label, not --small: the three short titles and the label come to about
+   173 characters, which at --small needs three lines on a 1,216px wrap. The
+   brief asks for one line on a desktop and small text, and this is both. */
+.rsrow__k { font-family: var(--font-mono); color: var(--muted); }
+.rsrow .textlink { font-size: var(--label); }
+.rsrow__all { white-space: nowrap; }

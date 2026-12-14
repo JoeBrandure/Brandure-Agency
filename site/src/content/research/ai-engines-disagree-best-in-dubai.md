@@ -48,7 +48,7 @@ We counted every business an engine recommended, including "also worth consideri
 | Car dealerships | 1 |
 | **Total** | **21** |
 
-Our full September test also included a third AI engine. Across all three, the engines named 147 businesses between them and 10 appeared on all three, about 7%. The other 93% were missing from at least one engine.
+Our full September test also included a third AI engine. Across all three, the engines named 147 businesses between them and 10 appeared on all three engines, about 7%. The other 93% were missing from at least one engine.
 
 A business can lead one engine and be missing from the other. Only universities and B2B SaaS put more than three businesses on both lists; every other category managed three or fewer.
 

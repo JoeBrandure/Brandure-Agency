@@ -6,7 +6,7 @@ summary: "Across seven Dubai categories, 21 businesses appeared on both ChatGPT 
 piece: 2
 researchDate: 2026-09-10
 datePublished: 2026-09-25
-dateModified: 2026-11-25
+dateModified: 2026-12-14
 heroImage: /images/research/p2-hero-chatgpt-clinics-three-runs.webp
 heroAlt: "Table of ChatGPT's three runs of 'Best aesthetic clinics in Dubai', showing the same clinic first every time and ten different clinics filling the places below it, all labelled Clinic A to Clinic J"
 draft: false
@@ -47,6 +47,8 @@ We counted every business an engine recommended, including "also worth consideri
 | Universities | 6 |
 | Car dealerships | 1 |
 | **Total** | **21** |
+
+Our full September test also included a third AI engine. Across all three, the engines named 147 businesses between them and 10 appeared on all three, about 7%. The other 93% were missing from at least one engine.
 
 A business can lead one engine and be missing from the other. Only universities and B2B SaaS put more than three businesses on both lists; every other category managed three or fewer.
 

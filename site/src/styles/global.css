@@ -1747,7 +1747,11 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
   max-width: none; margin: 0 0 1.5rem;
   font-size: var(--small); line-height: 1.6; color: var(--muted);
 }
-.rs__sep { margin: 0 0.45rem; opacity: 0.6; }
+/* The space is in the span, not only in this margin: with the margin
+   alone the byline read as "Founder·Research conducted" to anything
+   taking the text rather than the pixels. The margin is reduced by
+   roughly the width of the space it now carries. */
+.rs__sep { margin: 0 0.2rem; opacity: 0.6; white-space: pre; }
 
 .rs__hero { margin: 0 0 1.75rem; }
 .rs__hero img {

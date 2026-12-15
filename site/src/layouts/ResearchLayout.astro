@@ -134,17 +134,17 @@ const carriesBrand = Boolean(d.titleTag);
             link to /about, which is what ties the visible byline to the Person
             node the Article schema names as author. */}
         Brandure <span aria-hidden="true">|</span> <a href="/about">Joe Hickman</a>, Founder
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Research conducted <time datetime={iso(researched)}>{human(researched)}</time>
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Published <time datetime={iso(published)}>{human(published)}</time>
         {showUpdated && (
           <>
-            <span class="rs__sep" aria-hidden="true">·</span>
+            <span class="rs__sep" aria-hidden="true">{' · '}</span>
             Last updated <time datetime={iso(modified)}>{human(modified)}</time>
           </>
         )}
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         {minutes} min read
       </p>
 

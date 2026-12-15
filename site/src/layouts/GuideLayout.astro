@@ -207,15 +207,15 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
         <a href={bylineHref}>{d.byline}</a>
         {researched && (
           <>
-            <span class="rs__sep" aria-hidden="true">·</span>
+            <span class="rs__sep" aria-hidden="true">{' · '}</span>
             Research conducted <time datetime={iso(researched)}>{human(researched)}</time>
           </>
         )}
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Published <time datetime={iso(published)}>{human(published)}</time>
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Last updated <time datetime={iso(modified)}>{human(modified)}</time>
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         {minutes} min read
       </p>
     </header>

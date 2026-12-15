@@ -85,7 +85,7 @@ Capture screenshots at the time you run each prompt. Answers change, and you can
 - **Perplexity:** it can show two layers on local questions, a Places module and the written answer, and they often name different businesses. Record both.
 - **Google AI Overviews:** it won't fire on every query. Record whether it appeared at all, then who it named and cited.
 
-Also check whether the engine has your business right. One Dubai clinic appears under two spellings of its name, with two Google listings. Perplexity treated it as one business; ChatGPT picked one spelling and ignored the other. Inconsistent names and duplicate listings split your visibility in two, and that's the first thing to fix.
+Also check whether the engine has your business right. One Dubai clinic appears under two spellings of its name. Perplexity treated it as one business, while Google showed one spelling and ChatGPT the other. Inconsistent names across listings split your visibility in two, and that’s the first thing to fix.
 
 ## Step 7: How do you read the results?
 

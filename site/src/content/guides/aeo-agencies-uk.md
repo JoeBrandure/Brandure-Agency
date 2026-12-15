@@ -77,7 +77,7 @@ Prices are those published by each agency as of October 2026 and quoted in the a
 | **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month + £750 setup (AED 6,500 / 12,000 + AED 3,500) | UK and UAE businesses that want AI search as the main job | Not yet |
 | **The SEO Works** (seoworks.co.uk) | GEO within organic search: question research, structured content, business information consistency | Quote only | UK SMEs and mid-market wanting SEO and GEO together | Yes |
 | **Exposure Ninja** (exposureninja.com) | GEO alongside SEO and conversion work | Quote only | Growth-focused businesses wanting SEO, GEO and CRO in one place | Yes |
-| **Impression** (impressiondigital.com) | GEO across technical discoverability, content and off-site reputation | Quote only | Mid-market and larger brands; reported 1,793 AI Overview citations for client Tensar | — |
+| **Impression** (impressiondigital.com) | GEO across technical discoverability, content and off-site reputation | Quote only | Mid-market and larger brands; reported 1,793 Google AI Overviews citations for client Tensar | — |
 | **SALT.agency** (salt.agency) | Enterprise AI search: LLM monitoring, benchmarking, entity development, AI crawler simulation | Quote only | Large and technical sites | — |
 | **Found** (found.co.uk) | GEO via its Everysearch approach and Luminr platform, with content and digital PR | Quote only | Brands wanting GEO with PR and a reporting platform | — |
 | **ClickSlice** (clickslice.co.uk) | Ecommerce-focused GEO: content strategy and conversational search | Quote only | Online retailers | — |

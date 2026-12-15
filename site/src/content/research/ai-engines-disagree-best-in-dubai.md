@@ -116,7 +116,7 @@ Car dealerships showed the opposite. ChatGPT and Perplexity shared a single deal
 
 Google AI Overviews mostly picked from the same consensus names:
 
-| Category | Named in the AI Overview | Also named by |
+| Category | Named in Google AI Overviews | Also named by |
 |---|---|---|
 | Industrial manufacturers | Manufacturer B, Manufacturer A | Both engines |
 | Universities | University B | Both engines |
@@ -125,7 +125,7 @@ Google AI Overviews mostly picked from the same consensus names:
 | Law firms | Law firm C | Perplexity |
 | B2B SaaS | SaaS company E | Both engines |
 
-In manufacturers, universities and law firms, every business the AI Overview named was on at least one of the two engines, and several on both. B2B SaaS is the partial exception: of the three companies its AI Overview led with, only SaaS company E appeared on either. SaaS companies F and G did not.
+In manufacturers, universities and law firms, every business Google AI Overviews named was on at least one of the two engines, and several on both. B2B SaaS is the partial exception: of the three companies Google AI Overviews led with, only SaaS company E appeared on either. SaaS companies F and G did not.
 
 ## What does a single-engine, single-run score miss?
 

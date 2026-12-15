@@ -3624,3 +3624,86 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 }
 .ctaband__h { margin: 0 0 0.35rem; font-size: var(--h3); color: #fff; }
 .ctaband__p { margin: 0; font-size: var(--small); max-width: none; opacity: 0.86; }
+
+/* =========================================================================
+   HUB PAGES (Batch A): guide cards and the CSS-only market switch
+   ========================================================================= */
+.gcards { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+@media (min-width: 44rem) { .gcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 70rem) { .gcards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 44rem) { .gcards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 70rem) { .gcards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gcard { padding: 0; }
+.gcard > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.25rem 1.3rem;
+  text-decoration: none;
+  color: inherit;
+}
+.gcard__meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.gcard__mins { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); }
+.gcard__t { font-family: var(--font-display); font-weight: 700; font-size: var(--h3); line-height: 1.2; }
+.gcard__d { font-size: var(--small); line-height: 1.55; color: var(--muted); }
+.gcard__go { margin-top: auto; font-family: var(--font-mono); font-size: var(--label); color: var(--cobalt); }
+
+/* --- the market switch --------------------------------------------------
+   Radios and labels, not JavaScript: both panels ship in the HTML, so a UK
+   reader is never shown an AED price table by default and a crawler sees
+   both sets of cards. The radios stay in the tab order — they are the
+   controls, the labels are their names — so the switch works from the
+   keyboard with arrow keys, as a radio group should. */
+.tabs { margin-top: 1.5rem; }
+.tabs__r { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tabs__bar { display: inline-flex; gap: 0.35rem; padding: 0.3rem; background: var(--surface-sunk); border: 1px solid var(--border); border-radius: 999px; }
+.tabs__l {
+  cursor: pointer;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.tabs__p { display: none; }
+.tabs__blurb { margin: 1.25rem 0 0; color: var(--muted); font-size: var(--small); }
+#market-uae:checked ~ .tabs__bar .tabs__l[for='market-uae'],
+#market-uk:checked ~ .tabs__bar .tabs__l[for='market-uk'] { background: var(--surface-card); color: var(--ink); box-shadow: var(--shadow-card); }
+#market-uae:focus-visible ~ .tabs__bar .tabs__l[for='market-uae'],
+#market-uk:focus-visible ~ .tabs__bar .tabs__l[for='market-uk'] { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+#market-uae:checked ~ .tabs__p--uae,
+#market-uk:checked ~ .tabs__p--uk { display: block; }
+
+/* --- /research: the test at a glance ------------------------------------ */
+.tglance { display: grid; gap: 0.9rem; }
+.tglance__n {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--small);
+  max-width: none;
+}
+.tglance__n > span:not([aria-hidden]) { font-weight: 600; }
+.tglance__n > span[aria-hidden] { color: var(--muted); }
+.tglance__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tglance__chips--eng { padding-top: 0.15rem; }
+.cs-chip--eng { background: var(--surface-inv); color: #fff; border-color: transparent; }
+
+/* --- /research: the headline figure on a piece's card ------------------- */
+.rcard__big { margin: 0 0 0.6rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; max-width: none; }
+.rcard__bn {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1;
+  background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt) 45%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rcard__bo { font-size: var(--small); color: var(--muted); }

@@ -2,13 +2,13 @@
 title: "The Dubai companies writing the articles AI quotes about them"
 titleTag: "Dubai companies writing the articles AI quotes | Brandure"
 description: "A 33-answer Dubai test found companies' own “best of” articles still ground Perplexity's answers, while ChatGPT cites third-party sources instead."
-summary: "A 33-answer test in Dubai found companies' own 'best of' articles still ground Perplexity's answers but not ChatGPT's, and that self-published list positions are lost to competitors running the same play."
+summary: "A 33-answer test in Dubai found companies' own 'best of' articles still ground Perplexity's answers but not ChatGPT's, and that a competitor running the same play can take a self-published list's slot."
 piece: 1
 researchDate: 2026-09-10
 datePublished: 2026-09-25
 dateModified: 2026-11-25
 heroImage: /images/research/03-google-saas-organic-no1.webp
-heroAlt: "Google Search for 'Best B2B SaaS companies in Dubai', with the AI Overview cited to F6S and Wellfound and the page-one organic results redacted because they are the companies' own list articles"
+heroAlt: "Google Search for 'Best B2B SaaS companies in Dubai', with Google AI Overviews cited to F6S and Wellfound and the page-one organic results redacted because they are the companies' own list articles"
 draft: false
 faq:
   - q: Do AI engines cite companies' own "best of" articles?
@@ -82,7 +82,7 @@ Google has started labelling the tactic, though not penalising it. In the law fi
 
 ## Does this happen outside commercial categories?
 
-Yes, in universities. Google AI Overviews for "Best universities in Dubai" named University A, the Dubai campus of a UK university, and University B. One of its three cited sources was University A's own website, used to support the claim that it is "among the highest-ranked UK universities in the UAE". A self-published superlative, grounding an AI Overview, in the category we expected to be anchored on independent rankings.
+Yes, in universities. Google AI Overviews for "Best universities in Dubai" named University A, the Dubai campus of a UK university, and University B. One of its three cited sources was University A's own website, used to support the claim that it is "among the highest-ranked UK universities in the UAE". A self-published superlative, grounding Google AI Overviews, in the category we expected to be anchored on independent rankings.
 
 It doesn't carry across engines. ChatGPT's universities answer didn't mention University A at all.
 

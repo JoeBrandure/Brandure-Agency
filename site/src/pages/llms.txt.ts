@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { listable, sortDate, tagFor } from '../lib/research';
+import { listable, sortDate } from '../lib/research';
 import { SITE } from '../consts';
 import { GUIDE_ORDER, GUIDE_BLURBS } from '../data/guides';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
@@ -30,6 +30,13 @@ export async function GET(_context: APIContext) {
     if (!d) return slug;
     return d.titleTag ? d.titleTag.replace(/\s*\|\s*Brandure$/, '') : d.title;
   };
+
+  /* The research pieces follow the same rule, and they are listed in SERIES
+     order — part one to part three of one test — rather than by publication
+     date, which is its reverse. A fetcher reading them bottom-up was getting
+     the conclusion before the test. */
+  const stripBrand = (t: string) => t.replace(/\s*\|\s*Brandure$/, '');
+  const inSeries = [...pieces].sort((a, b) => (a.data.piece ?? 99) - (b.data.piece ?? 99));
 
   /* The /pricing entry carries its meta and then the figures the meta has no
      room for. Every one is read from data/pricing.ts, the list the page
@@ -87,10 +94,14 @@ ${GUIDE_ORDER.map((s) => `- [${guideTitle(s)}](${SITE.url}/guides/${s}): ${GUIDE
 
 ## Research
 
-${pieces.length === 0
+${inSeries.length === 0
   ? 'No research published yet.'
-  : pieces
-      .map((p) => `- [${p.data.title}](${SITE.url}/research/${p.id}) — ${p.data.summary ?? p.data.description} Published ${sortDate(p).toISOString().slice(0, 10)}. Category: ${tagFor(p)}.`)
+  : inSeries
+      .map(
+        (p) =>
+          `- [${stripBrand(p.data.titleTag ?? p.data.title)}](${SITE.url}/research/${p.id}) — ${p.data.summary ?? p.data.description} Published ${sortDate(p).toISOString().slice(0, 10)}.` +
+          (p.data.piece ? ` Part ${p.data.piece} of ${inSeries.filter((x) => x.data.piece).length} from the September 2026 Dubai test.` : ''),
+      )
       .join('\n')}
 
 ## How to cite

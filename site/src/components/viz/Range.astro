@@ -136,17 +136,6 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
      side they overlap into nonsense. Dropping the second label a line keeps
      both readable at every width, and the dot still marks the exact point. */
   .rng__mark:nth-of-type(even) .rng__ml { margin-top: 1.7rem; }
-  .rng__mark:nth-of-type(even) .rng__dot::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 11px;
-    width: 1px;
-    height: 1.6rem;
-    background: var(--violet);
-    opacity: 0.45;
-  }
-  .rng__mark:nth-of-type(even) .rng__dot { position: relative; }
   .rng__dot {
     display: block;
     width: 11px;
@@ -189,6 +178,5 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
        the dot still sits on the point, to within half its own width. */
     .rng__mark { transform: translateX(-5.5px); text-align: left; }
     .rng__dot { margin-left: 0; }
-    .rng__mark:nth-of-type(even) .rng__dot::after { left: 5.5px; }
   }
 </style>

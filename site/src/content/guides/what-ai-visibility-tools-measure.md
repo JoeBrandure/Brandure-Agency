@@ -137,7 +137,7 @@ If you want to know where your business stands right now, Brandure offers a [fre
 **What is the difference between AI visibility and traditional SEO?**
 Traditional SEO focuses on ranking in a list of search results. AI visibility refers to whether your business is named, recommended or cited in the conversational answers that ChatGPT, Google AI Overviews and Perplexity generate. The signals that drive each overlap but are not identical.
 
-**Can I improve AI visibility without using a tracking tool?**
+**Can I improve AI visibility [without using a tracking tool](/guides/check-whether-chatgpt-recommends-your-business)?**
 You can do the work without a tool, but you will have no reliable way to know whether it is having an effect. A tracking tool gives you the baseline and the ongoing measurement that makes the programme accountable.
 
 **How long does it take to see results from AEO work?**

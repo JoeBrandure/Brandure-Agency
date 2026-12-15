@@ -123,7 +123,7 @@ No. No agency controls what an AI engine names. A credible agency commits to pro
 **Do I need separate agencies for SEO and AEO?**
 Not necessarily. Most engines search the web before answering commercial questions, so the two overlap. What you need is someone who measures and reports each AI engine separately. Our [guide to answer engine optimisation](/guides/answer-engine-optimisation-uk-uae-guide) explains how the engines differ.
 
-Once you have the checks, compare current UK agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk).
+Once you have the checks, compare current UK agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk). For UAE agencies, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
 
 ---
 

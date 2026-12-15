@@ -113,7 +113,7 @@ Monthly is enough for most businesses. Use the same prompts, setup and location 
 **Why does ChatGPT give different answers each time I ask?**
 Generated answers vary between runs. In our testing, the top slot was usually stable but positions below it changed often. That's why you run each prompt at least three times.
 
-**Do I need a paid tool to track AI visibility?**
+**Do I need a [paid tool to track AI visibility](/guides/what-ai-visibility-tools-measure)?**
 No. A manual check gives you a reliable picture for a handful of prompts. Tools help once you're tracking dozens of prompts across several engines, but check that they run prompts repeatedly and report each engine separately.
 
 **What if ChatGPT gets facts about my business wrong?**

@@ -128,8 +128,25 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
     -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
     mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
   }
-  .rng__track--marks { background: none; height: auto; min-height: 2.4rem; }
+  .rng__track--marks { background: none; height: auto; min-height: 4.1rem; }
   .rng__mark { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  /* TWO MARKERS, STAGGERED, ALWAYS. Core and Growth sit close together on an
+     axis that has to reach enterprise prices — on the UK chart they are 6% of
+     the width apart and their labels are three times that wide, so side by
+     side they overlap into nonsense. Dropping the second label a line keeps
+     both readable at every width, and the dot still marks the exact point. */
+  .rng__mark:nth-of-type(even) .rng__ml { margin-top: 1.7rem; }
+  .rng__mark:nth-of-type(even) .rng__dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    width: 1px;
+    height: 1.6rem;
+    background: var(--violet);
+    opacity: 0.45;
+  }
+  .rng__mark:nth-of-type(even) .rng__dot { position: relative; }
   .rng__dot {
     display: block;
     width: 11px;
@@ -158,14 +175,20 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
   /* The two markers can sit close enough to overlap their labels at this
      width, so they alternate height instead of colliding. */
   @media (max-width: 40rem) {
-    .rng {
-      grid-template-columns: minmax(0, 1fr) auto;
-      column-gap: 0.75rem;
-    }
-    .rng__l { grid-column: 1 / -1; }
-    .rng__track { grid-column: 1; }
-    .rng__v { grid-column: 2; }
+    /* ONE COLUMN. A value like "£595 and £995 add-ons; bundle from £1,990"
+       does not wrap, so as its own column it sets a floor on the grid's width
+       and pushes the page sideways at 320px. Stacked — label, bar, value — it
+       cannot, and the reading order is the same. */
+    .rng { grid-template-columns: minmax(0, 1fr); row-gap: 0.3rem; }
+    .rng__l, .rng__track, .rng__v { grid-column: 1; }
+    .rng__v { white-space: normal; margin-bottom: 0.35rem; }
+    .rng__row--axis .rng__v, .rng__row--marks .rng__v { display: none; }
     .rng__l--mark { margin-top: 0.5rem; }
-    .rng__mark:nth-child(even) .rng__ml { margin-top: 0.9rem; }
+    /* A centred label on a marker near the left of a narrow track hangs off
+       the card. On a phone the label runs rightwards from the dot instead:
+       the dot still sits on the point, to within half its own width. */
+    .rng__mark { transform: translateX(-5.5px); text-align: left; }
+    .rng__dot { margin-left: 0; }
+    .rng__mark:nth-of-type(even) .rng__dot::after { left: 5.5px; }
   }
 </style>

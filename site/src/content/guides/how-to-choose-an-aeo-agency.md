@@ -8,7 +8,7 @@ date: 2026-10-21
 ---
 To choose an AEO agency, check how it prices and measures the work before you look at what it promises: per-engine reporting, a logged-out baseline, and a plan weighted towards earned third-party placements are the clearest signs it knows what moves AI answers. Walk away from anyone guaranteeing a position or a citation in ChatGPT, Google AI Overviews or Perplexity, because no one controls those.
 
-Brandure is an AEO agency, so we have an interest here. These are the same checks we'd want a prospective client to run on us.
+Brandure is an AEO, SEO and web design agency, so we have an interest here. These are the same checks we'd want a prospective client to run on us.
 
 The eight checks below are ordered by how much they protect you, starting with the money.
 
@@ -18,7 +18,7 @@ AEO is sold in a handful of models: a monthly retainer, a one-off audit, a fixed
 
 The useful question is what sits inside the fee. Ask for the split between measurement, on-site work and off-site work, and whether link building, original research or PR are extra. HubSpot notes these are often add-ons.
 
-If most of the fee is a tracking dashboard you could subscribe to yourself, you're paying a reseller margin, not buying a service.
+Look for a fee that covers more than a tracking dashboard you could subscribe to yourself: analysis, earned placements and ongoing SEO.
 
 For typical UK figures, see [how much AEO costs in the UK](/guides/aeo-cost-uk). For typical UAE figures, see [how much AEO costs in the UAE](/guides/aeo-cost-uae).
 
@@ -28,9 +28,9 @@ HubSpot notes some agencies ask for a three-month minimum. That's reasonable for
 
 - **Notice period.** How long after you decide to stop?
 - **Ownership.** Do you keep the content, the profile logins, the review platform accounts and the tracking history?
-- **What decays.** AI answers move month to month. In our September 2026 testing, ChatGPT's list of best Dubai law firms changed substantially from August: the previous first-place firm dropped out entirely, and two firms moved up from fourth and eighth into the top two. A position has to be held, so ask what stops working when the retainer does.
+- **What decays.** AI answers move month to month. In our September 2026 testing, ChatGPT's list of best Dubai law firms changed substantially from August: the previous first-place firm dropped out entirely, and the firm that was fourth moved up to first. A position has to be held, so ask what stops working when the retainer does.
 
-An agency that can't answer the third question hasn't thought about it.
+A clear answer to the third question shows the agency has planned for what happens after the retainer.
 
 ## 3. Does the agency report each AI engine separately?
 
@@ -38,7 +38,7 @@ It should. ChatGPT, Google AI Overviews and Perplexity draw on different sources
 
 A single blended "AI visibility score" averages those positions together and tells you nothing you can act on. You could be first on one engine and missing from another.
 
-Ask also how many times each prompt is run. We asked ChatGPT the same aesthetic clinics question twice, minutes apart: first place held, and half the list below it changed.
+Ask also how many times each prompt is run. We asked ChatGPT the same aesthetic clinics question three times, minutes apart: first place held, and the clinics below it changed.
 
 | Position | Run 1 | Run 2 |
 |---|---|---|
@@ -73,7 +73,7 @@ So ask which third-party sources the engines cite in your category today, and wh
 
 ## 6. Do they do entity and profile work?
 
-Engines have to know who you are before they can name you. One example from our data: one Dubai clinic appears under two spellings of its name, with two Google listings. Perplexity treated it as one business; ChatGPT picked one spelling and ignored the other. Inconsistent names and duplicate listings split your visibility in two — an identity problem, fixed with consistent names, descriptions and profile data, not with more content.
+Engines have to know who you are before they can name you. One example from our data: one Dubai clinic appears under two spellings of its name. Perplexity treated it as one business, while Google showed one spelling and ChatGPT the other. Inconsistent names across listings split your visibility in two. It is an identity problem, fixed with consistent names, descriptions and profile data.
 
 An agency that never mentions profiles, directories or business identity is skipping the cheapest wins.
 
@@ -110,7 +110,7 @@ A credible plan sequences the faster levers first so you can see motion, and say
 **How much should an AEO agency cost?**
 It depends on scope and market. HubSpot's 2026 roundup shows agency retainers ranging from a few hundred dollars to over $15,000 a month. Compare what's inside the fee, not the headline number.
 
-**Should I hire an AEO agency or use a tracking tool myself?**
+**Should I hire an AEO agency or use a [tracking tool](/guides/what-ai-visibility-tools-measure) myself?**
 A tool tells you where you stand. It doesn't get you into the directories, press and profiles that change the answer. If you have someone in-house to do that work, a tool may be enough.
 
 **Is a three-month minimum contract reasonable?**

@@ -23,7 +23,7 @@ AEO (often called GEO, generative engine optimisation, in the UK) is the work of
 | What you're buying | Typical UK price | What it should include |
 |---|---|---|
 | One-off audit | £1,500–5,000 | How AI engines describe you and your competitors, which sources they cite, crawler access, entity problems, and a prioritised plan |
-| Starter programme | £800–2,500 / month | A small set of priority questions, technical fixes, page restructuring, basic monthly reporting |
+| Starter programme | £800–2,000 / month | A small set of priority questions, technical fixes, page restructuring, basic monthly reporting |
 | Foundation programme | £2,000–5,000 / month | A tracked set of commercial questions, regular content, entity consistency, some PR or listings work |
 | Authority programme | £5,000–10,000 / month | Several services or markets, sustained digital PR, original research, competitor share of voice |
 | Enterprise | £10,000–20,000+ / month | Multiple countries or languages, dedicated strategists, large-scale content and PR |
@@ -40,14 +40,14 @@ More UK agencies publish prices than UAE ones, but most still quote on request. 
 | MarGen | £2,950 audit; £2,950, £5,950 and from £12,950 a month | Audit credited against month one ([MarGen](https://www.margen.net/aeo-agency-pricing-uk/)) |
 | Brandure | £1,400 a month (Core) or £2,600 (Growth), plus a one-off £750 setup | AI search (AEO) with SEO included, tracked separately across ChatGPT, Google AI Overviews and Perplexity; website builds available as an add-on ([our pricing](/pricing)) |
 
-Brandure wrote this guide, so treat our row the same way you'd treat any agency's own figures. We are an [AEO agency for UK businesses](/aeo-agency-uk), working remotely across the UK.
+Brandure wrote this guide, so treat our row the same way you'd treat any agency's own figures. We are a remote [AEO, SEO and web design agency for UK businesses](/aeo-agency-uk), working across the UK.
 
 ## Why UK prices vary so much
 
 1. **How many buying questions are tracked.** One category with 20–40 questions costs far less than several service lines across regions.
 2. **Third-party work.** Most AI citations come from sites other than yours: review platforms, directories, ranked lists, press, Reddit. Earning those placements is the expensive, effective part.
 3. **Regulated sectors.** Finance, legal and health typically cost 25–40% more for the same scope, because content needs compliance review ([MarGen](https://www.margen.net/aeo-agency-pricing-uk/)).
-4. **Whether it's really AEO.** Some packages are standard SEO renamed. Ask what changes in AI answers, not just in Google rankings.
+4. **What the package measures.** Ask what changes in AI answers, per engine, as well as in Google rankings.
 
 ## Is a starter package enough?
 

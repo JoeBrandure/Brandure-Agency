@@ -1,8 +1,8 @@
 ---
-title: "Google's AI Overview is already in your Dubai category. You can't pick what it cites."
+title: "Google AI Overviews already appear in your Dubai category. You can't pick what they cite."
 titleTag: "Google AI Overviews in Dubai: 4 of 7 categories | Brandure"
 description: "Google AI Overviews covered four of seven Dubai categories in August and September, naming the same brands every run while rotating the source cited."
-summary: "Google's AI Overview covered four of seven Dubai categories in August and again in September. Across three identical runs it named the same three manufacturers every time and cited a different set of sources on each one."
+summary: "Google AI Overviews covered four of seven Dubai categories in August and again in September. Across three identical runs it named the same three manufacturers every time and cited a different set of sources on each one."
 piece: 3
 researchDate: 2026-09-10
 datePublished: 2026-09-25
@@ -19,7 +19,7 @@ faq:
     a: "It depends on the category. Law firms were grounded entirely on Legal 500, B2B SaaS on trade coverage such as eChai Ventures and DXBStart, and aesthetic clinics on ratings and review volume with no per-clinic citations."
 ---
 
-Google's AI Overview was already sitting above the organic results in four of our seven Dubai categories in August, and it was still there in September. The same four categories both times. For a business in one of them, this is not something arriving later in the year.
+Google AI Overviews were already sitting above the organic results in four of our seven Dubai categories in August, and they were still there in September. The same four categories both times. For a business in one of them, this is not something arriving later in the year.
 
 What you cannot do is choose the page it credits. We ran one query three times. The AI Overview named the same three companies every time, the organic results underneath were identical every time, and the sources it cited changed on every run.
 
@@ -27,7 +27,7 @@ This is the third of three pieces from our September test. [Piece 1](/research/d
 
 ## What did we test?
 
-We are an [AEO agency in Dubai](/aeo-agency-dubai), and this is our own market. We asked the same question, "Best [category] in Dubai", across seven categories: law firms, B2B SaaS, aesthetic clinics, boutique hotels, industrial manufacturers, universities and car dealerships. The figures here come from ChatGPT, Perplexity and Google Search. Every run was logged out, on the free tier, from a UAE location. That gave 33 answers across those three surfaces, 11 each, with three repeat runs on clinics and manufacturers. Full conditions and limits are in the methodology section at the end.
+We are a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai), and this is our own market. We asked the same question, "Best [category] in Dubai", across seven categories: law firms, B2B SaaS, aesthetic clinics, boutique hotels, industrial manufacturers, universities and car dealerships. The figures here come from ChatGPT, Perplexity and Google Search. Every run was logged out, on the free tier, from a UAE location. That gave 33 answers across those three surfaces, 11 each, with three repeat runs on clinics and manufacturers. Full conditions and limits are in the methodology section at the end.
 
 ## How much has Google's AI Overview grown in Dubai?
 
@@ -54,7 +54,7 @@ One number we are not publishing, and why. Our first August scan recorded an AI 
 | Industrial manufacturers | Manufacturers B, A and M | Rotated between runs (see next section) |
 | Universities | University A, University B | AECC Global, TopUniversities (QS), University A's own site |
 
-For a Dubai business in one of those four categories, the practical reading is that the AI Overview is not a thing arriving later this year. It was sitting above your organic result in August and it was still there in September.
+For a Dubai business in one of those four categories, the practical reading is that Google AI Overviews are not arriving later this year. It was sitting above your organic result in August and it was still there in September.
 
 ## Can you get cited in an AI Overview on purpose?
 
@@ -71,9 +71,9 @@ You can get into the pool. You can't pick the citation. We ran the manufacturer 
 
 The organic page is stable. The AI Overview draws its citation from a small group of eligible pages and rotates between them. mazeed is also Perplexity's main source for the same query, so one aggregator page was feeding two surfaces.
 
-Within a single day the names held and only the sources moved. Over five weeks the names moved too. B2B SaaS had an AI Overview in both August and September, and between them the list it led with turned over almost completely: SaaS companies D, E, H and I in August; SaaS companies F, E and G in September. One company out of four survived the month. In manufacturers over the same period, Manufacturers A and B held both times. Whether your category's AI Overview names a stable set or reshuffles it is worth knowing before anyone sells you a position in it.
+Within a single day the names held and only the sources moved. Over five weeks the names moved too. B2B SaaS had an AI Overview in both August and September, and between them the list it led with turned over almost completely: SaaS companies D, E, H and I in August; SaaS companies F, E and G in September. One company out of four survived the month. In manufacturers over the same period, Manufacturers A and B held both times. Whether Google AI Overviews in your category name a stable set or reshuffle it is worth knowing before you plan around a position in them.
 
-For a buyer, this is the useful part. Being one of the pages Google considers citable is winnable, and it's mostly ordinary search work. Being the cited source on a given day isn't something anyone controls. An agency promising you a specific AI Overview citation is promising something the data says doesn't hold still.
+For a buyer, this is the useful part. Being one of the pages Google considers citable is winnable, and it's mostly ordinary search work. Being the cited source on a given day isn't something anyone controls. That is why we report citation patterns across repeat runs, not a single citation.
 
 ## What does ChatGPT read before it names a business?
 
@@ -124,4 +124,4 @@ ChatGPT and Perplexity keep citing pages that rank on Google, and the AI Overvie
 
 Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Where to read reviews is answered on our [questions page](/faq#reviews).
 
-**Check your own category in two minutes.** Search for the best [your category] in Dubai, signed out, from your market. If an AI Overview appears above the organic results, that layer is deciding who gets named before anyone scrolls, and the sources it cites are where to start. If you want a second opinion on what you find, email [joe@brandure.io](mailto:joe@brandure.io) with the screenshot.
+**[Check your own category](/guides/check-whether-chatgpt-recommends-your-business) in two minutes.** Search for the best [your category] in Dubai, signed out, from your market. If an AI Overview appears above the organic results, that layer is deciding who gets named before anyone scrolls, and the sources it cites are where to start. If you want a second opinion on what you find, email [joe@brandure.io](mailto:joe@brandure.io) with the screenshot.

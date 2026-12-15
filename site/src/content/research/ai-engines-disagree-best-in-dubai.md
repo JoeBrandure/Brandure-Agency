@@ -1,8 +1,8 @@
 ---
 title: "Ask ChatGPT and Perplexity who's best in Dubai: 21 businesses made both lists"
-titleTag: "ChatGPT vs Perplexity in Dubai: 21 shared names — Brandure"
+titleTag: "ChatGPT vs Perplexity in Dubai: 21 shared names | Brandure"
 description: "Across seven Dubai categories, 21 businesses appeared on both ChatGPT and Perplexity. The overlap is low, not zero, and where it exists it has a cause."
-summary: "Across seven Dubai categories, 21 businesses appeared on both ChatGPT and Perplexity, six of them in universities alone. The same engine asked twice also returned different lists below first place."
+summary: "Across seven Dubai categories, 21 businesses appeared on both ChatGPT and Perplexity, six of them in universities alone. The same engine asked three times also returned different lists below first place."
 piece: 2
 researchDate: 2026-09-10
 datePublished: 2026-09-25
@@ -13,7 +13,7 @@ draft: false
 faq:
   - q: Do ChatGPT and Perplexity recommend the same businesses in Dubai?
     a: "Rarely the same list. Across seven categories, 21 businesses appeared on both. Universities overlapped most, with six, and car dealerships least, with one."
-  - q: Does ChatGPT give the same answer if you ask twice?
+  - q: Does ChatGPT give the same answer if you ask more than once?
     a: "At the top, often yes. Below it, no. Across three runs of the same clinic question, ChatGPT put the same clinic first each time but named ten different clinics in total."
   - q: Why do Perplexity and ChatGPT give different answers?
     a: "They read different sources. Perplexity mostly grounds on editorial coverage such as GRAZIA and What's On; ChatGPT mostly grounds on listings and directories such as Bayut and Doctify."
@@ -23,15 +23,15 @@ faq:
 
 We asked ChatGPT and Perplexity the same "best in Dubai" question across seven categories on the same day. Twenty-one businesses appeared on both engines' answers. Six of those were in universities alone; in car dealerships there was one.
 
-The overlap is low, but it isn't zero, and where it exists it has a cause: a ranking body or a body of trade press that both engines read. The bigger surprise was inside each engine. ChatGPT asked the same question minutes apart named the same clinic first both times, then a different set of clinics below it.
+The overlap is low, but it isn't zero, and where it exists it has a cause: a ranking body or a body of trade press that both engines read. The bigger surprise was inside each engine. ChatGPT asked the same question three times, minutes apart, named the same clinic first every time, then a different set of clinics below it.
 
-For a Dubai business, the practical point is that a visibility score from one engine on one run tells you about that engine on that run. It won't tell you what the other engines say, or what the same engine says next time.
+For a Dubai business, the practical point is that a [visibility score from one engine on one run](/guides/what-ai-visibility-tools-measure) tells you about that engine on that run. It won't tell you what the other engines say, or what the same engine says next time.
 
-This is the second of three pieces from our September test. [Piece 1](/research/dubai-companies-writing-the-sources-ai-quotes) covers companies writing the articles AI quotes about them. [Piece 3](/research/google-ai-overview-dubai) covers Google's AI Overview and what each engine reads before it answers.
+This is the second of three pieces from our September test. [Piece 1](/research/dubai-companies-writing-the-sources-ai-quotes) covers companies writing the articles AI quotes about them. [Piece 3](/research/google-ai-overview-dubai) covers Google AI Overviews and what each engine reads before it answers.
 
 ## What did we test?
 
-We are an [AEO agency in Dubai](/aeo-agency-dubai), and this is our own market. We asked "Best [category] in Dubai" across seven categories: law firms, B2B SaaS, aesthetic clinics, boutique hotels, industrial manufacturers, universities and car dealerships. The figures here come from ChatGPT, Perplexity and Google Search, all logged out, free tier, UAE location, 33 answers across those three surfaces. Clinics and manufacturers were run three times on every surface. The overlap figures below compare the two chat engines; Google's AI Overview appeared on four of the seven categories, so it's covered separately.
+We are a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai), and this is our own market. We asked "Best [category] in Dubai" across seven categories: law firms, B2B SaaS, aesthetic clinics, boutique hotels, industrial manufacturers, universities and car dealerships. The figures here come from ChatGPT, Perplexity and Google Search, all logged out, free tier, UAE location, 33 answers across those three surfaces. Clinics and manufacturers were run three times on every surface. The overlap figures below compare the two chat engines; Google AI Overviews appeared on four of the seven categories, so it's covered separately.
 
 ## How often do the AI engines name the same businesses?
 
@@ -114,7 +114,7 @@ Where both read the same kind of authority. Universities had the most overlap, w
 
 Car dealerships showed the opposite. ChatGPT and Perplexity shared a single dealer, Dealer C — the lowest overlap of any category.
 
-Google's AI Overview mostly picked from the same consensus names:
+Google AI Overviews mostly picked from the same consensus names:
 
 | Category | Named in the AI Overview | Also named by |
 |---|---|---|

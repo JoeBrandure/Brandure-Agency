@@ -18,18 +18,18 @@ faq:
   - q: If my own article is cited by an AI engine, will it name my business?
     a: "Not necessarily. Perplexity's Dubai law firm answer drew on four law firms' own 'top law firms' articles and named none of those firms."
   - q: Can a self-published list lose its position?
-    a: "Yes. A Dubai law firm's 'best law firms' article dropped off Google's first page and was replaced by another firm's article of the same type."
+    a: "Yes. A Dubai law firm's 'best law firms' article was on Google's first page in our first (signed-in) August scan, and by September another firm's article of the same type held the slot."
 ---
 
 SaaS company A, a Dubai HR software company, publishes an article called "10 Best SaaS Companies in Dubai". It is number one on its own list. When we asked Perplexity for the best B2B SaaS companies in Dubai, it used that article as its main source and named SaaS company A first. The same article ranks first on Google for the same search.
 
 A company writing the list and then being quoted from it is still working in Dubai in September 2026, but only on some engines. ChatGPT has stopped citing companies about themselves. Perplexity hasn't. And where the play does work, the bigger threat to the company running it isn't the AI engines catching on. It's a competitor publishing the same article and taking the slot.
 
-This is the first of three pieces from our September test. [Piece 2](/research/ai-engines-disagree-best-in-dubai) measures how often the engines agree. [Piece 3](/research/google-ai-overview-dubai) looks at Google's AI Overview and what each engine reads before it answers.
+This is the first of three pieces from our September test. [Piece 2](/research/ai-engines-disagree-best-in-dubai) measures how often the engines agree. [Piece 3](/research/google-ai-overview-dubai) looks at Google AI Overviews and what each engine reads before it answers.
 
 ## What did we test?
 
-We are an [AEO agency in Dubai](/aeo-agency-dubai), and this is our own market. We asked the same question, "Best [category] in Dubai", across seven categories: law firms, B2B SaaS, aesthetic clinics, boutique hotels, industrial manufacturers, universities and car dealerships. The figures here come from ChatGPT, Perplexity and Google Search. Every run was logged out, on the free tier, from a UAE location, 33 answers across those three surfaces. For each business an engine named, we recorded the source it cited and whether that source was the business's own website. Conditions and limits are in the methodology section.
+We are a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai), and this is our own market. We asked the same question, "Best [category] in Dubai", across seven categories: law firms, B2B SaaS, aesthetic clinics, boutique hotels, industrial manufacturers, universities and car dealerships. The figures here come from ChatGPT, Perplexity and Google Search. Every run was logged out, on the free tier, from a UAE location, 33 answers across those three surfaces. For each business an engine named, we recorded the source it cited and whether that source was the business's own website. Conditions and limits are in the methodology section.
 
 ## Where does self-citation still work?
 
@@ -82,7 +82,7 @@ Google has started labelling the tactic, though not penalising it. In the law fi
 
 ## Does this happen outside commercial categories?
 
-Yes, in universities. Google's AI Overview for "Best universities in Dubai" named University A, the Dubai campus of a UK university, and University B. One of its three cited sources was University A's own website, used to support the claim that it is "among the highest-ranked UK universities in the UAE". A self-published superlative, grounding an AI Overview, in the category we expected to be anchored on independent rankings.
+Yes, in universities. Google AI Overviews for "Best universities in Dubai" named University A, the Dubai campus of a UK university, and University B. One of its three cited sources was University A's own website, used to support the claim that it is "among the highest-ranked UK universities in the UAE". A self-published superlative, grounding an AI Overview, in the category we expected to be anchored on independent rankings.
 
 It doesn't carry across engines. ChatGPT's universities answer didn't mention University A at all.
 
@@ -94,7 +94,7 @@ Someone else is writing your category's list. In B2B SaaS and law firms, the pag
 |---|---|
 | A competitor's list ranks for your category | On Perplexity it can ground the answer. On ChatGPT it won't be cited, but the position it built can outlast it. |
 | You publish your own list | It can rank and be retrieved. Being named from it isn't guaranteed; four law firms were retrieved and not named. |
-| You already hold the slot | A competitor running the same play can take it. One law firm's list lost its page-one spot to another firm's. |
+| You already hold the slot | A competitor running the same play can take it. One law firm's list was on page one in our first scan, and a different firm's list held the slot by September. |
 
 The list is where the position starts. Third-party coverage keeps it on ChatGPT, and on Google the slot goes to whoever keeps publishing.
 

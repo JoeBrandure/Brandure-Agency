@@ -12,9 +12,9 @@ This is the manual method we use for our own research. It needs a browser, a spr
 
 ## Why can't you just ask ChatGPT once?
 
-Because one answer isn't a position. When we asked ChatGPT for the best aesthetic clinics in Dubai twice, minutes apart, first place stayed the same but half the list below it changed. Ask once and you might conclude you're in when you're usually out, or the reverse.
+Because one answer isn't a position. When we asked ChatGPT for the best aesthetic clinics in Dubai three times, minutes apart, first place stayed the same but the clinics below it changed. Ask once and you might conclude you're in when you're usually out, or the reverse.
 
-Your own account also skews the result. Engines personalise answers using your history and settings. We learned this ourselves: our August 2026 runs were done signed in, and we had to discard them and rerun everything logged out in September.
+Your own account also skews the result. Engines personalise answers using your history and settings. We learned this ourselves: the Google Search cells in our first August 2026 scan ran on a signed-in profile, so we re-ran them signed out on 17 August. All of our September runs were logged out.
 
 And ChatGPT is only one engine. In [our testing across seven Dubai categories](/research/ai-engines-disagree-best-in-dubai), engines rarely agreed on who to name.
 

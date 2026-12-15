@@ -28,7 +28,7 @@ They don't agree, and they don't read the same sources. We tested `best [categor
 
 ### ChatGPT: uses whatever authority the category already has
 
-In our September run, ChatGPT grounded its law firms answer entirely on Legal 500, with a citation for all eight firms it named. For B2B SaaS it spread across trade and startup press (eChai Ventures, Analytics Insight, DXBStart). For aesthetic clinics it cited Doctify and Practo for framing only and gave no per-brand citation for any of the 11 clinics it named, falling back on ratings and review counts.
+In our September run, ChatGPT grounded its law firms answer entirely on Legal 500, with a citation for all eight firms it named. For B2B SaaS it spread across trade and startup press (eChai Ventures, Analytics Insight, DXBStart). For aesthetic clinics it cited Doctify and Practo for framing only and gave no per-brand citation for any of the 10 different clinics it named across three runs, falling back on ratings and review counts.
 
 The rule we saw: if a directory exists, ChatGPT uses it. If trade press exists, it spreads across it. If neither exists, reviews decide.
 
@@ -42,7 +42,7 @@ Self-published content still works here. A Dubai HR software company's own "best
 
 AI Overviews fired on 4 of our 7 categories in both August and September: law firms, B2B SaaS, manufacturers and universities. Across three identical manufacturer searches, Google named the same three brands each time but rotated which source it cited, while the organic results underneath stayed identical.
 
-So the realistic goal is being in the pool Google draws from. Anyone promising you a specific AI Overview citation is overselling.
+So the realistic goal is being in the pool Google draws from. Anyone promising you a specific citation in Google AI Overviews is overselling.
 
 ## Why do third-party sources drive AI citations more than your own website?
 
@@ -50,7 +50,7 @@ Because the engines are increasingly picking sources that look independent. The 
 
 Where a category has an authority layer, it dominates. Legal 500 was ChatGPT's only law-firm source. And where it doesn't, the answer is unstable: ChatGPT's law firms list still reshuffled month to month, with the previous first-place firm dropping out entirely, even with Legal 500 as the constant source. A directory steadies the source, not the ranking.
 
-Self-published category content isn't dead. It still works on Perplexity. But it's fragile in a different way: in our September run, one Dubai law firm's page-one "best law firms" article had been displaced by a competitor running the same play. Positions taken with your own content get copied.
+Self-published category content isn’t dead. It still works on Perplexity. But it can be fragile: one Dubai law firm’s own "best law firms" article was on Google’s first page in our first (signed-in) August scan, and by September another firm’s list held the slot. We can’t say when that changed. Positions taken with your own content can be copied.
 
 ## What actually moves your visibility in AI answers?
 
@@ -59,7 +59,7 @@ Four levers, in roughly this order for most businesses:
 1. **Standing in the category's third-party sources.** The directory, ranking or trade publication the engines already cite in your category. Find out which one first; it differs by sector.
 2. **Earned coverage.** Independent articles that name you, in publications the engines pull from. This is what kept a brand's ChatGPT position after its own article stopped being cited.
 3. **Reviews and profiles.** For local and service businesses, review volume and Google Business Profile quality drive ChatGPT's fallback ranking, which is what decides the answer in categories with no directory or trade press.
-4. **A clean entity.** One Dubai clinic appears under two spellings of its name, with two Google listings. Perplexity treated it as one business; ChatGPT picked one spelling and ignored the other. Inconsistent names and duplicate listings split your visibility in two. That's a fixable identity problem, not a content problem.
+4. **A clean entity.** One Dubai clinic appears under two spellings of its name. Perplexity treated it as one business, while Google showed one spelling and ChatGPT the other. Inconsistent names across listings split your visibility in two.
 
 Your own site still matters as the thing these sources point to, and Google's guidance on its AI features is that they rest on the same fundamentals as normal search, with no special markup required ([Search Engine Journal](https://searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026)).
 
@@ -67,14 +67,14 @@ Your own site still matters as the thing these sources point to, and Google's gu
 
 The engines are the same; the source layers aren't. Which directories, trade titles and review platforms carry weight is local, so a UK accountancy and a Dubai law firm need different source maps even on the same engine.
 
-Our first-party testing is Dubai only, so treat the category patterns above as a guide for UK businesses rather than a measured result, and check them in your own market. One practical difference: Google's generative AI report in Search Console launched in June 2026 with UK properties first, before going worldwide ([Google Search Central](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)).
+Our first-party testing is Dubai only, so treat the category patterns above as a guide for UK businesses rather than a measured result, and check them in your own market. One practical tool for any market: Google's generative AI report in Search Console launched in June 2026 and has been available to all websites worldwide since 31 August 2026 ([Google Search Central](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)).
 
 ## How do you measure whether AI engines are naming you?
 
 Per engine, repeated, logged out. Three rules:
 
-- **Report each engine separately.** Low overlap between engines is the norm, so a blended score hides where you're winning and losing.
-- **Run each prompt more than once.** In our test, ChatGPT asked the same clinics question twice, minutes apart, kept the same first place but changed half the list below it. A single run is a snapshot, not a position.
+- **Report each engine separately.** Low overlap between engines is the norm, so a [blended score](/guides/what-ai-visibility-tools-measure) hides where you're winning and losing.
+- **Run each prompt more than once.** In our test, ChatGPT asked the same clinics question three times, minutes apart, kept the same first place but changed the clinics below it. A single run is a snapshot, not a position.
 - **Record the source, not just the mention.** Who the engine cited tells you which lever to pull.
 
 Then add the first-party data that exists. Search Console's generative AI report shows impressions in AI Overviews and AI Mode by page, but no clicks or queries ([TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)). Nothing equivalent exists yet for ChatGPT or Perplexity, so manual sampling fills that gap. Our [step-by-step guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business) covers how to run it, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) covers what to ask if you hand it to someone else.

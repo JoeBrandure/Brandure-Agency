@@ -117,7 +117,7 @@ export const SITE = {
      which is the site's meta description and says more than a knowledge
      panel needs. */
   orgDescription:
-    'AI search optimisation (AEO) agency, UK and UAE. Brandure (brandure.io) gets businesses named and cited in the answers ChatGPT, Google AI Overviews and Perplexity give their buyers. Founded by Joe Hickman.',
+    'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Brandure gets businesses named and cited in the answers ChatGPT, Google AI Overviews and Perplexity give their buyers. Founded by Joe Hickman.',
 
   /* THE LOGO, NOT THE SHARE IMAGE. This was /og/default.png, which is the
      1200×630 Open Graph card — a social banner standing in for a logo, which

@@ -26,13 +26,13 @@ export const GUIDE_GROUPS = [
   {
     key: 'uae',
     heading: 'UAE',
-    blurb: 'Prices and agencies in Dubai and the wider UAE, checked October 2026.',
+    blurb: 'Prices and agencies in Dubai and the wider UAE, as of October 2026.',
     slugs: ['aeo-cost-uae', 'aeo-agencies-uae'],
   },
   {
     key: 'uk',
     heading: 'UK',
-    blurb: 'Prices and agencies serving UK businesses, checked October 2026.',
+    blurb: 'Prices and agencies serving UK businesses, as of October 2026.',
     slugs: ['aeo-cost-uk', 'aeo-agencies-uk'],
   },
 ] as const;

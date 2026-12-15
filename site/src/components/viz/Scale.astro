@@ -1,0 +1,33 @@
+---
+/**
+ * Two bars on one scale, for a stated multiple or uplift. The longer bar sets
+ * the width; the shorter is drawn against it, so the ratio is the picture and
+ * the numbers are not restated as lengths.
+ *
+ * Reuses the `.scale` kit the home page's stats band already uses.
+ */
+interface Props {
+  a: { l: string; v: number };
+  b: { l: string; v: number };
+  ariaLabel: string;
+  source?: string;
+}
+const { a, b, ariaLabel, source } = Astro.props;
+const max = Math.max(a.v, b.v);
+---
+<div class="scale" role="img" aria-label={ariaLabel}>
+  <div class="scale__bars">
+    {[a, b].map((x, i) => (
+      <div class="scale__row">
+        <span class="scale__l">{x.l}</span>
+        <span class="scale__track">
+          <span
+            class:list={['scale__fill', i === 1 && 'scale__fill--b']}
+            style={`width:${(x.v / max) * 100}%`}
+          ></span>
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
+{source && <p class="cs-src">{source}</p>}

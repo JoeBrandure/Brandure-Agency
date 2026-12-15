@@ -1,0 +1,33 @@
+---
+/**
+ * A mock AI answer, for showing the shape of the problem rather than a result.
+ *
+ * ALWAYS LABELLED. The `kicker` defaults to "Illustration, not a real answer"
+ * and is not optional: an invented answer drawn in the engines' own shape is
+ * indistinguishable from a recorded one, and the only thing stopping a reader
+ * quoting it back is the label. Reuses the `.chat` kit from the home page.
+ */
+interface Props {
+  question: string;
+  items: string[];
+  footer?: string;
+  kicker?: string;
+  lead?: string;
+}
+const {
+  question,
+  items,
+  footer,
+  kicker = 'Illustration, not a real answer',
+  lead = 'Here are three well-regarded options:',
+} = Astro.props;
+---
+<div class="chat">
+  <p class="chat__k">{kicker}</p>
+  <p class="chat__q">{question}</p>
+  <div class="chat__a">
+    <p>{lead}</p>
+    <ol>{items.map((i) => <li>{i}</li>)}</ol>
+  </div>
+  {footer && <p class="chat__f">{footer}</p>}
+</div>

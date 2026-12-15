@@ -3428,17 +3428,33 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
    been. Above it, a contents rail appears to the left of the SAME measure, so
    the body copy does not get wider or move — only the margin fills. */
 .rs-shell { margin-inline: auto; width: min(100% - 2.5rem, var(--wrap-narrow)); }
-@media (min-width: 76rem) {
+/* THE READING COLUMN STAYS ON THE PAGE AXIS. A two-column grid of
+   `rail + body` centres the PAIR, which pushes the body 128px to the right of
+   the axis every other reading column on the site sits on — scripts/audit-site
+   checks for exactly that and was right to fail it. So the grid is three
+   columns with equal outer tracks: the body is the middle one and stays
+   centred, and the rail sits in the left margin beside it.
+
+   The breakpoint is 86rem rather than 76rem because that is where the margin
+   is actually wide enough: at 1376px each outer track is 284px, which holds a
+   13rem rail and its 3rem gap. Below it the contents is the collapsed
+   disclosure in normal flow. */
+@media (min-width: 86rem) {
   .rs-shell {
-    width: min(100% - 2.5rem, calc(var(--wrap-narrow) + 16rem));
+    width: min(100% - 2.5rem, 100rem);
     display: grid;
-    grid-template-columns: 13rem minmax(0, var(--wrap-narrow));
-    column-gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) var(--wrap-narrow) minmax(0, 1fr);
     align-items: start;
   }
   .rs-shell > .rs-crumb,
   .rs-shell > .rs { grid-column: 2; }
-  .rs-shell > .toc { grid-column: 1; grid-row: 2; }
+  .rs-shell > .toc {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: 13rem;
+    margin-right: 3rem;
+  }
 }
 /* The shell supplies the measure, so the children inside it must not centre
    themselves a second time. */
@@ -3474,7 +3490,7 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 }
 .toc__l a { color: var(--muted); text-decoration: none; }
 .toc__l a:hover, .toc__l a:focus-visible { color: var(--ink); text-decoration: underline; }
-@media (max-width: 75.99rem) {
+@media (max-width: 85.99rem) {
   .toc__p { display: none; }
   .toc__t:checked ~ .toc__p { display: block; }
   .toc {
@@ -3484,7 +3500,7 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
   }
   .toc__t:checked ~ .toc__p .toc__l { margin-bottom: 0.4rem; }
 }
-@media (min-width: 76rem) {
+@media (min-width: 86rem) {
   .toc__t, .toc__s { display: none; }
   .toc {
     position: sticky;

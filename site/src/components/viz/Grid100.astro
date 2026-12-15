@@ -1,0 +1,16 @@
+---
+/**
+ * A hundred blocks, N of them filled. Reuses the `cs-grid100` kit from the
+ * case studies, so a percentage drawn here and one drawn there are the same
+ * picture. For a share small enough that a reader wants to see how small.
+ */
+interface Props { filled: number; ariaLabel: string; caption?: string; source?: string; }
+const { filled, ariaLabel, caption, source } = Astro.props;
+---
+<div class="cs-grid100" role="img" aria-label={ariaLabel}>
+  {Array.from({ length: 100 }).map((_, i) => (
+    <span class:list={['cs-blk', i < filled && 'is-on']}></span>
+  ))}
+</div>
+{caption && <p class="cs-cap">{caption}</p>}
+{source && <p class="cs-src">{source}</p>}

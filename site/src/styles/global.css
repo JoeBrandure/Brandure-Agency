@@ -1029,8 +1029,9 @@ figcaption {
    dropped and there is no hamburger. */
 .site-nav {
   display: flex; flex-wrap: wrap; justify-content: center;
-  row-gap: 0.35rem; column-gap: 1.5rem;
+  row-gap: 0.35rem; column-gap: 1.25rem;
   font-size: var(--small); justify-self: center;
+  align-items: center;
 }
 @media (min-width: 48rem) and (max-width: 68rem) {
   .site-nav { column-gap: 0.9rem; }
@@ -3299,3 +3300,116 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 .rsrow__k { font-family: var(--font-mono); color: var(--muted); }
 .rsrow .textlink { font-size: var(--label); }
 .rsrow__all { white-space: nowrap; }
+
+
+/* ===========================================================================
+   GROUPED HEADER NAV  (Batch A)
+
+   Four groups and two direct links, replacing nine flat ones. Every child
+   link is in the HTML on every page: the groups are native <details>, whose
+   panel contents stay in the document whether or not it is open, so a crawler
+   and a reader with JavaScript off get the set a mouse gets. The inline
+   script only adds what a native disclosure lacks — closing a sibling, Escape
+   and click-outside.
+   ======================================================================== */
+
+/* --- the phone disclosure ------------------------------------------------
+   A checkbox and its label, not a <details>. Wrapping the nav in a <details>
+   and forcing it open with CSS on a desktop looked right and was not: a
+   closed <details> keeps its contents inert as well as hidden, so the links
+   had boxes but could not be clicked or tabbed to, and the row was stacked
+   into a 72px column. A checkbox has no such state to fight. Both are in the
+   brief's allowed set, and this one needs no JavaScript at all. */
+.nav-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.navmob__btn {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: var(--small); color: var(--ink);
+  border: 1px solid var(--border); border-radius: var(--pill); padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+}
+.navmob__bars { width: 14px; height: 10px; position: relative; display: inline-block; }
+.navmob__bars::before, .navmob__bars::after {
+  content: ''; position: absolute; left: 0; width: 14px; height: 1.6px;
+  background: currentColor; border-radius: 2px;
+}
+.navmob__bars::before { top: 0; box-shadow: 0 4.2px 0 currentColor; }
+.navmob__bars::after { bottom: 0; }
+.nav-toggle:focus-visible + .navmob__btn { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 63.99rem) {
+  /* The button sits in the bar, not under it: on its own row the header was
+     119px of a 390px screen before any content. The open panel drops out of
+     flow across the full header width, so opening the menu does not reflow
+     the page behind it. */
+  .header-bar { grid-template-columns: 1fr auto auto; }
+  .navmob__btn { grid-row: 1; grid-column: 2; justify-self: end; }
+  .header-right { grid-row: 1; grid-column: 3; }
+
+  .site-nav { display: none; }
+  .nav-toggle:checked ~ .site-nav {
+    display: grid; justify-content: stretch; gap: 0.15rem;
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--surface); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.5);
+    padding: 0.6rem clamp(1.25rem, 5vw, 2rem) 0.9rem;
+    max-height: calc(100vh - var(--header-h, 4.5rem));
+    overflow-y: auto;
+  }
+  .nav-toggle:checked ~ .site-nav .navg__panel {
+    position: static; border: 0; box-shadow: none; background: none;
+    padding: 0.1rem 0 0.35rem 0.9rem; min-width: 0;
+  }
+  .navg__s, .site-nav__direct { padding: 0.45rem 0; }
+}
+
+@media (min-width: 64rem) {
+  /* display:none, not just hidden: a visually-hidden checkbox is still
+     focusable, so on a desktop Tab from the logo landed on an invisible
+     "Menu" control before reaching the nav. */
+  .nav-toggle, .navmob__btn { display: none; }
+  .site-nav { display: flex; }
+}
+
+/* --- a group ------------------------------------------------------------ */
+.navg { position: relative; }
+.navg__s {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
+  color: var(--ink); white-space: nowrap;
+}
+.navg__s::-webkit-details-marker { display: none; }
+.navg__chev { transition: transform 140ms var(--ease, ease); flex: none; opacity: 0.6; }
+.navg[open] .navg__chev { transform: rotate(180deg); }
+.navg.is-current > .navg__s { text-decoration: underline; text-underline-offset: 4px; }
+.navg:focus-within > .navg__s { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.navg__panel { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 64rem) {
+  .navg__panel {
+    position: absolute; top: calc(100% + 0.6rem); left: 50%; transform: translateX(-50%);
+    min-width: 11rem; z-index: 60;
+    background: var(--surface-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 0.4rem;
+    box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.55);
+  }
+  /* The last groups sit near the right edge at 1,024px, where a centred panel
+     would hang past the viewport and the page would scroll sideways. */
+  .navg:nth-last-of-type(1) .navg__panel,
+  .navg:nth-last-of-type(2) .navg__panel { left: auto; right: 0; transform: none; }
+}
+.navg__panel a {
+  display: block; padding: 0.4rem 0.6rem; border-radius: var(--radius-sm);
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.navg__panel a:hover, .navg__panel a:focus-visible { background: var(--surface-sunk); }
+.navg__panel a[aria-current='page'] { text-decoration: underline; text-underline-offset: 3px; }
+.site-nav__direct { white-space: nowrap; }
+
+/* The header CTA never wraps, and steps aside on the narrowest phones in
+   favour of the one at the foot of the menu. */
+.header-cta { white-space: nowrap; }
+.navmob__cta { display: none; }
+@media (max-width: 29.99rem) {
+  .header-cta { display: none !important; }
+  .nav-toggle:checked ~ .site-nav .navmob__cta { display: inline-flex; margin-top: 0.6rem; justify-self: start; }
+}

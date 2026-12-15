@@ -73,6 +73,21 @@ const articleSchema = {
   isPartOf: { '@id': `${SITE.url}/#website` },
 };
 
+/* The piece's own trail, rather than the one BaseLayout derives. BaseLayout
+   names the last crumb after the page's <title>, which on these three carries
+   the " | Brandure" suffix a result page needs and a breadcrumb does not. Named
+   from the H1, so the crumb is what the reader sees at the top of the page. */
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Research', item: `${SITE.url}/research` },
+    { '@type': 'ListItem', position: 3, name: d.title, item: url },
+  ],
+};
+
 const faqSchema =
   d.faq.length > 0
     ? {
@@ -96,7 +111,9 @@ const carriesBrand = Boolean(d.titleTag);
   title={titleTag}
   fullTitle={carriesBrand}
   description={d.description}
-  schemas={faqSchema ? [articleSchema, faqSchema] : [articleSchema]}
+  schemas={faqSchema
+    ? [articleSchema, breadcrumbSchema, faqSchema]
+    : [articleSchema, breadcrumbSchema]}
 >
   <div class="rs-shell">
   <nav aria-label="Breadcrumb" class="wrap-narrow meta rs-crumb">

@@ -1,5 +1,6 @@
 ---
 title: "How to check whether ChatGPT recommends your business"
+titleTag: "How to check if ChatGPT recommends your business | Brandure"
 meta_description: "How to check whether ChatGPT, Google AI Overviews and Perplexity name your business: logged out, location set, three runs per prompt."
 summary: "A step-by-step manual method to check if ChatGPT, Google AI Overviews and Perplexity name your business: logged out, location set, repeated runs."
 slug: check-whether-chatgpt-recommends-your-business

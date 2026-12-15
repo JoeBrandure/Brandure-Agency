@@ -1,5 +1,6 @@
 ---
 title: "How to choose an AEO agency: 8 things to check"
+titleTag: "How to choose an AEO agency: 8 things to check | Brandure"
 meta_description: "Eight checks before hiring an AEO, SEO and web design agency: pricing, contracts, per-engine reporting, baselines, earned placements and Brandure's fit."
 summary: "Eight checks before hiring an AEO agency: pricing, contract and exit terms, per-engine reporting, baselines, earned placements, entity work, timelines and red flags."
 slug: how-to-choose-an-aeo-agency

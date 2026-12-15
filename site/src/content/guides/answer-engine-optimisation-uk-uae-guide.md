@@ -1,5 +1,6 @@
 ---
 title: "Answer engine optimisation (AEO): a UK & UAE guide"
+titleTag: "Answer engine optimisation (AEO): UK & UAE guide | Brandure"
 h1: "Answer engine optimisation for UK and UAE businesses: what it is, how AI picks who to name, and what moves it"
 meta_description: "What AEO is, how ChatGPT, Google AI Overviews and Perplexity choose which businesses to name, and how to measure it per engine."
 slug: answer-engine-optimisation-uk-uae-guide

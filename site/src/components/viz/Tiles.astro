@@ -1,0 +1,47 @@
+---
+/**
+ * A row of tiles, filled or empty. Used where the unit is a category rather
+ * than a quantity: four of seven Dubai categories, eight checks to run.
+ *
+ * `n` numbers the tiles; `on` fills them. A tile that is off still carries its
+ * label, because "the three it did not appear in" is part of the finding.
+ */
+interface Tile { label: string; on?: boolean; n?: string; }
+interface Props { tiles: Tile[]; ariaLabel: string; caption?: string; source?: string; cols?: number; }
+const { tiles, ariaLabel, caption, source, cols = 4 } = Astro.props;
+---
+<ul class="tiles" role="img" aria-label={ariaLabel} style={`--tiles-cols:${cols}`}>
+  {tiles.map((t) => (
+    <li class:list={['tiles__t', t.on && 'is-on']}>
+      {t.n && <span class="tiles__n">{t.n}</span>}
+      <span class="tiles__l">{t.label}</span>
+    </li>
+  ))}
+</ul>
+{caption && <p class="cs-cap">{caption}</p>}
+{source && <p class="cs-src">{source}</p>}
+
+<style>
+  .tiles {
+    list-style: none; margin: 1.1rem 0 0; padding: 0;
+    display: grid; gap: 0.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 34rem) {
+    .tiles { grid-template-columns: repeat(var(--tiles-cols), minmax(0, 1fr)); }
+  }
+  .tiles__t {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.65rem 0.7rem; background: var(--surface-sunk);
+    display: flex; flex-direction: column; gap: 0.2rem; min-width: 0;
+  }
+  .tiles__t.is-on {
+    background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
+    border-color: transparent; color: #fff;
+  }
+  .tiles__n {
+    font-family: var(--font-mono); font-size: var(--label);
+    opacity: 0.75; font-variant-numeric: tabular-nums;
+  }
+  .tiles__l { font-size: var(--small); line-height: 1.3; }
+</style>

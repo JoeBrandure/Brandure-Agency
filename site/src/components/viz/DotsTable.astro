@@ -1,0 +1,24 @@
+---
+/**
+ * Rows of dots against a shared run count. Reuses the `cs-dotrow` kit from the
+ * case studies: one dot per run, filled where the thing happened.
+ */
+interface Row { label: string; total: number; filled: number; count: string; }
+interface Props { rows: Row[]; ariaLabel: string; caption?: string; source?: string; }
+const { rows, ariaLabel, caption, source } = Astro.props;
+---
+<ul class="cs-dots" role="img" aria-label={ariaLabel}>
+  {rows.map((r) => (
+    <li class="cs-dotrow">
+      <span class="cs-dotrow__q">{r.label}</span>
+      <span class="cs-dotrow__dots">
+        {Array.from({ length: r.total }).map((_, i) => (
+          <span class:list={['cs-dot', i < r.filled && 'is-on']}></span>
+        ))}
+      </span>
+      <span class="cs-dotrow__n">{r.count}</span>
+    </li>
+  ))}
+</ul>
+{caption && <p class="cs-cap">{caption}</p>}
+{source && <p class="cs-src">{source}</p>}

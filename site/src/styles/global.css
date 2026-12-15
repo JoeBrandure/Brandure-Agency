@@ -3413,3 +3413,214 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
   .header-cta { display: none !important; }
   .nav-toggle:checked ~ .site-nav .navmob__cta { display: inline-flex; margin-top: 0.6rem; justify-self: start; }
 }
+
+/* =========================================================================
+   ARTICLE TEMPLATE (Batch A)
+   The chrome around the 8 guides and 3 research pieces: label chip, contents
+   list, key-answer block, FAQ accordion, read-next cards and the closing band.
+   These live here rather than in component <style> blocks because three of
+   them style slotted or markdown-rendered content, which Astro's scoping does
+   not reach.
+   ========================================================================= */
+
+/* --- the two-column reading layout -------------------------------------- */
+/* Below the breakpoint the article is the single narrow column it has always
+   been. Above it, a contents rail appears to the left of the SAME measure, so
+   the body copy does not get wider or move — only the margin fills. */
+.rs-shell { margin-inline: auto; width: min(100% - 2.5rem, var(--wrap-narrow)); }
+@media (min-width: 76rem) {
+  .rs-shell {
+    width: min(100% - 2.5rem, calc(var(--wrap-narrow) + 16rem));
+    display: grid;
+    grid-template-columns: 13rem minmax(0, var(--wrap-narrow));
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .rs-shell > .rs-crumb,
+  .rs-shell > .rs { grid-column: 2; }
+  .rs-shell > .toc { grid-column: 1; grid-row: 2; }
+}
+/* The shell supplies the measure, so the children inside it must not centre
+   themselves a second time. */
+.rs-shell > .wrap-narrow { width: auto; margin-inline: 0; }
+
+/* --- label chip --------------------------------------------------------- */
+.rs__chip { margin: 0 0 0.75rem; }
+
+/* --- contents ----------------------------------------------------------- */
+.toc { margin: 0 0 1.75rem; }
+.toc__t { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.toc__s {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.4rem 0;
+}
+.toc__chev { transition: transform 160ms ease; }
+.toc__t:checked ~ .toc__s .toc__chev { transform: rotate(180deg); }
+.toc__h { display: none; }
+.toc__l {
+  margin: 0.6rem 0 0;
+  padding: 0 0 0 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--small);
+}
+.toc__l a { color: var(--muted); text-decoration: none; }
+.toc__l a:hover, .toc__l a:focus-visible { color: var(--ink); text-decoration: underline; }
+@media (max-width: 75.99rem) {
+  .toc__p { display: none; }
+  .toc__t:checked ~ .toc__p { display: block; }
+  .toc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.9rem 0.6rem;
+  }
+  .toc__t:checked ~ .toc__p .toc__l { margin-bottom: 0.4rem; }
+}
+@media (min-width: 76rem) {
+  .toc__t, .toc__s { display: none; }
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    margin: 0;
+  }
+  .toc__h {
+    display: block;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc__l { padding-left: 0; list-style: none; counter-reset: toc; }
+  .toc__l li { counter-increment: toc; }
+  .toc__l li::before {
+    content: counter(toc) '. ';
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    color: var(--muted);
+  }
+}
+
+/* --- key answer --------------------------------------------------------- */
+/* The block and the body's opening paragraph read as one unit: the block has
+   no bottom rule and the lede carries the same left rule. */
+.keyans {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface-sunk);
+  padding: 1.15rem 1.25rem 1.25rem;
+  margin: 0 0 0;
+}
+.keyans__k {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.keyans__v > :first-child { margin-top: 0; }
+/* A second figure under the first: the two stack as one card, so the join
+   between them carries no rule and no radius. */
+.keyans--second { border-top: 0; border-radius: 0; margin-top: 0; }
+.keyans + .rs__body > p:first-child {
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0 1.25rem 1.15rem;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  max-width: none;
+  font-size: 1.0625rem;
+}
+
+/* --- FAQ accordion ------------------------------------------------------ */
+/* Built by plugins/rehype-faq-accordion.mjs from the body's own FAQ section,
+   and by ResearchLayout from the front-matter array. One set of styles. */
+.fa {
+  border-bottom: 1px solid var(--border);
+}
+.rs__body .fa:first-of-type,
+.rs__faq .fa:first-of-type { border-top: 1px solid var(--border); }
+.fa__q {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.85rem 2rem 0.85rem 0;
+  position: relative;
+  font-weight: 600;
+  font-size: var(--small);
+}
+.fa__q::-webkit-details-marker { display: none; }
+.fa__q::after {
+  content: '';
+  position: absolute;
+  right: 0.35rem;
+  top: 1.15rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+.fa[open] > .fa__q::after { transform: rotate(-135deg); top: 1.35rem; }
+.fa__a { padding: 0 0 1rem; }
+.fa__a > :first-child { margin-top: 0; }
+.fa__a > :last-child { margin-bottom: 0; }
+.fa__a p, .fa__a li { font-size: var(--small); max-width: none; }
+
+/* --- read next ---------------------------------------------------------- */
+.rel { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.rel__h { font-size: var(--h3); margin: 0 0 1rem; }
+.rel__l { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 46rem) { .rel__l { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rel__c { padding: 0; }
+.rel__c > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.rel__t { font-weight: 600; font-size: var(--small); line-height: 1.35; }
+.rel__go {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  color: var(--cobalt);
+}
+
+/* --- closing band ------------------------------------------------------- */
+.ctaband {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  background: var(--surface-inv);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.ctaband__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.ctaband__h { margin: 0 0 0.35rem; font-size: var(--h3); color: #fff; }
+.ctaband__p { margin: 0; font-size: var(--small); max-width: none; opacity: 0.86; }

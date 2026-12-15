@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ResearchLayout from '../../layouts/ResearchLayout.astro';
 import { SITE } from '../../consts';
 import { getCollection, render } from 'astro:content';
+import KeyVisual from '../../components/article/KeyVisual.astro';
+import { RELATED } from '../../data/related';
 
 /* DRAFTS ARE NOT BUILT. No route means no page, no sitemap entry and no feed
    item — the exclusion happens once, here, rather than being repeated in each
@@ -51,7 +53,10 @@ const breadcrumbSchema = {
 };
 ---
 {isSeries ? (
-  <ResearchLayout piece={piece}><Content /></ResearchLayout>
+  <ResearchLayout piece={piece} related={RELATED[`/research/${piece.id}`] ?? []}>
+    <Fragment slot="keyanswer"><KeyVisual path={`/research/${piece.id}`} /></Fragment>
+    <Content />
+  </ResearchLayout>
 ) : (
 <BaseLayout
   title={d.title}

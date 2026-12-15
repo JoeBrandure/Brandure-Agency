@@ -1,0 +1,35 @@
+---
+/**
+ * A grid of plain cards: a heading, a line, an optional mono note. Takes two
+ * to six, which covers the engine cards, the four levers and the six-card grid
+ * the shared kit calls for.
+ */
+interface Item { h: string; p: string; note?: string; }
+interface Props { items: Item[]; cols?: 2 | 3; }
+const { items, cols = 3 } = Astro.props;
+---
+<ul class:list={['cg', `cg--${cols}`]}>
+  {items.map((i) => (
+    <li class="cg__c">
+      <h3 class="cg__h">{i.h}</h3>
+      <p class="cg__p">{i.p}</p>
+      {i.note && <p class="cg__n">{i.note}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cg { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+  @media (min-width: 40rem) { .cg--2, .cg--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .cg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cg__c {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem; background: var(--surface-sunk); min-width: 0;
+  }
+  .cg__h { margin: 0 0 0.3rem; font-size: var(--h3); }
+  .cg__p { margin: 0; font-size: var(--small); line-height: 1.5; max-width: none; }
+  .cg__n {
+    margin: 0.5rem 0 0; font-family: var(--font-mono); font-size: var(--label);
+    color: var(--muted); max-width: none;
+  }
+</style>

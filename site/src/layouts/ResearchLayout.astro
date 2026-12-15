@@ -16,11 +16,24 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import { SITE } from '../consts';
+import { headings, readingMinutes } from '../lib/article';
+import Contents from '../components/article/Contents.astro';
+import Related from '../components/article/Related.astro';
+import CtaBand from '../components/article/CtaBand.astro';
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { piece: CollectionEntry<'research'>; }
-const { piece } = Astro.props;
+interface Props {
+  piece: CollectionEntry<'research'>;
+  /** Three paths for the read-next cards, chosen by the page. */
+  related?: string[];
+}
+const { piece, related = [] } = Astro.props;
 const d = piece.data;
+
+/* Contents and reading time from the body, parsed once in src/lib/article.ts
+   so the anchor ids match the ones Astro gave the headings. */
+const toc = headings(piece.body ?? '');
+const minutes = readingMinutes(piece.body ?? '');
 
 const url = `${SITE.url}/research/${piece.id}`;
 
@@ -85,12 +98,16 @@ const carriesBrand = Boolean(d.titleTag);
   description={d.description}
   schemas={faqSchema ? [articleSchema, faqSchema] : [articleSchema]}
 >
+  <div class="rs-shell">
   <nav aria-label="Breadcrumb" class="wrap-narrow meta rs-crumb">
     <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/research">Research</a>
   </nav>
 
+  <Contents items={toc} />
+
   <article class="wrap-narrow rs">
     <header class="rs__head">
+      <p class="rs__chip"><span class="cs-chip">Research</span></p>
       <h1 class="rs__t">{d.title}</h1>
 
       <p class="rs__by">
@@ -110,6 +127,8 @@ const carriesBrand = Boolean(d.titleTag);
             Last updated <time datetime={iso(modified)}>{human(modified)}</time>
           </>
         )}
+        <span class="rs__sep" aria-hidden="true">·</span>
+        {minutes} min read
       </p>
 
       {d.heroImage && (
@@ -119,19 +138,9 @@ const carriesBrand = Boolean(d.titleTag);
       )}
     </header>
 
-    <div class="prose rs__body"><slot /></div>
+    <slot name="keyanswer" />
 
-    {d.faq.length > 0 && (
-      <section class="rs__faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">Frequently asked questions</h2>
-        {d.faq.map((f) => (
-          <div class="rs__q">
-            <h3>{f.q}</h3>
-            <p>{f.a}</p>
-          </div>
-        ))}
-      </section>
-    )}
+    <div class="prose rs__body"><slot /></div>
 
     <section class="rs__bio" aria-labelledby="bio-h">
       <h2 id="bio-h" class="sr-only">About the author</h2>
@@ -146,6 +155,23 @@ const carriesBrand = Boolean(d.titleTag);
       </p>
     </section>
 
+    {d.faq.length > 0 && (
+      <section class="rs__faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Frequently asked questions</h2>
+        {d.faq.map((f) => (
+          <details class="fa">
+            <summary class="fa__q">{f.q}</summary>
+            <div class="fa__a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </section>
+    )}
+
+    <Related hrefs={related} />
+
+    <CtaBand />
+
     <p class="rs__all"><a href="/research">All research &rarr;</a></p>
   </article>
+  </div>
 </BaseLayout>

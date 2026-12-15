@@ -1,0 +1,171 @@
+---
+/**
+ * Range bar: one price axis, a horizontal band per tier, point markers on the
+ * same axis. New in Batch A.
+ *
+ * WHY IT EXISTS. A price table answers "what does each tier cost"; it does not
+ * show that two tiers overlap, or where our own plans sit against all of them.
+ * One shared axis does both, and it is the only chart on the site that can.
+ *
+ * NO NEW NUMBERS. Every band and marker is passed in by the page from figures
+ * already written out in its own table or copy. The component invents nothing:
+ * it has no defaults for `bands` or `markers` and no rounding.
+ *
+ * LINEAR SCALE, DELIBERATELY. A log axis would make the cheap end legible and
+ * the headline comparison — how far the top tier is from the bottom — a lie.
+ * The axis starts at zero for the same reason.
+ *
+ * ALIGNMENT. The label, track and value are direct grid children (each row is
+ * `display: contents`), so the axis and the marker rail can be placed in the
+ * track column and line up with the bands exactly.
+ */
+interface Band {
+  label: string;
+  from: number;
+  to: number;
+  /** Renders the band running off the right edge, for a "20,000+" tier. */
+  openEnded?: boolean;
+  /** The figure as the page writes it, e.g. "£800–2,000". */
+  value: string;
+}
+interface Marker {
+  at: number;
+  label: string;
+}
+interface Props {
+  max: number;
+  bands: Band[];
+  markers?: Marker[];
+  ticks: { at: number; label: string }[];
+  ariaLabel: string;
+  source?: string;
+  /** Unit word for the screen-reader sentence, e.g. "a month". */
+  per?: string;
+}
+const { max, bands, markers = [], ticks, ariaLabel, source } = Astro.props;
+const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
+---
+<div class="rng" role="img" aria-label={ariaLabel}>
+  {bands.map((b) => (
+    <div class="rng__row">
+      <span class="rng__l">{b.label}</span>
+      <span class="rng__track">
+        <span
+          class:list={['rng__band', b.openEnded && 'rng__band--open']}
+          style={`left:${pc(b.from)};right:${b.openEnded ? '0' : `calc(100% - ${pc(b.to)})`}`}
+        ></span>
+      </span>
+      <span class="rng__v">{b.value}</span>
+    </div>
+  ))}
+
+  {markers.length > 0 && (
+    <div class="rng__row rng__row--marks">
+      <span class="rng__l rng__l--mark">Our plans</span>
+      <span class="rng__track rng__track--marks">
+        {markers.map((m) => (
+          <span class="rng__mark" style={`left:${pc(m.at)}`}>
+            <span class="rng__dot"></span>
+            <span class="rng__ml">{m.label}</span>
+          </span>
+        ))}
+      </span>
+      <span class="rng__v"></span>
+    </div>
+  )}
+
+  <div class="rng__row rng__row--axis">
+    <span class="rng__l"></span>
+    <span class="rng__axis">
+      {ticks.map((t) => (
+        <span class="rng__tick" style={`left:${pc(t.at)}`}>{t.label}</span>
+      ))}
+    </span>
+    <span class="rng__v"></span>
+  </div>
+</div>
+{source && <p class="cs-src">{source}</p>}
+
+<style>
+  .rng {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem 0.9rem;
+    margin: 1.25rem 0 0;
+  }
+  .rng__row { display: contents; }
+  .rng__l {
+    font-size: var(--small);
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .rng__l--mark { font-weight: 600; color: var(--ink); }
+  .rng__v {
+    font-size: var(--label);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .rng__track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--surface-sunk);
+  }
+  .rng__band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
+  }
+  /* A tier with no stated ceiling runs to the edge and fades, rather than
+     stopping at a number the page never gives. */
+  .rng__band--open {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+  }
+  .rng__track--marks { background: none; height: auto; min-height: 2.4rem; }
+  .rng__mark { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  .rng__dot {
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: 0 auto 0.2rem;
+    border-radius: 50%;
+    background: var(--violet);
+    box-sizing: border-box;
+  }
+  .rng__ml {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .rng__axis { position: relative; height: 1.4rem; }
+  .rng__tick {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    color: var(--muted);
+  }
+  /* The two markers can sit close enough to overlap their labels at this
+     width, so they alternate height instead of colliding. */
+  @media (max-width: 40rem) {
+    .rng {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+    }
+    .rng__l { grid-column: 1 / -1; }
+    .rng__track { grid-column: 1; }
+    .rng__v { grid-column: 2; }
+    .rng__l--mark { margin-top: 0.5rem; }
+    .rng__mark:nth-child(even) .rng__ml { margin-top: 0.9rem; }
+  }
+</style>

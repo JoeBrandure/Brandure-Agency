@@ -1,0 +1,30 @@
+---
+/**
+ * The closing call to action. One band, used at the foot of every article and
+ * hub so the offer is worded the same way wherever a reader stops.
+ *
+ * The button goes to /#report, the anchor the free-report form sits on, which
+ * is the target already used by the header and the case studies.
+ */
+interface Props {
+  heading?: string;
+  line?: string;
+  label?: string;
+  href?: string;
+}
+const {
+  heading = 'Find out what AI Search is telling your buyers right now.',
+  line = 'Your category across all three engines. Free, no obligation.',
+  label = 'Get a free visibility report',
+  href = '/#report',
+} = Astro.props;
+---
+<aside class="ctaband" aria-labelledby="ctaband-h">
+  <div class="ctaband__in">
+    <div>
+      <h2 id="ctaband-h" class="ctaband__h">{heading}</h2>
+      <p class="ctaband__p">{line}</p>
+    </div>
+    <a class="btn" href={href}>{label}</a>
+  </div>
+</aside>

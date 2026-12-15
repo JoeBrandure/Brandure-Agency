@@ -21,11 +21,24 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import { SITE } from '../consts';
+import { headings, readingMinutes } from '../lib/article';
+import Contents from '../components/article/Contents.astro';
+import Related from '../components/article/Related.astro';
+import CtaBand from '../components/article/CtaBand.astro';
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { guide: CollectionEntry<'guides'>; }
-const { guide } = Astro.props;
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  /** Three paths for the read-next cards, chosen by the page. */
+  related?: string[];
+}
+const { guide, related = [] } = Astro.props;
 const d = guide.data;
+
+/* Contents and reading time both come from the body, parsed once in
+   src/lib/article.ts so the ids match the ones Astro gave the headings. */
+const toc = headings(guide.body ?? '');
+const minutes = readingMinutes(guide.body ?? '');
 
 const url = `${SITE.url}/guides/${d.slug}`;
 const summary = d.description ?? d.meta_description ?? '';
@@ -160,12 +173,16 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
   ogImage={ogImage}
   schemas={faqSchema ? [articleSchema, breadcrumbSchema, faqSchema] : [articleSchema, breadcrumbSchema]}
 >
+  <div class="rs-shell">
   <nav aria-label="Breadcrumb" class="wrap-narrow meta rs-crumb">
     <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a>
   </nav>
 
+  <Contents items={toc} />
+
   <article class="wrap-narrow rs">
     <header class="rs__head">
+      <p class="rs__chip"><span class="cs-chip">Guide</span></p>
       <h1 class="rs__t">{d.h1 ?? d.title}</h1>
 
       {/* The byline renders as written in front matter rather than behind a
@@ -186,11 +203,20 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
         Published <time datetime={iso(published)}>{human(published)}</time>
         <span class="rs__sep" aria-hidden="true">·</span>
         Last updated <time datetime={iso(modified)}>{human(modified)}</time>
+        <span class="rs__sep" aria-hidden="true">·</span>
+        {minutes} min read
       </p>
     </header>
 
+    <slot name="keyanswer" />
+
     <div class="prose rs__body"><slot /></div>
+
+    <Related hrefs={related} />
+
+    <CtaBand />
 
     <p class="rs__all"><a href="/guides">All guides &rarr;</a></p>
   </article>
+  </div>
 </BaseLayout>

@@ -1,0 +1,26 @@
+---
+/**
+ * Horizontal bars on a shared denominator. Reuses the `cs-bar` kit the case
+ * studies already use, so an article and a case study draw the same chart.
+ *
+ * A row with `none: true` renders an empty track labelled in words — the
+ * "not yet" case — because a zero-width bar and a missing bar look the same.
+ */
+interface Row { label: string; n: number; none?: boolean; noneLabel?: string; }
+interface Props { rows: Row[]; outOf: number; ariaLabel: string; source?: string; }
+const { rows, outOf, ariaLabel, source } = Astro.props;
+---
+<ul class="cs-bars" role="img" aria-label={ariaLabel}>
+  {rows.map((r) => (
+    <li class="cs-bar">
+      <span class="cs-bar__l">{r.label}</span>
+      <span class="cs-bar__track">
+        {!r.none && <span class="cs-bar__fill" style={`width:${(r.n / outOf) * 100}%`}></span>}
+      </span>
+      {r.none
+        ? <span class="cs-bar__n cs-bar__n--none">{r.noneLabel ?? 'not yet'}</span>
+        : <span class="cs-bar__n">{r.n}</span>}
+    </li>
+  ))}
+</ul>
+{source && <p class="cs-src">{source}</p>}

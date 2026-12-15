@@ -1,0 +1,43 @@
+---
+/**
+ * A vertical stepper. One column so the order is unmistakable on a phone,
+ * where a horizontal strip of eight would either scroll or shrink to nothing.
+ *
+ * The strip below it carries the instruction that applies to every step, which
+ * is the point the guide makes repeatedly in words.
+ */
+interface Step { n: string; title: string; }
+interface Props { steps: Step[]; strip?: string; ariaLabel: string; }
+const { steps, strip, ariaLabel } = Astro.props;
+---
+<ol class="stp" aria-label={ariaLabel}>
+  {steps.map((s) => (
+    <li class="stp__s">
+      <span class="stp__n">{s.n}</span>
+      <span class="stp__t">{s.title}</span>
+    </li>
+  ))}
+</ol>
+{strip && <p class="stp__strip">{strip}</p>}
+
+<style>
+  .stp { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0; }
+  .stp__s {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center; gap: 0.75rem; padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stp__s:last-child { border-bottom: 0; }
+  .stp__n {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--surface-sunk); border: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: var(--label); font-weight: 600;
+  }
+  .stp__t { font-size: var(--small); line-height: 1.35; }
+  .stp__strip {
+    margin: 0.9rem 0 0; padding: 0.6rem 0.8rem; border-radius: var(--radius-sm);
+    background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
+    color: #fff; font-weight: 600; font-size: var(--small);
+  }
+</style>

@@ -150,7 +150,12 @@ const Heading = as;
   .scale__track { height: 8px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
   .scale__fill { display: block; height: 100%; border-radius: 999px; background: var(--border); }
   .scale__fill--b { background: var(--cobalt); }
-  .scale__blocks { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; height: 4.5rem; }
+  /* min-height, not height. A fixed 4.5rem box holding a 4.5rem square and
+     its label overflows upward by the height of the label, which put the AI
+     visitor block 10px over the last line of the figure's own text — on the
+     home page as well as here. Letting the row grow to its tallest block
+     fixes both; the squares still sit on one baseline. */
+  .scale__blocks { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; min-height: 4.5rem; }
   .scale__blk { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
   .scale__sq { display: block; width: var(--side); aspect-ratio: 1; background: var(--border); border-radius: 3px; min-width: 10px; }
   .scale__blk { width: 4.5rem; justify-content: flex-end; }

@@ -31,6 +31,13 @@ interface Band {
 interface Marker {
   at: number;
   label: string;
+  /** Where the label hangs off the dot. Centred unless told otherwise.
+   *  A marker near the right end of the axis needs 'end', or its label runs
+   *  past the edge of the card and takes the page sideways with it on a
+   *  phone — which is what "Growth AED 12,000" at 80% of a 15,000 axis did.
+   *  Left unset the markup is exactly what it was, so the charts that have no
+   *  marker near an end are untouched. */
+  anchor?: 'start' | 'end';
 }
 interface Props {
   max: number;
@@ -64,7 +71,10 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
       <span class="rng__l rng__l--mark">Our plans</span>
       <span class="rng__track rng__track--marks">
         {markers.map((m) => (
-          <span class="rng__mark" style={`left:${pc(m.at)}`}>
+          <span
+            class:list={['rng__mark', m.anchor && `rng__mark--${m.anchor}`]}
+            style={`left:${pc(m.at)}`}
+          >
             <span class="rng__dot"></span>
             <span class="rng__ml">{m.label}</span>
           </span>
@@ -130,6 +140,10 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
   }
   .rng__track--marks { background: none; height: auto; min-height: 4.1rem; }
   .rng__mark { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  /* An anchored marker keeps its dot on the point and swings the label to the
+     side that has room, rather than centring it over the edge of the chart. */
+  .rng__mark--start { transform: translateX(-5.5px); text-align: left; }
+  .rng__mark--end { transform: translateX(calc(-100% + 5.5px)); text-align: right; }
   /* TWO MARKERS, STAGGERED, ALWAYS. Core and Growth sit close together on an
      axis that has to reach enterprise prices — on the UK chart they are 6% of
      the width apart and their labels are three times that wide, so side by
@@ -176,7 +190,9 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
     /* A centred label on a marker near the left of a narrow track hangs off
        the card. On a phone the label runs rightwards from the dot instead:
        the dot still sits on the point, to within half its own width. */
-    .rng__mark { transform: translateX(-5.5px); text-align: left; }
+    .rng__mark:not([class*='rng__mark--']) { transform: translateX(-5.5px); text-align: left; }
+    .rng__mark { --dot-align: 0; }
     .rng__dot { margin-left: 0; }
+    .rng__mark--end .rng__dot { margin-left: auto; margin-right: 0; }
   }
 </style>

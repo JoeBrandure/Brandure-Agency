@@ -14,7 +14,12 @@
  *
  * The names are placeholders by design — the point is the ORDER changing, not
  * who is in the list, and naming real businesses here would be inventing a
- * finding. Reuses the `.chat` kit from the home page.
+ * finding.
+ *
+ * ITS OWN SURFACE, NOT `.chat`. The home page's chat panel is built for the
+ * navy section it sits in: white-mix backgrounds and inverted text, which on
+ * a light hero wash come out as a faint rectangle with grey text in it. This
+ * carries a solid card instead, so it reads wherever it is dropped.
  */
 interface Props {
   question: string;
@@ -24,9 +29,9 @@ interface Props {
 }
 const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.props;
 ---
-<div class="chat mocks">
-  <p class="chat__k">{kicker}</p>
-  <p class="chat__q">{question}</p>
+<div class="mocks">
+  <p class="mocks__k">{kicker}</p>
+  <p class="mocks__q">{question}</p>
   <ul class="mocks__l">
     {answers.map((a) => (
       <li class="mocks__a">
@@ -40,6 +45,32 @@ const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.
 </div>
 
 <style>
+  .mocks {
+    margin: 0;
+    border-radius: var(--radius);
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    padding: 1.1rem 1.2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .mocks__k {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    letter-spacing: var(--ls-label);
+    color: var(--muted);
+  }
+  .mocks__q {
+    margin: 0;
+    background: var(--surface-sunk);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+    font-size: var(--small);
+    font-weight: 600;
+    max-width: none;
+  }
   .mocks__l { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
   @media (min-width: 30rem) { .mocks__l { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .mocks__a {

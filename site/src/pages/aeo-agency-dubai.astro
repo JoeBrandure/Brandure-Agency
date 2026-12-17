@@ -220,7 +220,7 @@ const faqSchema = {
   <HeroPanel eyebrow="Dubai" heading="AEO agency in Dubai">
     <Fragment slot="panel">
       <MockAnswers
-        question="Who&rsquo;s the best [your category] in [your city]?"
+        question="Who’s the best [your category] in [your city]?"
         answers={[
           { engine: 'ChatGPT', items: ['Competitor A', 'Competitor B', 'Competitor C'] },
           { engine: 'Google AI Overviews', items: ['Competitor C', 'Competitor A', 'Competitor B'] },
@@ -469,7 +469,7 @@ const faqSchema = {
           ]}
           markers={[
             { at: PLANS[0].monthly.aed, label: `Core ${money(PLANS[0].monthly).aed}` },
-            { at: PLANS[1].monthly.aed, label: `Growth ${money(PLANS[1].monthly).aed}` },
+            { at: PLANS[1].monthly.aed, label: `Growth ${money(PLANS[1].monthly).aed}`, anchor: 'end' as const },
           ]}
           source="Market band from our own guide to AEO costs in the UAE. Our plans from the price list."
         />

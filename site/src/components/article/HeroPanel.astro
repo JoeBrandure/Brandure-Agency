@@ -30,7 +30,7 @@ const hasLede = Astro.slots.has('default');
     <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
     <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
   </div>
-  <div class:list={['wrap', hasPanel ? 'hp' : 'hero-grid']}>
+  <div class:list={['wrap', hasPanel ? 'heropanel' : 'hero-grid']}>
     <div data-load>
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1 class="statement" data-split>{heading}</h1>
@@ -44,21 +44,40 @@ const hasLede = Astro.slots.has('default');
         </div>
       )}
       {tiles.length > 0 && (
-        <ul class="hp__proof">
+        <ul class="heropanel__proof">
           {tiles.map((t) => (
-            <li><span class="hp__n">{t.n}</span><span class="hp__l">{t.l}</span></li>
+            <li><span class="heropanel__n">{t.n}</span><span class="heropanel__l">{t.l}</span></li>
           ))}
         </ul>
       )}
     </div>
-    {hasPanel && <div class="hp__panel" data-reveal><slot name="panel" /></div>}
+    {hasPanel && <div class="heropanel__panel" data-reveal><slot name="panel" /></div>}
   </div>
 </section>
 
 <style>
-  .hp { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-  @media (min-width: 62rem) { .hp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  .hp__proof {
+  /* NOT `.hp`: global.css already owns that class for the forms' honeypot,
+     which is positioned 9999px off-screen. A hero wearing it is moved off the
+     page and clipped away by the hero's own `overflow: clip`. */
+  .heropanel { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  /* Centred copy is right for a one-column hero and wrong beside a panel:
+     centre.css centres everything in .hero, so without this the left column
+     reads as a ragged block floating next to a left-aligned card. */
+  @media (min-width: 62rem) {
+    .heropanel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .heropanel > :first-child { text-align: left; }
+    .heropanel :global(.eyebrow),
+    .heropanel :global(.statement),
+    .heropanel :global(.lede),
+    .heropanel :global(.note-sm) { text-align: left; margin-inline: 0; }
+    .heropanel :global(.hero-actions) { justify-content: flex-start; }
+    /* centre.css centres the eyebrow with `justify-content` and gives it a
+       rule on each side; beside a panel it wants the single lead-in rule it
+       had before it was centred. */
+    .heropanel :global(.eyebrow) { justify-content: flex-start; }
+    .heropanel :global(.eyebrow)::after { display: none; }
+  }
+  .heropanel__proof {
     list-style: none;
     margin: 1.75rem 0 0;
     padding: 0;
@@ -66,13 +85,13 @@ const hasLede = Astro.slots.has('default');
     gap: 1rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .hp__proof li { display: grid; gap: 0.2rem; min-width: 0; }
-  .hp__n {
+  .heropanel__proof li { display: grid; gap: 0.2rem; min-width: 0; }
+  .heropanel__n {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(1.5rem, 3vw, 2.25rem);
     line-height: 1;
   }
-  .hp__l { font-size: var(--label); color: var(--muted); line-height: 1.3; }
-  .hp__panel { min-width: 0; }
+  .heropanel__l { font-size: var(--label); color: var(--muted); line-height: 1.3; }
+  .heropanel__panel { min-width: 0; }
 </style>

@@ -87,6 +87,8 @@ ${CASE_STUDIES.map((c) => `- [${c.chipName}](${SITE.url}/case-studies/${c.slug})
 - [Research](${SITE.url}/research): index of published measurement.
 - [Guides](${SITE.url}/guides): practical guides to answer engine optimisation
   for UK and UAE businesses.
+- [Contact](${SITE.url}/contact): how to reach Brandure and request the free AI
+  visibility report. Remote across the UK and the UAE, with Dubai as our base.
 
 ## Guides
 

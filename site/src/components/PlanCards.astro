@@ -26,8 +26,13 @@ import Price from './Price.astro';
  */
 interface Props {
   mode: 'choose' | 'link';
+  /** The "Most chosen" flag on Growth. On by default, so /pricing keeps it.
+   *  The two market pages turn it off in Batch B: on a page that is not the
+   *  place you choose, it recommends a plan the reader cannot pick there, and
+   *  it is the one claim in the pair that nothing on the page supports. */
+  badge?: boolean;
 }
-const { mode } = Astro.props;
+const { mode, badge = true } = Astro.props;
 const choose = mode === 'choose';
 ---
 
@@ -43,7 +48,7 @@ const choose = mode === 'choose';
       <Tag {...wrap}>
         {choose && <input type="radio" name="plan" value={p.key} checked={i === 0} />}
         <span class="pcard__in">
-          {p.key === 'growth' && <span class="pcard__tag">Most chosen</span>}
+          {badge && p.key === 'growth' && <span class="pcard__tag">Most chosen</span>}
           {choose && (
             <span class="pcard__tick" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>

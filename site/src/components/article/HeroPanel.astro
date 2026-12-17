@@ -20,6 +20,10 @@ interface Props {
 }
 const { eyebrow, heading, line, actions = [], tiles = [], tight = false } = Astro.props;
 const hasPanel = Astro.slots.has('panel');
+/* A page whose opening is more than one sentence — prices inline, a second
+   note under the lede — passes it as children instead of as `line`. Both
+   land in the same place; `line` is the short case, not the only one. */
+const hasLede = Astro.slots.has('default');
 ---
 <section class:list={['hero', tight && 'hero--tight']}>
   <div class="mesh" aria-hidden="true">
@@ -31,6 +35,7 @@ const hasPanel = Astro.slots.has('panel');
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1 class="statement" data-split>{heading}</h1>
       {line && <p class="lede">{line}</p>}
+      {hasLede && <slot />}
       {actions.length > 0 && (
         <div class="hero-actions">
           {actions.map((a) => (

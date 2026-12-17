@@ -1,0 +1,45 @@
+---
+/**
+ * One case study as a card: the shot, a label, the page's own headline, a way
+ * in. Lifted out of /case-studies in Batch B so the market pages and /contact
+ * show the same card rather than three copies of its markup.
+ *
+ * THE HEADLINE IS NOT A PROP. It comes from CASE_STUDIES, which holds each
+ * page's H1 word for word, so a card cannot describe a case study in words
+ * that study does not use. The label is a prop because it legitimately
+ * differs: the index wants the full chip, a market page wants "Client" or
+ * "Our own site".
+ */
+import { CASE_STUDIES } from '../data/case-studies';
+
+interface Props {
+  slug: string;
+  /** Overrides the study's own chip. Defaults to it, so the index is unchanged. */
+  label?: string;
+}
+const { slug, label } = Astro.props;
+const c = CASE_STUDIES.find((x) => x.slug === slug);
+if (!c) {
+  throw new Error(
+    `No case study with slug "${slug}" in src/data/case-studies.ts. ` +
+      `A page is linking to a study that does not exist.`,
+  );
+}
+---
+<li class="card card--link cs-ix">
+  <a href={`/case-studies/${c.slug}`}>
+    <span class="cs-ix__shot">
+      <img
+        src={c.image}
+        alt={c.imageAlt}
+        width={c.width}
+        height={c.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+    <span class="cs-chip">{label ?? c.chip}</span>
+    <span class="cs-ix__h">{c.headline}</span>
+    <span class="cs-ix__go">Read the case study &rarr;</span>
+  </a>
+</li>

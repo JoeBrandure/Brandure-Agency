@@ -26,7 +26,21 @@ export type Stat = {
   href: string;
   /* Our own research is an internal link, so it opens in this tab. */
   external?: boolean;
+  /* The picture of this figure, drawn beside it when a band asks for scales.
+     It lives on the figure rather than in a lookup table keyed by value, so a
+     scale cannot end up next to the wrong number — which a table keyed by `n`
+     allows the moment two figures share a value. */
+  scale?: Scale;
 };
+
+/** The shapes a figure can be drawn as. Each takes its sizing from the values
+ *  given here, so there is no second set of numbers to keep in step. */
+export type Scale =
+  | { kind: 'bars'; a: { l: string; v: number }; b: { l: string; v: number } }
+  | { kind: 'blocks'; a: { l: string; v: number }; b: { l: string; v: number } }
+  | { kind: 'dots'; filled: number }
+  | { kind: 'tiles'; tiles: { label: string; on?: boolean }[] }
+  | { kind: 'engines'; rows: { label: string; n: number }[]; outOf: number };
 
 export const MARKET_STATS: Stat[] = [
   {
@@ -37,14 +51,7 @@ export const MARKET_STATS: Stat[] = [
     source: 'Pew Research, Jul 2025',
     href: 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/',
     external: true,
-  },
-  {
-    n: '35',
-    suffix: '%',
-    label: "more clicks for brands that are named in Google’s AI answer",
-    source: 'Seer Interactive, Sep 2025',
-    href: 'https://www.seerinteractive.com/news/inc-cites-aio-ctr-research',
-    external: true,
+    scale: { kind: 'bars', a: { l: 'No AI answer', v: 100 }, b: { l: 'AI answer', v: 53 } },
   },
   {
     n: '4.4',
@@ -54,6 +61,7 @@ export const MARKET_STATS: Stat[] = [
     source: 'Semrush, 2025',
     href: 'https://www.semrush.com/blog/ai-search-seo-traffic-study/',
     external: true,
+    scale: { kind: 'blocks', a: { l: 'Google visitor', v: 1 }, b: { l: 'AI visitor', v: 4.4 } },
   },
   {
     n: '93',
@@ -61,6 +69,7 @@ export const MARKET_STATS: Stat[] = [
     label: 'of businesses AI recommends are missing from at least one AI engine',
     source: 'Brandure research',
     href: '/research/ai-engines-disagree-best-in-dubai',
+    scale: { kind: 'dots', filled: 93 },
   },
 ];
 
@@ -72,3 +81,67 @@ export const MARKET_BAND = {
   ctaHref: '/#report',
   terms: TERM_AND_EXIT,
 } as const;
+
+/* ---------------------------------------------------------------- Batch B */
+
+/** A figure by its `n`, so a band can name the ones it wants in the order it
+ *  wants them without restating the figure, its source or its scale. */
+export const stat = (n: string): Stat => {
+  const found = MARKET_STATS.find((s) => s.n === n);
+  if (!found) {
+    throw new Error(
+      `No stat with n="${n}" in MARKET_STATS. A band is asking for a figure ` +
+        `that was removed or renamed; fix the band rather than re-adding the figure.`,
+    );
+  }
+  return found;
+};
+
+/**
+ * The two market pages' own fourth figure.
+ *
+ * Each page's band carries three of the shared market figures and one piece of
+ * our own measurement for that market — the research in Dubai, the client
+ * result in the UK. Both are ours, so both link to the page that shows the
+ * working rather than to a source we cannot be asked about.
+ *
+ * Neither figure is new. The Dubai one is the headline of
+ * /research/google-ai-overview-dubai and the UK one is the H1 of the Little
+ * Lockets case study, which is where CASE_STUDIES holds it.
+ */
+export const DUBAI_AIO_STAT: Stat = {
+  n: '4',
+  suffix: ' of 7',
+  label: 'Dubai categories where Google AI Overviews appeared',
+  source: 'Brandure research',
+  href: '/research/google-ai-overview-dubai',
+  scale: {
+    kind: 'tiles',
+    tiles: [
+      { label: 'Law firms', on: true },
+      { label: 'B2B SaaS', on: true },
+      { label: 'Manufacturers', on: true },
+      { label: 'Universities', on: true },
+      { label: 'Hotels' },
+      { label: 'Clinics' },
+      { label: 'Dealerships' },
+    ],
+  },
+};
+
+export const UK_LOCKETS_STAT: Stat = {
+  n: '38',
+  suffix: ' of 70',
+  label: 'answers naming Little Lockets, Google AI Overviews, UK, 13–19 Nov 2026',
+  source: 'Brandure case study',
+  href: '/case-studies/little-lockets-london',
+  scale: {
+    kind: 'engines',
+    outOf: 70,
+    rows: [
+      { label: 'Google AI Overviews', n: 38 },
+      { label: 'ChatGPT', n: 9 },
+      { label: 'Perplexity', n: 0 },
+    ],
+  },
+};

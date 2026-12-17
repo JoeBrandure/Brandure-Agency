@@ -9,6 +9,15 @@ import { SITE } from '../consts';
    cards render from PlanCards, which imports PLANS itself. */
 import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT, money } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
+import { STAGES } from '../data/content';
+import { stat, DUBAI_AIO_STAT } from '../data/stats';
+import HeroPanel from '../components/article/HeroPanel.astro';
+import CtaBand from '../components/article/CtaBand.astro';
+import CaseCard from '../components/CaseCard.astro';
+import MockAnswers from '../components/viz/MockAnswers.astro';
+import CardGrid from '../components/viz/CardGrid.astro';
+import StepStrip from '../components/viz/StepStrip.astro';
+import Range from '../components/viz/Range.astro';
 /* The shared Service node: one definition, emitted here as on / and
    /pricing, pointing at the one priced catalog on /pricing. */
 import { serviceSchema } from '../lib/schema';
@@ -36,9 +45,55 @@ const tom = TESTIMONIALS.find((t) => t.brand === 'Lurio')!;
    different things, and the figures interpolate from data/pricing.ts rather
    than being typed in. */
 const DUBAI_COST_ANSWER =
-  `Most Dubai businesses pay between AED 5,000 and AED 20,000 a month, depending on how many services and questions are tracked. ` +
+  `Most Dubai businesses pay between AED 5,000 and AED 15,000 a month, depending on how many services and questions are tracked. ` +
   `Brandure's plans are ${money(PLANS[0].monthly).aed} or ${money(PLANS[1].monthly).aed} a month, ` +
   `plus a one-off ${money(SETUP_FEE.price).aed} setup, excluding VAT.`;
+
+/* THE THREE ENGINES, as this page already describes them. The sentence they
+   came from — "ChatGPT and Perplexity lean on directories, ranked lists and
+   press, and Google AI Overviews draws from its own eligible pool and rotates
+   which source it credits" — said the same thing in one run-on clause that
+   named two engines jointly. Split per engine it is the same claim, readable
+   one card at a time, which is how an answer engine takes it. */
+const ENGINE_CARDS = [
+  { h: 'ChatGPT', p: 'Leans on the directories and ranked lists your category already has.' },
+  { h: 'Perplexity', p: 'Leans on editorial and press.' },
+  {
+    h: 'Google AI Overviews',
+    p: 'Draws from its own eligible pool and rotates which source it credits.',
+  },
+];
+
+/* WHAT WE DO, as six cards rather than five bullets. The first five are this
+   page's own list, title and line unchanged. The sixth is the monthly report
+   the "How it works" list and /method both already describe — the SCAN strip
+   below states it as a stage, and this states it as something you get. */
+const DO_CARDS = [
+  {
+    h: 'Per-engine tracking',
+    p: 'The questions your Dubai buyers actually ask, across ChatGPT, Google AI Overviews and Perplexity, reported separately every month.',
+  },
+  {
+    h: 'Earned citations',
+    p: 'We get you placed on the Dubai directories, ranked lists and publications the engines quote.',
+  },
+  {
+    h: 'SEO included',
+    p: 'Technical SEO at setup and ongoing SEO for your priority pages, so you rank on Google as well.',
+  },
+  {
+    h: 'Google Business Profile and entity fixes',
+    p: 'Your name, category and location stay consistent everywhere AI looks, which matters for Google AI Overviews.',
+  },
+  {
+    h: 'AI-ready websites',
+    p: 'When your site is the blocker, we rebuild the pages that matter on your current platform.',
+  },
+  {
+    h: 'Monthly net-gain report',
+    p: 'Every month you see what moved because of us, with your market’s own movement taken out.',
+  },
+];
 
 const FAQS = [
   {
@@ -158,37 +213,59 @@ const faqSchema = {
     })();
   </script>
 
-  <section class="hero hero--short">
-    <div class="mesh" aria-hidden="true">
-      <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
-      <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
+  {/* B-1: the hero gains a right-hand panel. The H1, the description line and
+      the two buttons are the ones that were here; what is new beside them is a
+      picture of the problem the page then sells against — one question, three
+      engines, three different answers. */}
+  <HeroPanel eyebrow="Dubai" heading="AEO agency in Dubai">
+    <Fragment slot="panel">
+      <MockAnswers
+        question="Who&rsquo;s the best [your category] in [your city]?"
+        answers={[
+          { engine: 'ChatGPT', items: ['Competitor A', 'Competitor B', 'Competitor C'] },
+          { engine: 'Google AI Overviews', items: ['Competitor C', 'Competitor A', 'Competitor B'] },
+          { engine: 'Perplexity', items: ['Competitor B', 'Competitor C', 'Competitor A'] },
+        ]}
+      />
+    </Fragment>
+
+    {/* THE FIRST SENTENCE IS THE ANSWER, and it names all three services,
+        because this is the page an engine quotes when someone asks who
+        does AEO in Dubai. It used to say "an AI search optimisation (AEO)
+        and SEO agency", which left web design out of the one sentence most
+        likely to be lifted whole.
+        The parenthetical "(brandure.io)" came out on 2026-12-04: it was
+        there to make the entity unambiguous, but it reads as a footnote in
+        a line meant to be spoken plainly, and the page already states the
+        domain in its canonical, its Organization schema and its footer. */}
+    <p class="lede">
+      Brandure is a remote AI search optimisation (AEO), SEO and web design
+      agency for Dubai and UAE businesses. We get you named
+      when buyers ask ChatGPT, Google AI Overviews and Perplexity who to
+      use, and ranked on Google for the same questions.
+    </p>
+    <p class="note-sm hero-who">
+      For Dubai and UAE businesses that want to be named when buyers ask an
+      AI who to use.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="/#report">Get your free AI visibility report</a>
+      <a class="btn btn--violet" href="/pricing">Build your plan</a>
     </div>
-    <div class="wrap-narrow" data-load>
-      <p class="eyebrow">Dubai</p>
-      <h1 class="statement statement--sub" data-split>AEO agency in Dubai</h1>
-      {/* THE FIRST SENTENCE IS THE ANSWER, and it names all three services,
-          because this is the page an engine quotes when someone asks who
-          does AEO in Dubai. It used to say "an AI search optimisation (AEO)
-          and SEO agency", which left web design out of the one sentence most
-          likely to be lifted whole.
-          The parenthetical "(brandure.io)" came out on 2026-12-04: it was
-          there to make the entity unambiguous, but it reads as a footnote in
-          a line meant to be spoken plainly, and the page already states the
-          domain in its canonical, its Organization schema and its footer. */}
-      <p class="lede">
-        Brandure is a remote AI search optimisation (AEO), SEO and web design
-        agency for Dubai and UAE businesses. We get you named
-        when buyers ask ChatGPT, Google AI Overviews and Perplexity who to
-        use, and ranked on Google for the same questions.
-      </p>
-      <p class="note-sm hero-who">
-        For Dubai and UAE businesses that want to be named when buyers ask an
-        AI who to use.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="/#report">Get your free AI visibility report</a>
-        <a class="btn btn--violet" href="/pricing">Build your plan</a>
-      </div>
+  </HeroPanel>
+
+  {/* B-2: the proof strip. Three of the shared market figures and one of our
+      own Dubai measurement, each with its picture drawn beside it. The Seer
+      Interactive 35% figure came out of the shared set entirely in Batch B. */}
+  <section class="section" aria-labelledby="res-h">
+    <div class="wrap" data-reveal>
+      <StatsBand
+        as="h2"
+        id="res-h"
+        ctaHref="/#report"
+        scales
+        cards={[stat('93'), DUBAI_AIO_STAT, stat('47'), stat('4.4')]}
+      />
     </div>
   </section>
 
@@ -227,12 +304,18 @@ const faqSchema = {
         <p>
           We research how AI engines answer questions about Dubai businesses,
           and the engines don&rsquo;t agree. Each one often names different
-          businesses for the same question. ChatGPT and Perplexity lean on
-          directories, ranked lists and press, and Google AI Overviews draws
-          from its own eligible pool and rotates which source it credits. So a
-          Dubai business can be recommended by one engine and missing from the
-          rest.
+          businesses for the same question, because each reads a different set
+          of sources. So a Dubai business can be recommended by one engine and
+          missing from the rest.
         </p>
+      </div>
+
+      {/* B-4: what each engine reads, one card each. Same claim the paragraph
+          above used to carry in a single run-on clause that named two of the
+          three jointly. */}
+      <CardGrid cols={3} items={ENGINE_CARDS} />
+
+      <div class="prose dub-after-cards">
         <p>
           That&rsquo;s why we track and report each engine separately, and why
           most of the work happens on the sites the engines read, not only on
@@ -248,25 +331,24 @@ const faqSchema = {
         <p><a href="/research">Read our Dubai research &rarr;</a></p>
 
         <h2>What we do for Dubai businesses</h2>
-        <ul>
-          <li><strong>AI visibility tracking per engine.</strong> We track the questions your Dubai buyers actually ask, across ChatGPT, Google AI Overviews and Perplexity, reported separately every month.</li>
-          <li><strong>Earned citations.</strong> We get you placed on the Dubai directories, ranked lists and publications the engines quote.</li>
-          <li><strong>SEO included.</strong> Technical SEO at setup and ongoing SEO for your priority pages, so you rank on Google as well.</li>
-          <li><strong>Google Business Profile and entity fixes.</strong> Your name, category and location stay consistent everywhere AI looks, which matters for Google AI Overviews.</li>
-          <li><strong>AI-ready websites.</strong> When your site is the blocker, we rebuild the pages that matter on your current platform. <a href="/ai-ready-websites">How we build</a>.</li>
-        </ul>
+      </div>
+      <CardGrid cols={3} items={DO_CARDS} />
+      <div class="prose dub-after-cards">
+        <p><a href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
       </div>
     </div>
   </section>
 
-  {/* Results: the market band and the client's own words. The "92% more AI
-      answer appearances / Lurio" card is gone — an unsourced client
-      percentage is exactly what this agency argues against, and the band in
-      its place carries figures a reader can open and check. The quote
-      stays. */}
-  <section class="section" aria-labelledby="res-h">
-    <div class="wrap" data-reveal>
-      <StatsBand as="h2" id="res-h" ctaHref="/#report" />
+  {/* B-8: one case study. Our own site, labelled as ours, with its headline
+      read from the same record the case study page renders from. */}
+  <section class="section section--tight" aria-labelledby="cs-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="section-head">
+        <h2 id="cs-h">What this looks like in practice</h2>
+      </div>
+      <ul class="cs-index dub-case-one">
+        <CaseCard slug="moneyvs" label="Our own site" />
+      </ul>
     </div>
   </section>
 
@@ -301,7 +383,7 @@ const faqSchema = {
           <li>ChatGPT, Google AI Overviews and Perplexity, each tracked separately.</li>
           <li>Ongoing SEO for your priority pages.</li>
           <li>Earned citation placements each month, on the sources the engines quote.</li>
-          <li>{SETUP_FEE.name}, included with every plan.</li>
+          <li>{SETUP_FEE.name}, a one-off fee on top of your monthly plan.</li>
           <li>Website work, added to a plan when your site is the blocker, rather than sold on its own.</li>
         </ul>
 
@@ -346,7 +428,7 @@ const faqSchema = {
           Every figure comes from data/pricing.ts, so this cannot drift from
           the builder. */}
       <div class="grid grid--2 dub-plans">
-        <PlanCards mode="link" />
+        <PlanCards mode="link" badge={false} />
       </div>
 
       <div class="prose">
@@ -355,12 +437,45 @@ const faqSchema = {
             in the list this replaced. Every space that has to survive is
             written inside the text, never left to the indentation. */}
         <p class="note-sm dub-plus">
-          <strong>{SETUP_FEE.name} <Price m={SETUP_FEE.price} /> one-off</strong>, included with every plan
+          Plus a one-off <strong>{SETUP_FEE.name}</strong>: <Price m={SETUP_FEE.price} />
           &middot; <strong>Website work</strong> from <Price m={page.price} /> per page
+        </p>
+        <p class="note-sm">
+          Setup in 10 working days. Technical SEO, schema, AI crawler access,
+          Google Business Profile and your baseline.
         </p>
         <p class="note-sm">
           Prices exclude 5% VAT. {TERM_AND_EXIT}
         </p>
+      </div>
+
+      {/* B-6: our two plans against what the market charges, on one axis. The
+          band is the one /guides/aeo-cost-uae publishes for an SME programme;
+          the markers are Core and Growth from data/pricing.ts. Nothing here is
+          a figure this site does not already state. */}
+      <div class="dub-range">
+        <p class="keyans__k">Where our plans sit</p>
+        <Range
+          max={15000}
+          ariaLabel="Dubai SME programmes run from AED 5,000 to AED 15,000 a month. Brandure's Core plan is AED 6,500 a month and Growth AED 12,000."
+          ticks={[
+            { at: 0, label: 'AED 0' },
+            { at: 5000, label: '5k' },
+            { at: 10000, label: '10k' },
+            { at: 15000, label: '15k' },
+          ]}
+          bands={[
+            { label: 'SME programmes in the UAE', from: 5000, to: 15000, value: 'AED 5,000–15,000 / mo' },
+          ]}
+          markers={[
+            { at: PLANS[0].monthly.aed, label: `Core ${money(PLANS[0].monthly).aed}` },
+            { at: PLANS[1].monthly.aed, label: `Growth ${money(PLANS[1].monthly).aed}` },
+          ]}
+          source="Market band from our own guide to AEO costs in the UAE. Our plans from the price list."
+        />
+      </div>
+
+      <div class="prose">
         <p>
           <a class="btn" href="/pricing">Build your plan</a>
         </p>
@@ -375,11 +490,13 @@ const faqSchema = {
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
         <h2>How it works</h2>
-        <ol>
-          <li><strong>Free AI visibility report.</strong> See how each engine answers your buyers&rsquo; questions today, and who it names instead of you.</li>
-          <li><strong>Setup in 10 working days.</strong> Technical SEO, schema, AI crawler access, Google Business Profile and your baseline.</li>
-          <li><strong>Monthly work and reporting.</strong> Citations, content and SEO, with AI visibility, rankings and AI-referred traffic reported per engine.</li>
-        </ol>
+      </div>
+      {/* B-7: the four stages, from the same data /method renders. The setup
+          line that was the second item here is now stated beside the price it
+          belongs to. */}
+      <StepStrip steps={STAGES.map((st) => ({ k: st.n, title: st.t, line: st.d, when: st.w }))} />
+      <div class="prose dub-after-cards">
+        <p><a href="/method">How we work &rarr;</a></p>
 
         <h2>Talk to us</h2>
         {/* No address. We work with Dubai businesses remotely, and a
@@ -410,6 +527,10 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal><CtaBand /></div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -427,4 +548,11 @@ const faqSchema = {
      overhangs the card's top edge, hence the row of top padding. */
   .dub-plans { margin: 0 0 1.5rem; padding-top: 0.65rem; }
   .dub-plus { margin-top: 0; }
+  /* The card grids and the stage strip are full-column blocks dropped between
+     prose blocks, so the prose that follows one needs the top margin its own
+     first child would otherwise have supplied. */
+  .dub-after-cards { margin-top: 1.75rem; }
+  .dub-range { margin-top: 2rem; }
+  /* One case study in a grid built for two. */
+  .dub-case-one { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
 </style>

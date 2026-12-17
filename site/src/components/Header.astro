@@ -1,26 +1,76 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import BrandLogo from './BrandLogo.astro';
-import { NAV, SITE } from '../consts';
+import { NAV } from '../consts';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 /* The scrolled state is set by the single scroll pass in Motion.astro. This
    component used to carry its own listener doing exactly the same thing. */
+
+const isCurrent = (href: string) =>
+  path === href.split('#')[0] ||
+  (href !== '/' && path.startsWith(`${href.split('#')[0]}/`));
+
+/* A group is "current" when the page is one of its children, so the open-menu
+   state is not the only thing telling a reader where they are. */
+const groupCurrent = (g: any) => 'items' in g && g.items.some((i: any) => isCurrent(i.href));
 ---
+
 <header class="site-header" id="site-header">
   <div class="wrap header-bar">
     <a class="wordmark" href="/" aria-label="Brandure home"><BrandLogo /></a>
+
+    {/* ONE COPY OF THE LINKS, TWO LAYOUTS.
+
+        The whole nav sits inside a <details> whose <summary> is the phone's
+        menu button. Above 64rem the summary is hidden and the body is forced
+        visible, so the same markup is a row on a desktop and a disclosure on a
+        phone. A second, phone-only copy of the nav would put every link in the
+        document twice — two tab stops and two reading orders for one menu. */}
+    <input class="nav-toggle" type="checkbox" id="nav-open" aria-label="Menu" />
+    <label class="navmob__btn" for="nav-open">
+      <span class="navmob__bars" aria-hidden="true"></span>
+      <span class="navmob__t">Menu</span>
+    </label>
+
     <nav class="site-nav" aria-label="Primary">
-      {NAV.map((i) => (
-        <a href={i.href} aria-current={path === i.href || (i.href !== '/' && path.startsWith(`${i.href}/`)) ? 'page' : undefined}>{i.label}</a>
-      ))}
+        {NAV.map((entry: any) =>
+          'items' in entry ? (
+            <details class:list={['navg', groupCurrent(entry) && 'is-current']}>
+              <summary class="navg__s">
+                {entry.label}
+                <svg class="navg__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"
+                     fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M1 1l4 4 4-4" />
+                </svg>
+              </summary>
+              <ul class="navg__panel">
+                {entry.items.map((i: any) => (
+                  <li>
+                    <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : (
+            <a class="site-nav__direct" href={entry.href}
+               aria-current={isCurrent(entry.href) ? 'page' : undefined}>{entry.label}</a>
+          ),
+        )}
+        {/* Shown only below 30rem, where the bar's own CTA is hidden: at
+            390px "Get a free report" wrapped to two lines and took the header
+            from 72px to 119px. One of the two is in the layout at any width,
+            never both. */}
+      <a class="btn navmob__cta" href="/#report">Get a free report</a>
     </nav>
+
     <div class="header-right">
       <ThemeToggle />
-      <a class="btn header-cta" href="/#report">Free report</a>
+      <a class="btn header-cta" href="/#report">Get a free report</a>
     </div>
   </div>
 </header>
+
 {/* The way back to the menu once the header has slid away on scroll. It is
     only ever visible while the header is hidden, which only happens for a
     person with JavaScript running — no-JS, reduced motion and automated
@@ -32,3 +82,39 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </svg>
   <span>Menu</span>
 </button>
+
+<script is:inline>
+  /* Progressive enhancement only. With JavaScript off every menu still opens
+     and closes, because they are native <details>; this adds the two things a
+     native disclosure does not do on its own: close a sibling when another
+     opens, and close on Escape or on a click outside. */
+  (function () {
+    var groups = [].slice.call(document.querySelectorAll('.navg'));
+    var root = document.getElementById('nav-open');
+    if (!groups.length) return;
+
+    groups.forEach(function (g) {
+      g.addEventListener('toggle', function () {
+        if (!g.open) return;
+        groups.forEach(function (o) { if (o !== g) o.open = false; });
+      });
+    });
+
+    function closeAll() { groups.forEach(function (g) { g.open = false; }); }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = groups.filter(function (g) { return g.open; });
+      if (open.length) { closeAll(); open[0].querySelector('summary').focus(); return; }
+      if (root && root.checked && window.matchMedia('(max-width: 63.99rem)').matches) {
+        root.checked = false;
+        root.focus();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || e.target.closest('.site-nav')) return;
+      closeAll();
+    });
+  })();
+</script>

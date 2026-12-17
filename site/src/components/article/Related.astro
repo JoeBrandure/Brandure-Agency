@@ -1,0 +1,52 @@
+---
+/**
+ * Three cards to other guides or research, at the foot of an article.
+ *
+ * Titles come from the collections rather than being retyped, so a retitled
+ * guide cannot leave a stale label here. Where a piece carries a titleTag the
+ * brand suffix is stripped: the full `<title>` is the right length for a result
+ * page and too long for a card.
+ */
+import { getCollection } from 'astro:content';
+import { SITE } from '../../consts';
+
+interface Props {
+  /** Paths to link to, in order. Anything missing is skipped. */
+  hrefs: string[];
+  heading?: string;
+}
+const { hrefs, heading = 'Read next' } = Astro.props;
+
+const guides = await getCollection('guides', ({ data }) => !data.draft);
+const research = await getCollection('research', ({ data }) => !data.draft);
+
+const strip = (t: string) => t.replace(new RegExp(`\\s*[|—-]\\s*${SITE.name}\\s*$`), '').trim();
+
+type Card = { href: string; kind: string; title: string };
+
+const cards: Card[] = hrefs
+  .map((href): Card | null => {
+    const g = guides.find((x) => `/guides/${x.data.slug}` === href);
+    if (g) return { href, kind: 'Guide', title: strip(g.data.titleTag ?? g.data.title) };
+    const r = research.find((x) => `/research/${x.id}` === href);
+    if (r) return { href, kind: 'Research', title: strip(r.data.titleTag ?? r.data.title) };
+    return null;
+  })
+  .filter((x): x is Card => x !== null);
+---
+{cards.length > 0 && (
+  <nav class="rel" aria-labelledby="rel-h">
+    <h2 id="rel-h" class="rel__h">{heading}</h2>
+    <ul class="rel__l">
+      {cards.map((c) => (
+        <li class="card rel__c">
+          <a href={c.href}>
+            <span class="cs-chip">{c.kind}</span>
+            <span class="rel__t">{c.title}</span>
+            <span class="rel__go" aria-hidden="true">Read &rarr;</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

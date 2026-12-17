@@ -1,0 +1,31 @@
+---
+/**
+ * A before/after pair: two dated values side by side, nothing between them.
+ *
+ * NO BADGE AND NO ARROW, by instruction and on the merits. A percentage-change
+ * badge invites the reader to treat two single reads as a trend, and an arrow
+ * asserts a direction that two points cannot establish. The two dates do the
+ * work. Reuses the `cs-col` kit from the case studies.
+ */
+interface Props {
+  before: { n: string; when: string; v: number };
+  after: { n: string; when: string; v: number };
+  ariaLabel: string;
+  source?: string;
+}
+const { before, after, ariaLabel, source } = Astro.props;
+const max = Math.max(before.v, after.v) || 1;
+---
+<div class="cs-cols" role="img" aria-label={ariaLabel}>
+  {[before, after].map((x, i) => (
+    <div class="cs-col">
+      <span
+        class:list={['cs-col__bar', i === 0 && 'cs-col__bar--before']}
+        style={`height:${Math.round((x.v / max) * 100)}%`}
+      ></span>
+      <span class="cs-col__n">{x.n}</span>
+      <span class="cs-col__when">{x.when}</span>
+    </div>
+  ))}
+</div>
+{source && <p class="cs-src">{source}</p>}

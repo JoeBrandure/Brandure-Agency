@@ -1,0 +1,43 @@
+---
+/**
+ * The navy four-step strip. One row on desktop, stacked on a phone.
+ * Shared so the engagement's four stages read the same wherever they appear.
+ */
+interface Step { k: string; title: string; line: string; when?: string; href?: string; }
+interface Props { steps: Step[]; }
+const { steps } = Astro.props;
+---
+<ol class="sstrip">
+  {steps.map((s) => (
+    <li class="sstrip__s">
+      <span class="sstrip__k">{s.k}</span>
+      <h3 class="sstrip__t">
+        {s.href ? <a href={s.href}>{s.title}</a> : s.title}
+      </h3>
+      <p class="sstrip__p">{s.line}</p>
+      {s.when && <p class="sstrip__w">{s.when}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .sstrip {
+    list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1px;
+    background: var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  @media (min-width: 52rem) { .sstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sstrip__s { background: var(--surface-inv); color: #fff; padding: 1.1rem 1.15rem; min-width: 0; }
+  .sstrip__k {
+    display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
+    border-radius: 50%; background: rgba(255, 255, 255, 0.14);
+    font-family: var(--font-mono); font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .sstrip__t { margin: 0 0 0.25rem; font-size: var(--h3); color: #fff; }
+  .sstrip__t a { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.45); }
+  .sstrip__t a:hover, .sstrip__t a:focus-visible { text-decoration-color: #fff; }
+  .sstrip__p { margin: 0; font-size: var(--small); line-height: 1.45; max-width: none; opacity: 0.86; }
+  .sstrip__w {
+    margin: 0.5rem 0 0; font-family: var(--font-mono); font-size: var(--label);
+    opacity: 0.7; max-width: none;
+  }
+</style>

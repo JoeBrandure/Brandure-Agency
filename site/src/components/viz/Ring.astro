@@ -1,0 +1,26 @@
+---
+/**
+ * One ring, one share. Reuses the `cs-ring` kit from the case studies.
+ * A single proportion only — two rings side by side invite a comparison the
+ * geometry does not support.
+ */
+interface Props { share: number; label: string; ariaLabel: string; source?: string; }
+const { share, label, ariaLabel, source } = Astro.props;
+const R = 50;
+const CIRC = 2 * Math.PI * R;
+---
+<div class="cs-ring">
+  <svg viewBox="0 0 128 128" role="img" aria-label={ariaLabel}>
+    <circle class="cs-ring__track" cx="64" cy="64" r={R}></circle>
+    <circle
+      class="cs-ring__arc"
+      cx="64"
+      cy="64"
+      r={R}
+      stroke-dasharray={`${(share / 100) * CIRC} ${CIRC}`}
+      transform="rotate(-90 64 64)"
+    ></circle>
+    <text class="cs-ring__t" x="64" y="64" text-anchor="middle" dominant-baseline="central">{label}</text>
+  </svg>
+</div>
+{source && <p class="cs-src">{source}</p>}

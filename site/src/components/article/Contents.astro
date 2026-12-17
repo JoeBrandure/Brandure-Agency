@@ -1,0 +1,44 @@
+---
+/**
+ * The article's contents list, built from the page's own H2s.
+ *
+ * DESKTOP STICKY, MOBILE COLLAPSED, NO JAVASCRIPT. The disclosure is a
+ * checkbox and a label rather than `<details>` because a closed `<details>`
+ * keeps its contents inert as well as hidden — there is no CSS that reopens one
+ * for a wide viewport, so a details-based list could not be a plain sidebar on
+ * desktop and a collapsed panel on a phone at the same time. The checkbox is
+ * hidden from the tab order above the breakpoint, so the sidebar leaves no
+ * invisible stop between the breadcrumb and the first link.
+ *
+ * The ids come from src/lib/article.ts, which slugs the same heading text with
+ * the same library Astro used on the body, so every link resolves.
+ */
+import type { Heading } from '../../lib/article';
+
+interface Props {
+  items: Heading[];
+  /** Unique per page: two contents lists on one page would share the id. */
+  id?: string;
+}
+const { items, id = 'toc' } = Astro.props;
+---
+{items.length > 1 && (
+  <div class="toc">
+    <input class="toc__t" type="checkbox" id={id} />
+    <label class="toc__s" for={id}>
+      Contents
+      <svg class="toc__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </label>
+    <nav class="toc__p" aria-label="Contents">
+      <p class="toc__h" aria-hidden="true">Contents</p>
+      <ol class="toc__l">
+        {items.map((h) => (
+          <li><a href={`#${h.id}`}>{h.text}</a></li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+)}

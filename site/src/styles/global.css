@@ -1029,8 +1029,9 @@ figcaption {
    dropped and there is no hamburger. */
 .site-nav {
   display: flex; flex-wrap: wrap; justify-content: center;
-  row-gap: 0.35rem; column-gap: 1.5rem;
+  row-gap: 0.35rem; column-gap: 1.25rem;
   font-size: var(--small); justify-self: center;
+  align-items: center;
 }
 @media (min-width: 48rem) and (max-width: 68rem) {
   .site-nav { column-gap: 0.9rem; }
@@ -1746,7 +1747,11 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
   max-width: none; margin: 0 0 1.5rem;
   font-size: var(--small); line-height: 1.6; color: var(--muted);
 }
-.rs__sep { margin: 0 0.45rem; opacity: 0.6; }
+/* The space is in the span, not only in this margin: with the margin
+   alone the byline read as "Founder·Research conducted" to anything
+   taking the text rather than the pixels. The margin is reduced by
+   roughly the width of the space it now carries. */
+.rs__sep { margin: 0 0.2rem; opacity: 0.6; white-space: pre; }
 
 .rs__hero { margin: 0 0 1.75rem; }
 .rs__hero img {
@@ -3299,3 +3304,426 @@ html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 .rsrow__k { font-family: var(--font-mono); color: var(--muted); }
 .rsrow .textlink { font-size: var(--label); }
 .rsrow__all { white-space: nowrap; }
+
+
+/* ===========================================================================
+   GROUPED HEADER NAV  (Batch A)
+
+   Four groups and two direct links, replacing nine flat ones. Every child
+   link is in the HTML on every page: the groups are native <details>, whose
+   panel contents stay in the document whether or not it is open, so a crawler
+   and a reader with JavaScript off get the set a mouse gets. The inline
+   script only adds what a native disclosure lacks — closing a sibling, Escape
+   and click-outside.
+   ======================================================================== */
+
+/* --- the phone disclosure ------------------------------------------------
+   A checkbox and its label, not a <details>. Wrapping the nav in a <details>
+   and forcing it open with CSS on a desktop looked right and was not: a
+   closed <details> keeps its contents inert as well as hidden, so the links
+   had boxes but could not be clicked or tabbed to, and the row was stacked
+   into a 72px column. A checkbox has no such state to fight. Both are in the
+   brief's allowed set, and this one needs no JavaScript at all. */
+.nav-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.navmob__btn {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: var(--small); color: var(--ink);
+  border: 1px solid var(--border); border-radius: var(--pill); padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+}
+.navmob__bars { width: 14px; height: 10px; position: relative; display: inline-block; }
+.navmob__bars::before, .navmob__bars::after {
+  content: ''; position: absolute; left: 0; width: 14px; height: 1.6px;
+  background: currentColor; border-radius: 2px;
+}
+.navmob__bars::before { top: 0; box-shadow: 0 4.2px 0 currentColor; }
+.navmob__bars::after { bottom: 0; }
+.nav-toggle:focus-visible + .navmob__btn { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 63.99rem) {
+  /* The button sits in the bar, not under it: on its own row the header was
+     119px of a 390px screen before any content. The open panel drops out of
+     flow across the full header width, so opening the menu does not reflow
+     the page behind it. */
+  .header-bar { grid-template-columns: 1fr auto auto; }
+  .navmob__btn { grid-row: 1; grid-column: 2; justify-self: end; }
+  .header-right { grid-row: 1; grid-column: 3; }
+
+  .site-nav { display: none; }
+  .nav-toggle:checked ~ .site-nav {
+    display: grid; justify-content: stretch; gap: 0.15rem;
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--surface); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.5);
+    padding: 0.6rem clamp(1.25rem, 5vw, 2rem) 0.9rem;
+    max-height: calc(100vh - var(--header-h, 4.5rem));
+    overflow-y: auto;
+  }
+  .nav-toggle:checked ~ .site-nav .navg__panel {
+    position: static; border: 0; box-shadow: none; background: none;
+    padding: 0.1rem 0 0.35rem 0.9rem; min-width: 0;
+  }
+  .navg__s, .site-nav__direct { padding: 0.45rem 0; }
+}
+
+@media (min-width: 64rem) {
+  /* display:none, not just hidden: a visually-hidden checkbox is still
+     focusable, so on a desktop Tab from the logo landed on an invisible
+     "Menu" control before reaching the nav. */
+  .nav-toggle, .navmob__btn { display: none; }
+  .site-nav { display: flex; }
+}
+
+/* --- a group ------------------------------------------------------------ */
+.navg { position: relative; }
+.navg__s {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
+  color: var(--ink); white-space: nowrap;
+}
+.navg__s::-webkit-details-marker { display: none; }
+.navg__chev { transition: transform 140ms var(--ease, ease); flex: none; opacity: 0.6; }
+.navg[open] .navg__chev { transform: rotate(180deg); }
+.navg.is-current > .navg__s { text-decoration: underline; text-underline-offset: 4px; }
+.navg:focus-within > .navg__s { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.navg__panel { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 64rem) {
+  .navg__panel {
+    position: absolute; top: calc(100% + 0.6rem); left: 50%; transform: translateX(-50%);
+    min-width: 11rem; z-index: 60;
+    background: var(--surface-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 0.4rem;
+    box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.55);
+  }
+  /* The last groups sit near the right edge at 1,024px, where a centred panel
+     would hang past the viewport and the page would scroll sideways. */
+  .navg:nth-last-of-type(1) .navg__panel,
+  .navg:nth-last-of-type(2) .navg__panel { left: auto; right: 0; transform: none; }
+}
+.navg__panel a {
+  display: block; padding: 0.4rem 0.6rem; border-radius: var(--radius-sm);
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.navg__panel a:hover, .navg__panel a:focus-visible { background: var(--surface-sunk); }
+.navg__panel a[aria-current='page'] { text-decoration: underline; text-underline-offset: 3px; }
+.site-nav__direct { white-space: nowrap; }
+
+/* The header CTA never wraps, and steps aside on the narrowest phones in
+   favour of the one at the foot of the menu. */
+.header-cta { white-space: nowrap; }
+.navmob__cta { display: none; }
+@media (max-width: 29.99rem) {
+  .header-cta { display: none !important; }
+  .nav-toggle:checked ~ .site-nav .navmob__cta { display: inline-flex; margin-top: 0.6rem; justify-self: start; }
+}
+
+/* =========================================================================
+   ARTICLE TEMPLATE (Batch A)
+   The chrome around the 8 guides and 3 research pieces: label chip, contents
+   list, key-answer block, FAQ accordion, read-next cards and the closing band.
+   These live here rather than in component <style> blocks because three of
+   them style slotted or markdown-rendered content, which Astro's scoping does
+   not reach.
+   ========================================================================= */
+
+/* --- the two-column reading layout -------------------------------------- */
+/* Below the breakpoint the article is the single narrow column it has always
+   been. Above it, a contents rail appears to the left of the SAME measure, so
+   the body copy does not get wider or move — only the margin fills. */
+.rs-shell { margin-inline: auto; width: min(100% - 2.5rem, var(--wrap-narrow)); }
+/* THE READING COLUMN STAYS ON THE PAGE AXIS. A two-column grid of
+   `rail + body` centres the PAIR, which pushes the body 128px to the right of
+   the axis every other reading column on the site sits on — scripts/audit-site
+   checks for exactly that and was right to fail it. So the grid is three
+   columns with equal outer tracks: the body is the middle one and stays
+   centred, and the rail sits in the left margin beside it.
+
+   The breakpoint is 86rem rather than 76rem because that is where the margin
+   is actually wide enough: at 1376px each outer track is 284px, which holds a
+   13rem rail and its 3rem gap. Below it the contents is the collapsed
+   disclosure in normal flow. */
+@media (min-width: 86rem) {
+  .rs-shell {
+    width: min(100% - 2.5rem, 100rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--wrap-narrow) minmax(0, 1fr);
+    align-items: start;
+  }
+  .rs-shell > .rs-crumb,
+  .rs-shell > .rs { grid-column: 2; }
+  .rs-shell > .toc {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: 13rem;
+    margin-right: 3rem;
+  }
+}
+/* The shell supplies the measure, so the children inside it must not centre
+   themselves a second time. */
+.rs-shell > .wrap-narrow { width: auto; margin-inline: 0; }
+
+/* --- label chip --------------------------------------------------------- */
+.rs__chip { margin: 0 0 0.75rem; }
+
+/* --- contents ----------------------------------------------------------- */
+.toc { margin: 0 0 1.75rem; }
+.toc__t { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.toc__s {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.4rem 0;
+}
+.toc__chev { transition: transform 160ms ease; }
+.toc__t:checked ~ .toc__s .toc__chev { transform: rotate(180deg); }
+.toc__h { display: none; }
+.toc__l {
+  margin: 0.6rem 0 0;
+  padding: 0 0 0 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: var(--small);
+}
+.toc__l a { color: var(--muted); text-decoration: none; }
+.toc__l a:hover, .toc__l a:focus-visible { color: var(--ink); text-decoration: underline; }
+@media (max-width: 85.99rem) {
+  .toc__p { display: none; }
+  .toc__t:checked ~ .toc__p { display: block; }
+  .toc {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.9rem 0.6rem;
+  }
+  .toc__t:checked ~ .toc__p .toc__l { margin-bottom: 0.4rem; }
+}
+@media (min-width: 86rem) {
+  .toc__t, .toc__s { display: none; }
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    margin: 0;
+  }
+  .toc__h {
+    display: block;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc__l { padding-left: 0; list-style: none; counter-reset: toc; }
+  .toc__l li { counter-increment: toc; }
+  .toc__l li::before {
+    content: counter(toc) '. ';
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    color: var(--muted);
+  }
+}
+
+/* --- key answer --------------------------------------------------------- */
+/* The block and the body's opening paragraph read as one unit: the block has
+   no bottom rule and the lede carries the same left rule. */
+.keyans {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface-sunk);
+  padding: 1.15rem 1.25rem 1.25rem;
+  margin: 0 0 0;
+}
+.keyans__k {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.keyans__v > :first-child { margin-top: 0; }
+/* A second figure under the first: the two stack as one card, so the join
+   between them carries no rule and no radius. */
+.keyans--second { border-top: 0; border-radius: 0; margin-top: 0; }
+.keyans + .rs__body > p:first-child {
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cobalt);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0 1.25rem 1.15rem;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  max-width: none;
+  font-size: 1.0625rem;
+}
+
+/* --- FAQ accordion ------------------------------------------------------ */
+/* Built by plugins/rehype-faq-accordion.mjs from the body's own FAQ section,
+   and by ResearchLayout from the front-matter array. One set of styles. */
+.fa {
+  border-bottom: 1px solid var(--border);
+}
+.rs__body .fa:first-of-type,
+.rs__faq .fa:first-of-type { border-top: 1px solid var(--border); }
+.fa__q {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.85rem 2rem 0.85rem 0;
+  position: relative;
+  font-weight: 600;
+  font-size: var(--small);
+}
+.fa__q::-webkit-details-marker { display: none; }
+.fa__q::after {
+  content: '';
+  position: absolute;
+  right: 0.35rem;
+  top: 1.15rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+.fa[open] > .fa__q::after { transform: rotate(-135deg); top: 1.35rem; }
+.fa__a { padding: 0 0 1rem; }
+.fa__a > :first-child { margin-top: 0; }
+.fa__a > :last-child { margin-bottom: 0; }
+.fa__a p, .fa__a li { font-size: var(--small); max-width: none; }
+
+/* --- read next ---------------------------------------------------------- */
+.rel { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.rel__h { font-size: var(--h3); margin: 0 0 1rem; }
+.rel__l { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 46rem) { .rel__l { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rel__c { padding: 0; }
+.rel__c > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.rel__t { font-weight: 600; font-size: var(--small); line-height: 1.35; }
+.rel__go {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: var(--label);
+  color: var(--cobalt);
+}
+
+/* --- closing band ------------------------------------------------------- */
+.ctaband {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  background: var(--surface-inv);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.ctaband__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.ctaband__h { margin: 0 0 0.35rem; font-size: var(--h3); color: #fff; }
+.ctaband__p { margin: 0; font-size: var(--small); max-width: none; opacity: 0.86; }
+
+/* =========================================================================
+   HUB PAGES (Batch A): guide cards and the CSS-only market switch
+   ========================================================================= */
+.gcards { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+@media (min-width: 44rem) { .gcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 70rem) { .gcards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 44rem) { .gcards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 70rem) { .gcards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gcard { padding: 0; }
+.gcard > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.25rem 1.3rem;
+  text-decoration: none;
+  color: inherit;
+}
+.gcard__meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.gcard__mins { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); }
+.gcard__t { font-family: var(--font-display); font-weight: 700; font-size: var(--h3); line-height: 1.2; }
+.gcard__d { font-size: var(--small); line-height: 1.55; color: var(--muted); }
+.gcard__go { margin-top: auto; font-family: var(--font-mono); font-size: var(--label); color: var(--cobalt); }
+
+/* --- the market switch --------------------------------------------------
+   Radios and labels, not JavaScript: both panels ship in the HTML, so a UK
+   reader is never shown an AED price table by default and a crawler sees
+   both sets of cards. The radios stay in the tab order — they are the
+   controls, the labels are their names — so the switch works from the
+   keyboard with arrow keys, as a radio group should. */
+.tabs { margin-top: 1.5rem; }
+.tabs__r { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tabs__bar { display: inline-flex; gap: 0.35rem; padding: 0.3rem; background: var(--surface-sunk); border: 1px solid var(--border); border-radius: 999px; }
+.tabs__l {
+  cursor: pointer;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.tabs__p { display: none; }
+.tabs__blurb { margin: 1.25rem 0 0; color: var(--muted); font-size: var(--small); }
+#market-uae:checked ~ .tabs__bar .tabs__l[for='market-uae'],
+#market-uk:checked ~ .tabs__bar .tabs__l[for='market-uk'] { background: var(--surface-card); color: var(--ink); box-shadow: var(--shadow-card); }
+#market-uae:focus-visible ~ .tabs__bar .tabs__l[for='market-uae'],
+#market-uk:focus-visible ~ .tabs__bar .tabs__l[for='market-uk'] { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+#market-uae:checked ~ .tabs__p--uae,
+#market-uk:checked ~ .tabs__p--uk { display: block; }
+
+/* --- /research: the test at a glance ------------------------------------ */
+.tglance { display: grid; gap: 0.9rem; }
+.tglance__n {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: var(--small);
+  max-width: none;
+}
+.tglance__n > span:not([aria-hidden]) { font-weight: 600; }
+.tglance__n > span[aria-hidden] { color: var(--muted); }
+.tglance__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tglance__chips--eng { padding-top: 0.15rem; }
+.cs-chip--eng { background: var(--surface-inv); color: #fff; border-color: transparent; }
+
+/* --- /research: the headline figure on a piece's card ------------------- */
+.rcard__big { margin: 0 0 0.6rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; max-width: none; }
+.rcard__bn {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  line-height: 1;
+  background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt) 45%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rcard__bo { font-size: var(--small); color: var(--muted); }

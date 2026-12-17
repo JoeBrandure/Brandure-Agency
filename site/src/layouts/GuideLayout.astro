@@ -21,11 +21,24 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import { SITE } from '../consts';
+import { headings, readingMinutes } from '../lib/article';
+import Contents from '../components/article/Contents.astro';
+import Related from '../components/article/Related.astro';
+import CtaBand from '../components/article/CtaBand.astro';
 import type { CollectionEntry } from 'astro:content';
 
-interface Props { guide: CollectionEntry<'guides'>; }
-const { guide } = Astro.props;
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  /** Three paths for the read-next cards, chosen by the page. */
+  related?: string[];
+}
+const { guide, related = [] } = Astro.props;
 const d = guide.data;
+
+/* Contents and reading time both come from the body, parsed once in
+   src/lib/article.ts so the ids match the ones Astro gave the headings. */
+const toc = headings(guide.body ?? '');
+const minutes = readingMinutes(guide.body ?? '');
 
 const url = `${SITE.url}/guides/${d.slug}`;
 const summary = d.description ?? d.meta_description ?? '';
@@ -51,9 +64,21 @@ function faqsFromBody(md: string) {
   const upToNextHeading = section.split(/^##\s+/m)[0];
   const out: { q: string; a: string }[] = [];
   const re = /^\*\*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\*\*|\n---|\n\*Checked|\n\*Prices|$)/gm;
+  /* MARKDOWN OUT, PLAIN SENTENCE IN. These are read from the source, where a
+     question or an answer may carry an inline link or a bold run. The page
+     renders those as markup; a schema value has nowhere to put them, so
+     `[text](/url)` would reach a rich result as its own square brackets — and
+     then fail check-faq-parity, because the visible text does not say that. */
+  const plain = (t: string) =>
+    t
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/(\*\*|__|[*_`])/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
   for (const m of upToNextHeading.matchAll(re)) {
-    const q = m[1].trim();
-    const a = m[2].replace(/\s+/g, ' ').trim();
+    const q = plain(m[1]);
+    const a = plain(m[2]);
     if (q.endsWith('?') && a) out.push({ q, a });
   }
   return out;
@@ -160,12 +185,16 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
   ogImage={ogImage}
   schemas={faqSchema ? [articleSchema, breadcrumbSchema, faqSchema] : [articleSchema, breadcrumbSchema]}
 >
+  <div class="rs-shell">
   <nav aria-label="Breadcrumb" class="wrap-narrow meta rs-crumb">
     <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides">Guides</a>
   </nav>
 
+  <Contents items={toc} />
+
   <article class="wrap-narrow rs">
     <header class="rs__head">
+      <p class="rs__chip"><span class="cs-chip">Guide</span></p>
       <h1 class="rs__t">{d.h1 ?? d.title}</h1>
 
       {/* The byline renders as written in front matter rather than behind a
@@ -178,19 +207,28 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
         <a href={bylineHref}>{d.byline}</a>
         {researched && (
           <>
-            <span class="rs__sep" aria-hidden="true">·</span>
+            <span class="rs__sep" aria-hidden="true">{' · '}</span>
             Research conducted <time datetime={iso(researched)}>{human(researched)}</time>
           </>
         )}
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Published <time datetime={iso(published)}>{human(published)}</time>
-        <span class="rs__sep" aria-hidden="true">·</span>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Last updated <time datetime={iso(modified)}>{human(modified)}</time>
+        <span class="rs__sep" aria-hidden="true">{' · '}</span>
+        {minutes} min read
       </p>
     </header>
 
+    <slot name="keyanswer" />
+
     <div class="prose rs__body"><slot /></div>
+
+    <Related hrefs={related} />
+
+    <CtaBand />
 
     <p class="rs__all"><a href="/guides">All guides &rarr;</a></p>
   </article>
+  </div>
 </BaseLayout>

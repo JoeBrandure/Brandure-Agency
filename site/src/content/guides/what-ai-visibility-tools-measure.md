@@ -1,6 +1,6 @@
 ---
 title: "What AI visibility tools measure (and what it takes to move the numbers)"
-titleTag: "What AI visibility tools measure, and how to use them"
+titleTag: "What AI visibility tools measure | Brandure"
 slug: what-ai-visibility-tools-measure
 meta_description: "How AI visibility tools score mentions, citations and share of voice in ChatGPT, Google AI Overviews and Perplexity, and how to benchmark your progress."
 summary: "What AI visibility tracking tools show you, what they don't change, what each option costs, and what actually moves your mention rate and citation share."
@@ -83,7 +83,7 @@ Content that moves the numbers answers the specific questions buyers ask AI tool
 
 ### Third-party sources
 
-ChatGPT, Google AI Overviews and Perplexity do not rely only on your own website. They pull from directories, review platforms, industry publications and news sites. Our research found that across the AI engines we tested, only 10 of the 147 Dubai businesses named appeared in every engine's answers. In our testing, the engines only agreed where a strong third-party authority, such as a recognised directory or ranking, existed in the category. Earned placements on those sources, with consistent and accurate information about your business, are one of the strongest signals available. This is not something a tool can automate. It requires outreach, relationship-building and, in some cases, content creation for external platforms.
+ChatGPT, Google AI Overviews and Perplexity do not rely only on your own website. They pull from directories, review platforms, industry publications and news sites. [Our research](/research/ai-engines-disagree-best-in-dubai) found that across the AI engines we tested, only 10 of the 147 Dubai businesses named appeared in every engine's answers. In our testing, the engines only agreed where a strong third-party authority, such as a recognised directory or ranking, existed in the category. Earned placements on those sources, with consistent and accurate information about your business, are one of the strongest signals available. This is not something a tool can automate. It requires outreach, relationship-building and, in some cases, content creation for external platforms.
 
 ## When is a tool enough, and when do you need agency support?
 
@@ -99,7 +99,7 @@ For businesses that want to understand where they stand before committing to a p
 
 ## What does each option cost?
 
-Dedicated AI visibility trackers run from about US$29 to US$500 a month, with most between about US$190 and US$300 for 100 to 150 tracked prompts ([GTM8020, October 2026](https://www.gtm8020.com/blog/ai-visibility-tool-pricing)). SEO suites that add AI tracking start from roughly US$99 to US$199 a month.
+Dedicated AI visibility trackers run from about US$29 a month to US$500 or more, with most between about US$190 and US$300 for 100 to 150 tracked prompts ([GTM8020, October 2026](https://www.gtm8020.com/blog/ai-visibility-tool-pricing)). SEO suites that add AI tracking start from roughly US$99 to US$199 a month.
 
 Agency programmes cost more because they include the work that moves the numbers. Brandure's Core plan is <span class="cur-aed">AED 6,500</span><span class="cur-gbp">£1,400</span><span class="cur-usd">$1,800</span> a month. For typical agency pricing across each market, see [how much AEO costs in the UAE](/guides/aeo-cost-uae) and [how much AEO costs in the UK](/guides/aeo-cost-uk).
 
@@ -137,11 +137,11 @@ If you want to know where your business stands right now, Brandure offers a [fre
 **What is the difference between AI visibility and traditional SEO?**
 Traditional SEO focuses on ranking in a list of search results. AI visibility refers to whether your business is named, recommended or cited in the conversational answers that ChatGPT, Google AI Overviews and Perplexity generate. The signals that drive each overlap but are not identical.
 
-**Can I improve AI visibility without using a tracking tool?**
+**Can I improve AI visibility [without using a tracking tool](/guides/check-whether-chatgpt-recommends-your-business)?**
 You can do the work without a tool, but you will have no reliable way to know whether it is having an effect. A tracking tool gives you the baseline and the ongoing measurement that makes the programme accountable.
 
 **How long does it take to see results from AEO work?**
-Entity and on-site changes can begin to show up in AI answers within four to eight weeks. Third-party citation work takes longer, typically three to six months for meaningful movement in citation share and share of voice. These are typical ranges, not guarantees: timing depends on your starting visibility, the engine, the type of work and how competitive your category is.
+Entity and on-site changes can begin to show up in AI answers within four to eight weeks. Earned citations usually take two to three months to show consistently across the engines. These are typical ranges, not guarantees: timing depends on your starting visibility, the engine, the type of work and how competitive your category is.
 
 **Do AI visibility tools work differently for businesses in the UK versus the UAE?**
 The metrics are the same, but the prompt sets and competitor landscape differ by market. A tool needs to be configured with prompts relevant to your geography and category, not generic global queries, to give you useful data.

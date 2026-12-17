@@ -1,5 +1,6 @@
 ---
 title: "How to check whether ChatGPT recommends your business"
+titleTag: "How to check if ChatGPT recommends your business | Brandure"
 meta_description: "How to check whether ChatGPT, Google AI Overviews and Perplexity name your business: logged out, location set, three runs per prompt."
 summary: "A step-by-step manual method to check if ChatGPT, Google AI Overviews and Perplexity name your business: logged out, location set, repeated runs."
 slug: check-whether-chatgpt-recommends-your-business
@@ -12,9 +13,9 @@ This is the manual method we use for our own research. It needs a browser, a spr
 
 ## Why can't you just ask ChatGPT once?
 
-Because one answer isn't a position. When we asked ChatGPT for the best aesthetic clinics in Dubai twice, minutes apart, first place stayed the same but half the list below it changed. Ask once and you might conclude you're in when you're usually out, or the reverse.
+Because one answer isn't a position. When we asked ChatGPT for the best aesthetic clinics in Dubai three times, minutes apart, first place stayed the same but the clinics below it changed. Ask once and you might conclude you're in when you're usually out, or the reverse.
 
-Your own account also skews the result. Engines personalise answers using your history and settings. We learned this ourselves: our August 2026 runs were done signed in, and we had to discard them and rerun everything logged out in September.
+Your own account also skews the result. Engines personalise answers using your history and settings. We learned this ourselves: the Google Search cells in our first August 2026 scan ran on a signed-in profile, so we re-ran them signed out on 17 August. All of our September runs were logged out.
 
 And ChatGPT is only one engine. In [our testing across seven Dubai categories](/research/ai-engines-disagree-best-in-dubai), engines rarely agreed on who to name.
 
@@ -84,7 +85,7 @@ Capture screenshots at the time you run each prompt. Answers change, and you can
 - **Perplexity:** it can show two layers on local questions, a Places module and the written answer, and they often name different businesses. Record both.
 - **Google AI Overviews:** it won't fire on every query. Record whether it appeared at all, then who it named and cited.
 
-Also check whether the engine has your business right. One Dubai clinic appears under two spellings of its name, with two Google listings. Perplexity treated it as one business; ChatGPT picked one spelling and ignored the other. Inconsistent names and duplicate listings split your visibility in two, and that's the first thing to fix.
+Also check whether the engine has your business right. One Dubai clinic appears under two spellings of its name. Perplexity treated it as one business, while Google showed one spelling and ChatGPT the other. Inconsistent names across listings split your visibility in two, and that’s the first thing to fix.
 
 ## Step 7: How do you read the results?
 
@@ -112,7 +113,7 @@ Monthly is enough for most businesses. Use the same prompts, setup and location 
 **Why does ChatGPT give different answers each time I ask?**
 Generated answers vary between runs. In our testing, the top slot was usually stable but positions below it changed often. That's why you run each prompt at least three times.
 
-**Do I need a paid tool to track AI visibility?**
+**Do I need a [paid tool to track AI visibility](/guides/what-ai-visibility-tools-measure)?**
 No. A manual check gives you a reliable picture for a handful of prompts. Tools help once you're tracking dozens of prompts across several engines, but check that they run prompts repeatedly and report each engine separately.
 
 **What if ChatGPT gets facts about my business wrong?**

@@ -10,28 +10,45 @@ const year = new Date().getFullYear();
         <a class="wordmark" href="/" aria-label="Brandure home"><BrandLogo /></a>
         <p style="margin-top:0.7rem">AEO, SEO and web design.<br />Measured, then moved.</p>
       </div>
+      {/* FOUR COLUMNS, Batch A. The single "Site" list had fourteen items and
+          read as an index rather than a route to anything. Every link the old
+          footer carried is still here; /guides/aeo-agencies-uae is new, and
+          the Services column points at the two service anchors rather than
+          the bare page. */}
       <div>
-        <h2>Site</h2>
+        <h2>Services</h2>
         <ul>
-          <li><a href="/services">Services</a></li>
+          <li><a href="/services#ai-search">AEO</a></li>
+          <li><a href="/services#seo">SEO</a></li>
+          <li><a href="/ai-ready-websites">Web design</a></li>
           <li><a href="/pricing">Pricing</a></li>
-          <li><a href="/method">Method</a></li>
-          <li><a href="/research">Research</a></li>
-          <li><a href="/guides">Guides</a></li>
-          <li><a href="/ai-ready-websites">Websites</a></li>
-          <li><a href="/aeo-agency-dubai">AEO agency Dubai</a></li>
-          <li><a href="/aeo-agency-uk">AEO agency UK</a></li>
-          <li><a href="/guides/aeo-agencies-uk">AEO agencies in the UK</a></li>
-          <li><a href="/guides/aeo-cost-uk">AEO cost in the UK</a></li>
-          <li><a href="/guides/aeo-cost-uae">AEO cost in the UAE</a></li>
-          <li><a href="/case-studies">Case studies</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/faq">Questions</a></li>
         </ul>
       </div>
       <div>
-        <h2>Contact</h2>
+        <h2>Markets</h2>
         <ul>
+          <li><a href="/aeo-agency-uk">AEO agency UK</a></li>
+          <li><a href="/aeo-agency-dubai">AEO agency Dubai</a></li>
+          <li><a href="/guides/aeo-agencies-uk">AEO agencies in the UK</a></li>
+          <li><a href="/guides/aeo-agencies-uae">AEO agencies in the UAE</a></li>
+          <li><a href="/guides/aeo-cost-uk">AEO cost in the UK</a></li>
+          <li><a href="/guides/aeo-cost-uae">AEO cost in the UAE</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Learn</h2>
+        <ul>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/method">Method</a></li>
+          <li><a href="/faq">Questions</a></li>
+          <li><a href="/case-studies">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
           <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li><a href={SITE.linkedin} rel="me noopener">LinkedIn</a></li>
           {/* rel is written out rather than left to the build hook that adds
@@ -40,14 +57,9 @@ const year = new Date().getFullYear();
               profile, the same as the LinkedIn line above it. */}
           <li><a href="https://www.designrush.com/agency/search-engine-optimization" target="_blank" rel="noopener">DesignRush Verified Agency</a></li>
           <li><a href="/#report">Free visibility report</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Follow</h2>
-        <ul>
+          <li><a href="/privacy">Privacy</a></li>
           <li><a href="/rss.xml">RSS</a></li>
           <li><a href="/llms.txt">llms.txt</a></li>
-          <li><a href="/privacy">Privacy</a></li>
           <li><button type="button" class="footer-btn" data-cookie-settings>Cookie settings</button></li>
         </ul>
       </div>

@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { listable, sortDate, tagFor } from '../../lib/research';
+import { listable } from '../../lib/research';
 import { SITE } from '../../consts';
+import CtaBand from '../../components/article/CtaBand.astro';
 
-/* RESEARCH IS AN INDEX, NOT AN ARGUMENT. Rewritten 2026-08-29 on instruction.
+/* RESEARCH IS AN INDEX, NOT AN ARGUMENT. Rewritten 2026-08-29 on instruction,
+   and again in Batch A.
 
    It previously ran the same shape as /service and /method — a five-step
    method spine, three publication refusals, and a full write-up of a finding
@@ -12,9 +14,10 @@ import { SITE } from '../../consts';
    the headings, so the page read as a case being argued rather than a shelf of
    work, and it gave away the substance of a piece before the piece existed.
 
-   Now: a hero, the pieces as large cards, a way through to each one. Anything
-   about how a scan runs or what disqualifies a result belongs inside an
-   individual piece, where the reader has asked for it.
+   Now: a hero, what the test was, the three pieces as numbered cards in series
+   order, a way through to the guides. Anything about how a scan runs or what
+   disqualifies a result belongs inside an individual piece, where the reader
+   has asked for it.
 
    NOTHING IS DELETED. SCAN_STEPS, REFUSALS, WITHDRAWN and AIO_COVERAGE all
    still live in src/data/research.ts, unused by this page. The withdrawn
@@ -24,8 +27,41 @@ import { SITE } from '../../consts';
 
 const all = listable(await getCollection('research'));
 
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+/* SERIES ORDER, NOT DATE ORDER. The three pieces are parts one to three of one
+   September test, and `piece` is where that is declared. Sorting by date put
+   them in publication order, which is the reverse of the order they are
+   written to be read in. Anything without a `piece` number sorts after them. */
+const ordered = [...all].sort(
+  (a, b) => (a.data.piece ?? 99) - (b.data.piece ?? 99),
+);
+
+/* The headline figure each piece leads on, as that piece states it. Keyed by
+   slug so a card can never show a number from the wrong piece. */
+const HEADLINE: Record<string, { n: string; of: string }> = {
+  'dubai-companies-writing-the-sources-ai-quotes': {
+    n: '0',
+    of: 'self-cited sources across all 11 ChatGPT answers',
+  },
+  'ai-engines-disagree-best-in-dubai': {
+    n: '21',
+    of: 'businesses appeared on both ChatGPT’s and Perplexity’s lists',
+  },
+  'google-ai-overview-dubai': {
+    n: '4 of 7',
+    of: 'categories had Google AI Overviews, in August and again in September',
+  },
+};
+
+const CATEGORIES = [
+  'Law firms',
+  'B2B SaaS',
+  'Aesthetic clinics',
+  'Boutique hotels',
+  'Industrial manufacturers',
+  'Universities',
+  'Car dealerships',
+];
+const ENGINES = ['ChatGPT', 'Google AI Overviews', 'Perplexity'];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -39,7 +75,8 @@ const schema = {
 };
 ---
 <BaseLayout
-  title="Research"
+  title="AI search research: Dubai tests, method included | Brandure"
+  fullTitle
   description="The research we've conducted on AI Search. Every piece carries the exact questions we asked, the market, the engines and how many times we ran it."
   schemas={[schema]}
 >
@@ -53,47 +90,65 @@ const schema = {
       <p class="eyebrow">Research</p>
       <h1 class="statement" data-split>We show our working.</h1>
       <p class="lede">
-        Most AI visibility statistics you&rsquo;ll read come from asking one
-        engine one question, once, with no list of what was asked. Here&rsquo;s
-        how we do it instead.
+        Each piece lists what we asked, which engines we asked and how many
+        times we ran it.
       </p>
     </div>
   </section>
 
-  <!-- 2. The pieces. Large cards, one per row on a wide screen, so the title
-       and the summary carry the weight rather than a thumbnail grid. -->
+  <!-- 2. The test at a glance. The shared conditions behind all three pieces,
+       stated once here rather than being discovered three times. -->
+  <section class="section section--tight" aria-labelledby="test-h">
+    <div class="wrap-narrow" data-reveal>
+      <h2 id="test-h" class="sr-only">The test behind these pieces</h2>
+      <div class="card tglance">
+        <p class="tglance__n">
+          <span>7 categories</span>
+          <span aria-hidden="true">{' · '}</span>
+          <span>33 answers</span>
+          <span aria-hidden="true">{' · '}</span>
+          <span>3 engines</span>
+          <span aria-hidden="true">{' · '}</span>
+          <span>logged out, UAE location, tested 10 September 2026</span>
+        </p>
+        <ul class="tglance__chips">
+          {CATEGORIES.map((c) => <li class="cs-chip">{c}</li>)}
+        </ul>
+        <ul class="tglance__chips tglance__chips--eng">
+          {ENGINES.map((e) => <li class="cs-chip cs-chip--eng">{e}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The pieces, in series order. Large cards, one per row on a wide
+       screen, so the title and the headline figure carry the weight. -->
   <section class="section section--sunk">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2>Research we&rsquo;ve conducted</h2>
         <p class="lede">
-          Every piece carries the exact questions we asked, the market, the
-          engines and how many times we ran it.
+          Three parts of one September 2026 test in Dubai, in the order they are
+          written to be read.
         </p>
       </div>
 
-      {all.length === 0 ? (
+      {ordered.length === 0 ? (
         <p class="center-row">Nothing published yet.</p>
       ) : (
         <ol class="rlist" data-stagger>
-          {all.map((p, i) => (
+          {ordered.map((p, i) => (
             <li class="rlist__i">
               <a class="rcard" href={`/research/${p.id}`}>
-                <span class="rcard__i" aria-hidden="true">{String(all.length - i).padStart(2, '0')}</span>
+                <span class="rcard__i" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 
                 <div class="rcard__body">
-                  <p class="rcard__meta">
-                    <span class="tag">{tagFor(p)}</span>
-                    <time datetime={sortDate(p).toISOString().slice(0, 10)}>{fmt(sortDate(p))}</time>
-                    {p.data.dateModified instanceof Date &&
-                      p.data.datePublished instanceof Date &&
-                      p.data.dateModified.valueOf() !== p.data.datePublished.valueOf() && (
-                        <span class="rcard__upd">Updated {fmt(p.data.dateModified)}</span>
-                      )}
-                    {p.data.updated && (
-                      <span class="rcard__upd">Updated {fmt(p.data.updated)}</span>
-                    )}
-                  </p>
+                  {HEADLINE[p.id] && (
+                    <p class="rcard__big">
+                      <span class="rcard__bn">{HEADLINE[p.id].n}</span>
+                      <span class="rcard__bo">{HEADLINE[p.id].of}</span>
+                    </p>
+                  )}
 
                   <h3 class="rcard__t">{p.data.title}</h3>
                   <p class="rcard__d">{p.data.summary ?? p.data.description}</p>
@@ -113,7 +168,7 @@ const schema = {
     </div>
   </section>
 
-  <!-- 3. Guides. Research is the measurement; the guides are what to do with
+  <!-- 4. Guides. Research is the measurement; the guides are what to do with
        it. Linked from here because a reader who has just read a findings page
        is the one most likely to want the method. -->
   <section class="section section--tight">
@@ -122,29 +177,17 @@ const schema = {
         <h2>Guides</h2>
         <p class="lede">
           Practical guides to answer engine optimisation for UK and UAE
-          businesses &mdash; what it is, what to ask an agency, and how to check
-          where you stand yourself.
+          businesses &mdash; what it is, what to ask an agency, and{' '}
+          <a href="/guides/check-whether-chatgpt-recommends-your-business">how
+          to check where you stand yourself</a>.
         </p>
       </div>
       <p class="center-row"><a class="textlink" href="/guides">Read the guides &rarr;</a></p>
     </div>
   </section>
 
-  <!-- 4. CTA. -->
+  <!-- 5. CTA. -->
   <section class="section section--tight">
-    <div class="wrap" data-reveal>
-      <div class="cta-card">
-        <span class="cta-card__glint" aria-hidden="true"><span class="cta-card__sheen"></span></span>
-        <div>
-          <h2>Your category, measured the same way</h2>
-          <p class="lede">
-            Same method, same disclosure: the questions, the market, the run
-            count, and where every mention came from. No charge, and nobody will
-            chase you afterwards.
-          </p>
-        </div>
-        <a class="btn cta-card__btn" href="/#report">Show me where I stand</a>
-      </div>
-    </div>
+    <div class="wrap" data-reveal><CtaBand /></div>
   </section>
 </BaseLayout>

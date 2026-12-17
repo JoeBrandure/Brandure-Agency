@@ -1,0 +1,33 @@
+---
+/**
+ * The key-answer block: the figure that answers the page's question, sitting
+ * directly under the byline so it is the first thing read.
+ *
+ * WHERE THE OPENING PARAGRAPH IS. The brief for this template puts the page's
+ * existing opening paragraph inside this box. It stays in the markdown body
+ * instead, immediately below, and is styled as the lede so the two read as one
+ * block. Lifting it would mean either converting all eleven articles to MDX or
+ * printing the paragraph twice — once in the box and once in the body — and a
+ * crawler reading the same sentence twice is worse than a border in the wrong
+ * place. The styling closes the gap: no bottom rule on the box, the lede
+ * carries the same left rule.
+ *
+ * Content comes in through the slot, so every page's visual is built from that
+ * page's own numbers and nothing is parameterised into a chart that the page
+ * does not state in words.
+ */
+interface Props {
+  /** Shown above the figure. Short: it is a label, not a heading. */
+  label?: string;
+  /** Mono source line under the figure. */
+  source?: string;
+  caption?: string;
+}
+const { label, source, caption } = Astro.props;
+---
+<aside class="keyans" aria-label="In short">
+  {label && <p class="keyans__k">{label}</p>}
+  <div class="keyans__v"><slot /></div>
+  {caption && <p class="cs-cap">{caption}</p>}
+  {source && <p class="cs-src">{source}</p>}
+</aside>

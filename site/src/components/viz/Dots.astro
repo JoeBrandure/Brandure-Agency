@@ -1,0 +1,25 @@
+---
+/**
+ * N dots, M of them filled. The plainest way to show a proportion small enough
+ * to count, where a percentage would round away the sample size.
+ */
+interface Props { total: number; filled: number; ariaLabel: string; caption?: string; source?: string; }
+const { total, filled, ariaLabel, caption, source } = Astro.props;
+---
+<div class="dotrow" role="img" aria-label={ariaLabel}>
+  {Array.from({ length: total }).map((_, i) => (
+    <span class:list={['dotrow__d', i < filled && 'is-on']}></span>
+  ))}
+</div>
+{caption && <p class="cs-cap">{caption}</p>}
+{source && <p class="cs-src">{source}</p>}
+
+<style>
+  .dotrow { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0; }
+  .dotrow__d {
+    width: 1.1rem; height: 1.1rem; border-radius: 50%;
+    background: var(--surface-sunk); border: 1px solid var(--border);
+    box-sizing: border-box;
+  }
+  .dotrow__d.is-on { background: var(--cobalt); border-color: var(--cobalt); }
+</style>

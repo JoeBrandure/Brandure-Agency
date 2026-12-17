@@ -3,11 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../../consts';
 import { GUIDE_ORDER, GUIDE_GROUPS } from '../../data/guides';
+import { readingMinutes } from '../../lib/article';
+import StepStrip from '../../components/viz/StepStrip.astro';
+import CtaBand from '../../components/article/CtaBand.astro';
 
-/* Ordered by the reader's path through them, not by date — all three published
-   on the same day, so a date sort would be arbitrary. GUIDE_ORDER is the one
-   place that order is stated; llms.txt reads the same list. A guide missing
-   from it fails the build rather than silently dropping off the index. */
+/* Ordered by the reader's path through them, not by date — all published on
+   the same day, so a date sort would be arbitrary. GUIDE_ORDER is the one place
+   that order is stated; llms.txt reads the same list. A guide missing from it
+   fails the build rather than silently dropping off the index. */
 const all = await getCollection('guides');
 const bySlug = (slug: string) => {
   const g = all.find((x) => x.data.slug === slug);
@@ -20,6 +23,35 @@ if (guides.length !== all.length) {
   const missing = all.filter((g) => !GUIDE_ORDER.includes(g.data.slug)).map((g) => g.data.slug);
   throw new Error(`Guides not listed in GUIDE_GROUPS, so they would not appear on /guides: ${missing.join(', ')}`);
 }
+
+const start = groups.find((g) => g.key === 'general')!;
+/* The market groups, in the order the switch presents them. */
+const markets = GUIDE_GROUPS.filter((g) => g.key !== 'general').map((grp) => ({
+  ...grp,
+  items: grp.slugs.map(bySlug),
+}));
+
+const line = (g: (typeof all)[number]) =>
+  g.data.summary ?? g.data.description ?? g.data.meta_description ?? '';
+const mins = (g: (typeof all)[number]) => readingMinutes(g.body ?? '');
+
+/* The reading session, in order. Each step names the guide it points at, so
+   the sequence and the links cannot drift apart. */
+const SESSION = [
+  { slug: 'answer-engine-optimisation-uk-uae-guide', k: '1', title: 'What AEO is' },
+  { slug: 'check-whether-chatgpt-recommends-your-business', k: '2', title: 'Check ChatGPT' },
+  { slug: 'what-ai-visibility-tools-measure', k: '3', title: 'What the tools measure' },
+  { slug: 'how-to-choose-an-aeo-agency', k: '4', title: 'Choose an agency' },
+].map((s) => {
+  const g = bySlug(s.slug);
+  return {
+    k: s.k,
+    title: s.title,
+    line: line(g),
+    when: `${mins(g)} min read`,
+    href: `/guides/${s.slug}`,
+  };
+});
 
 const schema = {
   '@context': 'https://schema.org',
@@ -56,85 +88,112 @@ const schema = {
     </div>
   </section>
 
-  {/* The page was almost entirely cards: three links and one line of text,
-      which is thin for a page meant to be the entry point to the subject.
-      Existing prose styles, no new CSS. */}
-  <section class="section">
+  <section class="section section--tight">
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
         <p>
-          These guides explain how AI assistants like ChatGPT, Google&rsquo;s
-          AI Overviews and Perplexity decide which businesses to recommend, and
-          what a business can do about it. Start with
-          {' '}<a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a> and
-          {' '}<a href="/guides/aeo-cost-uk">how much AEO costs in the UK</a>.
-        </p>
-        <p>
-          Each guide answers one practical question and draws on our own testing
-          in Dubai, where we ran the same buying questions across several AI
-          engines and recorded who they named and which sources they cited. The
-          underlying data is on our <a href="/research">research pages</a>.
-        </p>
-        <p>
-          Start with <a href="/guides/answer-engine-optimisation-uk-uae-guide">the
-          overview</a> if you&rsquo;re new to AI search optimisation (AEO). If
-          you want to know where you stand today,{' '}
-          <a href="/guides/check-whether-chatgpt-recommends-your-business">the
-          ChatGPT check</a> takes about an hour and needs no paid tools.
+          These guides explain how AI assistants like ChatGPT, Google AI
+          Overviews and Perplexity decide which businesses to recommend, and
+          what a business can do about it. Each one answers a practical question
+          and draws on our own testing in Dubai, where we ran the same buying
+          questions across the engines and recorded who they named and which
+          sources they cited. The underlying data is on our
+          {' '}<a href="/research">research pages</a>.
         </p>
       </div>
     </div>
   </section>
 
-  {/* Same card list as /research — one per row, title and summary carrying the
-      weight. Reused rather than restyled, now under a heading per market. */}
-  <section class="section section--sunk">
+  {/* START HERE — the four guides that apply wherever you are, as full cards
+      rather than list rows, because this is where a first-time reader lands. */}
+  <section class="section section--sunk" aria-labelledby="start-h">
     <div class="wrap" data-reveal>
-      {groups.map((grp) => (
-        <>
-          <div class="section-head gd-market">
-            <h2>{grp.heading}</h2>
-            <p class="lede">{grp.blurb}</p>
+      <div class="section-head">
+        <h2 id="start-h">{start.heading}</h2>
+        <p class="lede">{start.blurb}</p>
+      </div>
+      <ul class="gcards" data-stagger>
+        {start.items.map((g) => (
+          <li class="card gcard">
+            <a href={`/guides/${g.data.slug}`}>
+              <span class="gcard__meta">
+                <span class="cs-chip">Guide</span>
+                <span class="gcard__mins">{mins(g)} min read</span>
+              </span>
+              <span class="gcard__t">{g.data.title}</span>
+              <span class="gcard__d">{line(g)}</span>
+              <span class="gcard__go" aria-hidden="true">Read the guide &rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* MARKET SWITCH. Radio inputs and labels, so both panels are in the HTML
+      and the switch needs no JavaScript: a UK reader is never shown an AED
+      price table by default, and a crawler sees both. Native radios keep
+      arrow-key behaviour and the labels are the controls. */}
+  <section class="section" aria-labelledby="market-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="market-h">Prices and agencies, by market</h2>
+        <p class="lede">Published figures per market, as of October 2026.</p>
+      </div>
+
+      <div class="tabs">
+        {markets.map((m, i) => (
+          <input
+            class="tabs__r"
+            type="radio"
+            name="market"
+            id={`market-${m.key}`}
+            checked={i === 0}
+          />
+        ))}
+        <div class="tabs__bar" role="group" aria-label="Choose a market">
+          {markets.map((m) => (
+            <label class="tabs__l" for={`market-${m.key}`}>{m.heading}</label>
+          ))}
+        </div>
+        {markets.map((m) => (
+          <div class={`tabs__p tabs__p--${m.key}`}>
+            <p class="tabs__blurb">{m.blurb}</p>
+            <ul class="gcards gcards--2">
+              {m.items.map((g) => (
+                <li class="card gcard">
+                  <a href={`/guides/${g.data.slug}`}>
+                    <span class="gcard__meta">
+                      <span class="cs-chip">Guide</span>
+                      <span class="gcard__mins">{mins(g)} min read</span>
+                    </span>
+                    <span class="gcard__t">{g.data.title}</span>
+                    <span class="gcard__d">{line(g)}</span>
+                    <span class="gcard__go" aria-hidden="true">Read the guide &rarr;</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ol class="rlist" data-stagger>
-            {grp.items.map((g, i) => (
-              <li class="rlist__i">
-                <a class="rcard" href={`/guides/${g.data.slug}`}>
-                  <span class="rcard__i" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        ))}
+      </div>
+    </div>
+  </section>
 
-                  <div class="rcard__body">
-                    {g.data.market && (
-                      <p class="rcard__meta"><span class="tag">{g.data.market}</span></p>
-                    )}
-                    <h3 class="rcard__t">{g.data.title}</h3>
-                    <p class="rcard__d">{g.data.summary ?? g.data.description ?? g.data.meta_description}</p>
-
-                    <p class="rcard__go">
-                      Read the guide
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4 12h15M13 6l6 6-6 6"/>
-                      </svg>
-                    </p>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </>
-      ))}
-
+  {/* A FIRST READING SESSION — the four general guides in the order they make
+      sense, which is not the order a card grid implies. */}
+  <section class="section section--tight" aria-labelledby="session-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="session-h">A first reading session</h2>
+        <p class="lede">Four guides, in this order, in about an hour.</p>
+      </div>
+      <StepStrip steps={SESSION} />
       <p class="center-row mt-2"><a class="textlink" href="/research">Our published research &rarr;</a></p>
     </div>
   </section>
-</BaseLayout>
 
-<style>
-  /* "UAE" and "UK" each start a new market, but they sat against the bottom
-     of the card above with only the section-head's own margin between them —
-     close enough that the previous card's top border read as belonging to the
-     heading. A market break is a section break, so it gets the section
-     rhythm: the same clamp .section uses for its padding. The first heading
-     keeps the spacing the section already gives it. */
-  .gd-market + .rlist { margin-bottom: 0; }
-  .rlist + .gd-market { margin-top: clamp(3.25rem, 6vw, 6rem); }
-</style>
+  <section class="section section--tight">
+    <div class="wrap"><CtaBand /></div>
+  </section>
+</BaseLayout>

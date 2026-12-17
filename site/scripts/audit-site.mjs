@@ -74,7 +74,14 @@ const FOREIGN_PRICE_PAGES = [
    rate that happens to match Brandure's setup fee, and it must not be
    rewritten to follow the switch. Narrower than exempting /guides wholesale,
    which would stop checking Brandure's own prices on that page. */
-const MARKET_COPY = ['.rcard__d', '.rcard__t', '.piece-list p', '.piece-list h2', '.piece-list h3'];
+const MARKET_COPY = [
+  '.rcard__d', '.rcard__t', '.piece-list p', '.piece-list h2', '.piece-list h3',
+  /* The hub cards describe a market, so a UAE guide's card quotes AED
+     whichever currency the reader has chosen — the same reason the research
+     cards above are exempt. These are those cards after the Batch A
+     rebuild, under their new class names. */
+  '.gcard__d', '.gcard__t', '.tabs__blurb',
+];
 
 /* Sections that are two-column or card grids by intent, so their text is not
    a centred reading column. */

@@ -35,9 +35,14 @@ interface Props {
   /** Draw a scale beside each figure. Off by default, so /aeo-agency-dubai and
    *  /aeo-agency-uk render exactly what they rendered before. */
   scales?: boolean;
+  /** Stat values to leave out, by their `n`. The home page drops the 35%
+   *  card in Batch A; the two market pages keep it until Batch B, so this is
+   *  a per-page gate rather than an edit to the shared data. */
+  omit?: string[];
 }
-const { as = 'h2', ctaHref = MARKET_BAND.ctaHref, id, terms = true, heading, scales = false } =
-  Astro.props;
+const { as = 'h2', ctaHref = MARKET_BAND.ctaHref, id, terms = true, heading, scales = false,
+        omit = [] } = Astro.props;
+const STATS = MARKET_STATS.filter((s) => !omit.includes(s.n));
 const Heading = as;
 
 /* One scale per figure, keyed by the stat's own value so a scale cannot end
@@ -58,7 +63,7 @@ const SCALES: Record<string, any> = {
 
 <div class="metric-grid stat-band" data-stagger>
   {
-    MARKET_STATS.map((s) => (
+    STATS.map((s) => (
       <div class="metric">
         <span class="metric__n">
           {s.prefix}

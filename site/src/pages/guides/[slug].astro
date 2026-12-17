@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import GuideLayout from '../../layouts/GuideLayout.astro';
+import KeyVisual from '../../components/article/KeyVisual.astro';
+import { RELATED } from '../../data/related';
 
 /* The route param comes from front matter, not from the filename, because the
    URL is part of the content. The assertion catches the one way that can go
@@ -21,5 +23,9 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
+const path = `/guides/${guide.data.slug}`;
 ---
-<GuideLayout guide={guide}><Content /></GuideLayout>
+<GuideLayout guide={guide} related={RELATED[path] ?? []}>
+  <Fragment slot="keyanswer"><KeyVisual path={path} /></Fragment>
+  <Content />
+</GuideLayout>

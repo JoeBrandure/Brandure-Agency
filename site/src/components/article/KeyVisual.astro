@@ -1,0 +1,310 @@
+---
+/**
+ * The key-answer figure for each of the eleven articles, keyed by path.
+ *
+ * WHY ONE COMPONENT AND NOT ELEVEN. Both dynamic routes — /guides/[slug] and
+ * /research/[slug] — need to pick a figure per page, and a page cannot import
+ * one for itself because it does not exist as a file. Keeping the whole set
+ * here means one place to check that a chart is still saying what its page
+ * says, and a page with no entry simply renders nothing rather than failing.
+ *
+ * EVERY NUMBER HERE IS ALREADY ON ITS PAGE. These charts restate figures from
+ * the page's own tables and copy — a band per row, a bar per category, a dot
+ * per run. None is computed, rounded, converted or carried over from another
+ * page. Where a page states no denominator, the chart states none either.
+ *
+ * The axis maxima are the page's own top figure, and a tier the page writes as
+ * open-ended ("£10,000–20,000+") is drawn running off the axis rather than
+ * stopping at a ceiling the page does not claim.
+ */
+import Range from '../viz/Range.astro';
+import Bars from '../viz/Bars.astro';
+import Dots from '../viz/Dots.astro';
+import Tiles from '../viz/Tiles.astro';
+import Steps from '../viz/Steps.astro';
+import Timeline from '../viz/Timeline.astro';
+import CardGrid from '../viz/CardGrid.astro';
+import DotsTable from '../viz/DotsTable.astro';
+import RunGrid from '../viz/RunGrid.astro';
+import KeyAnswer from './KeyAnswer.astro';
+
+interface Props { path: string; }
+const { path } = Astro.props;
+
+const TRACKING = 'Brandure AI search tracking, September 2026. Full method on the page.';
+---
+{path === '/guides/aeo-cost-uk' && (
+  <KeyAnswer
+    label="UK prices at a glance"
+    source="Published UK agency prices and market ranges, as set out in the table below. Sources: Prox Digital and MarGen."
+  >
+    <Range
+      max={20000}
+      ariaLabel="UK AEO prices on one axis: a one-off audit from £1,500 to £5,000, and monthly programmes from £800 at the starter end to £20,000 and above at enterprise. Brandure's Core plan sits at £1,400 a month and Growth at £2,600."
+      ticks={[
+        { at: 0, label: '£0' },
+        { at: 5000, label: '£5k' },
+        { at: 10000, label: '£10k' },
+        { at: 15000, label: '£15k' },
+      ]}
+      bands={[
+        { label: 'One-off audit', from: 1500, to: 5000, value: '£1,500–5,000' },
+        { label: 'Starter programme', from: 800, to: 2000, value: '£800–2,000 / mo' },
+        { label: 'Foundation programme', from: 2000, to: 5000, value: '£2,000–5,000 / mo' },
+        { label: 'Authority programme', from: 5000, to: 10000, value: '£5,000–10,000 / mo' },
+        { label: 'Enterprise', from: 10000, to: 20000, openEnded: true, value: '£10,000–20,000+ / mo' },
+      ]}
+      markers={[
+        { at: 1400, label: 'Core £1,400' },
+        { at: 2600, label: 'Growth £2,600' },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/aeo-cost-uae' && (
+  <KeyAnswer
+    label="UAE prices at a glance"
+    source="Published UAE agency prices and market ranges, as set out in the table below."
+  >
+    <Range
+      max={35000}
+      ariaLabel="UAE AEO prices on one axis: a one-off audit from AED 3,500 to 10,000, SME programmes from AED 5,000 to 15,000 a month, and enterprise from AED 35,000 upwards. Brandure's Core plan sits at AED 6,500 a month and Growth at AED 12,000."
+      ticks={[
+        { at: 0, label: 'AED 0' },
+        { at: 10000, label: '10k' },
+        { at: 20000, label: '20k' },
+        { at: 30000, label: '30k' },
+      ]}
+      bands={[
+        { label: 'One-off audit', from: 3500, to: 10000, value: 'AED 3,500–10,000' },
+        { label: 'Foundation / setup', from: 5000, to: 25000, value: 'AED 5,000–25,000 one-off' },
+        { label: 'SME programme', from: 5000, to: 15000, value: 'AED 5,000–15,000 / mo' },
+        { label: 'Mid-market programme', from: 15000, to: 35000, value: 'AED 15,000–35,000 / mo' },
+        { label: 'Enterprise', from: 35000, to: 35000, openEnded: true, value: 'AED 35,000–90,000+ / mo' },
+      ]}
+      markers={[
+        { at: 6500, label: 'Core 6,500' },
+        { at: 12000, label: 'Growth 12,000' },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/aeo-agencies-uk' && (
+  <KeyAnswer
+    label="Who publishes a price"
+    source="Published prices as of October 2026, from the comparison below. Six of the nine agencies quote on request."
+  >
+    <Range
+      max={13000}
+      ariaLabel="The three UK agencies in this comparison that publish a price, on one axis: Straight Up Search from £595 a month, Brandure from £1,400, MarGen from £2,950 up to £12,950 and above."
+      ticks={[
+        { at: 0, label: '£0' },
+        { at: 5000, label: '£5k' },
+        { at: 10000, label: '£10k' },
+      ]}
+      bands={[
+        {
+          label: 'Straight Up Search',
+          from: 595,
+          to: 1990,
+          value: '£595 and £995 add-ons; bundle from £1,990',
+        },
+        { label: 'Brandure', from: 1400, to: 2600, value: '£1,400 (Core) or £2,600 (Growth)' },
+        {
+          label: 'MarGen',
+          from: 2950,
+          to: 12950,
+          openEnded: true,
+          value: '£2,950 / £5,950 / from £12,950',
+        },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/aeo-agencies-uae' && (
+  <KeyAnswer label="Who publishes a price">
+    <Dots
+      total={10}
+      filled={5}
+      ariaLabel="Ten dots for the ten agencies compared, five of them filled, for the five that publish a price"
+      caption="Five of the ten agencies compared publish a price."
+      source="Published prices as of October 2026, from the comparison below."
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/how-to-choose-an-aeo-agency' && (
+  <KeyAnswer label="The eight checks">
+    <Tiles
+      cols={4}
+      ariaLabel="The eight checks this guide sets out, in order"
+      tiles={[
+        { n: '01', label: 'How the work is priced', on: true },
+        { n: '02', label: 'Contract length and exit', on: true },
+        { n: '03', label: 'Per-engine reporting', on: true },
+        { n: '04', label: 'A baseline before work starts', on: true },
+        { n: '05', label: 'Earned placements or your own site', on: true },
+        { n: '06', label: 'Entity and profile work', on: true },
+        { n: '07', label: 'Timelines tied to engines', on: true },
+        { n: '08', label: 'The red flags', on: true },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/what-ai-visibility-tools-measure' && (
+  <KeyAnswer label="Where the work sits">
+    <CardGrid
+      cols={2}
+      items={[
+        { h: 'Website foundations', p: 'Crawler access, structured data and pages an engine can read.' },
+        { h: 'Entity data', p: 'One consistent name, category and description everywhere it appears.' },
+        { h: 'Answer-ready content', p: 'Direct answers to the questions buyers actually ask.' },
+        { h: 'Third-party sources', p: 'The directories, review platforms and press the engines pull from.' },
+      ]}
+    />
+    <Timeline
+      max={13}
+      unit="weeks from the start of the work"
+      ariaLabel="Two waiting periods on one axis: entity data and on-site content start to show between four and eight weeks, earned citations show consistently between two and three months"
+      spans={[
+        { label: '4–8 weeks: entity data and on-site content start to show', from: 4, to: 8 },
+        { label: "2–3 months: earned citations show consistently", from: 9, to: 13 },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/answer-engine-optimisation-uk-uae-guide' && (
+  <KeyAnswer
+    label="What each engine reads"
+    source="Brandure AI search tracking, seven Dubai categories, logged out with a UAE location, August and September 2026."
+  >
+    <CardGrid
+      cols={3}
+      items={[
+        {
+          h: 'ChatGPT',
+          p: 'Whatever third-party authority the category already has: a directory, trade press, or review volume.',
+          note: 'Law firms: grounded on one directory',
+        },
+        {
+          h: 'Perplexity',
+          p: 'Editorial content, plus a separate Places module — and it still trusts a brand writing about itself.',
+          note: 'Self-published lists still cited',
+        },
+        {
+          h: 'Google AI Overviews',
+          p: 'Pages from the eligible pool, with the cited source rotating between runs.',
+          note: '4 of 7 categories, both months',
+        },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/guides/check-whether-chatgpt-recommends-your-business' && (
+  <KeyAnswer label="The test, start to finish">
+    <Steps
+      ariaLabel="The eight steps in this guide, in order"
+      strip="Run every prompt three times. One answer is one run, not a finding."
+      steps={[
+        { n: '1', title: 'Choose the prompts your customers would type' },
+        { n: '2', title: 'Set up a clean, logged-out test' },
+        { n: '3', title: 'Make sure the answer is for your market' },
+        { n: '4', title: 'Decide how many times to run each prompt' },
+        { n: '5', title: 'Record the same things for every run' },
+        { n: '6', title: 'Look for what each engine needs you to look for' },
+        { n: '7', title: 'Read the results' },
+        { n: '8', title: 'Add the free first-party reports' },
+      ]}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/research/ai-engines-disagree-best-in-dubai' && (
+  <>
+    <KeyAnswer
+      label="21 businesses appeared on both ChatGPT and Perplexity"
+      source={TRACKING}
+    >
+      <Bars
+        outOf={6}
+        ariaLabel="Businesses that appeared on both ChatGPT's and Perplexity's lists, by category: universities six, B2B SaaS five, boutique hotels three, law firms two, aesthetic clinics two, industrial manufacturers two, car dealerships one"
+        rows={[
+          { label: 'Universities', n: 6 },
+          { label: 'B2B SaaS', n: 5 },
+          { label: 'Boutique hotels', n: 3 },
+          { label: 'Law firms', n: 2 },
+          { label: 'Aesthetic clinics', n: 2 },
+          { label: 'Industrial manufacturers', n: 2 },
+          { label: 'Car dealerships', n: 1 },
+        ]}
+      />
+    </KeyAnswer>
+    <div class="keyans keyans--second">
+      <p class="keyans__k">The same question, three times</p>
+      <RunGrid
+        runs={['Run 1', 'Run 2', 'Run 3']}
+        ariaLabel="Three runs of the same aesthetic clinics question. First place is the same clinic in all three runs; every position below it changes."
+        rows={[
+          { position: '1', cells: ['Clinic A', 'Clinic A', 'Clinic A'] },
+          { position: '2', cells: ['Clinic B', 'Clinic G', 'Clinic C'] },
+          { position: '3', cells: ['Clinic C', 'Clinic B', 'Clinic I'] },
+          { position: '4', cells: ['Clinic D', 'Clinic D', 'Clinic F'] },
+          { position: '5', cells: ['Clinic E', 'Clinic H', 'Clinic D'] },
+          { position: '6', cells: ['Clinic F', '—', 'Clinic J'] },
+        ]}
+        caption="ChatGPT, aesthetic clinics in Dubai, asked three times minutes apart."
+        source={TRACKING}
+      />
+    </div>
+  </>
+)}
+
+{path === '/research/dubai-companies-writing-the-sources-ai-quotes' && (
+  <KeyAnswer label="Does a business's own site ground its own recommendation?">
+    <DotsTable
+      ariaLabel="ChatGPT cited no business's own site in any of its eleven answers. In Perplexity's B2B SaaS answer, seven of fourteen entries were grounded on one company's own article."
+      rows={[
+        {
+          label: 'ChatGPT, all answers: answers with a self-cited source',
+          total: 11,
+          filled: 0,
+          count: '0 of 11',
+        },
+        {
+          label: 'Perplexity, B2B SaaS answer: entries grounded on one company’s own article',
+          total: 14,
+          filled: 7,
+          count: '7 of 14',
+        },
+      ]}
+      source={TRACKING}
+    />
+  </KeyAnswer>
+)}
+
+{path === '/research/google-ai-overview-dubai' && (
+  <KeyAnswer
+    label="Google AI Overviews appeared on 4 of 7 categories, the same four in August and September."
+    source={TRACKING}
+  >
+    <Tiles
+      cols={4}
+      ariaLabel="Seven Dubai categories. Google AI Overviews appeared on law firms, B2B SaaS, industrial manufacturers and universities, and not on boutique hotels, aesthetic clinics or car dealerships."
+      tiles={[
+        { label: 'Law firms', on: true },
+        { label: 'B2B SaaS', on: true },
+        { label: 'Industrial manufacturers', on: true },
+        { label: 'Universities', on: true },
+        { label: 'Boutique hotels' },
+        { label: 'Aesthetic clinics' },
+        { label: 'Car dealerships' },
+      ]}
+    />
+  </KeyAnswer>
+)}

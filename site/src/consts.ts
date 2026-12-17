@@ -117,7 +117,7 @@ export const SITE = {
      which is the site's meta description and says more than a knowledge
      panel needs. */
   orgDescription:
-    'AI search optimisation (AEO) agency, UK and UAE. Brandure (brandure.io) gets businesses named and cited in the answers ChatGPT, Google AI Overviews and Perplexity give their buyers. Founded by Joe Hickman.',
+    'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Brandure gets businesses named and cited in the answers ChatGPT, Google AI Overviews and Perplexity give their buyers. Founded by Joe Hickman.',
 
   /* THE LOGO, NOT THE SHARE IMAGE. This was /og/default.png, which is the
      1200×630 Open Graph card — a social banner standing in for a logo, which
@@ -149,26 +149,49 @@ export const POSTHOG = {
    published on the home page and /service for months. What was missing was an
    addressable URL — asked what Brandure costs, ChatGPT said the pricing was
    inaccessible, because a #fragment cannot be crawled or cited on its own. */
+/**
+ * THE PRIMARY NAV, grouped.
+ *
+ * Nine flat links had reached the point where they wrapped to three rows on a
+ * phone and the header ate 153px of a 320px screen. Four groups and two direct
+ * links fit one row to 1,100px and two below it.
+ *
+ * Every child link is in the HTML on every page: the groups are native
+ * <details>, so the panel's contents are in the document whether it is open or
+ * not, and a crawler or a reader with no JavaScript sees the same set a mouse
+ * does. Nothing here is built by a script.
+ */
 export const NAV = [
-  /* Home added 2026-10-26 at Joe's request. The wordmark already links home,
-     but plenty of visitors do not know that convention, and a visible Home
-     item gives a reader deep in /research one obvious way back. */
-  { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  /* Market pages were footer-only. They now sit next to Services, which is
-     the general service page, so a UK or Dubai visitor can reach them from
-     the primary nav. */
-  { href: '/aeo-agency-uk', label: 'AEO agency UK' },
-  { href: '/aeo-agency-dubai', label: 'AEO agency Dubai' },
-  /* Case studies joined the nav in phase 2 of the redesign, between the
-     market pages and Pricing: it is the page a reader wants immediately
-     after "do you work in my market" and immediately before "what does it
-     cost". Nine items now, and the row wraps below 68rem. */
-  { href: '/case-studies', label: 'Case studies' },
-  /* Pricing sits next to Service from 2026-10-31. It is the page buyers go
-     looking for, and it was last in a six-item row. */
+  {
+    label: 'Services',
+    items: [
+      { href: '/services#ai-search', label: 'AEO' },
+      { href: '/services#seo', label: 'SEO' },
+      { href: '/ai-ready-websites', label: 'Web design' },
+    ],
+  },
+  {
+    label: 'Markets',
+    items: [
+      { href: '/aeo-agency-uk', label: 'AEO agency UK' },
+      { href: '/aeo-agency-dubai', label: 'AEO agency Dubai' },
+    ],
+  },
+  {
+    label: 'Proof',
+    items: [
+      { href: '/case-studies', label: 'Case studies' },
+      { href: '/research', label: 'Research' },
+    ],
+  },
+  {
+    label: 'Learn',
+    items: [
+      { href: '/guides', label: 'Guides' },
+      { href: '/method', label: 'Method' },
+      { href: '/faq', label: 'FAQ' },
+    ],
+  },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/method', label: 'Method' },
-  { href: '/research', label: 'Research' },
-  { href: '/guides', label: 'Guides' },
+  { href: '/about', label: 'About' },
 ] as const;

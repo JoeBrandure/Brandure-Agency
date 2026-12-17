@@ -5,6 +5,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { satteri } from '@astrojs/markdown-satteri';
+import satteriFaqAccordion from './plugins/satteri-faq-accordion.mjs';
 
 /**
  * Slugs of research pieces marked `placeholder: true`, read from frontmatter
@@ -191,6 +193,13 @@ export default defineConfig({
   site: SITE_URL,
   output: 'static',
   trailingSlash: 'never',
+  /* The guides write their FAQ as bold question, plain answer, inside the
+     body. This turns that section into a native accordion after markdown has
+     been parsed, so the answers keep their internal links — which neither a
+     front-matter array nor raw <details> in the markdown would. It also
+     collapses the research pieces' Methodology section. See the plugin for
+     why it runs here rather than in the layouts. */
+  markdown: { processor: satteri({ hastPlugins: [satteriFaqAccordion] }) },
   /* STYLESHEETS ARE LINKED, NOT INLINED. `inlineStylesheets: 'always'` put the
      whole 108 KB bundle into every page, so all 30 pages shipped the same
      stylesheet again and shared none of it: the smallest page on the site,

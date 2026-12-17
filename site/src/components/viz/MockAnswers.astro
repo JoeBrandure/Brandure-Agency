@@ -1,0 +1,97 @@
+---
+/**
+ * One question, three engines, three different answers.
+ *
+ * The single-answer MockAnswer shows what it looks like to be left off a list.
+ * This one shows the thing the market pages are actually arguing: that the
+ * three engines disagree with each other, so being named by one tells you
+ * nothing about the other two. Side by side, the disagreement is the picture;
+ * described in a sentence it is a claim the reader has to take on trust.
+ *
+ * ALWAYS LABELLED, and the label is not optional. An invented answer drawn in
+ * the engines' own shape is indistinguishable from a recorded one, and the
+ * only thing stopping a reader quoting it back is the kicker.
+ *
+ * The names are placeholders by design — the point is the ORDER changing, not
+ * who is in the list, and naming real businesses here would be inventing a
+ * finding.
+ *
+ * ITS OWN SURFACE, NOT `.chat`. The home page's chat panel is built for the
+ * navy section it sits in: white-mix backgrounds and inverted text, which on
+ * a light hero wash come out as a faint rectangle with grey text in it. This
+ * carries a solid card instead, so it reads wherever it is dropped.
+ */
+interface Props {
+  question: string;
+  /** One per engine, in the order they should read. */
+  answers: { engine: string; items: string[] }[];
+  kicker?: string;
+}
+const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.props;
+---
+<div class="mocks">
+  <p class="mocks__k">{kicker}</p>
+  <p class="mocks__q">{question}</p>
+  <ul class="mocks__l">
+    {answers.map((a) => (
+      <li class="mocks__a">
+        <p class="mocks__e">{a.engine}</p>
+        <ol class="mocks__o">
+          {a.items.map((i) => <li>{i}</li>)}
+        </ol>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .mocks {
+    margin: 0;
+    border-radius: var(--radius);
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    padding: 1.1rem 1.2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .mocks__k {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    letter-spacing: var(--ls-label);
+    color: var(--muted);
+  }
+  .mocks__q {
+    margin: 0;
+    background: var(--surface-sunk);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.8rem;
+    font-size: var(--small);
+    font-weight: 600;
+    max-width: none;
+  }
+  .mocks__l { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+  @media (min-width: 30rem) { .mocks__l { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mocks__a {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.7rem;
+    min-width: 0;
+  }
+  .mocks__e {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--label);
+    color: var(--muted);
+    line-height: 1.25;
+  }
+  .mocks__o {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: var(--small);
+    line-height: 1.45;
+  }
+  .mocks__o li { margin-bottom: 0.1rem; }
+</style>

@@ -81,6 +81,14 @@ const MARKET_COPY = [
      cards above are exempt. These are those cards after the Batch A
      rebuild, under their new class names. */
   '.gcard__d', '.gcard__t', '.tabs__blurb',
+  /* The range bar is drawn on ONE market's axis, and everything on that axis
+     has to be in that axis's currency — the band, the ticks, and the marker
+     showing where our own plan falls. A marker reading "AED 6,500" sitting at
+     the £1,400 point of a £0–£5k axis is not a price in another currency, it
+     is a wrong answer. The market bands themselves exist in one currency
+     only: they are surveyed figures from the cost guides, which
+     FOREIGN_PRICE_PAGES already exempts for the same reason. */
+  '.rng__ml', '.rng__v', '.rng__tick',
 ];
 
 /* Sections that are two-column or card grids by intent, so their text is not
@@ -90,6 +98,10 @@ const NOT_A_READING_COLUMN = [
   '.case-grid', '.metric-grid', '.svc-facts', '.ways', '.qa', '.faq-layout',
   '.tst__cols', '.stages__list', '.mth-stage', '.cmp', '.work-grid',
   '.pbx', '.plist', '.logos', '.hero-actions', '.center-row', '.footer',
+  /* /contact is a form beside a column of contact details, and the heading
+     and line in that column are not a centred reading column any more than
+     the price grid above is. */
+  '.ct-cols',
 ];
 
 /* Sideways scrolling that is the design, not a defect. Each of these is a

@@ -1,5 +1,8 @@
 ---
 import { MARKET_STATS, MARKET_BAND } from '../data/stats';
+import type { Stat } from '../data/stats';
+import Tiles from './viz/Tiles.astro';
+import Bars from './viz/Bars.astro';
 
 /**
  * The market stats band: four sourced figures, a heading, a CTA and an
@@ -35,26 +38,16 @@ interface Props {
   /** Draw a scale beside each figure. Off by default, so /aeo-agency-dubai and
    *  /aeo-agency-uk render exactly what they rendered before. */
   scales?: boolean;
-  /** Stat values to leave out, by their `n`. The home page drops the 35%
-   *  card in Batch A; the two market pages keep it until Batch B, so this is
-   *  a per-page gate rather than an edit to the shared data. */
-  omit?: string[];
+  /** The figures to show, in order. Defaults to the shared market set; the
+   *  market pages pass three of those plus one of their own, which is why
+   *  this is a list of figures rather than a list of exclusions. The Batch A
+   *  `omit` gate is gone with the figure it was gating. */
+  cards?: Stat[];
 }
 const { as = 'h2', ctaHref = MARKET_BAND.ctaHref, id, terms = true, heading, scales = false,
-        omit = [] } = Astro.props;
-const STATS = MARKET_STATS.filter((s) => !omit.includes(s.n));
+        cards } = Astro.props;
+const STATS = cards ?? MARKET_STATS;
 const Heading = as;
-
-/* One scale per figure, keyed by the stat's own value so a scale cannot end
-   up beside the wrong number. `kind` picks the shape: paired bars for the two
-   percentages that compare two states, blocks for the 4.4x multiple, and a
-   hundred-dot field for the 93%. */
-const SCALES: Record<string, any> = {
-  '47': { kind: 'bars', a: { l: 'No AI answer', v: 100 }, b: { l: 'AI answer', v: 53 } },
-  '35': { kind: 'bars', a: { l: 'Not named', v: 100 }, b: { l: 'Named', v: 135 } },
-  '4.4': { kind: 'blocks', a: { l: 'Google visitor', v: 1 }, b: { l: 'AI visitor', v: 4.4 } },
-  '93': { kind: 'dots', filled: 93 },
-};
 ---
 
 <div class="section-head" data-reveal>
@@ -71,24 +64,24 @@ const SCALES: Record<string, any> = {
           {s.suffix && <span class="metric__suffix">{s.suffix}</span>}
         </span>
         <p class="metric__l">{s.label}</p>
-        {scales && SCALES[s.n] && (
-          <div class="scale" aria-hidden="true">
-            {SCALES[s.n].kind === 'bars' && (
+        {scales && s.scale && (
+          <div class="scale" aria-hidden={s.scale.kind === 'tiles' || s.scale.kind === 'engines' ? undefined : 'true'}>
+            {s.scale.kind === 'bars' && (
               <div class="scale__bars">
-                {[SCALES[s.n].a, SCALES[s.n].b].map((x: any, i: number) => (
+                {[s.scale.a, s.scale.b].map((x: any, i: number) => (
                   <div class="scale__row">
                     <span class="scale__l">{x.l}</span>
                     <span class="scale__track">
                       <span class:list={['scale__fill', i === 1 && 'scale__fill--b']}
-                            style={`width:${(x.v / Math.max(SCALES[s.n].a.v, SCALES[s.n].b.v)) * 100}%`}></span>
+                            style={`width:${(x.v / Math.max((s.scale as any).a.v, (s.scale as any).b.v)) * 100}%`}></span>
                     </span>
                   </div>
                 ))}
               </div>
             )}
-            {SCALES[s.n].kind === 'blocks' && (
+            {s.scale.kind === 'blocks' && (
               <div class="scale__blocks">
-                {[SCALES[s.n].a, SCALES[s.n].b].map((x: any, i: number) => (
+                {[s.scale.a, s.scale.b].map((x: any, i: number) => (
                   <div class="scale__blk">
                     <span class:list={['scale__sq', i === 1 && 'scale__sq--b']}
                           style={`--side:${Math.sqrt(x.v / 4.4) * 100}%`}></span>
@@ -97,12 +90,22 @@ const SCALES: Record<string, any> = {
                 ))}
               </div>
             )}
-            {SCALES[s.n].kind === 'dots' && (
+            {s.scale.kind === 'dots' && (
               <div class="scale__dots">
                 {Array.from({ length: 100 }).map((_, i) => (
-                  <span class:list={['scale__dot', i < SCALES[s.n].filled && 'is-on']}></span>
+                  <span class:list={['scale__dot', i < (s.scale as any).filled && 'is-on']}></span>
                 ))}
               </div>
+            )}
+            {/* The two Batch B shapes reuse the article kit rather than adding
+                a third drawing of a bar. They carry their own labels, so
+                unlike the shapes above they are not hidden from a reader who
+                cannot see them. */}
+            {s.scale.kind === 'tiles' && (
+              <Tiles cols={2} tiles={s.scale.tiles} ariaLabel={s.label} />
+            )}
+            {s.scale.kind === 'engines' && (
+              <Bars rows={s.scale.rows} outOf={s.scale.outOf} ariaLabel={s.label} />
             )}
           </div>
         )}
@@ -147,7 +150,12 @@ const SCALES: Record<string, any> = {
   .scale__track { height: 8px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
   .scale__fill { display: block; height: 100%; border-radius: 999px; background: var(--border); }
   .scale__fill--b { background: var(--cobalt); }
-  .scale__blocks { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; height: 4.5rem; }
+  /* min-height, not height. A fixed 4.5rem box holding a 4.5rem square and
+     its label overflows upward by the height of the label, which put the AI
+     visitor block 10px over the last line of the figure's own text — on the
+     home page as well as here. Letting the row grow to its tallest block
+     fixes both; the squares still sit on one baseline. */
+  .scale__blocks { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; min-height: 4.5rem; }
   .scale__blk { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
   .scale__sq { display: block; width: var(--side); aspect-ratio: 1; background: var(--border); border-radius: 3px; min-width: 10px; }
   .scale__blk { width: 4.5rem; justify-content: flex-end; }

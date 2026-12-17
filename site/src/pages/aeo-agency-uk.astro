@@ -7,7 +7,16 @@ import Price from '../components/Price.astro';
 import { SITE } from '../consts';
 import { PLANS, SETUP_FEE, ADDONS, money, TERM_AND_EXIT } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
+import { STAGES } from '../data/content';
+import { stat, UK_LOCKETS_STAT } from '../data/stats';
 import { serviceSchema } from '../lib/schema';
+import HeroPanel from '../components/article/HeroPanel.astro';
+import CtaBand from '../components/article/CtaBand.astro';
+import CaseCard from '../components/CaseCard.astro';
+import MockAnswers from '../components/viz/MockAnswers.astro';
+import CardGrid from '../components/viz/CardGrid.astro';
+import StepStrip from '../components/viz/StepStrip.astro';
+import Range from '../components/viz/Range.astro';
 
 /* AEO AGENCY UK — the UK counterpart of /aeo-agency-dubai.
  *
@@ -50,6 +59,51 @@ const quote = TESTIMONIALS.find((t) => t.brand === 'Little Lockets London' && t.
    The market range is the one /guides/aeo-cost-uk already publishes, with the
    sources named there. Our own figures are composed from data/pricing.ts so
    they cannot drift from /pricing. */
+/* THE THREE ENGINES, one card each, DELIBERATELY UNATTRIBUTED.
+   The paragraph above states that each engine reads a different set of
+   sources — "directories and listings for one, ranked lists and press for
+   another" — without saying which engine is which, and that is as far as this
+   page's own evidence goes. Our engine-by-engine split is Dubai research;
+   applying it to the UK would be carrying a finding across a market it was
+   not measured in. So each card names an engine and carries the one line this
+   page already makes about all three, from its comparison table. */
+const ENGINE_LINE = 'Tracked and reported separately every month.';
+const ENGINE_CARDS = [
+  { h: 'ChatGPT', p: ENGINE_LINE },
+  { h: 'Google AI Overviews', p: ENGINE_LINE },
+  { h: 'Perplexity', p: ENGINE_LINE },
+];
+
+/* WHAT WE DO, as six cards rather than five bullets. The first five are this
+   page's own list, title and line unchanged. The sixth is the monthly report
+   the "How it works" list and /method both already describe. */
+const DO_CARDS = [
+  {
+    h: 'Per-engine tracking',
+    p: 'The questions your buyers actually ask, across ChatGPT, Google AI Overviews and Perplexity, reported separately every month.',
+  },
+  {
+    h: 'Earned citations',
+    p: 'We get you placed on the UK directories, ranked lists and publications the engines quote.',
+  },
+  {
+    h: 'SEO included',
+    p: 'Technical SEO at setup and ongoing SEO for your priority pages, so you rank on Google as well.',
+  },
+  {
+    h: 'Google Business Profile and entity fixes',
+    p: 'Your name, category and location stay consistent everywhere AI looks, which matters for Google AI Overviews.',
+  },
+  {
+    h: 'AI-ready websites',
+    p: 'When your site is the blocker, we rebuild the pages that matter on your current platform.',
+  },
+  {
+    h: 'Monthly net-gain report',
+    p: 'Every month you see what moved because of us, with your market’s own movement taken out.',
+  },
+];
+
 const FAQS = [
   {
     q: 'How much does an AEO agency cost in the UK?',
@@ -159,31 +213,51 @@ const faqSchema = {
     })();
   </script>
 
-  <section class="hero hero--short">
-    <div class="mesh" aria-hidden="true">
-      <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
-      <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
+  {/* B-1: the hero gains a right-hand panel. The H1, the description line and
+      the two buttons are the ones that were here. */}
+  <HeroPanel eyebrow="United Kingdom" heading="AEO agency in the UK">
+    <Fragment slot="panel">
+      <MockAnswers
+        question="Who’s the best [your category] in [your city]?"
+        answers={[
+          { engine: 'ChatGPT', items: ['Competitor A', 'Competitor B', 'Competitor C'] },
+          { engine: 'Google AI Overviews', items: ['Competitor C', 'Competitor A', 'Competitor B'] },
+          { engine: 'Perplexity', items: ['Competitor B', 'Competitor C', 'Competitor A'] },
+        ]}
+      />
+    </Fragment>
+
+    {/* The opening names all three services; it used to stop at AEO and
+        SEO. Prices interpolate from data/pricing.ts rather than being typed
+        in, so this paragraph cannot quote a figure /pricing does not. */}
+    <p class="lede">
+      Brandure is a remote AEO (AI search optimisation), SEO and web design
+      agency for UK businesses, working across the UK and UAE. We get your
+      business named and cited when buyers ask ChatGPT, Google AI Overviews
+      and Perplexity who to use, and ranked on Google for the same questions.
+      Plans start at <Price m={PLANS[0].monthly} /> a month (Core) or
+      {' '}<Price m={PLANS[1].monthly} /> a month (Growth), plus a one-off
+      {' '}<Price m={SETUP_FEE.price} /> AI search and SEO setup, excluding
+      20% VAT.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="/#report">Get your free AI visibility report</a>
+      <a class="btn btn--violet" href="/pricing">Build your plan</a>
     </div>
-    <div class="wrap-narrow" data-load>
-      <p class="eyebrow">United Kingdom</p>
-      <h1 class="statement statement--sub" data-split>AEO agency in the UK</h1>
-      {/* The opening names all three services; it used to stop at AEO and
-          SEO. Prices interpolate from data/pricing.ts rather than being typed
-          in, so this paragraph cannot quote a figure /pricing does not. */}
-      <p class="lede">
-        Brandure is a remote AEO (AI search optimisation), SEO and web design
-        agency for UK businesses, working across the UK and UAE. We get your
-        business named and cited when buyers ask ChatGPT, Google AI Overviews
-        and Perplexity who to use, and ranked on Google for the same questions.
-        Plans start at <Price m={PLANS[0].monthly} /> a month (Core) or
-        {' '}<Price m={PLANS[1].monthly} /> a month (Growth), plus a one-off
-        {' '}<Price m={SETUP_FEE.price} /> AI search and SEO setup, excluding
-        20% VAT.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="/#report">Get your free AI visibility report</a>
-        <a class="btn btn--violet" href="/pricing">Build your plan</a>
-      </div>
+  </HeroPanel>
+
+  {/* B-2: the proof strip. Three of the shared market figures and one client
+      result of our own, each with its picture beside it. */}
+  <section class="section" aria-labelledby="res-h">
+    <div class="wrap" data-reveal>
+      <StatsBand
+        as="h2"
+        id="res-h"
+        ctaHref="/#report"
+        terms={false}
+        scales
+        cards={[stat('93'), stat('47'), stat('4.4'), UK_LOCKETS_STAT]}
+      />
     </div>
   </section>
 
@@ -199,6 +273,12 @@ const faqSchema = {
           for another. So a business can be recommended by one engine and
           missing from the rest.
         </p>
+      </div>
+
+      {/* B-4: what each engine reads, one card each. */}
+      <CardGrid cols={3} items={ENGINE_CARDS} />
+
+      <div class="prose uk-after-cards">
         <p>
           That&rsquo;s why we track and report each engine separately, and why
           most of the work happens on the sites the engines read, not only on
@@ -286,23 +366,23 @@ const faqSchema = {
         </p>
 
         <h2>What we do for UK businesses</h2>
-        <ul>
-          <li><strong>AI visibility tracking per engine.</strong> We track the questions your buyers actually ask, across ChatGPT, Google AI Overviews and Perplexity, reported separately every month.</li>
-          <li><strong>Earned citations.</strong> We get you placed on the UK directories, ranked lists and publications the engines quote.</li>
-          <li><strong>SEO included.</strong> Technical SEO at setup and ongoing SEO for your priority pages, so you rank on Google as well.</li>
-          <li><strong>Google Business Profile and entity fixes.</strong> Your name, category and location stay consistent everywhere AI looks, which matters for Google AI Overviews.</li>
-          <li><strong>AI-ready websites.</strong> When your site is the blocker, we rebuild the pages that matter on your current platform. <a href="/ai-ready-websites">How we build</a>.</li>
-        </ul>
+      </div>
+      <CardGrid cols={3} items={DO_CARDS} />
+      <div class="prose uk-after-cards">
+        <p><a href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
       </div>
     </div>
   </section>
 
-  {/* The sourced market band. terms={false} because the term and its exit are
-      stated once on this page, under the prices, where they bear on the
-      decision. */}
-  <section class="section" aria-labelledby="res-h">
-    <div class="wrap" data-reveal>
-      <StatsBand as="h2" id="res-h" ctaHref="/#report" terms={false} />
+  {/* B-8: one case study, the client whose result this page can show. */}
+  <section class="section section--tight" aria-labelledby="cs-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="section-head">
+        <h2 id="cs-h">What this looks like in practice</h2>
+      </div>
+      <ul class="cs-index uk-case-one">
+        <CaseCard slug="little-lockets-london" label="Client" />
+      </ul>
     </div>
   </section>
 
@@ -334,7 +414,7 @@ const faqSchema = {
 
       {/* The same two cards as /pricing, display-only, from the same data. */}
       <div class="grid grid--2 uk-plans">
-        <PlanCards mode="link" />
+        <PlanCards mode="link" badge={false} />
       </div>
 
       <div class="prose">
@@ -342,12 +422,45 @@ const faqSchema = {
             left to the indentation: Astro collapses the newline between a
             close tag and the text on the next line. */}
         <p class="note-sm uk-plus">
-          <strong>{SETUP_FEE.name} <Price m={SETUP_FEE.price} /> one-off</strong>, included with every plan
+          Plus a one-off <strong>{SETUP_FEE.name}</strong>: <Price m={SETUP_FEE.price} />
           &middot; <strong>Website work</strong> from <Price m={page.price} /> per page
+        </p>
+        <p class="note-sm">
+          Setup in 10 working days. Technical SEO, schema, AI crawler access,
+          Google Business Profile and your baseline.
         </p>
         <p class="note-sm">
           Prices exclude 20% VAT. {TERM_AND_EXIT}
         </p>
+      </div>
+
+      {/* B-6: our two plans against what the market charges, on one axis. The
+          band is the typical monthly figure /guides/aeo-cost-uk publishes,
+          with the source it names there; the markers are Core and Growth from
+          data/pricing.ts. */}
+      <div class="uk-range">
+        <p class="keyans__k">Where our plans sit</p>
+        <Range
+          max={5000}
+          ariaLabel="Most UK businesses pay £2,000 to £5,000 a month for AEO. Brandure's Core plan is £1,400 a month and Growth £2,600."
+          ticks={[
+            { at: 0, label: '£0' },
+            { at: 2000, label: '£2k' },
+            { at: 3500, label: '£3.5k' },
+            { at: 5000, label: '£5k' },
+          ]}
+          bands={[
+            { label: 'Typical UK monthly spend', from: 2000, to: 5000, value: '£2,000–5,000 / mo' },
+          ]}
+          markers={[
+            { at: PLANS[0].monthly.gbp, label: `Core ${money(PLANS[0].monthly).gbp}` },
+            { at: PLANS[1].monthly.gbp, label: `Growth ${money(PLANS[1].monthly).gbp}` },
+          ]}
+          source="Market band: Prox Digital, as published in our guide to AEO costs in the UK. Our plans from the price list."
+        />
+      </div>
+
+      <div class="prose">
         <p>
           <a class="btn" href="/pricing">Build your plan</a>
         </p>
@@ -362,11 +475,13 @@ const faqSchema = {
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
         <h2>How it works</h2>
-        <ol>
-          <li><strong>Free AI visibility report.</strong> See how each engine answers your buyers&rsquo; questions today, and who it names instead of you.</li>
-          <li><strong>Setup in 10 working days.</strong> Technical SEO, schema, AI crawler access, Google Business Profile and your baseline.</li>
-          <li><strong>Monthly work and reporting.</strong> Citations, content and SEO, with AI visibility, rankings and AI-referred traffic reported per engine.</li>
-        </ol>
+      </div>
+      {/* B-7: the four stages, from the same data /method renders. The setup
+          line that was the second item here is now stated beside the price it
+          belongs to. */}
+      <StepStrip steps={STAGES.map((st) => ({ k: st.n, title: st.t, line: st.d, when: st.w }))} />
+      <div class="prose uk-after-cards">
+        <p><a href="/method">How we work &rarr;</a></p>
 
         <h2>Talk to us</h2>
         {/* No address and no phone number. We work with UK clients remotely,
@@ -397,6 +512,10 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal><CtaBand /></div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -409,4 +528,10 @@ const faqSchema = {
      overhangs the card's top edge, hence the row of top padding. */
   .uk-plans { margin: 0 0 1.5rem; padding-top: 0.65rem; }
   .uk-plus { margin-top: 0; }
+  /* The card grids and the stage strip are full-column blocks between prose
+     blocks, so the prose after one needs the top margin its own first child
+     would otherwise have supplied. */
+  .uk-after-cards { margin-top: 1.75rem; }
+  .uk-range { margin-top: 2rem; }
+  .uk-case-one { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
 </style>

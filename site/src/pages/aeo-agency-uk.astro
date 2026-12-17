@@ -59,20 +59,19 @@ const quote = TESTIMONIALS.find((t) => t.brand === 'Little Lockets London' && t.
    The market range is the one /guides/aeo-cost-uk already publishes, with the
    sources named there. Our own figures are composed from data/pricing.ts so
    they cannot drift from /pricing. */
-/* THE THREE ENGINES, one card each.
-   The first two source sets are this page's own — "directories and listings
-   for one, ranked lists and press for another" — now attached to the engine
-   each belongs to. The page states the split without naming which engine is
-   which; the attribution is the one our published research and the Dubai page
-   already make, not a new claim invented here. The third line is the finding
-   /research/google-ai-overview-dubai carries, which this page links to. */
+/* THE THREE ENGINES, one card each, DELIBERATELY UNATTRIBUTED.
+   The paragraph above states that each engine reads a different set of
+   sources — "directories and listings for one, ranked lists and press for
+   another" — without saying which engine is which, and that is as far as this
+   page's own evidence goes. Our engine-by-engine split is Dubai research;
+   applying it to the UK would be carrying a finding across a market it was
+   not measured in. So each card names an engine and carries the one line this
+   page already makes about all three, from its comparison table. */
+const ENGINE_LINE = 'Tracked and reported separately every month.';
 const ENGINE_CARDS = [
-  { h: 'ChatGPT', p: 'Reads the directories and listings your category already has.' },
-  { h: 'Perplexity', p: 'Reads ranked lists and press.' },
-  {
-    h: 'Google AI Overviews',
-    p: 'Draws from its own eligible pool and rotates which source it credits.',
-  },
+  { h: 'ChatGPT', p: ENGINE_LINE },
+  { h: 'Google AI Overviews', p: ENGINE_LINE },
+  { h: 'Perplexity', p: ENGINE_LINE },
 ];
 
 /* WHAT WE DO, as six cards rather than five bullets. The first five are this
@@ -270,7 +269,8 @@ const faqSchema = {
           We measure how AI engines answer buying questions, and the engines
           don&rsquo;t agree with each other. Each one often names different
           businesses for the same question, because each reads a different set
-          of sources. So a business can be recommended by one engine and
+          of sources: directories and listings for one, ranked lists and press
+          for another. So a business can be recommended by one engine and
           missing from the rest.
         </p>
       </div>

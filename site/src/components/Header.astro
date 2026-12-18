@@ -71,17 +71,11 @@ const groupCurrent = (g: any) => 'items' in g && g.items.some((i: any) => isCurr
   </div>
 </header>
 
-{/* The way back to the menu once the header has slid away on scroll. It is
-    only ever visible while the header is hidden, which only happens for a
-    person with JavaScript running — no-JS, reduced motion and automated
-    browsers never see it, and with visibility:hidden it is out of the tab
-    order and the accessibility tree until then. */}
-<button class="nav-peek" type="button" data-nav-peek aria-controls="site-header" aria-label="Show the menu">
-  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-    <path d="M4 6h12M4 10h12M4 14h12"/>
-  </svg>
-  <span>Menu</span>
-</button>
+{/* NO FLOATING MENU TAB. A pill fixed to the top of the viewport while the
+    header was away sat on top of whatever the reader had scrolled to — on a
+    phone, over the first line of the section they had just opened. The
+    header already comes back on any upward scroll, which is the way back it
+    was there to provide. */}
 
 <script is:inline>
   /* Progressive enhancement only. With JavaScript off every menu still opens

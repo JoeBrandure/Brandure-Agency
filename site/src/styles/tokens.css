@@ -89,7 +89,13 @@
      body holds at 1rem. */
   --font-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-text:    'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* MONOSPACE IS FOR CODE, NOT FOR LABELS. It used to set every source
+     line, chip, caption, chart label and footer heading on the site, which
+     is what made the whole thing read like a terminal. Those all take
+     --font-label now; this is left for the handful of literal prompt
+     strings a reader is meant to type. */
   --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+  --font-label:   var(--font-text);
 
   /* Display is sized to the column it actually sits in — the hero's left
      column is ~41rem at full width, so a 7.5rem cap wrapped a nine-word
@@ -100,7 +106,10 @@
   --lede:      clamp(1.125rem, 1.6vw, 1.5rem);
   --body:      1rem;
   --small:     0.875rem;
-  --label:     0.75rem;
+  /* 14px, not 12. Nothing visible on this site is set smaller than this:
+     at 12px the source lines and chart labels were unreadable on a phone,
+     which is most of where they are read. */
+  --label:     0.875rem;
 
   /* Manrope reports fontAscent 1.073em and fontDescent 0.300em, so its glyph
      box is 1.373em tall. At line-height 0.95 the box overhangs the line by
@@ -115,7 +124,9 @@
 
   --ls-display: -0.04em;
   --ls-h2:      -0.03em;
-  --ls-label:   0.12em;
+  /* Was 0.12em, which only ever made sense with the uppercase monospace
+     labels that are gone. Tracked-out sentence case reads as a mistake. */
+  --ls-label:   normal;
 
   --measure: 62ch;
   --measure-display: 21ch; /* forced wrap on display headlines */

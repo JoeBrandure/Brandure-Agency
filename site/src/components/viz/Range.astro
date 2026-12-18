@@ -113,7 +113,7 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
   .rng__l--mark { font-weight: 600; color: var(--ink); }
   .rng__v {
     font-size: var(--label);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -161,7 +161,7 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
   }
   .rng__ml {
     display: block;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: var(--label);
     color: var(--muted);
     white-space: nowrap;
@@ -171,13 +171,18 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
     position: absolute;
     top: 0;
     transform: translateX(-50%);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: var(--label);
     color: var(--muted);
   }
   /* The two markers can sit close enough to overlap their labels at this
      width, so they alternate height instead of colliding. */
   @media (max-width: 40rem) {
+    /* Full container width, a bar you can actually see, and labels at the
+       site's 14px floor. The band was 12px text over an 8px bar at 390px. */
+    .rng { width: 100%; }
+    .rng__track { height: 14px; }
+    .rng__l, .rng__v, .rng__ml, .rng__tick { font-size: var(--label); }
     /* ONE COLUMN. A value like "£595 and £995 add-ons; bundle from £1,990"
        does not wrap, so as its own column it sets a floor on the grid's width
        and pushes the page sideways at 320px. Stacked — label, bar, value — it

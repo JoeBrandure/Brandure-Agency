@@ -82,7 +82,9 @@ const { id = 'book-form', heading = 'Book a call' } = Astro.props;
       </div>
       <div class="field">
         <label for={`${id}-url`}>Website</label>
-        <input id={`${id}-url`} type="url" name="website" placeholder="https://" autocomplete="url" required />
+        <input id={`${id}-url`} type="text" inputmode="url" name="website" placeholder="https://"
+               autocomplete="url" pattern="[^\s]+\.[^\s]+"
+               title="Please enter your website, e.g. yourcompany.com" required />
       </div>
     </div>
 

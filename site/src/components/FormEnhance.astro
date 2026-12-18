@@ -19,9 +19,86 @@
  *
  * NETLIFY AJAX CONTRACT: POST url-encoded to any path on the site with
  * `form-name` in the body. The honeypot rides along in the FormData.
+ *
+ * IT ALSO NORMALISES THE WEBSITE FIELD — see the first block below.
  */
 ---
 <script is:inline>
+  /* THE WEBSITE FIELD. It used to be type="url", which is required and
+     rejects a bare domain: typing "yourcompany.com", the way almost everyone
+     writes their own site, produced "Please enter a URL." and the form would
+     not submit at all. The field is type="text" now, and this adds the scheme
+     back rather than demanding it.
+
+     IT RUNS ON THE DOCUMENT IN THE CAPTURE PHASE, which is what puts it ahead
+     of the submit handler below: that handler calls checkValidity() first and
+     returns early if it fails, so a value normalised after it would be
+     normalised too late to be submitted.
+
+     With JavaScript off, nothing here runs and the field still accepts a bare
+     domain — the pattern on the input asks only for one dot and no spaces,
+     which is the same test as here. */
+  (function () {
+    var HAS_SCHEME = /^https?:\/\//i;
+    var LOOKS_LIKE_DOMAIN = /^[^\s]+\.[^\s]+$/;
+    var MESSAGE = 'Please enter your website, e.g. yourcompany.com';
+
+    function fields(root) {
+      return root.querySelectorAll
+        ? root.querySelectorAll('form input[name="website"]')
+        : [];
+    }
+
+    function tidy(input) {
+      var v = (input.value || '').trim();
+      if (!v) return v;
+      /* The scheme is only added to something that already looks like a
+         domain. Prepending it to "notadomain" would rewrite what the reader
+         typed into "https://notadomain" and THEN tell them it is wrong, which
+         reads as the field breaking their input rather than questioning it. */
+      if (!HAS_SCHEME.test(v) && LOOKS_LIKE_DOMAIN.test(v)) v = 'https://' + v;
+      if (v !== input.value) input.value = v;
+      return v;
+    }
+
+    function check(input) {
+      var v = (input.value || '').trim();
+      /* An empty field is the `required` attribute's business, not ours —
+         claiming it is malformed would replace "fill this in" with a message
+         about the format of nothing. */
+      if (!v) { input.setCustomValidity(''); return; }
+      var bare = v.replace(HAS_SCHEME, '');
+      input.setCustomValidity(LOOKS_LIKE_DOMAIN.test(bare) ? '' : MESSAGE);
+    }
+
+    /* blur does not bubble, so this listens in the capture phase too. */
+    document.addEventListener('blur', function (e) {
+      var t = e.target;
+      if (!t || t.name !== 'website' || t.tagName !== 'INPUT') return;
+      tidy(t);
+      check(t);
+    }, true);
+
+    /* A stale custom message keeps the field invalid after it has been
+       corrected, so it is cleared the moment the value changes. */
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || t.name !== 'website' || t.tagName !== 'INPUT') return;
+      t.setCustomValidity('');
+    });
+
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form || form.tagName !== 'FORM') return;
+      var list = fields(form.ownerDocument === document ? form : form);
+      for (var i = 0; i < list.length; i += 1) {
+        if (list[i].form !== form) continue;
+        tidy(list[i]);
+        check(list[i]);
+      }
+    }, true);
+  })();
+
   (function () {
     var forms = document.querySelectorAll('form[data-ajax]');
     if (!forms.length || !window.fetch) return;

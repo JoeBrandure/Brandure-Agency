@@ -27,7 +27,7 @@ interface Props {
   answers: { engine: string; items: string[] }[];
   kicker?: string;
 }
-const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.props;
+const { question, answers, kicker = 'An illustration, not a real answer' } = Astro.props;
 ---
 <div class="mocks">
   <p class="mocks__k">{kicker}</p>
@@ -57,7 +57,7 @@ const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.
   }
   .mocks__k {
     margin: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: var(--label);
     letter-spacing: var(--ls-label);
     color: var(--muted);
@@ -72,17 +72,10 @@ const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.
     max-width: none;
   }
   .mocks__l { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
-  @media (min-width: 30rem) { .mocks__l { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .mocks__a {
-    background: var(--surface-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.6rem 0.7rem;
-    min-width: 0;
-  }
+  .mocks__a { min-width: 0; }
   .mocks__e {
     margin: 0 0 0.35rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: var(--label);
     color: var(--muted);
     line-height: 1.25;
@@ -94,4 +87,29 @@ const { question, answers, kicker = 'Illustration, not a real answer' } = Astro.
     line-height: 1.45;
   }
   .mocks__o li { margin-bottom: 0.1rem; }
+
+  /* ONE LINE PER ENGINE ON A PHONE. Three stacked cards, each with its own
+     border and a numbered list inside, took most of a 390px screen to say
+     three short things. Below 34rem each engine is one line — "ChatGPT:
+     Competitor A, B, C" — drawn by turning the list into an inline run. The
+     markup is identical at both sizes; only the drawing changes. */
+  @media (max-width: 33.99rem) {
+    .mocks__l { gap: 0.35rem; }
+    .mocks__a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35rem; }
+    .mocks__e { margin: 0; }
+    .mocks__e::after { content: ':'; }
+    .mocks__o { display: inline; padding: 0; font-size: var(--small); }
+    .mocks__o li { display: inline; margin: 0; }
+    .mocks__o li + li::before { content: ', '; }
+  }
+
+  @media (min-width: 34rem) {
+    .mocks__l { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mocks__a {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.7rem;
+    }
+  }
 </style>

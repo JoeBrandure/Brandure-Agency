@@ -160,3 +160,74 @@
    "Pricing" to the screen edge at 360px; a tighter gap keeps the row inside
    the page gutter. */
 @media (max-width: 25.99rem) { .site-nav { gap: 0.4rem 0.8rem; flex-wrap: wrap; } }
+
+/* =========================================================================
+   LEFT BELOW THE HERO, 2026-12-18.
+   Joe's call after reading the live site on a phone. The 2026-10-26 pass
+   above centred page-level framing; on a narrow screen that left section
+   headings, stat cards, source lines and link rows centred over body copy
+   that is left-aligned, so every section started on a different axis and the
+   page read as drifting.
+
+   The rule is now one line: the hero block is centred, the closing CTA band
+   is centred, and everything below the hero is left-aligned at every width.
+   This block is deliberately last in the file so it wins against the rules
+   above it without touching them — delete it and the previous layout
+   returns intact, which is the same guarantee that pass gave.
+   ========================================================================= */
+
+/* --- section framing ---------------------------------------------------- */
+:where(.section) .section-head {
+  align-items: flex-start;
+  text-align: left;
+  margin-inline: 0;
+  max-width: 48rem;
+}
+:where(.section) .section-head h2,
+:where(.section) .section-head .lede { text-align: left; margin-inline: 0; }
+:where(.section) .section-head h2 { max-width: 24ch; }
+
+/* --- the stat cards ----------------------------------------------------- */
+/* These carried the strongest centring on the site: a big figure, a centred
+   label capped at 24ch, a centred source line and a centred scale, in a row
+   above left-aligned prose. */
+.section .stat-band .metric,
+.section .metric-grid .metric { text-align: left; align-items: flex-start; }
+.section .stat-band .metric__l,
+.section .metric-grid .metric__l { text-align: left; margin-inline: 0; max-width: 28ch; }
+.section .stat-band__src { text-align: left; margin-inline: 0; }
+.section .stat-band .scale { margin-inline: 0; }
+.section .stat-band__foot { align-items: flex-start; }
+.section .stat-band__terms { text-align: left; margin-inline: 0; }
+
+/* --- link rows and notes ------------------------------------------------ */
+.section .center-row { justify-content: flex-start; text-align: left; }
+.section .center-row .note-sm { text-align: left; margin-inline: 0; }
+
+/* --- the 85% prize ------------------------------------------------------ */
+.section .prize { justify-items: start; text-align: left; }
+.section .prize__stat { justify-items: start; }
+.section .prize__claim,
+.section .prize__point { text-align: left; margin-inline: 0; }
+
+/* --- the four SCAN stages ----------------------------------------------- */
+@media (min-width: 56rem) {
+  .section .stages__node { left: 0; margin-left: -0.575rem; }
+  .section .stages__card { text-align: left; }
+  .section .stages__t,
+  .section .stages__d,
+  .section .stages__when { text-align: left; margin-inline: 0; }
+}
+
+/* --- /method's own centred pieces, below its hero ----------------------- */
+.section .mth-track__l { justify-content: flex-start; }
+
+/* --- the exception, stated once ----------------------------------------
+   The closing band is the one block below the hero that stays centred: it is
+   a full-width panel with one line and one button, not a section of reading.
+   `.ctaband` (the Batch A band) is a flex row and was never centred. */
+.section .cta-card { justify-items: center; text-align: center; }
+.section .cta-card > div { align-items: center; }
+.section .cta-card h2,
+.section .cta-card p,
+.section .cta-card .lede { text-align: center; margin-inline: auto; }

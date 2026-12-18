@@ -26,14 +26,14 @@ const { items, id = 'toc' } = Astro.props;
   <div class="toc">
     <input class="toc__t" type="checkbox" id={id} />
     <label class="toc__s" for={id}>
-      Contents
+      On this page
       <svg class="toc__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
         <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.6"
               stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </label>
-    <nav class="toc__p" aria-label="Contents">
-      <p class="toc__h" aria-hidden="true">Contents</p>
+    <nav class="toc__p" aria-label="On this page">
+      <p class="toc__h" aria-hidden="true">On this page</p>
       <ol class="toc__l">
         {items.map((h) => (
           <li><a href={`#${h.id}`}>{h.text}</a></li>

@@ -11,7 +11,7 @@ export const CASE_STUDIES = [
     slug: 'little-lockets-london',
     /** The name llms.txt uses for the link; the chip is shouty for a page. */
     chipName: 'Little Lockets London',
-    chip: 'CASE STUDY · LITTLE LOCKETS LONDON',
+    chip: 'Case study · Little Lockets London',
     headline:
       'Google AI Overviews named Little Lockets in 38 of 70 answers, UK, 13–19 Nov 2026.',
     image: '/images/case-studies/ll-bouquet-charms.webp',
@@ -23,7 +23,7 @@ export const CASE_STUDIES = [
   {
     slug: 'moneyvs',
     chipName: 'MoneyVS (our own site)',
-    chip: 'CASE STUDY · MONEYVS · OUR OWN SITE',
+    chip: 'Case study · MoneyVS · our own site',
     headline:
       'From Day 0 to 9 December, MoneyVS nearly doubled its share of AI answers: 2.9% to 5.4%.',
     image: '/images/case-studies/mvs-home.webp',

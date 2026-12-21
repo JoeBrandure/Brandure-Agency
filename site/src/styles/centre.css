@@ -187,18 +187,13 @@
 :where(.section) .section-head .lede { text-align: left; margin-inline: 0; }
 :where(.section) .section-head h2 { max-width: 24ch; }
 
-/* --- the stat cards ----------------------------------------------------- */
-/* These carried the strongest centring on the site: a big figure, a centred
-   label capped at 24ch, a centred source line and a centred scale, in a row
-   above left-aligned prose. */
-.section .stat-band .metric,
+/* --- the stat cards -----------------------------------------------------
+   Left-aligned in StatsBand.astro itself, not here: a component's scoped
+   styles load after these sheets and win at equal specificity, so the
+   override that used to sit here was quietly doing nothing. The hero
+   variant, which is not a .section, keeps the rule it needs. */
 .section .metric-grid .metric { text-align: left; align-items: flex-start; }
-.section .stat-band .metric__l,
 .section .metric-grid .metric__l { text-align: left; margin-inline: 0; max-width: 28ch; }
-.section .stat-band__src { text-align: left; margin-inline: 0; }
-.section .stat-band .scale { margin-inline: 0; }
-.section .stat-band__foot { align-items: flex-start; }
-.section .stat-band__terms { text-align: left; margin-inline: 0; }
 
 /* --- link rows and notes ------------------------------------------------ */
 .section .center-row { justify-content: flex-start; text-align: left; }
@@ -231,3 +226,12 @@
 .section .cta-card h2,
 .section .cta-card p,
 .section .cta-card .lede { text-align: center; margin-inline: auto; }
+
+/* ...and the exception to the exception. A gradient card in the MIDDLE of a
+   page is a section wearing a card, not a closing band, so it aligns like
+   every other section. /services' refusal panel is the one that is. */
+.section .cta-card--left { justify-items: start; text-align: left; }
+.section .cta-card--left > div { align-items: flex-start; }
+.section .cta-card--left h2,
+.section .cta-card--left p,
+.section .cta-card--left .lede { text-align: left; margin-inline: 0; }

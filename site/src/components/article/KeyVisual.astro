@@ -31,7 +31,7 @@ import KeyAnswer from './KeyAnswer.astro';
 interface Props { path: string; }
 const { path } = Astro.props;
 
-const TRACKING = 'Brandure AI search tracking, September 2026. Full method on the page.';
+const TRACKING = 'From our own tracking, September 2026. Full method on the page.';
 ---
 {path === '/guides/aeo-cost-uk' && (
   <KeyAnswer
@@ -41,6 +41,7 @@ const TRACKING = 'Brandure AI search tracking, September 2026. Full method on th
     <Range
       max={20000}
       ariaLabel="UK AEO prices on one axis: a one-off audit from £1,500 to £5,000, and monthly programmes from £800 at the starter end to £20,000 and above at enterprise. Brandure's Core plan sits at £1,400 a month and Growth at £2,600."
+      unit="a month"
       ticks={[
         { at: 0, label: '£0' },
         { at: 5000, label: '£5k' },
@@ -70,6 +71,7 @@ const TRACKING = 'Brandure AI search tracking, September 2026. Full method on th
     <Range
       max={35000}
       ariaLabel="UAE AEO prices on one axis: a one-off audit from AED 3,500 to 10,000, SME programmes from AED 5,000 to 15,000 a month, and enterprise from AED 35,000 upwards. Brandure's Core plan sits at AED 6,500 a month and Growth at AED 12,000."
+      unit="a month"
       ticks={[
         { at: 0, label: 'AED 0' },
         { at: 10000, label: '10k' },
@@ -84,8 +86,8 @@ const TRACKING = 'Brandure AI search tracking, September 2026. Full method on th
         { label: 'Enterprise', from: 35000, to: 35000, openEnded: true, value: 'AED 35,000–90,000+ / mo' },
       ]}
       markers={[
-        { at: 6500, label: 'Core 6,500' },
-        { at: 12000, label: 'Growth 12,000' },
+        { at: 6500, label: 'Core AED 6,500' },
+        { at: 12000, label: 'Growth AED 12,000' },
       ]}
     />
   </KeyAnswer>
@@ -181,7 +183,7 @@ const TRACKING = 'Brandure AI search tracking, September 2026. Full method on th
 {path === '/guides/answer-engine-optimisation-uk-uae-guide' && (
   <KeyAnswer
     label="What each engine reads"
-    source="Brandure AI search tracking, seven Dubai categories, logged out with a UAE location, August and September 2026."
+    source="From our own tracking, seven Dubai categories, logged out with a UAE location, August and September 2026."
   >
     <CardGrid
       cols={3}

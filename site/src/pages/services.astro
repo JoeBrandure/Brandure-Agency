@@ -519,7 +519,11 @@ const FITS = [
   <!-- 8. The refusal. Kept as its own moment because it’s the whole positioning. -->
   <section class="section section--tight">
     <div class="wrap" data-reveal>
-      <div class="cta-card">
+      {/* --left: this panel wears the gradient card, but it is the refusal —
+          a positioning statement in the middle of the page, not the closing
+          band at the foot of it. The band is the one block below a hero that
+          stays centred; this reads as a section and aligns like one. */}
+      <div class="cta-card cta-card--left">
         <span class="cta-card__glint" aria-hidden="true"><span class="cta-card__sheen"></span></span>
         <div>
           <h2>Sometimes the answer is &ldquo;don&rsquo;t bother yet&rdquo;.</h2>
@@ -627,7 +631,7 @@ const FITS = [
   }
 
   .svc3__where {
-    margin: 1.25rem auto 0; max-width: 62ch; text-align: center;
+    margin: 1.25rem 0 0; max-width: 62ch; text-align: left;
     font-size: var(--small); color: var(--muted);
   }
 
@@ -642,8 +646,9 @@ const FITS = [
      supporting line is now a plain .lede — the exact type and measure every
      other section lede on the page uses. All this adds is the heading rules
      that .section-head pins to an h2, restated for the h3. */
+  /* Left, like every other heading below a hero since 2026-12-18. */
   .svc-sub {
-    text-align: center; max-width: 32ch; margin: 0 0 0.85rem;
+    text-align: left; max-width: 28ch; margin: 0 0 0.85rem;
     font-size: var(--h3); line-height: 1.12; letter-spacing: -0.015em;
     text-wrap: balance;
   }
@@ -703,7 +708,7 @@ const FITS = [
   /* The week label on the SCAN strip, which the shared component has no slot
      for. Same scale and colour as the stage line it sits above. */
   .scan-strip__w {
-    margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: 600;
-    letter-spacing: 0.04em; text-transform: uppercase; color: var(--sa);
+    margin: 0 0 0.3rem; font-size: 0.875rem; font-weight: 600;
+    letter-spacing: normal; color: var(--sa);
   }
 </style>

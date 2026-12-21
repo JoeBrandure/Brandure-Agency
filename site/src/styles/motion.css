@@ -1013,58 +1013,10 @@
   }
 }
 
-/* ================= Menu tab =================
-   Appears at the top centre while the header is hidden; one click brings
-   the header back. Slides down a beat after the header leaves, so the two
-   read as a hand-off rather than as two things moving at once. */
-.nav-peek {
-  position: fixed; top: 0.7rem; left: 50%; z-index: 55;
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.5rem 0.95rem 0.5rem 0.8rem;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-  color: var(--ink);
-  font-family: inherit; font-size: var(--small); font-weight: 600; line-height: 1;
-  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-  opacity: 0; visibility: hidden;
-  transform: translate3d(-50%, -170%, 0);
-  transition:
-    transform 340ms var(--ease-out),
-    opacity 200ms var(--ease),
-    visibility 0s linear 340ms,
-    box-shadow 200ms var(--ease),
-    border-color 200ms var(--ease);
-}
-.nav-peek svg { color: var(--accent); }
-:root[data-nav='hidden'] .nav-peek {
-  opacity: 1; visibility: visible;
-  transform: translate3d(-50%, 0, 0);
-  transition:
-    transform 460ms var(--reveal-ease) 140ms,
-    opacity 260ms var(--ease) 140ms,
-    visibility 0s,
-    box-shadow 200ms var(--ease),
-    border-color 200ms var(--ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-nav='hidden'] .nav-peek:hover {
-    transform: translate3d(-50%, 2px, 0) scale(1.05);
-    transition-delay: 0s;
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-    box-shadow: 0 16px 34px -14px color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-}
-.nav-peek:focus-visible { outline-offset: 3px; }
-
 /* ================= Degradation for this pass ================= */
 @media (prefers-reduced-motion: reduce) {
   [data-stagger] > *, [data-reveal] > * { transition: none !important; }
   .case:hover, .metric:hover, .card--tilt:hover, .card--link:hover, .rcard:hover, .mth-not:hover,
   .svc-facts li:hover, .problem:hover, .tst__card:hover, .nul__c:hover, .stages__item:hover .stages__card,
   .offer:hover, .pkg__c:hover, .mth-stage:hover, .btn:hover, .btn:active { transform: none !important; }
-  .nav-peek { display: none !important; }
 }
-.no-js .nav-peek { display: none !important; }
-@media print { .nav-peek { display: none !important; } }

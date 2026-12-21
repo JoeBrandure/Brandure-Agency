@@ -136,17 +136,24 @@ const Heading = as;
   }
   @media (min-width: 34rem) { .stat-band { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 62rem) { .stat-band { grid-template-columns: repeat(4, 1fr); } }
-  .stat-band :global(.metric) { text-align: center; align-items: center; }
-  .stat-band :global(.metric__l) { text-align: center; margin-inline: auto; max-width: 24ch; }
-  .stat-band__src { text-align: center; margin: 0.5rem auto 0; max-width: none; }
+  /* LEFT, LIKE THE SECTIONS AROUND IT. These were centred — figure, label,
+     visual and source line all on their own axis — inside pages whose body
+     copy runs from the left edge, so each card started somewhere different
+     from the paragraph above it. Set here rather than overridden in
+     centre.css: this component's scoped styles load after the global sheets
+     and win at equal specificity, so an override there was being ignored. */
+  .stat-band :global(.metric) { text-align: left; align-items: flex-start; }
+  .stat-band :global(.metric__l) { text-align: left; margin-inline: 0; max-width: 28ch; }
+  .stat-band__src { text-align: left; margin: 0.5rem 0 0; max-width: none; }
 
   /* The scales. Each is drawn from the figure beside it, so there is no
      second set of numbers to keep in step — the 4.4x blocks take their side
      from sqrt(value/4.4) because the claim is about area, not width. */
-  .scale { margin: 0.75rem auto 0; max-width: 15rem; width: 100%; }
+  /* Starts at the card's left edge, like everything above it. */
+  .scale { margin: 0.75rem 0 0; max-width: 15rem; width: 100%; }
   .scale__bars { display: grid; gap: 0.35rem; }
   .scale__row { display: grid; grid-template-columns: 1fr; gap: 0.15rem; text-align: left; }
-  .scale__l { font-family: var(--font-mono); font-size: var(--label); color: var(--muted); }
+  .scale__l { font-family: var(--font-label); font-size: var(--label); color: var(--muted); }
   .scale__track { height: 8px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
   .scale__fill { display: block; height: 100%; border-radius: 999px; background: var(--border); }
   .scale__fill--b { background: var(--cobalt); }
@@ -155,7 +162,7 @@ const Heading = as;
      visitor block 10px over the last line of the figure's own text — on the
      home page as well as here. Letting the row grow to its tallest block
      fixes both; the squares still sit on one baseline. */
-  .scale__blocks { display: flex; align-items: flex-end; justify-content: center; gap: 1.25rem; min-height: 4.5rem; }
+  .scale__blocks { display: flex; align-items: flex-end; justify-content: flex-start; gap: 1.25rem; min-height: 4.5rem; }
   .scale__blk { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
   .scale__sq { display: block; width: var(--side); aspect-ratio: 1; background: var(--border); border-radius: 3px; min-width: 10px; }
   .scale__blk { width: 4.5rem; justify-content: flex-end; }
@@ -165,8 +172,8 @@ const Heading = as;
   .scale__dot.is-on { background: var(--cobalt); }
 
   .stat-band__foot {
-    display: flex; flex-direction: column; align-items: center;
+    display: flex; flex-direction: column; align-items: flex-start;
     gap: 0.85rem; margin-top: clamp(2rem, 4vw, 3rem);
   }
-  .stat-band__terms { text-align: center; max-width: 52ch; margin: 0; }
+  .stat-band__terms { text-align: left; max-width: 52ch; margin: 0; }
 </style>

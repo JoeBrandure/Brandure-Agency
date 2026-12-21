@@ -30,7 +30,7 @@ Each agency is described on five points:
 2. **Published pricing:** listed on their site, or quote-only.
 3. **Focus:** who they mainly serve.
 4. **Arabic:** whether bilingual work is mentioned.
-5. **Who AI names:** whether the agency was among the 20 most-named agencies in AI answers to the "best AEO / AI search agency" questions Brandure tracks across ChatGPT, Google AI Overviews and Perplexity (Brandure AI search tracking, 24–30 October 2026).
+5. **Who AI names:** whether the agency was among the 20 most-named agencies in AI answers to the "best AEO / AI search agency" questions Brandure tracks across ChatGPT, Google AI Overviews and Perplexity (from our own tracking, 24–30 October 2026).
 
 We didn't score or rank agencies on results we can't verify.
 

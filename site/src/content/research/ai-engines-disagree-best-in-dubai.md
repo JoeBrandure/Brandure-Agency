@@ -68,7 +68,7 @@ Industrial manufacturers show it most clearly. Across three runs each, ChatGPT's
 
 Same prompt, two readings of what a "manufacturer" is.
 
-## Does the same engine give the same answer twice?
+## Does the same engine give the same answer more than once?
 
 Not below first place. We ran ChatGPT's aesthetic clinics answer three times, minutes apart.
 

@@ -12,7 +12,7 @@
 export const DASHBOARD = {
   /** The week this read covers, written as the label and the source line use it. */
   label:
-    "Example: Brandure’s own AI search tracking, ChatGPT, Google AI Overviews and Perplexity, week of 3 December 2026",
+    "A real example: how often ChatGPT, Google AI Overviews and Perplexity named Brandure in the week of 3 December 2026.",
 
   tiles: [
     { n: '1,018', l: 'times named' },
@@ -29,6 +29,8 @@ export const DASHBOARD = {
     { engine: 'Perplexity', pct: 12.2 },
   ],
 
-  footnote: "Includes questions that name Brandure. Questions that don’t: 0.3%.",
-  source: 'Source: Brandure AI search tracking, 3–9 Dec 2026. Static values.',
+  footnote:
+    "Most of these answers came from questions that mention Brandure by name. "
+    + "When the question doesn’t, we’re named in 0.3% of answers.",
+  source: 'From our own tracking, 3–9 December 2026.',
 } as const;

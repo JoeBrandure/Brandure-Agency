@@ -91,18 +91,9 @@ const MARKET_COPY = [
   '.rng__ml', '.rng__v', '.rng__tick',
 ];
 
-/* Sections that are two-column or card grids by intent, so their text is not
-   a centred reading column. */
-const NOT_A_READING_COLUMN = [
-  '.price-grid', '.pkg', '.problem-grid', '.rlist', '.piece-list', '.grid',
-  '.case-grid', '.metric-grid', '.svc-facts', '.ways', '.qa', '.faq-layout',
-  '.tst__cols', '.stages__list', '.mth-stage', '.cmp', '.work-grid',
-  '.pbx', '.plist', '.logos', '.hero-actions', '.center-row', '.footer',
-  /* /contact is a form beside a column of contact details, and the heading
-     and line in that column are not a centred reading column any more than
-     the price grid above is. */
-  '.ct-cols',
-];
+/* NOT_A_READING_COLUMN went with check 6 on 2026-12-18. It listed the
+   blocks exempt from the centre-axis rule; there is no centre-axis rule
+   left to be exempt from. */
 
 /* Sideways scrolling that is the design, not a defect. Each of these is a
    track a reader swipes on purpose, with its own indicator: the sector chips
@@ -268,29 +259,14 @@ for (const view of ['desktop', 'mobile']) {
          /service as far as "does this page exist" goes. */
       for (const l of links) internalLinks.set(l.split('#')[0].split('?')[0] || path, path);
 
-      /* 6 — reading columns and section headings on the page axis */
-      const offAxis = await page.evaluate((skip) => {
-        const mid = (el) => {
-          let x = 0;
-          for (let n = el; n; n = n.offsetParent) x += n.offsetLeft;
-          return x + el.offsetWidth / 2;
-        };
-        const axis = document.documentElement.clientWidth / 2;
-        const out = [];
-        const candidates = [
-          ...document.querySelectorAll('.section-head h2'),
-          ...document.querySelectorAll('.prose > p, .prose > h2, .prose > ul, .prose > ol'),
-        ];
-        for (const el of candidates) {
-          if (!el.offsetWidth) continue;
-          if (skip.some((s) => el.closest(s))) continue;
-          const d = Math.round(mid(el) - axis);
-          if (Math.abs(d) > 2) out.push(`${(el.textContent || '').trim().slice(0, 30)} → ${d}px`);
-          if (out.length >= 3) break;
-        }
-        return out;
-      }, NOT_A_READING_COLUMN);
-      if (offAxis.length) fail(path, view, cur, 'off the page axis', offAxis.join(' | '));
+      /* 6 — RETIRED, 2026-12-18. This required every reading column and
+         section heading to sit on the page's centre axis, which was correct
+         while the 2026-10-26 centred pass stood. The mobile polish pass
+         replaced that rule with its opposite — centre the hero and the
+         closing band, left-align everything below — so this check now fails
+         every page on the site for doing the right thing. Its successor is
+         check 18, which catches the thing the old rule was really guarding
+         against: two different axes inside one block. */
 
       /* 7 — accent border at rest */
       const accented = await page.evaluate((selection) => {
@@ -489,6 +465,128 @@ for (const view of ['desktop', 'mobile']) {
       });
       if (orphans.length)
         fail(path, view, cur, 'engine mark has no sprite', `missing symbol(s): ${[...new Set(orphans)].join(', ')}`);
+
+      /* ============ 14–18: the mobile polish pass, 2026-12-18 ============
+         Five rules Joe found broken by reading the live site on a phone.
+         Each is here rather than in a checklist because every one of them
+         was already true of pages that passed every check above. */
+
+      /* 14 — no monospace in visible text.
+         IBM Plex Mono used to set every source line, chip, caption, chart
+         label and footer heading, which is what made the site read like a
+         terminal. `code`/`kbd`/`samp`/`pre` are exempt: a literal prompt a
+         reader is meant to type is the one place the face belongs. */
+      const monos = await page.evaluate(() => {
+        const out = [];
+        const main = document.querySelector('main') || document.body;
+        for (const el of main.querySelectorAll('*')) {
+          if (!el.offsetWidth || !el.offsetHeight) continue;
+          if (el.closest('code, kbd, samp, pre')) continue;
+          const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!own) continue;
+          const ff = getComputedStyle(el).fontFamily;
+          if (!/mono|courier/i.test(ff)) continue;
+          out.push(`${el.tagName.toLowerCase()}.${(el.getAttribute('class') || '?').split(/\s+/)[0]} ` +
+                   `"${el.textContent.trim().slice(0, 32)}"`);
+        }
+        return [...new Set(out)].slice(0, 3);
+      });
+      if (monos.length) fail(path, view, cur, 'monospace in body text', monos.join(' | '));
+
+      /* 15 — nothing visible under 14px on a phone. */
+      if (view === 'mobile') {
+        const tiny = await page.evaluate(() => {
+          const out = [];
+          const main = document.querySelector('main') || document.body;
+          for (const el of main.querySelectorAll('*')) {
+            if (!el.offsetWidth || !el.offsetHeight) continue;
+            const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+            if (!own) continue;
+            const px = parseFloat(getComputedStyle(el).fontSize);
+            if (px >= 13.9) continue;
+            out.push(`${el.tagName.toLowerCase()}.${(el.getAttribute('class') || '?').split(/\s+/)[0]} ` +
+                     `${px}px "${el.textContent.trim().slice(0, 26)}"`);
+          }
+          return [...new Set(out)].slice(0, 3);
+        });
+        if (tiny.length) fail(path, view, cur, 'text under 14px', tiny.join(' | '));
+      }
+
+      /* 16 — no fixed or sticky element sits on top of main content.
+         A sticky header reserves its own space and is fine. What this
+         catches is the floating element that covers what is behind it —
+         the Menu pill that used to sit over the first line of whatever the
+         reader had scrolled to. */
+      const covering = await page.evaluate(() => {
+        const main = document.querySelector('main');
+        if (!main) return [];
+        const out = [];
+        for (const el of document.querySelectorAll('body *')) {
+          const cs = getComputedStyle(el);
+          if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+          if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) === 0) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width < 4 || r.height < 4) continue;
+          if (el.contains(main) || main.contains(el)) continue;
+          /* Does anything in main actually sit under it? Hit-test the box's
+             centre: a bar that merely abuts the column is not covering it. */
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          if (cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight) continue;
+          const stack = document.elementsFromPoint(cx, cy);
+          const self = stack.indexOf(el) >= 0 ? stack.indexOf(el) : 0;
+          const under = stack.slice(self + 1).find((n) => main.contains(n) && (n.textContent || '').trim());
+          if (under) {
+            out.push(`${el.tagName.toLowerCase()}.${(el.getAttribute('class') || '?').split(/\s+/)[0]} ` +
+                     `over "${under.textContent.trim().slice(0, 30)}"`);
+          }
+        }
+        return [...new Set(out)].slice(0, 3);
+      });
+      if (covering.length) fail(path, view, cur, 'fixed element covers content', covering.join(' | '));
+
+      /* 17 — no table wider than the viewport on a phone.
+         Below 640px every content table of three or more columns reflows
+         into stacked cards, so none of them should be able to exceed the
+         screen — including inside a scroll container, which is the shape
+         this replaced. */
+      if (view === 'mobile') {
+        const wide = await page.evaluate(() => {
+          const out = [];
+          for (const t of document.querySelectorAll('main table')) {
+            if (!t.offsetWidth) continue;
+            const w = Math.max(t.scrollWidth, t.getBoundingClientRect().width);
+            if (w <= document.documentElement.clientWidth + 1) continue;
+            const cap = (t.querySelector('th, caption') || {}).textContent || '';
+            out.push(`${Math.round(w)}px in ${document.documentElement.clientWidth}px ` +
+                     `("${cap.trim().slice(0, 26)}")`);
+          }
+          return out.slice(0, 3);
+        });
+        if (wide.length) fail(path, view, cur, 'table wider than the screen', wide.join(' | '));
+      }
+
+      /* 18 — a section heading is not centred over left-aligned content.
+         The two axes in one block is the thing that made the site read as
+         drifting: a centred heading, then a left-aligned paragraph starting
+         somewhere else entirely. */
+      const mixed = await page.evaluate(() => {
+        const out = [];
+        for (const head of document.querySelectorAll('main .section-head')) {
+          const h = head.querySelector('h2, h3');
+          if (!h || !h.offsetWidth) continue;
+          if (getComputedStyle(h).textAlign !== 'center') continue;
+          /* The closing CTA band is the stated exception. */
+          if (h.closest('.cta-card, .ctaband, .hero')) continue;
+          const section = head.closest('section') || head.parentElement;
+          const body = [...section.querySelectorAll('p, li, td')]
+            .find((n) => n.offsetWidth && (n.textContent || '').trim().length > 40 && !head.contains(n));
+          if (body && getComputedStyle(body).textAlign !== 'center') {
+            out.push(`"${h.textContent.trim().slice(0, 34)}" centred over left-aligned copy`);
+          }
+        }
+        return [...new Set(out)].slice(0, 3);
+      });
+      if (mixed.length) fail(path, view, cur, 'heading centred over left copy', mixed.join(' | '));
 
       /* 10 — screenshots, once per page per viewport (currency-independent) */
       if (SHOTS && cur === 'usd') {

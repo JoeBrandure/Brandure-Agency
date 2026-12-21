@@ -215,7 +215,7 @@ const faqSchema = {
 
   {/* B-1: the hero gains a right-hand panel. The H1, the description line and
       the two buttons are the ones that were here. */}
-  <HeroPanel eyebrow="United Kingdom" heading="AEO agency in the UK">
+  <HeroPanel heading="AEO agency in the UK">
     <Fragment slot="panel">
       <MockAnswers
         question="Who’s the best [your category] in [your city]?"
@@ -310,51 +310,51 @@ const faqSchema = {
             </thead>
             <tbody>
               <tr>
-                <td>Reporting per engine</td>
-                <td>ChatGPT, Google AI Overviews and Perplexity often name different businesses for the same question</td>
-                <td>ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month</td>
+                <td data-label="What to look for">Reporting per engine</td>
+                <td data-label="Why it matters">ChatGPT, Google AI Overviews and Perplexity often name different businesses for the same question</td>
+                <td data-label="How Brandure answers">ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month</td>
               </tr>
               <tr>
-                <td>A baseline before work starts</td>
-                <td>You can only judge progress against where you began</td>
-                <td>Your visibility baseline is taken during the 10-working-day setup</td>
+                <td data-label="What to look for">A baseline before work starts</td>
+                <td data-label="Why it matters">You can only judge progress against where you began</td>
+                <td data-label="How Brandure answers">Your visibility baseline is taken during the 10-working-day setup</td>
               </tr>
               <tr>
-                <td>Earned third-party citations</td>
-                <td>Most AI citations come from sites other than yours</td>
-                <td>2 earned citation placements a month on Core, 4 on Growth</td>
+                <td data-label="What to look for">Earned third-party citations</td>
+                <td data-label="Why it matters">Most AI citations come from sites other than yours</td>
+                <td data-label="How Brandure answers">2 earned citation placements a month on Core, 4 on Growth</td>
               </tr>
               <tr>
-                <td>SEO and AEO together</td>
-                <td>The groundwork overlaps, and you still need to rank on Google</td>
-                <td>Technical SEO at setup and ongoing SEO for your priority pages are in both plans</td>
+                <td data-label="What to look for">SEO and AEO together</td>
+                <td data-label="Why it matters">The groundwork overlaps, and you still need to rank on Google</td>
+                <td data-label="How Brandure answers">Technical SEO at setup and ongoing SEO for your priority pages are in both plans</td>
               </tr>
               <tr>
-                <td>Web design when the site is the blocker</td>
-                <td>Pages that engines can&rsquo;t read or trust hold results back</td>
-                <td>
+                <td data-label="What to look for">Web design when the site is the blocker</td>
+                <td data-label="Why it matters">Pages that engines can&rsquo;t read or trust hold results back</td>
+                <td data-label="How Brandure answers">
                   Website work is added to a plan: <Price m={pageAddon.price} /> per page,
                   or a rebuild of up to 10 pages for <Price m={rebuild10.price} /> and up
                   to 20 pages for <Price m={rebuild20.price} />
                 </td>
               </tr>
               <tr>
-                <td>Published prices</td>
-                <td>You can budget before you talk to anyone</td>
-                <td>
+                <td data-label="What to look for">Published prices</td>
+                <td data-label="Why it matters">You can budget before you talk to anyone</td>
+                <td data-label="How Brandure answers">
                   Core <Price m={PLANS[0].monthly} /> a month, Growth <Price m={PLANS[1].monthly} /> a month,
                   setup <Price m={SETUP_FEE.price} /> one-off; all exclude 20% VAT
                 </td>
               </tr>
               <tr>
-                <td>Exit terms</td>
-                <td>You should know what happens if nothing moves</td>
-                <td>Six-month initial term with a 90-day review; if your citation share hasn&rsquo;t moved against your baseline by day 90 you can end the engagement, then it&rsquo;s rolling monthly</td>
+                <td data-label="What to look for">Exit terms</td>
+                <td data-label="Why it matters">You should know what happens if nothing moves</td>
+                <td data-label="How Brandure answers">Six-month initial term with a 90-day review; if your citation share hasn&rsquo;t moved against your baseline by day 90 you can end the engagement, then it&rsquo;s rolling monthly</td>
               </tr>
               <tr>
-                <td>What the reporting contains</td>
-                <td>Reports should show results, not activity</td>
-                <td>Mention rate, share of voice and AI-referred traffic, per engine</td>
+                <td data-label="What to look for">What the reporting contains</td>
+                <td data-label="Why it matters">Reports should show results, not activity</td>
+                <td data-label="How Brandure answers">Mention rate, share of voice and AI-referred traffic, per engine</td>
               </tr>
             </tbody>
           </table>

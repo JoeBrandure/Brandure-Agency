@@ -84,10 +84,53 @@ function details(summaryChildren, bodyChildren, extraClass, summaryId) {
   };
 }
 
+/** Every cell of a row, in order: a row header counts as a cell. */
+function cellsOf(row) {
+  return (row.children ?? []).filter((c) => isEl(c, 'td') || isEl(c, 'th'));
+}
+
+/** The first row of a table's head, wherever the head is. */
+function headerRow(table) {
+  for (const section of table.children ?? []) {
+    if (isEl(section, 'thead')) {
+      return (section.children ?? []).find((r) => isEl(r, 'tr'));
+    }
+  }
+  return undefined;
+}
+
 export default function satteriFaqAccordion() {
   return defineHastPlugin({
     name: 'brandure-faq-accordion',
     element: [
+      {
+        /* EVERY BODY CELL LEARNS ITS COLUMN'S NAME.
+           Below 640px a table of four or more columns either scrolls
+           sideways or squeezes its text to nothing, and both are unreadable
+           on a phone. The CSS stacks each row into a card there and prints
+           the column name before the value — but a stacked cell with no
+           label is just a list of values with no idea what they are.
+           The name is carried as an ATTRIBUTE and drawn by CSS, not inserted
+           as text, so the markup order and the text a crawler reads are
+           exactly what they were. */
+        filter: ['table'],
+        visit(node, ctx) {
+          const head = headerRow(node);
+          if (!head) return;
+          const names = cellsOf(head).map((c) => ctx.textContent(c).trim());
+          if (names.length < 3) return;
+
+          for (const section of node.children ?? []) {
+            if (!isEl(section, 'tbody')) continue;
+            for (const row of section.children ?? []) {
+              if (!isEl(row, 'tr')) continue;
+              cellsOf(row).forEach((cell, i) => {
+                if (names[i]) ctx.setProperty(cell, 'data-label', names[i]);
+              });
+            }
+          }
+        },
+      },
       {
         /* The guides write a question and its answer as ONE paragraph: a bold
            question, a single newline, the answer. So the question and answer

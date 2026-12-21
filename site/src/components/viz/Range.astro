@@ -46,10 +46,11 @@ interface Props {
   ticks: { at: number; label: string }[];
   ariaLabel: string;
   source?: string;
-  /** Unit word for the screen-reader sentence, e.g. "a month". */
-  per?: string;
+  /** Closes the markers' line on a phone, e.g. "a month". Written into the
+   *  markup rather than generated in CSS, so it is there to be read. */
+  unit?: string;
 }
-const { max, bands, markers = [], ticks, ariaLabel, source } = Astro.props;
+const { max, bands, markers = [], ticks, ariaLabel, source, unit } = Astro.props;
 const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
 ---
 <div class="rng" role="img" aria-label={ariaLabel}>
@@ -81,6 +82,7 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
         ))}
       </span>
       <span class="rng__v"></span>
+      {unit && <span class="rng__munit">{unit}</span>}
     </div>
   )}
 
@@ -113,7 +115,7 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
   .rng__l--mark { font-weight: 600; color: var(--ink); }
   .rng__v {
     font-size: var(--label);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -161,7 +163,7 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
   }
   .rng__ml {
     display: block;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: var(--label);
     color: var(--muted);
     white-space: nowrap;
@@ -171,13 +173,18 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
     position: absolute;
     top: 0;
     transform: translateX(-50%);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: var(--label);
     color: var(--muted);
   }
   /* The two markers can sit close enough to overlap their labels at this
      width, so they alternate height instead of colliding. */
   @media (max-width: 40rem) {
+    /* Full container width, a bar you can actually see, and labels at the
+       site's 14px floor. The band was 12px text over an 8px bar at 390px. */
+    .rng { width: 100%; }
+    .rng__track { height: 14px; }
+    .rng__l, .rng__v, .rng__ml, .rng__tick { font-size: var(--label); }
     /* ONE COLUMN. A value like "£595 and £995 add-ons; bundle from £1,990"
        does not wrap, so as its own column it sets a floor on the grid's width
        and pushes the page sideways at 320px. Stacked — label, bar, value — it
@@ -186,13 +193,30 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
     .rng__l, .rng__track, .rng__v { grid-column: 1; }
     .rng__v { white-space: normal; margin-bottom: 0.35rem; }
     .rng__row--axis .rng__v, .rng__row--marks .rng__v { display: none; }
-    .rng__l--mark { margin-top: 0.5rem; }
-    /* A centred label on a marker near the left of a narrow track hangs off
-       the card. On a phone the label runs rightwards from the dot instead:
-       the dot still sits on the point, to within half its own width. */
-    .rng__mark:not([class*='rng__mark--']) { transform: translateX(-5.5px); text-align: left; }
-    .rng__mark { --dot-align: 0; }
-    .rng__dot { margin-left: 0; }
-    .rng__mark--end .rng__dot { margin-left: auto; margin-right: 0; }
+
+    /* NO SHARED AXIS ON A PHONE, SO NO POSITIONS ON IT.
+       At 390px the axis has about 300px to carry a range that runs from
+       nothing to twenty thousand, which puts four tiers into the first
+       third of it and two plan markers on top of each other. Without the
+       axis a part-filled track says nothing, so each band becomes a plain
+       full-width bar with its name above it and its figure below — a list
+       rather than a chart — and the two markers become one line of text
+       built from the same elements. Nothing is added to the markup for
+       this except the unit word; the desktop chart is untouched. */
+    .rng__band { left: 0 !important; right: 0 !important; }
+    .rng__band--open { -webkit-mask-image: none; mask-image: none; border-radius: 999px; }
+    .rng__row--axis { display: none; }
+
+    .rng__row--marks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; margin-top: 0.9rem; }
+    .rng__l--mark { margin: 0; }
+    .rng__l--mark::after { content: ':'; }
+    .rng__track--marks { position: static; display: contents; }
+    .rng__mark { position: static; transform: none; text-align: left; display: inline; }
+    .rng__mark + .rng__mark::before { content: '\00b7'; color: var(--muted); margin-right: 0.4rem; }
+    .rng__dot { display: none; }
+    .rng__ml { display: inline; margin: 0 !important; white-space: normal; color: var(--ink); }
+    .rng__munit { color: var(--muted); font-size: var(--label); }
   }
+  /* The unit only closes the markers' line, which only exists on a phone. */
+  @media (min-width: 40.01rem) { .rng__munit { display: none; } }
 </style>

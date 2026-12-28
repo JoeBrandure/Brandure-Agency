@@ -588,6 +588,40 @@ for (const view of ['desktop', 'mobile']) {
       });
       if (mixed.length) fail(path, view, cur, 'heading centred over left copy', mixed.join(' | '));
 
+      /* 19 — a table of three or more columns does not stay a table on a
+         phone. Check 17 only catches one that overflows the screen; a
+         three-column table at 390px usually fits and is unreadable anyway,
+         four words to a line with the row label repeated down the left.
+         The reflow is driven by data-label on the body cells, so a table
+         without them was never going to stack: this catches both the missing
+         attribute and a rule that stopped matching. */
+      if (view === 'mobile') {
+        const unstacked = await page.evaluate(() => {
+          const out = [];
+          for (const t of document.querySelectorAll('main table')) {
+            if (!t.offsetWidth) continue;
+            const cols = t.querySelectorAll('thead th').length;
+            if (cols < 3) continue;
+            const cell = t.querySelector('tbody td');
+            if (!cell) continue;
+            const head = (t.querySelector('thead th') || {}).textContent || '';
+            /* Stacked means the cell has stopped being a table cell. It may
+               then be block, grid or flex — the sector example on the home
+               page lays each cell out as a grid — so the test is the one
+               thing that matters: it is no longer in a table row. */
+            const d = getComputedStyle(cell).display;
+            const why = !cell.hasAttribute('data-label')
+              ? 'no data-label on its cells'
+              : d === 'table-cell' || getComputedStyle(cell.parentElement).display === 'table-row'
+                ? `cells still ${d}`
+                : null;
+            if (why) out.push(`${cols} columns, ${why} ("${head.trim().slice(0, 26)}")`);
+          }
+          return out.slice(0, 3);
+        });
+        if (unstacked.length) fail(path, view, cur, 'wide table did not stack', unstacked.join(' | '));
+      }
+
       /* 10 — screenshots, once per page per viewport (currency-independent) */
       if (SHOTS && cur === 'usd') {
         const name = `${path === '/' ? 'home' : path.replace(/^\//, '').replace(/\//g, '_')}-${view}.png`;

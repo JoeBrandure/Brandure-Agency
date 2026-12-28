@@ -2860,6 +2860,19 @@ html[data-cur-js][data-cur='aed'] .price-all .cur-aed,
 html[data-cur-js][data-cur='gbp'] .price-all .cur-gbp,
 html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
 
+/* A WHOLE BLOCK THAT FOLLOWS THE SWITCH, not a figure inside a sentence.
+   The spans above are inline by necessity — they sit mid-paragraph. A market
+   range is a diagram: it belongs to one currency, because the band is a
+   published figure in that currency and not a conversion of the others, and
+   it has to be laid out as a block when it is the one on show. Same rule as
+   the spans: hidden by default, the selected one shown, and dollars fall back
+   to the build-time default when no switch has run. */
+.cur-block { display: none; }
+html[data-cur='aed'] .cur-block--aed,
+html[data-cur='gbp'] .cur-block--gbp,
+html[data-cur='usd'] .cur-block--usd { display: block; }
+html:not([data-cur]) .cur-block--usd { display: block; }
+
 /* ===========================================================================
    CASE STUDIES  (/case-studies, and the two study pages)
 

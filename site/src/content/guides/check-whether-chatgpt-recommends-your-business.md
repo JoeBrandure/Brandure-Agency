@@ -99,7 +99,7 @@ Rerun the same prompts monthly with the same setup. A single check is a snapshot
 
 ## Step 8: Which free first-party reports should you add?
 
-One platform now shows some AI data directly. **Google Search Console** has a generative AI report showing impressions in AI Overviews and AI Mode by page, but not clicks or queries ([Google Search Central](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports); [TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)).
+One platform now shows some AI data directly. **Google Search Console** has a generative AI report showing impressions in Google's AI results by page, but not clicks or queries ([Google Search Central](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports); [TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)).
 
 It doesn't cover ChatGPT or Perplexity. For those, the manual method above is still the only way to see what buyers see.
 

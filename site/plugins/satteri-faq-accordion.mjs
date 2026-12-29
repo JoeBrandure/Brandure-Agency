@@ -38,6 +38,9 @@ const FAQ_HEADINGS = new Set(['faqs', 'frequently asked questions']);
  */
 const COLLAPSE_WHOLE = new Set(['methodology']);
 
+/** The heading's anchor. Every name in COLLAPSE_WHOLE is plain words. */
+const slugOf = (text) => text.trim().toLowerCase().replace(/\s+/g, '-');
+
 const blank = (n) => n.type === 'text' && !n.value.trim();
 const isEl = (n, tag) => n && n.type === 'element' && (!tag || n.tagName === tag);
 
@@ -62,16 +65,19 @@ function clone(n) {
   return out;
 }
 
-function details(summaryChildren, bodyChildren, extraClass, summaryId) {
+function details(summaryChildren, bodyChildren, extraClass, id) {
   return {
     type: 'element',
     tagName: 'details',
-    properties: { className: extraClass ? ['fa', extraClass] : ['fa'] },
+    properties: {
+      className: extraClass ? ['fa', extraClass] : ['fa'],
+      ...(id ? { id } : {}),
+    },
     children: [
       {
         type: 'element',
         tagName: 'summary',
-        properties: summaryId ? { className: ['fa__q'], id: summaryId } : { className: ['fa__q'] },
+        properties: { className: ['fa__q'] },
         children: summaryChildren,
       },
       {
@@ -184,8 +190,11 @@ export default function satteriFaqAccordion() {
         },
       },
       {
-        /* A whole named section, heading included. The H2 keeps its id on the
-           summary so the contents list still links to it. */
+        /* A whole named section, heading included. The contents list links to
+           the section by the heading's slug, and Astro has not put an id on
+           the H2 by the time this visitor runs, so the id is derived here from
+           the same text. It sits on the <details>, which is the element that
+           has to open; ResearchLayout opens it when the hash names it. */
         filter: ['h2'],
         visit(node, ctx) {
           if (!COLLAPSE_WHOLE.has(ctx.textContent(node).trim().toLowerCase())) return;
@@ -209,7 +218,7 @@ export default function satteriFaqAccordion() {
             (node.children ?? []).map(clone),
             body.map(clone),
             'fa--whole',
-            node.properties?.id,
+            slugOf(ctx.textContent(node)),
           );
         },
       },

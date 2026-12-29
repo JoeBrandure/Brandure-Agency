@@ -29,7 +29,7 @@ Each agency is described on five points:
 2. **Published pricing:** listed, or quote-only.
 3. **Focus:** who they mainly serve.
 4. **Proof:** whether a write-up cites a measurable AI search result.
-5. **Who AI names:** whether the agency was among the 20 most-named agencies in AI answers to the "best AEO / AI search agency" questions Brandure tracks across ChatGPT, Google AI Overviews and Perplexity (from our own tracking, 24–30 October 2026).
+5. **Who AI names:** whether the agency was among the 20 most-named agencies in AI answers to the "best AEO / AI search agency" questions Brandure tracks across ChatGPT, Google AI Overviews and Perplexity (from our own tracking, 24–30 October 2026). Brandure's entry shows its visibility across all tracked prompts (from our own tracking, 23–29 Dec 2026, data through 28 Dec 2026).
 
 We didn't score or rank agencies on results we can't verify.
 
@@ -74,7 +74,7 @@ Prices are those published by each agency as of October 2026 and quoted in the a
 
 | Agency | AI search offering | Published price | Best suited to | Named by AI in our tracking |
 |---|---|---|---|---|
-| **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month + £750 setup (AED 6,500 / 12,000 + AED 3,500) | UK and UAE businesses that want AI search as the main job | Not yet |
+| **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month + £750 setup (AED 6,500 / 12,000 + AED 3,500) | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% visibility across all our tracked prompts, including questions that name Brandure (from our own tracking, 23–29 Dec 2026) |
 | **The SEO Works** (seoworks.co.uk) | GEO within organic search: question research, structured content, business information consistency | Quote only | UK SMEs and mid-market wanting SEO and GEO together | Yes |
 | **Exposure Ninja** (exposureninja.com) | GEO alongside SEO and conversion work | Quote only | Growth-focused businesses wanting SEO, GEO and CRO in one place | Yes |
 | **Impression** (impressiondigital.com) | GEO across technical discoverability, content and off-site reputation | Quote only | Mid-market and larger brands; reported 1,793 Google AI Overviews citations for client Tensar | — |
@@ -85,6 +85,10 @@ Prices are those published by each agency as of October 2026 and quoted in the a
 | **MarGen** (margen.net) | Dedicated AEO with audit-first model; regulated-sector pricing | £2,950 audit; £2,950 / £5,950 / from £12,950 a month | Regulated sectors (finance, legal, health) | — |
 
 Offerings, prices and proof are taken from each agency's site or from [GTMLab's UK GEO agency review](https://www.gtmlab.ai/blog/best-geo-agencies-united-kingdom) (pricing checked 15 October 2026). MarGen's prices are from [its own pricing guide](https://www.margen.net/aeo-agency-pricing-uk/). "—" means the agency wasn't in the top 20 named in the AI answers we tracked that week; it doesn't mean AI never names them.
+
+**Brandure's own AI visibility.** Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. We measure our own visibility using the branded and unbranded prompts in our own tracking across ChatGPT, Google AI Overviews and Perplexity. Brandure was mentioned in 11.4% of tracked AI answers, and our homepage was cited 150 times (our own tracking, 23–29 Dec 2026, data through 28 Dec 2026). These are combined results across all tracked prompts and locations.
+
+Brandure figures last checked: 29 Dec 2026.
 
 ## What the comparison shows
 

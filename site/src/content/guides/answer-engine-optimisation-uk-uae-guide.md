@@ -78,7 +78,7 @@ Per engine, repeated, logged out. Three rules:
 - **Run each prompt more than once.** In our test, ChatGPT asked the same clinics question three times, minutes apart, kept the same first place but changed the clinics below it. A single run is a snapshot, not a position.
 - **Record the source, not just the mention.** Who the engine cited tells you which lever to pull.
 
-Then add the first-party data that exists. Search Console's generative AI report shows impressions in AI Overviews and AI Mode by page, but no clicks or queries ([TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)). Nothing equivalent exists yet for ChatGPT or Perplexity, so manual sampling fills that gap. Our [step-by-step guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business) covers how to run it, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) covers what to ask if you hand it to someone else.
+Then add the first-party data that exists. Search Console's generative AI report shows impressions in Google's AI results by page, but no clicks or queries ([TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)). Nothing equivalent exists yet for ChatGPT or Perplexity, so manual sampling fills that gap. Our [step-by-step guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business) covers how to run it, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) covers what to ask if you hand it to someone else.
 
 ## FAQs
 

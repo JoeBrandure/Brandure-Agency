@@ -3059,6 +3059,13 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 /* --- closing ------------------------------------------------------------ */
 .cs-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .cs-close__t { font-size: var(--h3); margin: 0; }
+/* Where to go next: its own full-width row between the heading and the
+   button. Two columns of links once there is room for them. */
+.cs-close__more { flex: 0 0 100%; }
+.cs-close__more p { margin: 0 0 0.75rem; }
+.cs-close__more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem 2rem; }
+.cs-close__more li { max-width: none; margin: 0; }
+@media (min-width: 46rem) { .cs-close__more ul { grid-template-columns: repeat(2, minmax(0, max-content)); } }
 
 /* --- the index ---------------------------------------------------------- */
 .cs-index { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }

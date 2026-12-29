@@ -12,7 +12,9 @@
  * both generated from the `faq` front-matter array, so the page and the schema
  * cannot drift apart. That was the point of moving them out of the body.
  *
- * NO CLIENT-SIDE JS.
+ * ONE SCRIPT, at the foot: it opens the collapsed Methodology section when the
+ * address or a contents link points at it. Without it the page still works; the
+ * reader lands on the closed section and opens it.
  */
 import BaseLayout from './BaseLayout.astro';
 import { SITE } from '../consts';
@@ -191,4 +193,23 @@ const carriesBrand = Boolean(d.titleTag);
     <p class="rs__all"><a href="/research">All research &rarr;</a></p>
   </article>
   </div>
+
+  <script is:inline>
+    (function () {
+      function open() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (!el || el.tagName !== 'DETAILS' || el.open) return;
+        el.open = true;
+        el.scrollIntoView();
+      }
+      open();
+      addEventListener('hashchange', open);
+      /* A second click on the same contents link changes no hash. */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && a.getAttribute('href') === location.hash) setTimeout(open, 0);
+      });
+    })();
+  </script>
 </BaseLayout>

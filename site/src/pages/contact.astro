@@ -54,6 +54,7 @@ const contactSchema = {
   description: pageDescription,
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
   /* References, not a second copy. The Organization block is defined once in
      BaseLayout; repeating it here would give a consumer two descriptions of
      the same entity to reconcile. */

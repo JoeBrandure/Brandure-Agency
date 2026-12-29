@@ -65,7 +65,7 @@ const articleSchema = {
   datePublished: iso(published),
   dateModified: iso(modified),
   ...(heroUrl ? { image: [heroUrl] } : {}),
-  inLanguage: 'en',
+  inLanguage: 'en-GB',
   /* References, not copies. These used to be inline Person and Organization
      nodes with no @id, so each research page minted a fresh anonymous author
      and publisher that no consumer could tie to the ones on /about or to
@@ -112,6 +112,7 @@ const carriesBrand = Boolean(d.titleTag);
 <BaseLayout
   title={titleTag}
   fullTitle={carriesBrand}
+  ogType="article"
   description={d.description}
   schemas={faqSchema
     ? [articleSchema, breadcrumbSchema, faqSchema]

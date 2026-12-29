@@ -71,12 +71,15 @@ const schema = {
   description:
     'Answer engine research published by Brandure. Every piece carries the questions asked, the market, the engines and the run count.',
   url: `${SITE.url}/research`,
+  inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
 };
 ---
 <BaseLayout
   title="AI search research: Dubai tests, method included | Brandure"
   fullTitle
+  crumb="Research"
   description="The research we've conducted on AI Search. Every piece carries the exact questions we asked, the market, the engines and how many times we ran it."
   schemas={[schema]}
 >

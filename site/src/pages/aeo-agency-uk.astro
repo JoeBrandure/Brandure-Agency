@@ -162,7 +162,49 @@ const webPageSchema = {
   description: pageDescription,
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
-  about: { '@id': `${SITE.url}/#service` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  about: { '@id': `${url}#service` },
+};
+
+/* THIS PAGE'S OWN SERVICE NODE. The shared one describes the service in both
+   markets with no prices. This is the same service as sold here: one market,
+   one currency, and each plan as an Offer with the setup as its add-on. A new
+   @id, because two different descriptions cannot share one. */
+const ukSetupOffer = {
+  '@type': 'Offer',
+  name: `Plus a one-off ${SETUP_FEE.name}`,
+  priceCurrency: 'GBP',
+  price: SETUP_FEE.price.gbp,
+  priceSpecification: {
+    '@type': 'PriceSpecification',
+    price: SETUP_FEE.price.gbp,
+    priceCurrency: 'GBP',
+    valueAddedTaxIncluded: false,
+  },
+};
+
+const ukServiceSchema = {
+  ...serviceSchema,
+  '@id': `${url}#service`,
+  url,
+  areaServed: 'United Kingdom',
+  offers: PLANS.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    description: `${p.name}: ${money(p.monthly).gbp} a month, plus a one-off ${money(SETUP_FEE.price).gbp} setup, excluding VAT.`,
+    url: `${SITE.url}/pricing`,
+    priceCurrency: 'GBP',
+    price: p.monthly.gbp,
+    seller: { '@id': `${SITE.url}/#organization` },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: p.monthly.gbp,
+      priceCurrency: 'GBP',
+      unitText: 'MONTH',
+      valueAddedTaxIncluded: false,
+    },
+    addOn: ukSetupOffer,
+  })),
 };
 
 const breadcrumbSchema = {
@@ -191,7 +233,7 @@ const faqSchema = {
   title="AEO, SEO and web design agency in the UK | Brandure"
   fullTitle
   description={pageDescription}
-  schemas={[webPageSchema, breadcrumbSchema, serviceSchema, faqSchema]}
+  schemas={[webPageSchema, breadcrumbSchema, ukServiceSchema, faqSchema]}
 >
   <script is:inline>
     /* GBP is this page's default, the mirror of AED on /aeo-agency-dubai. A
@@ -215,7 +257,7 @@ const faqSchema = {
 
   {/* B-1: the hero gains a right-hand panel. The H1, the description line and
       the two buttons are the ones that were here. */}
-  <HeroPanel heading="AEO agency in the UK">
+  <HeroPanel crumb="AEO agency in the UK" heading="AEO agency in the UK">
     <Fragment slot="panel">
       <MockAnswers
         question="Who’s the best [your category] in [your city]?"

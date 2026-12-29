@@ -11,6 +11,8 @@
  * The mesh is decorative and aria-hidden, as on every other hero.
  */
 interface Props {
+  /** Page name for a visible "Home / …" trail above the heading. */
+  crumb?: string;
   eyebrow?: string;
   heading: string;
   line?: string;
@@ -18,7 +20,7 @@ interface Props {
   tiles?: { n: string; l: string }[];
   tight?: boolean;
 }
-const { eyebrow, heading, line, actions = [], tiles = [], tight = false } = Astro.props;
+const { crumb, eyebrow, heading, line, actions = [], tiles = [], tight = false } = Astro.props;
 const hasPanel = Astro.slots.has('panel');
 /* A page whose opening is more than one sentence — prices inline, a second
    note under the lede — passes it as children instead of as `line`. Both
@@ -32,6 +34,11 @@ const hasLede = Astro.slots.has('default');
   </div>
   <div class:list={['wrap', hasPanel ? 'heropanel' : 'hero-grid']}>
     <div data-load>
+      {crumb && (
+        <nav aria-label="Breadcrumb" class="meta rs-crumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{crumb}</span>
+        </nav>
+      )}
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1 class="statement" data-split>{heading}</h1>
       {line && <p class="lede">{line}</p>}

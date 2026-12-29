@@ -18,8 +18,7 @@ import MockAnswers from '../components/viz/MockAnswers.astro';
 import CardGrid from '../components/viz/CardGrid.astro';
 import StepStrip from '../components/viz/StepStrip.astro';
 import Range from '../components/viz/Range.astro';
-/* The shared Service node: one definition, emitted here as on / and
-   /pricing, pointing at the one priced catalog on /pricing. */
+/* The shared Service node, which this page narrows to Dubai below. */
 import { serviceSchema } from '../lib/schema';
 
 /* AEO AGENCY DUBAI — a local landing page for "AEO agency Dubai".
@@ -129,6 +128,13 @@ const FAQS = [
 const pageDescription =
   'Brandure is an AI search optimisation (AEO), SEO and web design agency in Dubai. Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity.';
 
+/* The last time this page's content changed, shown at the foot of the page and
+   used as the WebPage's dateModified. Not a build date. */
+const UPDATED = '2026-12-29';
+const updatedHuman = new Date(UPDATED).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric',
+});
+
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -137,8 +143,51 @@ const webPageSchema = {
   name: 'AEO agency in Dubai',
   description: pageDescription,
   inLanguage: 'en-GB',
+  dateModified: UPDATED,
   isPartOf: { '@id': `${SITE.url}/#website` },
-  about: { '@id': `${SITE.url}/#service` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  about: { '@id': `${url}#service` },
+};
+
+/* THIS PAGE'S OWN SERVICE NODE. The shared one describes the service in both
+   markets with no prices. This is the same service as sold here: one market,
+   one currency, and each plan as an Offer with the setup as its add-on. A new
+   @id, because two different descriptions cannot share one. */
+const dubaiSetupOffer = {
+  '@type': 'Offer',
+  name: `Plus a one-off ${SETUP_FEE.name}`,
+  priceCurrency: 'AED',
+  price: SETUP_FEE.price.aed,
+  priceSpecification: {
+    '@type': 'PriceSpecification',
+    price: SETUP_FEE.price.aed,
+    priceCurrency: 'AED',
+    valueAddedTaxIncluded: false,
+  },
+};
+
+const dubaiServiceSchema = {
+  ...serviceSchema,
+  '@id': `${url}#service`,
+  url,
+  areaServed: 'United Arab Emirates',
+  offers: PLANS.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    description: `${p.name}: ${money(p.monthly).aed} a month, plus a one-off ${money(SETUP_FEE.price).aed} setup, excluding VAT.`,
+    url: `${SITE.url}/pricing`,
+    priceCurrency: 'AED',
+    price: p.monthly.aed,
+    seller: { '@id': `${SITE.url}/#organization` },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: p.monthly.aed,
+      priceCurrency: 'AED',
+      unitText: 'MONTH',
+      valueAddedTaxIncluded: false,
+    },
+    addOn: dubaiSetupOffer,
+  })),
 };
 
 const breadcrumbSchema = {
@@ -186,7 +235,7 @@ const faqSchema = {
   title="AEO, SEO and web design agency in Dubai | Brandure"
   fullTitle
   description={pageDescription}
-  schemas={[webPageSchema, breadcrumbSchema, serviceSchema, faqSchema]}
+  schemas={[webPageSchema, breadcrumbSchema, dubaiServiceSchema, faqSchema]}
 >
   <script is:inline>
     /* AED is this page's default. A visitor who has already picked pounds
@@ -217,7 +266,7 @@ const faqSchema = {
       the two buttons are the ones that were here; what is new beside them is a
       picture of the problem the page then sells against — one question, three
       engines, three different answers. */}
-  <HeroPanel heading="AEO agency in Dubai">
+  <HeroPanel crumb="AEO agency in Dubai" heading="AEO agency in Dubai">
     <Fragment slot="panel">
       <MockAnswers
         question="Who’s the best [your category] in [your city]?"
@@ -525,6 +574,7 @@ const faqSchema = {
           </details>
         ))}
       </div>
+      <p class="note-sm mt-2">Last updated <time datetime={UPDATED}>{updatedHuman}</time></p>
     </div>
   </section>
 

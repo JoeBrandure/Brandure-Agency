@@ -28,12 +28,14 @@ const schema = {
   inLanguage: 'en-GB',
   dateModified: iso,
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
   about: { '@id': `${SITE.url}/#organization` },
 };
 ---
 <BaseLayout
   title="Privacy policy: data we collect and your rights | Brandure"
   fullTitle
+  crumb="Privacy policy"
   description="What personal data Brandure collects, why we use it, who processes it, how long it is kept, and how to ask for it to be corrected or deleted."
   schemas={[schema]}
 >

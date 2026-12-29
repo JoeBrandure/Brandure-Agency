@@ -57,6 +57,7 @@ const webPageSchema = {
   name: 'Services',
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
   about: { '@id': `${SITE.url}/#organization` },
   mainEntity: { '@id': `${SITE.url}/#service` },
 };
@@ -153,6 +154,7 @@ const FEEDS = [
 <BaseLayout
   title="AEO, SEO and web design services in one plan | Brandure"
   fullTitle
+  crumb="Services"
   description={PAGE_DESCRIPTIONS['/services']}
   schemas={[webPageSchema, ...allServiceSchemas, servicesCatalogSchema, faqSchema]}
 >

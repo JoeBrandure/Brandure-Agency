@@ -60,6 +60,7 @@ const schema = {
   name: 'Guides',
   description: 'Practical guides to answer engine optimisation for UK and UAE businesses.',
   url: `${SITE.url}/guides`,
+  inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
   publisher: { '@id': `${SITE.url}/#organization` },
   /* Bare references to each guide's own Article node, which that guide's page
@@ -71,6 +72,7 @@ const schema = {
 <BaseLayout
   title="AEO, SEO and web design guides, UK and UAE | Brandure"
   fullTitle
+  crumb="Guides"
   description="Guides from Brandure, an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses, on agencies, costs and AI visibility."
   schemas={[schema]}
 >

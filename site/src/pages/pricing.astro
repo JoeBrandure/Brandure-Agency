@@ -33,6 +33,11 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
  * HTML in all three currencies.
  */
 
+/* The last time the words or figures on this page changed. Drives the visible
+   "Prices updated" line and the WebPage's dateModified, so the two agree. Not
+   a build date: change it when the content changes. */
+const UPDATED = '2026-12-29';
+
 const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
 
 /* Named rather than indexed, so the answer block below reads as the plans and
@@ -84,7 +89,9 @@ const webPageSchema = {
   description:
     'AEO pricing: Core at AED 6,500 a month, Growth at AED 12,000, plus AED 3,500 setup. Six-month term, and you can leave at the 90-day review. Excludes VAT.',
   inLanguage: 'en-GB',
+  dateModified: UPDATED,
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
   about: { '@id': `${SITE.url}/#organization` },
   /* The prices on this page are the prices of that service. */
   mainEntity: { '@id': `${SITE.url}/#service` },
@@ -172,6 +179,7 @@ const faqSchema = {
 <BaseLayout
   title="AEO, SEO and web design pricing, UK and UAE | Brandure"
   fullTitle
+  crumb="Pricing"
   description={PAGE_DESCRIPTIONS['/pricing']}
   schemas={[webPageSchema, ...allServiceSchemas, catalogSchema, faqSchema]}
 >

@@ -6,7 +6,7 @@ summary: "Google AI Overviews covered four of seven Dubai categories in August a
 piece: 3
 researchDate: 2026-09-10
 datePublished: 2026-09-25
-dateModified: 2026-11-25
+dateModified: 2026-12-29
 heroImage: /images/research/02-google-lawfirms-ai-overview-legal500.webp
 heroAlt: "Google AI Overviews for 'best law firms in Dubai' naming three firms whose names are redacted, with Legal 500 as the cited source"
 draft: false

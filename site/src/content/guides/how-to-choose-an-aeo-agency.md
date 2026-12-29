@@ -6,6 +6,7 @@ summary: "Eight checks before hiring an AEO agency: pricing, contract and exit t
 slug: how-to-choose-an-aeo-agency
 byline: Brandure
 date: 2026-10-21
+updated: 2026-12-29
 ---
 To choose an AEO agency, check how it prices and measures the work before you look at what it promises: per-engine reporting, a logged-out baseline, and a plan weighted towards earned third-party placements are the clearest signs it knows what moves AI answers. Walk away from anyone guaranteeing a position or a citation in ChatGPT, Google AI Overviews or Perplexity, because no one controls those.
 

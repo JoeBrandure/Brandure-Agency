@@ -6,6 +6,7 @@ meta_description: "What AEO is, how ChatGPT, Google AI Overviews and Perplexity 
 slug: answer-engine-optimisation-uk-uae-guide
 byline: Brandure
 date: 2026-10-21
+updated: 2026-12-29
 ---
 Answer engine optimisation (AEO) is the work of getting your business named and cited inside AI-generated answers from ChatGPT, Google AI Overviews and Perplexity. Each engine decides who to name from a different source layer, so the levers that move you are mostly outside your own website: directories, trade press, reviews and a consistent business identity.
 

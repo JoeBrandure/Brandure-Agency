@@ -6,6 +6,7 @@ summary: "A step-by-step manual method to check if ChatGPT, Google AI Overviews 
 slug: check-whether-chatgpt-recommends-your-business
 byline: Brandure
 date: 2026-10-21
+updated: 2026-12-29
 ---
 To check whether ChatGPT recommends your business, ask it the questions your buyers ask, logged out, from your market, at least three times each, and record who it names, in what order and which sources it cites. Then repeat the same prompts on Google AI Overviews and Perplexity, because each engine reads different sources and will often give you a different answer.
 

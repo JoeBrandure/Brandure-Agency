@@ -6,7 +6,7 @@ summary: "Across seven Dubai categories, 21 businesses appeared on both ChatGPT 
 piece: 2
 researchDate: 2026-09-10
 datePublished: 2026-09-25
-dateModified: 2026-12-14
+dateModified: 2026-12-29
 heroImage: /images/research/p2-hero-chatgpt-clinics-three-runs.webp
 heroAlt: "Table of ChatGPT's three runs of 'Best aesthetic clinics in Dubai', showing the same clinic first every time and ten different clinics filling the places below it, all labelled Clinic A to Clinic J"
 draft: false

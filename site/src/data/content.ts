@@ -330,7 +330,7 @@ export const PACKAGES = [
     summary: '',
     gets: [
       'ChatGPT, Google AI Overviews and Perplexity, each tracked separately',
-      '2 earned citation placements a month \u2014 around 85% of AI citations come from third-party sources, not your own site',
+      '2 earned citation placements a month \u2014 most AI citations come from third-party sources, not your own site',
       'Quarterly category authority asset',
       'Technical and entity foundation: schema, AI crawler access, Google Business Profile',
       'Technical SEO at setup, ongoing SEO every month',
@@ -364,7 +364,7 @@ export const PACKAGES = [
        gone rather than reworded, because a softened version of a thing we do
        not sell is still a thing we do not sell. */
     gets: [
-      'Up to three categories or service lines \u2014 around six times the query surface',
+      'Up to three categories or service lines, with a wider set of questions tracked',
       '4 earned citation placements a month',
       'Monthly category authority asset',
       'Active competitor displacement \u2014 named targets, quarterly plan',
@@ -563,7 +563,7 @@ const ENGINES_ANSWER =
   'ChatGPT, Google AI Overviews and Perplexity. Each is measured separately, because the same business can be named in one and missing from another.';
 
 const TIMING_ANSWER =
-  'Changes to your entity data and on-site content can start to show in AI answers within four to eight weeks. Earning citations on third-party sources takes longer, typically three to six months. These are typical ranges, not guarantees: timing depends on your starting visibility, the engine, the type of work and how competitive your category is. That’s why we measure your starting position first.';
+  'Changes to your entity data and on-site content can start to show in AI answers within four to eight weeks. Earned citations usually take two to three months to show consistently across the engines. These are typical ranges, not guarantees: timing depends on your starting visibility, the engine, the type of work and how competitive your category is. That’s why we measure your starting position first.';
 
 export const SERVICE_FAQS = [
   /* SELF-CONTAINED, DELIBERATELY. These were one-sentence pointers back to

@@ -62,13 +62,15 @@ const monthly0 = money(PLANS[0].monthly);
         <fieldset class="pbx__step">
           <legend class="pbx__lg"><span class="pbx__n" aria-hidden="true">1</span> Choose your plan</legend>
           <div class="pbx__plans">
-            <PlanCards mode="choose" />
+            {/* No "Most chosen" badge: it recommends a tier before the
+                reader has told the builder anything about their business. */}
+            <PlanCards mode="choose" badge={false} />
           </div>
         </fieldset>
 
         <!-- 2 · Setup -->
         <fieldset class="pbx__step">
-          <legend class="pbx__lg"><span class="pbx__n" aria-hidden="true">2</span> Setup <span class="pbx__inc">included</span></legend>
+          <legend class="pbx__lg"><span class="pbx__n" aria-hidden="true">2</span> Setup <span class="pbx__inc">Added to every plan</span></legend>
           <div class="scard">
             <span class="scard__tick" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>

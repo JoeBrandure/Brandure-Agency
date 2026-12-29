@@ -189,7 +189,7 @@ export const PRICING_FAQS = [
        charging. Last, because the four above are about what you get; this one
        is the summary someone lands on from a search. */
     q: 'How much does an AEO agency cost in the UK and UAE?',
-    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each including the {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
+    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each plus a one-off {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
     money: [
       { aed: 6500, gbp: 1400, usd: 1800 },
       { aed: 12000, gbp: 2600, usd: 3300 },

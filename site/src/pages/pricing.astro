@@ -6,6 +6,7 @@ import FaqAnswer from '../components/FaqAnswer.astro';
 import PriceBuilder from '../components/PriceBuilder.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
+import Range from '../components/viz/Range.astro';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
@@ -20,11 +21,16 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
  * surface for a number that already existed.
  *
  * No new copy. Every figure, bullet and term renders from src/data/content.ts,
- * the same module the home page and /service read. Prices cannot drift between
- * the three pages because there is only one of each. The markup is this page's
- * own — the home page deliberately shows a teaser and /service the full cards,
- * and this page carries a third shape again (the free report alongside both
- * paid tiers) — but the words are shared by construction.
+ * the same module the home page and /services read. Prices cannot drift between
+ * the three pages because there is only one of each.
+ *
+ * REBUILT ON THE BATCH A/B LAYOUT, 2026-12-21. Same words, same figures, same
+ * builder — the order is the one a buyer reads in: what it costs, what the two
+ * plans differ on, then the tool that totals it. Two things that were prose
+ * are now tables (the plan comparison, the website price list), so each one
+ * stacks into cards on a phone instead of being read as a paragraph of
+ * figures. Nothing was moved behind a script: every figure is still in the
+ * HTML in all three currencies.
  */
 
 const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
@@ -33,6 +39,41 @@ const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
    not as PLANS[0] and PLANS[1]. */
 const core = PLANS.find((p) => p.key === 'core')!;
 const growth = PLANS.find((p) => p.key === 'growth')!;
+
+/* The three facts that apply to every line on the page, so they are stated
+   once above the prices rather than repeated beside each of them. Each is a
+   sentence the page already carried. */
+const TILES = [
+  'Setup in 10 working days',
+  'Six-month initial term with a 90-day review',
+  'Prices exclude VAT (UAE 5%, UK 20%)',
+] as const;
+
+/* THE PLAN COMPARISON, FROM data/pricing.ts.
+ *
+ * Every cell is either a sentence already on the plan card or a figure out of
+ * the price list. Where the two tiers are identical the sentence is written in
+ * both columns rather than shortened to "same": on a phone each row becomes
+ * its own card, and a card reading "Engines tracked — same" answers nothing.
+ */
+const COMPARE_ROWS = [
+  { k: 'Who it is for', core: core.who, growth: growth.who },
+  { k: 'Categories or service lines', core: 'One category', growth: 'Up to three categories or service lines, with a wider set of questions tracked' },
+  { k: 'Engines tracked', core: core.bullets[0], growth: core.bullets[0] },
+  { k: 'Ongoing SEO', core: core.bullets[1], growth: core.bullets[1] },
+  { k: 'Earned citation placements a month', core: '2', growth: '4' },
+  { k: 'Competitor displacement plan', core: 'Not included', growth: 'Included' },
+] as const;
+
+/* Website work, priced. Same five rows as the builder's tiles and the schema
+   below, read out of the same array, with the lead time each one carries. */
+const WEB_WHEN: Record<string, string> = {
+  page: 'Two to three weeks',
+  rebuild10: 'Four to six weeks',
+  rebuild20: 'Four to six weeks',
+  ecommerce: 'Scoped with you before anything starts',
+  copy: 'Written alongside the build',
+};
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -134,44 +175,30 @@ const faqSchema = {
   description={PAGE_DESCRIPTIONS['/pricing']}
   schemas={[webPageSchema, ...allServiceSchemas, catalogSchema, faqSchema]}
 >
-  {/* 1 · SHORT HERO. The old hero ran a lede explaining the page; a buyer who
-      clicked "Pricing" does not need the page explained. One line.
-
-      ONE COLUMN. It was a two-column grid with the currency switch in the
-      right-hand column, so "Pricing" and the intro line were centred in the
-      LEFT column rather than on the page — 130px off the axis everything
-      below them sits on, and the title a pixel off its own intro line.
-      Centring inside a column is not centring on the page. */}
+  {/* 1 · HERO, with the currency switch beside it. The switch belongs to every
+      figure on the page, not to the builder it used to sit above, so it is
+      settled before the first price is read rather than four sections in. */}
   <section class="hero hero--short pr-hero">
     <div class="mesh" aria-hidden="true">
       <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
-    <div class="wrap" data-load>
-      <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
-      <p class="lede">
-        Pick a plan, add what you need, and see your total before we talk.
-        Prices exclude VAT.
-      </p>
+    <div class="wrap pr-hero__in" data-load>
+      <div class="pr-hero__t">
+        <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
+        <p class="lede">
+          Pick a plan, add what you need, and see your total before we talk.
+          Prices exclude VAT.
+        </p>
+      </div>
+      <div class="pr-hero__cur"><CurrencySwitch /></div>
     </div>
   </section>
 
-  {/* The switch, on its own row between the hero and step 1. It belongs to
-      the builder rather than to the title, and keeping it out of the hero is
-      what lets the hero centre on the page. Its own row rather than beside
-      "Choose your plan": sharing that line would mean positioning it against
-      a centred heading, and the heading staying centred matters more than the
-      row of vertical space this costs. */}
-  <div class="pr-curbar"><CurrencySwitch /></div>
-
   {/* THE QUESTION THIS PAGE IS THE ANSWER TO, in the form an engine can lift:
-      heading, then the figures in one short block. It sits under the switch
-      rather than above it so a reader can set their currency before reading a
-      price, and above the builder because a buyer who wants the number should
-      not have to operate anything to get it.
-
-      Every figure is a <Price>, so this cannot drift from the builder below
-      or from the plan cards; VAT_TERMS carries the VAT line and the term. */}
+      heading, then the figures in one short block. Every figure is a <Price>,
+      so this cannot drift from the builder below or from the plan cards;
+      VAT_TERMS carries the VAT line and the term. */}
   <section class="section section--tight" aria-labelledby="cost-h">
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
@@ -179,8 +206,8 @@ const faqSchema = {
         <p>
           Brandure prices AI search optimisation (AEO), SEO and web design as
           one monthly plan: {core.name} at <Price m={core.monthly} /> a month
-          and {growth.name} at <Price m={growth.monthly} /> a month, each
-          including the {SETUP_FEE.name} at <Price m={SETUP_FEE.price} />.
+          and {growth.name} at <Price m={growth.monthly} /> a month, each plus
+          a one-off {SETUP_FEE.name} at <Price m={SETUP_FEE.price} />.
           Website work is added to a plan rather than sold on its own.
         </p>
         <p class="note-sm">{VAT_TERMS}</p>
@@ -188,141 +215,202 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* 2 · THE BUILDER, immediately. This is what the page is for. */}
-  <PriceBuilder />
+  {/* 2 · The three terms that apply to every figure below. */}
+  <section class="section section--tight" aria-label="Terms that apply to every price">
+    <div class="wrap-narrow" data-reveal>
+      <ul class="ptiles">
+        {TILES.map((t) => <li class="ptiles__t">{t}</li>)}
+      </ul>
+    </div>
+  </section>
 
-  {/* 3 · Not ready to buy. A slim band, replacing the large report card that
-      used to sit above the plans and pushed the prices below the fold. */}
-  <section class="section section--tight">
+  {/* 3 · THE TWO PLANS, SIDE BY SIDE. A table rather than two cards of
+      bullets: the question is what Growth has that Core does not, and two
+      lists leave the reader to diff them. Each cell carries its column name
+      as data-label, so below 640px every row becomes its own card. */}
+  <section class="section section--sunk" aria-labelledby="cmp-h">
     <div class="wrap" data-reveal>
-      <div class="pr-band">
-        <p class="pr-band__t"><strong>Not ready to buy?</strong> Start with a free AI visibility report.</p>
-        <a class="btn btn--ghost" href={FREE_OFFER.href}>{FREE_OFFER.cta}</a>
+      <div class="section-head">
+        <h2 id="cmp-h">Core and Growth, compared</h2>
+      </div>
+      <div class="prose">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>What you get</th><th>{core.name}</th><th>{growth.name}</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="What you get">Monthly price</td>
+                <td data-label={core.name}><Price m={core.monthly} /> a month</td>
+                <td data-label={growth.name}><Price m={growth.monthly} /> a month</td>
+              </tr>
+              {COMPARE_ROWS.map((r) => (
+                <tr>
+                  <td data-label="What you get">{r.k}</td>
+                  <td data-label={core.name}>{r.core}</td>
+                  <td data-label={growth.name}>{r.growth}</td>
+                </tr>
+              ))}
+              <tr>
+                <td data-label="What you get">{SETUP_FEE.name}</td>
+                <td data-label={core.name}><Price m={SETUP_FEE.price} /> one-off</td>
+                <td data-label={growth.name}><Price m={SETUP_FEE.price} /> one-off</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* WHERE THE TWO PLANS SIT AGAINST THE MARKET. One axis per currency,
+          because the band is a published market range in that currency and
+          not a conversion of the others — the same reason every price on this
+          site is fixed per currency rather than converted. Dollars get no
+          axis: no band for the US market has been published here, and drawing
+          one by converting the sterling figures would invent it. */}
+      <div class="cur-block cur-block--aed pr-range">
+        <p class="keyans__k">Where our plans sit</p>
+        <Range
+          max={15000}
+          unit="a month"
+          ariaLabel="SME programmes in the UAE run from AED 5,000 to AED 15,000 a month. Brandure's Core plan is AED 6,500 a month and Growth AED 12,000."
+          ticks={[
+            { at: 0, label: 'AED 0' },
+            { at: 5000, label: '5k' },
+            { at: 10000, label: '10k' },
+            { at: 15000, label: '15k' },
+          ]}
+          bands={[
+            { label: 'SME programmes in the UAE', from: 5000, to: 15000, value: 'AED 5,000–15,000 / mo' },
+          ]}
+          markers={[
+            { at: core.monthly.aed, label: `Core ${money(core.monthly).aed}` },
+            { at: growth.monthly.aed, label: `Growth ${money(growth.monthly).aed}`, anchor: 'end' as const },
+          ]}
+          source="Market band from our own guide to AEO costs in the UAE. Our plans from the price list."
+        />
+      </div>
+
+      <div class="cur-block cur-block--gbp pr-range">
+        <p class="keyans__k">Where our plans sit</p>
+        <Range
+          max={5000}
+          unit="a month"
+          ariaLabel="Foundation programmes in the UK run from £2,000 to £5,000 a month. Brandure's Core plan is £1,400 a month and Growth £2,600."
+          ticks={[
+            { at: 0, label: '£0' },
+            { at: 1000, label: '£1k' },
+            { at: 2000, label: '£2k' },
+            { at: 3000, label: '£3k' },
+            { at: 4000, label: '£4k' },
+            { at: 5000, label: '£5k' },
+          ]}
+          bands={[
+            { label: 'Foundation programmes in the UK', from: 2000, to: 5000, value: '£2,000–5,000 / mo' },
+          ]}
+          markers={[
+            { at: core.monthly.gbp, label: `Core ${money(core.monthly).gbp}` },
+            { at: growth.monthly.gbp, label: `Growth ${money(growth.monthly).gbp}` },
+          ]}
+          source="Market band from our own guide to AEO costs in the UK. Our plans from the price list."
+        />
       </div>
     </div>
   </section>
 
-  {/* 4 · What is in each plan. The detail the cards above deliberately omit. */}
+  {/* 4 · THE BUILDER. This is what the page is for. */}
+  <PriceBuilder />
+
+  {/* 5 · What lands on your desk, one card per line, per plan. The detail the
+      comparison above deliberately leaves out. */}
   <section class="section section--sunk" aria-labelledby="incl-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="incl-h">What&rsquo;s in each plan</h2>
       </div>
-      <div class="pkg" data-stagger>
-        {PACKAGES.map((p, i) => (
-          <article class:list={['pkg__c', `stages--${p.a}`, p.primary && 'is-featured']}>
-            {p.primary && <span class="feat-ring" aria-hidden="true"></span>}
-            <div class="pkg__head">
-              <h3 class="pkg__n">{p.name}</h3>
-              <p class="pkg__lede">{p.lede}</p>
-              {/* The setup fee was the one figure on this card still frozen
-                  as a string, so the card read "$1,800 ... plus AED 3,500" —
-                  two currencies on one card. */}
-              <p class="pkg__price">
-                <span class="pkg__pn"><Price m={PLANS[i].monthly} /></span>
-                <span class="pkg__pu">per month &middot; plus <Price m={SETUP_FEE.price} /> one time setup fee</span>
-              </p>
-            </div>
-            <div class="pkg__body">
-              {p.summary && <p class="pkg__s">{p.summary}</p>}
-              <p class="pkg__k">What lands on your desk</p>
-              <ul class="pkg__gets">{p.gets.map((g) => <li>{g}</li>)}</ul>
-              <a class:list={['btn', !p.primary && 'btn--ghost', 'pkg__cta']} href="#builder">Build this plan</a>
-            </div>
-          </article>
-        ))}
-      </div>
+      {PACKAGES.map((p) => (
+        <div class="pgets">
+          <div class="pgets__head">
+            <h3 class="pgets__n">{p.name}</h3>
+            <p class="pgets__lede">{p.lede}</p>
+            <p class="pgets__price">
+              <Price m={PLANS.find((x) => x.key === p.key)!.monthly} /> per month
+              &middot; plus <Price m={SETUP_FEE.price} /> one time setup fee
+            </p>
+          </div>
+          {p.summary && <p class="pgets__s">{p.summary}</p>}
+          <p class="pgets__k">What lands on your desk</p>
+          <ul class:list={['pgets__grid', `stages--${p.a}`]}>
+            {p.gets.map((g) => <li class="pgets__c">{g}</li>)}
+          </ul>
+          <p class="note-sm pgets__honest">{p.honest}</p>
+        </div>
+      ))}
+      <p class="mt-1"><a class="btn" href="#builder">Build this plan</a></p>
     </div>
   </section>
 
-  {/* 5 · Website work in detail. */}
+  {/* 6 · WEBSITE WORK, PRICED. Every row carries all three currencies in the
+      HTML, so a crawler and a reader with no JS get every figure; the CSS
+      shows the selected one. Nothing is removed from the page in any state —
+      the whole point of this section is that the numbers are addressable. */}
   <section class="section" aria-labelledby="web-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 id="web-h">Website work in detail</h2>
+        <h2 id="web-h">Website work</h2>
         {/* The space before the link is written, not left to the newline:
             Astro collapses the whitespace between text and an element on the
             next line, which is how this read "More onhow we build". */}
         <p class="lede">
-          Added to a plan, never sold on its own. More on{' '}
+          Website work is added to a Core or Growth plan. More on{' '}
           <a href="/ai-ready-websites">how we build</a>.
         </p>
-      </div>
-      <div class="pr-grid" data-stagger>
-        {ADDONS.map((a) => (
-          <article class="card pr-wcard">
-            <h3>{a.label}</h3>
-            <p class="pr-wcard__p">
-              {a.price
-                ? <><Price m={a.price} />{a.perPage ? ' per page' : ''}</>
-                : 'Quoted'}
-            </p>
-            <p class="pr-wcard__d">{a.notes}</p>
-            <p class="note-sm">
-              {a.key === 'page' && 'Two to three weeks.'}
-              {a.key === 'rebuild10' && 'Four to six weeks.'}
-              {a.key === 'rebuild20' && 'Four to six weeks.'}
-              {a.key === 'ecommerce' && 'Scoped with you before anything starts.'}
-              {a.key === 'copy' && 'Written alongside the build.'}
-            </p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* 6 · THE FULL PRICE LIST. Every row carries all three currencies in the
-      HTML, so a crawler and a reader with no JS get every figure; the CSS
-      shows the selected one and hides the separators once JS confirms the
-      switch can run. Nothing is removed from the page in any state — the
-      whole point of this section is that the numbers are addressable. */}
-  <section class="section section--sunk" aria-labelledby="list-h">
-    <div class="wrap-narrow" data-reveal>
-      <div class="section-head">
-        <h2 id="list-h">Full price list</h2>
-        <p class="lede">Every figure excludes VAT.</p>
       </div>
 
       <CurrencySwitch />
 
-      <dl class="plist">
-        {PLANS.map((p) => (
-          <>
-            <dt>{p.name} plan</dt>
-            <dd><Price m={p.monthly} all /> a month</dd>
-          </>
-        ))}
-        <dt>{SETUP_FEE.name}</dt>
-        <dd><Price m={SETUP_FEE.price} all /> one-off</dd>
-        {ADDONS.map((a) => (
-          <>
-            <dt>{a.label}</dt>
-            <dd>{a.price ? <><Price m={a.price} all />{a.perPage ? ' per page' : ''}</> : 'Quoted'}</dd>
-          </>
-        ))}
-      </dl>
+      <div class="prose">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Website work</th><th>Price</th><th>What it covers</th></tr>
+            </thead>
+            <tbody>
+              {ADDONS.map((a) => (
+                <tr>
+                  <td data-label="Website work">{a.label}</td>
+                  <td data-label="Price">
+                    {a.price
+                      ? <><Price m={a.price} />{a.perPage ? ' per page' : ''}</>
+                      : 'Quoted'}
+                  </td>
+                  <td data-label="What it covers">{a.notes} {WEB_WHEN[a.key]}.</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-      <p class="note-sm plist__terms">{VAT_TERMS}</p>
-      {/* ONE SENTENCE, ONE FLEX ITEM. This was two lines: a Dubai plug and a
-          bare "UAE | UK" pair that did not say where either link went.
-          .center-row is display:flex with a 1.75rem column gap, so the
-          sentence also has to stay inside a single span or the gap opens up
-          between its words. The Dubai link is gone from this page; it is
-          still reached from the home page, /service and the footer. */}
-      <p class="center-row mt-1 note-sm">
-        <span>
-          How our prices compare with other agencies:{' '}
-          <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a> &middot;{' '}
-          <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>.
-          {' '}For a side-by-side of UK agencies, see{' '}
-          <a class="textlink" href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.
-        </span>
+      <p class="pr-strip">Page projects take two to three weeks; rebuilds take four to six weeks.</p>
+
+      <p class="note-sm">{VAT_TERMS}</p>
+      {/* ONE SENTENCE, ONE BLOCK: a bare "UAE | UK" pair did not say where
+          either link went. */}
+      <p class="note-sm">
+        How our prices compare with other agencies:{' '}
+        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a> &middot;{' '}
+        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>.
+        {' '}For a side-by-side of UK agencies, see{' '}
+        <a class="textlink" href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.
+        {' '}For UAE agencies, see{' '}
+        <a class="textlink" href="/guides/aeo-agencies-uae">AEO agencies in the UAE compared</a>.
       </p>
     </div>
   </section>
 
-  {/* 7 · FAQs. */}
-  <section class="section">
+  {/* 7 · FAQs, then the band for the reader who is not buying today. */}
+  <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
         <h2>Pricing questions</h2>
@@ -343,25 +431,84 @@ const faqSchema = {
           </details>
         ))}
       </div>
-      <p class="center-row mt-2">
+      <p class="mt-2">
         <a class="textlink" href="/services#buy">Everything in both, in full &rarr;</a>
       </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal>
+      <div class="pr-band">
+        <p class="pr-band__t"><strong>Not ready to buy?</strong> Start with a free AI visibility report.</p>
+        <a class="btn btn--ghost" href={FREE_OFFER.href}>{FREE_OFFER.cta}</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* The switch row is the builder's width, not the page's, so its right edge
-     lands on the right edge of the plan-card column rather than 224px further
-     out at the edge of .wrap — which is where it sat when it was a hero
-     column, and why it read as belonging to the title. Centred on a phone,
-     where there is no spare width to align to. */
-  .pr-curbar {
-    width: min(100% - 2.5rem, var(--wrap-narrow));
-    margin: 1.5rem auto 0;
-    display: flex; justify-content: center;
+  /* The switch beside the hero from 62rem, under it below that — the same
+     breakpoint the article hero uses for its panel, so the two heroes break
+     to one column at the same width. */
+  .pr-hero__in { display: grid; gap: 1.25rem; align-items: center; }
+  .pr-hero__cur { display: flex; justify-content: center; }
+  @media (min-width: 62rem) {
+    .pr-hero__in { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; }
+    .pr-hero__t { text-align: left; }
+    .pr-hero__t :global(.statement),
+    .pr-hero__t :global(.lede) { text-align: left; margin-inline: 0; }
+    .pr-hero__cur { justify-content: flex-end; }
   }
-  @media (min-width: 48rem) { .pr-curbar { justify-content: flex-end; } }
+
+  /* Three facts, three cells. Not a chart and not a list of features: these
+     are the terms every figure on the page is quoted under. */
+  .ptiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  @media (min-width: 46rem) { .ptiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ptiles__t {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface-card); padding: 0.85rem 1rem;
+    font-size: var(--small); line-height: 1.45; min-width: 0;
+  }
+
+  /* The axis sits in the wide column with the table, but a range bar is a
+     diagram, not a table: given the full 76rem its value column is squeezed
+     against the right edge and the unit clips. Capped at the reading width,
+     left-aligned with everything else below the hero. */
+  .pr-range { margin-top: 2rem; max-width: var(--wrap-narrow); }
+
+  /* What lands on your desk. One card per line, so a six-item list reads as
+     six things rather than as a paragraph with bullets. */
+  .pgets { margin-top: 2rem; }
+  .pgets:first-of-type { margin-top: 0; }
+  .pgets__head { display: grid; gap: 0.2rem; }
+  .pgets__n { margin: 0; font-size: var(--h3); }
+  .pgets__lede { margin: 0; font-size: var(--small); color: var(--muted); }
+  .pgets__price { margin: 0.15rem 0 0; font-size: var(--small); }
+  .pgets__s { margin: 0.75rem 0 0; font-size: var(--small); color: var(--muted); }
+  .pgets__k { margin: 0.9rem 0 0; font-weight: 600; font-size: var(--small); }
+  .pgets__grid { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  @media (min-width: 40rem) { .pgets__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .pgets__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pgets__grid.stages--cobalt { --sa: var(--cobalt); }
+  .pgets__grid.stages--violet { --sa: var(--violet); }
+  .pgets__c {
+    position: relative; min-width: 0;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface-card); padding: 0.85rem 1rem 0.85rem 1.9rem;
+    font-size: var(--small); line-height: 1.5;
+  }
+  .pgets__c::before {
+    content: ''; position: absolute; left: 1rem; top: 1.25em;
+    width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--sa);
+  }
+  .pgets__honest { margin: 0.75rem 0 0; }
+
+  .pr-strip {
+    margin: 1.1rem 0 1.25rem; padding: 0.85rem 1.1rem;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface-sunk); font-size: var(--small);
+  }
 
   .pr-band {
     display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
@@ -370,29 +517,4 @@ const faqSchema = {
     background: var(--surface-sunk); padding: 1rem 1.25rem;
   }
   .pr-band__t { margin: 0; font-size: var(--small); }
-
-  /* FIVE CARDS IN THREE COLUMNS LEAVES TWO ON THEIR OWN. As a grid they sat
-     against the left edge of the second row with a column of empty space
-     beside them. Flex wrapping with a fixed basis puts the remainder in the
-     middle instead — same card width, same gutter, same breakpoints, which is
-     why the basis is written as the share of the row a grid column would have
-     had rather than as a round number. */
-  .pr-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-  .pr-grid > * { flex: 0 1 100%; }
-  @media (min-width: 40rem) { .pr-grid > * { flex-basis: calc((100% - 1rem) / 2); } }
-  @media (min-width: 64rem) { .pr-grid > * { flex-basis: calc((100% - 2rem) / 3); } }
-  .pr-wcard { padding: 1.15rem 1.2rem; }
-  .pr-wcard h3 { font-size: var(--h3); margin: 0 0 0.35rem; }
-  .pr-wcard__p { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; margin: 0 0 0.45rem; }
-  .pr-wcard__d { font-size: var(--small); margin: 0 0 0.5rem; }
-
-  /* Reference list, not a table: item left, price right, hairline between. */
-  .plist { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 0; }
-  .plist dt, .plist dd {
-    margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--border);
-    font-size: var(--small);
-  }
-  .plist dt { font-weight: 600; padding-right: 1rem; }
-  .plist dd { text-align: right; color: var(--muted); white-space: nowrap; }
-  .plist__terms { margin-top: 1rem; }
 </style>

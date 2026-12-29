@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
+import CardGrid from '../components/viz/CardGrid.astro';
+import StepStrip from '../components/viz/StepStrip.astro';
+import CtaBand from '../components/article/CtaBand.astro';
 import { SITE } from '../consts';
 import { PLANS, SETUP_FEE, ADDONS, WEB_FAQS, faqText } from '../data/pricing';
 import FaqAnswer from '../components/FaqAnswer.astro';
@@ -11,14 +14,87 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 /* AI-READY WEBSITES. Copy as approved; this file decides structure only.
  *
  * Prices render from src/data/pricing.ts, the same module /pricing reads, so
- * the two pages cannot quote different figures for the same page build. Both
- * currencies are printed in the text, as everywhere else.
+ * the two pages cannot quote different figures for the same page build. All
+ * three currencies are printed in the markup, as everywhere else.
+ *
+ * REBUILT ON THE BATCH A/B LAYOUT, 2026-12-21. It was one column of prose
+ * with six headings; the same sentences are now the things they describe — a
+ * card each for what we build, the checklist beside the paragraph that says
+ * why a site holds you back, the four steps as a strip, and the prices as a
+ * table that stacks into cards on a phone.
  */
 const url = `${SITE.url}/ai-ready-websites`;
 const page = ADDONS.find((a) => a.key === 'page')!;
 const r10 = ADDONS.find((a) => a.key === 'rebuild10')!;
 const r20 = ADDONS.find((a) => a.key === 'rebuild20')!;
 const copy = ADDONS.find((a) => a.key === 'copy')!;
+
+/* Six cards, six sentences already on the page. The first four were the
+   "What we build" list; the last two were the Platforms and Your copy
+   paragraphs, which describe the build as much as the list did. */
+const BUILD_CARDS = [
+  {
+    h: 'Service and product pages that answer buyer questions',
+    p: 'Each page says what you do, for whom, where and at what price range, in words Google and AI assistants can quote.',
+  },
+  {
+    h: 'Structure crawlers can read',
+    p: 'Clean HTML, schema markup, fast mobile pages, nothing hidden behind scripts.',
+  },
+  {
+    h: 'FAQ and comparison pages',
+    p: 'The page types AI assistants cite most often when they recommend a business.',
+  },
+  {
+    h: 'Measurement from day one',
+    p: 'Rankings, AI visibility per engine and AI-referred traffic, before and after.',
+  },
+  {
+    h: 'Your platform',
+    p: 'If your platform works for you, we build on it.',
+  },
+  {
+    h: 'Your copy, our build',
+    p: 'We build with the copy you already have. If you need pages written, add copywriting in the price builder.',
+  },
+];
+
+/* The four steps, from the numbered list this page already carried. The two
+   that pointed somewhere keep their link on the step title. */
+const STEPS = [
+  {
+    k: '1',
+    title: 'Audit',
+    href: '/#report',
+    line: 'We check how Google and AI assistants see your business and whether your site is the blocker. It starts with the free AI visibility report.',
+  },
+  {
+    k: '2',
+    title: 'Build your plan',
+    href: '/pricing',
+    line: 'Choose a monthly plan and add the pages or rebuild you need in the price builder. You’ll see the exact cost up front.',
+  },
+  {
+    k: '3',
+    title: 'Build',
+    line: 'Page projects take two to three weeks; full rebuilds four to six.',
+    when: 'Two to six weeks',
+  },
+  {
+    k: '4',
+    title: 'Optimise',
+    line: 'Your monthly AI search and SEO work starts with the new site live.',
+    when: 'Every month',
+  },
+];
+
+/* The platforms named in the Platforms paragraph, as chips. Nothing is added
+   to the list: these are the six it already names. */
+const PLATFORMS = ['WordPress', 'Shopify', 'Webflow', 'Wix', 'Squarespace', 'Astro on Netlify'];
+
+/* The four priced rows of website work. Ecommerce is quoted rather than
+   priced and is listed on /pricing, which is where a quote is asked for. */
+const PRICE_ROWS = [page, r10, r20, copy];
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -60,7 +136,7 @@ const faqSchema = {
   title="AEO, SEO and web design for your website | Brandure"
   fullTitle
   description={PAGE_DESCRIPTIONS['/ai-ready-websites']}
-  {/* webServiceSchema is emitted here as well as on /, /service and /pricing.
+  {/* webServiceSchema is emitted here as well as on /, /services and /pricing.
       This is its canonical page — its own url field points here — so a reader
       who lands only on this page can resolve the #service-web the WebPage
       above references. Identical object, one definition in src/lib/schema.ts. */}
@@ -73,83 +149,132 @@ const faqSchema = {
     </div>
     <div class="wrap-narrow" data-load>
       <h1 class="statement statement--sub" data-split>Websites built for AI search and SEO</h1>
+      {/* ONE SENTENCE IN THE HERO. The other two were the whole offer stated
+          before the reader had agreed to read anything, and on a phone they
+          pushed the buttons below the fold. They now open the section under
+          it, unchanged — see `#build-h`. */}
       <p class="lede">
         Brandure is an AI search optimisation (AEO), SEO and web design agency,
-        and web design is one part of that plan. We design and rebuild websites
-        so Google, ChatGPT, Google AI Overviews and Perplexity can read them,
-        trust them and recommend you. We work on the platform you already use,
-        or build on our own stack when a site needs a fresh start, and every
-        build comes with ongoing AI search and SEO as part of a monthly plan.
+        and web design is one part of that plan.
       </p>
-    </div>
-  </section>
-
-  <section class="section section--sunk">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2>Why a website holds you back</h2>
-        <p>
-          Search engines and AI assistants recommend businesses they can
-          understand. Many websites get in the way: content loaded by scripts
-          that crawlers can&rsquo;t run, services buried in one long page, no
-          structured data, slow mobile pages, or copy that never answers the
-          questions buyers ask.
-        </p>
-        <p>
-          You can optimise around a weak site for a while. At some point the
-          site itself is the problem. When our audit shows that, we rebuild.
-        </p>
-
-        <h2>What we build</h2>
-        <ul>
-          <li><strong>Service and product pages that answer buyer questions.</strong> Each page says what you do, for whom, where and at what price range, in words Google and AI assistants can quote.</li>
-          <li><strong>Structure crawlers can read.</strong> Clean HTML, schema markup, fast mobile pages, nothing hidden behind scripts.</li>
-          <li><strong>FAQ and comparison pages.</strong> The page types AI assistants cite most often when they recommend a business.</li>
-          <li><strong>Measurement from day one.</strong> Rankings, AI visibility per engine and AI-referred traffic, before and after.</li>
-        </ul>
-
-        <h2>Platforms</h2>
-        <p>
-          WordPress, Shopify, Webflow, Wix and Squarespace, or Astro on Netlify
-          when a full rebuild makes more sense. If your platform works for you,
-          we build on it.
-        </p>
-
-        <h2>Your copy, our build</h2>
-        <p>
-          We build with the copy you already have. If you need pages written,
-          add copywriting in the price builder.
-        </p>
-
-        <h2>How it works</h2>
-        <ol>
-          <li><strong>Audit.</strong> We check how Google and AI assistants see your business and whether your site is the blocker. It starts with the <a href="/#report">free AI visibility report</a>.</li>
-          <li><strong>Build your plan.</strong> Choose a monthly plan and add the pages or rebuild you need in the <a href="/pricing">price builder</a>. You&rsquo;ll see the exact cost up front.</li>
-          <li><strong>Build.</strong> Page projects take two to three weeks; full rebuilds four to six.</li>
-          <li><strong>Optimise.</strong> Your monthly AI search and SEO work starts with the new site live.</li>
-        </ol>
+      <div class="hero-actions">
+        <a class="btn" href="/#report">Get a free report</a>
+        <a class="btn btn--ghost" href="/pricing">Build your plan</a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="web-prices-h">
-    <div class="wrap-narrow" data-reveal>
+  {/* 1 · WHAT WE BUILD. The list that was six lines of prose, as six things. */}
+  <section class="section" aria-labelledby="build-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="build-h">What we build</h2>
+        {/* The rest of the hero paragraph, word for word. */}
+        <p class="lede">
+          We design and rebuild websites so Google, ChatGPT, Google AI
+          Overviews and Perplexity can read them, trust them and recommend
+          you. We work on the platform you already use, or build on our own
+          stack when a site needs a fresh start, and every build comes with
+          ongoing AI search and SEO as part of a monthly plan.
+        </p>
+      </div>
+      <CardGrid cols={3} items={BUILD_CARDS} />
+    </div>
+  </section>
+
+  {/* 2 · WHY A SITE HOLDS YOU BACK, with the checklist a readable page has to
+      pass beside it — the same panel the home page uses for web design. */}
+  <section class="section section--sunk" aria-labelledby="why-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="why-h">Why a website holds you back</h2>
+      </div>
+      <div class="webwhy">
+        <div class="webwhy__t">
+          <p>
+            Search engines and AI assistants recommend businesses they can
+            understand. Many websites get in the way: content loaded by scripts
+            that crawlers can&rsquo;t run, services buried in one long page, no
+            structured data, slow mobile pages, or copy that never answers the
+            questions buyers ask.
+          </p>
+          <p>
+            You can optimise around a weak site for a while. At some point the
+            site itself is the problem. When our audit shows that, we rebuild.
+          </p>
+        </div>
+        <div class="panel webwhy__p">
+          <ul class="panel__check">
+            <li>Clear page title</li>
+            <li>Readable without scripts</li>
+            <li>Structured data on every key page</li>
+            <li>Fast to load</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3 · HOW IT WORKS, as four steps rather than a numbered list. */}
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="how-h">How it works</h2>
+      </div>
+      <StepStrip steps={STEPS} />
+      <p class="web-strip">Page projects take two to three weeks; rebuilds take four to six weeks.</p>
+    </div>
+  </section>
+
+  {/* 4 · PRICES. Every row carries all three currencies in the markup; the
+      switch decides which one is shown. */}
+  <section class="section section--sunk" aria-labelledby="web-prices-h">
+    <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="web-prices-h">Prices</h2>
       </div>
       <CurrencySwitch />
       <div class="prose">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Website work</th><th>Price</th><th>What it covers</th></tr>
+            </thead>
+            <tbody>
+              {PRICE_ROWS.map((a) => (
+                <tr>
+                  <td data-label="Website work">{a.label}</td>
+                  <td data-label="Price"><Price m={a.price} />{a.perPage ? ' per page' : ''}</td>
+                  <td data-label="What it covers">{a.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p>
-          New or rebuilt pages are <Price m={page.price} /> each. Full rebuilds
-          are <Price m={r10.price} /> up to 10 pages, or <Price m={r20.price} />
-          {' '}up to 20. All website work is added to a Core
+          All website work is added to a Core
           (<Price m={PLANS[0].monthly} /> a month) or Growth
-          (<Price m={PLANS[1].monthly} /> a month) plan, with AI search &amp;
-          SEO setup at <Price m={SETUP_FEE.price} />. Copywriting is
-          {' '}<Price m={copy.price} /> per page if you need it. Prices exclude
-          VAT. <a href="/pricing#builder">Build your plan</a>
+          (<Price m={PLANS[1].monthly} /> a month) plan, plus the one-off AI
+          search &amp; SEO setup at <Price m={SETUP_FEE.price} />. Prices
+          exclude VAT. <a href="/pricing#builder">Build your plan</a>
         </p>
       </div>
+    </div>
+  </section>
+
+  {/* 5 · PLATFORMS. The six the page already names, as chips. */}
+  <section class="section section--tight" aria-labelledby="plat-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="plat-h">Platforms</h2>
+        <p class="lede">
+          WordPress, Shopify, Webflow, Wix and Squarespace, or Astro on Netlify
+          when a full rebuild makes more sense.
+        </p>
+      </div>
+      <ul class="chips">
+        {PLATFORMS.map((x) => <li class="chips__c">{x}</li>)}
+      </ul>
     </div>
   </section>
 
@@ -166,9 +291,38 @@ const faqSchema = {
           </details>
         ))}
       </div>
-      <p class="center-row mt-2">
+      <p class="mt-2">
         <a class="btn" href="/pricing#builder">Build your plan</a>
       </p>
     </div>
   </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal><CtaBand /></div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* The paragraph and the checklist it is about, side by side from 52rem. */
+  .webwhy { display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 52rem) { .webwhy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; } }
+  .webwhy__t { min-width: 0; }
+  .webwhy__t p { margin: 0 0 0.9rem; font-size: var(--small); max-width: none; }
+  .webwhy__t p:last-child { margin-bottom: 0; }
+  .webwhy__p { min-width: 0; }
+
+  .web-strip {
+    margin: 1.25rem 0 0; padding: 0.85rem 1.1rem; max-width: none;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface-card); font-size: var(--small);
+  }
+
+  /* The platforms, as chips. Same shape as the hero jump links on /services:
+     a bordered pill at label size, no uppercase and no tracking. */
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips__c {
+    font-size: var(--small); padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface-card);
+  }
+</style>

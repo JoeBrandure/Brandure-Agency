@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "rm -rf .astro node_modules/.astro",
     "build": "astro build && npm run check",
     "build:only": "astro build",
     "check": "node scripts/check-research.mjs && node scripts/check-whitespace.mjs && node scripts/check-prices.mjs && node scripts/check-heads.mjs && node scripts/check-faq-parity.mjs && node scripts/check-anonymised.mjs",

@@ -1,0 +1,40 @@
+---
+/**
+ * "How we measured this", on both case studies: the engines, the kind of
+ * question, the two reads and what changed between them, with the full method
+ * one link away. Month and year only; the exact read dates are on the figures
+ * block above it.
+ */
+interface Props {
+  /** Tracked questions at the first and the latest read. */
+  questions: [number, number];
+  /** YYYY-MM-DD, the same values the page's Article node carries. */
+  published: string;
+  modified: string;
+}
+const { questions, published, modified } = Astro.props;
+const month = (d: string) =>
+  new Date(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<section class="section section--tight" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="prose">
+      <h2 id="how-h">How we measured this</h2>
+      <p>
+        We asked ChatGPT, Google AI Overviews and Perplexity buying questions
+        that don&rsquo;t name the business, and recorded whether each answer
+        named it and which pages it cited. The first read was in November 2026
+        and the latest in December 2026. Between them the set of tracked
+        questions grew from {questions[0]} to {questions[1]}.
+      </p>
+      <p>
+        The stages behind the work, and what we count, are on
+        {' '}<a href="/method">how we measure AI visibility</a>.
+      </p>
+      <p class="note-sm">
+        Published <time datetime={published.slice(0, 7)}>{month(published)}</time>
+        {' '}&middot; Last updated <time datetime={modified.slice(0, 7)}>{month(modified)}</time>
+      </p>
+    </div>
+  </div>
+</section>

@@ -3047,6 +3047,9 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 
 /* --- closing ------------------------------------------------------------ */
 .cs-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+/* The figures table under the case study pairs, closed until asked for. */
+.cs-lead__t { margin-top: 1rem; border-top: 1px solid var(--border); }
+
 /* A table's caption: what it covers, its units and its dates. */
 .prose caption {
   text-align: left; caption-side: top;

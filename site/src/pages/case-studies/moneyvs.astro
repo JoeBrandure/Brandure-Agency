@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrowserFrame from '../../components/BrowserFrame.astro';
+import CaseMethod from '../../components/CaseMethod.astro';
 import CaseLead from '../../components/CaseLead.astro';
 import { SITE } from '../../consts';
 import { CASE_STUDIES } from '../../data/case-studies';
 
 const cs = CASE_STUDIES[1];
 const url = `${SITE.url}/case-studies/${cs.slug}`;
+
+/* One pair of dates for the Article node and the visible line. MODIFIED moves
+   only when the page's content does. */
+const PUBLISHED = '2026-12-11';
+const MODIFIED = '2026-12-29';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -17,8 +23,8 @@ const articleSchema = {
     'MoneyVS went from 2.9% to 5.4% of AI answers between Day 0 on 10 Nov 2026 and 3–9 Dec 2026, measured separately in ChatGPT, Google AI Overviews and Perplexity.',
   url,
   mainEntityOfPage: url,
-  datePublished: '2026-12-11',
-  dateModified: '2026-12-11',
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED,
   image: [`${SITE.url}${cs.image}`],
   inLanguage: 'en-GB',
   author: { '@id': `${SITE.url}/about#person` },
@@ -137,7 +143,7 @@ const CIRC = 2 * Math.PI * R;
         { label: 'Mentions', before: '58', after: '116' },
       ]}
       source="From our own tracking: questions that don’t name the business, across all three engines."
-      footnote="The set of tracked questions grew from 164 to 195 between these reads, so mention and citation counts aren't like-for-like. Visibility, a share of answers, is the fairer comparison."
+      footnote="The set of tracked questions grew from 40 to 56 between these reads (November to December 2026), so visibility isn’t strictly like-for-like."
     />
 
     <!-- 3 — chart cards -->
@@ -246,6 +252,9 @@ const CIRC = 2 * Math.PI * R;
       </div>
     </section>
 
+    <!-- how it was measured, and when the page last changed -->
+    <CaseMethod questions={[40, 56]} published={PUBLISHED} modified={MODIFIED} />
+
     <!-- 5 — closing -->
     <section class="section section--tight" aria-labelledby="close-h">
       <div class="wrap cs-close">
@@ -257,7 +266,6 @@ const CIRC = 2 * Math.PI * R;
           </p>
           <ul>
             <li><a href="/services">AEO, SEO and web design services</a></li>
-            <li><a href="/method">How we measure AI visibility</a></li>
             <li><a href="/aeo-agency-uk">AEO, SEO and web design agency for UK businesses</a></li>
             <li><a href="/aeo-agency-dubai">AEO, SEO and web design agency in Dubai</a></li>
             <li><a href="/guides/aeo-agencies-uae">AEO agencies in the UAE compared</a></li>

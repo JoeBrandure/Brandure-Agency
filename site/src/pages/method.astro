@@ -489,9 +489,6 @@ const NET_HELD = [
     font-size: var(--small);
   }
 
-  .mth-p__ix { display: none; }
-  @media (min-width: 56rem) { .mth-p__ix { display: grid; } }
-
   /* Stage two: the three causes, named. */
   .mth-chips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
   .mth-chips__c {
@@ -523,4 +520,8 @@ const NET_HELD = [
     margin: 1rem 0 0.3rem; font-size: var(--small); font-weight: 600;
   }
   .mth-net__g:first-of-type { margin-top: 0.6rem; }
+
+  /* Last, so it beats the display each of those two rules declares. */
+  .mth-p__ix { display: none; }
+  @media (min-width: 56rem) { .mth-p__ix { display: grid; } }
 </style>

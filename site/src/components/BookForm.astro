@@ -45,7 +45,7 @@ const { id = 'book-form', heading = 'Book a call' } = Astro.props;
       `action` stays a real route so a no-JS submit, or a failed fetch, still
       lands somewhere that confirms it. */}
   <form name="call-request" method="POST" action="/thanks-call"
-        data-netlify="true" netlify-honeypot="company-website-2" data-track="book"
+        data-netlify="true" netlify-honeypot="bot-field" data-track="book"
         data-ajax
         data-done-title={SITE.bookingUrl ? 'Got it. Now pick a time.' : 'Got it. Times are on their way.'}
         data-done-body={SITE.bookingUrl
@@ -53,7 +53,7 @@ const { id = 'book-form', heading = 'Book a call' } = Astro.props;
           : 'We’ll come back to you with times, usually within one working day, and your category will be open in front of us before we start. Nothing to prepare.'}
         data-done-embed={SITE.bookingUrl ?? undefined}>
     <input type="hidden" name="form-name" value="call-request" />
-    <p class="hp"><label>Leave this empty<input name="company-website-2" tabindex="-1" autocomplete="off" /></label></p>
+    <p class="hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
     {/* Filled by the price builder on /pricing via the query string it links
         with, or from sessionStorage if the visitor arrived another way. Empty
@@ -82,7 +82,7 @@ const { id = 'book-form', heading = 'Book a call' } = Astro.props;
       </div>
       <div class="field">
         <label for={`${id}-url`}>Website</label>
-        <input id={`${id}-url`} type="text" inputmode="url" name="website" placeholder="https://"
+        <input id={`${id}-url`} type="text" inputmode="url" name="website" placeholder="yourcompany.com"
                autocomplete="url" pattern="[^\s]+\.[^\s]+"
                title="Please enter your website, e.g. yourcompany.com" required />
       </div>

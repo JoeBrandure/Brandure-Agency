@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import KeyVisual from '../../components/article/KeyVisual.astro';
+import AnswerFirst from '../../components/article/AnswerFirst.astro';
 import { RELATED } from '../../data/related';
 
 /* The route param comes from front matter, not from the filename, because the
@@ -26,6 +27,6 @@ const { Content } = await render(guide);
 const path = `/guides/${guide.data.slug}`;
 ---
 <GuideLayout guide={guide} related={RELATED[path] ?? []}>
-  <Fragment slot="keyanswer"><KeyVisual path={path} /></Fragment>
+  <Fragment slot="keyanswer"><AnswerFirst path={path} /><KeyVisual path={path} /></Fragment>
   <Content />
 </GuideLayout>

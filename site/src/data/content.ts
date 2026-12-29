@@ -146,7 +146,7 @@ export const FAQS = [
   {
     group: 'The basics',
     q: 'Is it too early to bother with this?',
-    a: 'It depends on your category, and that’s worth finding out before you spend anything. In some sectors buyers are already choosing suppliers this way. In others it hasn’t arrived yet. The free report will tell you which one you’re in, and if the answer is “not yet”, we’ll say so.',
+    a: 'It depends on your category, and that’s worth finding out before you spend anything. In some sectors buyers are already choosing suppliers this way. In others it hasn’t arrived yet. The free report will show you which one you’re in, and we’ll tell you plainly where you stand and what would change it.',
   },
 
   /* ---- What gets measured ---- */
@@ -220,14 +220,14 @@ export const FAQS = [
   {
     group: 'What actually moves it',
     q: 'What if a competitor is already dominant?',
-    a: 'Sometimes that settles it and often it doesn’t. A competitor who owns ChatGPT in your category is frequently missing from Perplexity entirely. The first measurement shows you which. If it turns out the category really is closed, we’ll tell you and turn the work down.',
+    a: 'Sometimes that settles it and often it doesn’t. A competitor who owns ChatGPT in your category is frequently missing from Perplexity entirely. The first measurement shows you which. If it shows your category is closed to new names for now, we’ll show you the evidence and recommend where to start instead.',
   },
 
   /* ---- Working together ---- */
   {
     group: 'Working together',
     q: 'What if our category is already locked up?',
-    a: 'Then we tell you and turn the work down. Some categories really are sewn up by two incumbents with no way in. If our measurement always happened to conclude that you should hire us, it wouldn’t be worth much to you.',
+    a: 'Then we’ll show you the evidence and recommend where to start instead. Some categories really are sewn up by two incumbents with no way in. If our measurement always happened to conclude that you should hire us, it wouldn’t be worth much to you.',
   },
   {
     group: 'Working together',
@@ -400,7 +400,7 @@ export const PACKAGES = [
    a second copy of "AED 3,500" is how /service ended up quoting dirhams to a
    visitor reading dollars. */
 export const SETUP = {
-  name: 'One time setup fee',
+  name: 'One-off setup',
   d: 'Schema, crawler access, entity fixes, tracking baseline and measurement setup. Ten working days, completed before month one begins.',
 } as const;
 

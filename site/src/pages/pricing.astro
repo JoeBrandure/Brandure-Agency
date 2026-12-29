@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PACKAGES, FREE_OFFER } from '../data/content';
-import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, faqText, money } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, faqText, money, TERM_AND_EXIT } from '../data/pricing';
 import FaqAnswer from '../components/FaqAnswer.astro';
 import PriceBuilder from '../components/PriceBuilder.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
@@ -50,7 +50,7 @@ const growth = PLANS.find((p) => p.key === 'growth')!;
    sentence the page already carried. */
 const TILES = [
   'Setup in 10 working days',
-  'Six-month initial term with a 90-day review',
+  TERM_AND_EXIT,
   'Prices exclude VAT (UAE 5%, UK 20%)',
 ] as const;
 
@@ -79,6 +79,21 @@ const WEB_WHEN: Record<string, string> = {
   ecommerce: 'Scoped with you before anything starts',
   copy: 'Written alongside the build',
 };
+
+/* Every line on the price list, with how it is billed. */
+const PRICE_LIST = [
+  ...PLANS.map((p) => ({ item: `${p.name} plan`, price: p.monthly, billing: 'Monthly' })),
+  { item: SETUP_FEE.name, price: SETUP_FEE.price, billing: 'One-off' },
+  ...ADDONS.map((a) => ({
+    item: a.label,
+    price: a.price,
+    billing: a.perPage ? 'Per page, one-off' : a.price ? 'One-off' : 'Quoted per project',
+  })),
+];
+
+const updatedHuman = new Date(UPDATED).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric',
+});
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -172,7 +187,7 @@ const faqSchema = {
   mainEntity: PRICING_FAQS.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: faqText(f) },
+    acceptedAnswer: { '@type': 'Answer', text: faqText(f, 'gbpFirst') },
   })),
 };
 ---
@@ -195,8 +210,11 @@ const faqSchema = {
       <div class="pr-hero__t">
         <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
         <p class="lede">
-          Pick a plan, add what you need, and see your total before we talk.
-          Prices exclude VAT.
+          Brandure, a remote AI search optimisation (AEO), SEO and web design
+          agency for UK and UAE businesses, charges <Price m={core.monthly} />
+          {' '}a month ({core.name}) or <Price m={growth.monthly} /> a month
+          {' '}({growth.name}), plus a one-off <Price m={SETUP_FEE.price} />
+          {' '}AI search and SEO setup, excluding VAT.
         </p>
       </div>
       <div class="pr-hero__cur"><CurrencySwitch /></div>
@@ -210,7 +228,7 @@ const faqSchema = {
   <section class="section section--tight" aria-labelledby="cost-h">
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
-        <h2 id="cost-h">How much does an AEO agency cost?</h2>
+        <h2 id="cost-h">How much does an AEO agency cost in the UK and UAE?</h2>
         <p>
           Brandure prices AI search optimisation (AEO), SEO and web design as
           one monthly plan: {core.name} at <Price m={core.monthly} /> a month
@@ -228,6 +246,17 @@ const faqSchema = {
       <ul class="ptiles">
         {TILES.map((t) => <li class="ptiles__t">{t}</li>)}
       </ul>
+      <p class="note-sm mt-2">
+        Brandure is a remote AI search optimisation (AEO), SEO and web design
+        agency for businesses in the UK and UAE. Over the six-month initial
+        term, one team delivers all three in one plan: we track and work to
+        improve how often you appear in ChatGPT, Google AI Overviews and
+        Perplexity, carry out ongoing SEO for your priority pages, and add web
+        design when you choose to add website work. Monthly reports compare
+        results with your baseline, and the 90-day review checks your citation
+        share against that baseline. After the initial term it runs rolling
+        monthly.
+      </p>
     </div>
   </section>
 
@@ -243,8 +272,9 @@ const faqSchema = {
       <div class="prose">
         <div class="table-scroll">
           <table>
+            <caption>What the Core and Growth plans include</caption>
             <thead>
-              <tr><th>What you get</th><th>{core.name}</th><th>{growth.name}</th></tr>
+              <tr><th scope="col">What you get</th><th scope="col">{core.name}</th><th scope="col">{growth.name}</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -342,7 +372,7 @@ const faqSchema = {
             <p class="pgets__lede">{p.lede}</p>
             <p class="pgets__price">
               <Price m={PLANS.find((x) => x.key === p.key)!.monthly} /> per month
-              &middot; plus <Price m={SETUP_FEE.price} /> one time setup fee
+              &middot; plus <Price m={SETUP_FEE.price} /> one-off setup
             </p>
           </div>
           {p.summary && <p class="pgets__s">{p.summary}</p>}
@@ -379,8 +409,9 @@ const faqSchema = {
       <div class="prose">
         <div class="table-scroll">
           <table>
+            <caption>Website work, added to a Core or Growth plan (excludes VAT)</caption>
             <thead>
-              <tr><th>Website work</th><th>Price</th><th>What it covers</th></tr>
+              <tr><th scope="col">Website work</th><th scope="col">Price</th><th scope="col">What it covers</th></tr>
             </thead>
             <tbody>
               {ADDONS.map((a) => (
@@ -416,7 +447,42 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* 7 · FAQs, then the band for the reader who is not buying today. */}
+  {/* 7 · THE FULL PRICE LIST, every figure in every currency at once. The rest
+      of the page follows the switch; this table does not, so it can be quoted
+      or read without one, and it is what the builder's no-JS line points at.
+      Every row is read from data/pricing.ts. */}
+  <section class="section section--tight" aria-labelledby="list-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="list-h">Full price list</h2>
+      </div>
+      <div class="prose">
+        <div class="table-scroll">
+          <table>
+            <caption>Full price list (excludes VAT)</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Billing</th></tr>
+            </thead>
+            <tbody>
+              {PRICE_LIST.map((r) => (
+                <tr>
+                  <td data-label="Item">{r.item}</td>
+                  <td data-label="Price">{r.price ? <Price m={r.price} all /> : 'Quoted'}</td>
+                  <td data-label="Billing">{r.billing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note-sm">
+        Price list updated <time datetime={UPDATED}>{updatedHuman}</time>. Each
+        currency has its own fixed price.
+      </p>
+    </div>
+  </section>
+
+  {/* 8 · FAQs, then the band for the reader who is not buying today. */}
   <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">

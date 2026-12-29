@@ -1,0 +1,44 @@
+---
+/**
+ * The answer, in one quotable paragraph, above the chart on the cost guides.
+ *
+ * Every guide renders its key figure before its body, so on these two the
+ * reader (and anything reading the page in order) met a chart before a
+ * sentence. The paragraph cannot live in the markdown without moving the chart
+ * on all eight guides, so it sits here, in the same slot, and only where a
+ * path has an entry.
+ *
+ * Our own figures come from data/pricing.ts. The market ranges are the ones
+ * each guide's own table gives, with the sources it names there.
+ */
+import { PLANS, SETUP_FEE, money } from '../../data/pricing';
+
+interface Props { path: string; }
+const { path } = Astro.props;
+const core = money(PLANS.find((p) => p.key === 'core')!.monthly);
+const growth = money(PLANS.find((p) => p.key === 'growth')!.monthly);
+const setup = money(SETUP_FEE.price);
+---
+{path === '/guides/aeo-cost-uk' && (
+  <div class="prose answer1">
+    <p>
+      UK AEO agencies typically charge £800–£2,000 a month for a starter
+      programme and £2,000–£5,000 a month for a foundation programme, plus a
+      one-off audit or setup of roughly £1,500–£5,000 (agency-published 2026
+      ranges). Brandure is a remote AI search optimisation (AEO), SEO and web
+      design agency working across the UK and UAE. Its UK plans are {core.gbp}
+      {' '}a month (Core) and {growth.gbp} a month (Growth), plus a one-off
+      {' '}{setup.gbp} AI search and SEO setup, excluding 20% VAT.
+    </p>
+    <p>
+      AEO (often called GEO, generative engine optimisation, in the UK) is the
+      work of getting your business named and cited when people ask ChatGPT,
+      Google AI Overviews or Perplexity for a recommendation, alongside SEO
+      and, where the site is the blocker, web design.
+    </p>
+  </div>
+)}
+
+<style>
+  .answer1 { margin-bottom: 1.75rem; }
+</style>

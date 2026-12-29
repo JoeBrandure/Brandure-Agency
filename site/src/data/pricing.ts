@@ -23,6 +23,8 @@ export const money = (m: Money) => ({
   usd: `$${m.usd.toLocaleString('en-GB')}`,
   /** The form every crawler and AI assistant should be able to quote. */
   both: `AED ${m.aed.toLocaleString('en-GB')} / £${m.gbp.toLocaleString('en-GB')} / $${m.usd.toLocaleString('en-GB')}`,
+  /** The same three, pounds first, for the pages that lead with pounds. */
+  gbpFirst: `£${m.gbp.toLocaleString('en-GB')} / AED ${m.aed.toLocaleString('en-GB')} / $${m.usd.toLocaleString('en-GB')}`,
 });
 
 /**
@@ -65,7 +67,7 @@ export const PLANS = [
 export const SETUP_FEE = {
   name: 'AI search & SEO setup',
   price: { aed: 3500, gbp: 750, usd: 950 },
-  note: 'included with every plan',
+  note: 'plus a one-off setup',
   d: 'Technical SEO audit and fixes, schema, AI crawler access, entity fixes, Google Business Profile, Search Console and GA4 tracking, and your AI visibility baseline. Ten working days.',
 } as const;
 
@@ -255,7 +257,7 @@ export const DEFAULT_CURRENCY = 'usd' as const;
  * An FAQ answer as plain text, with every {n} slot filled with all three
  * currencies. Used for the FAQPage schema and anywhere an answer has to be a
  * string; the page itself renders the same answer through Price so it follows
- * the switch.
+ * the switch. `order` is the order Price writes the figures in on that page.
  */
 export const faqText = (f: {
   a: string;
@@ -263,9 +265,9 @@ export const faqText = (f: {
   link?: { href: string; text: string };
   link2?: { href: string; text: string };
   link3?: { href: string; text: string };
-}) => {
+}, order: 'both' | 'gbpFirst' = 'both') => {
   let out = f.money
-    ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)]).both)
+    ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)])[order])
     : f.a;
   /* The link flattens to its anchor text: that is what a reader sees once the
      <a> is stripped, so the schema answer stays the visible answer. */

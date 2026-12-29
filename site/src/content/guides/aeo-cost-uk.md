@@ -1,6 +1,6 @@
 ---
-title: "How much does AEO cost in the UK? 2026 prices"
-titleTag: "How much does AEO cost in the UK? 2026 prices | Brandure"
+title: "How much does an AEO agency cost in the UK? 2026 prices"
+titleTag: "How much does an AEO agency cost in the UK? 2026 prices | Brandure"
 slug: aeo-cost-uk
 description: "Most UK businesses pay £2,000–5,000 a month for AEO work. Brandure offers AI search optimisation (AEO), SEO and web design from £1,400 a month."
 summary: "What AI search optimisation (AEO/GEO) costs in the UK in 2026: most businesses pay £2,000–5,000 a month, plus a £1,500–5,000 audit or setup. What each level buys and what to check."
@@ -10,15 +10,13 @@ researchDate: 2026-10-30
 date: 2026-10-31
 updated: 2026-12-07
 ---
-## How much does AEO cost?
+## How much does an AEO agency cost per month in the UK?
 
-Brandure's UK plans are £1,400 a month (Core) and £2,600 a month (Growth), each plus a one-off £750 AI search and SEO setup, excluding 20% VAT. Most UK businesses pay £2,000–5,000 a month for AI search optimisation (AEO), plus a one-off audit or setup fee of roughly £1,500–5,000. Starter packages begin around £800 a month, competitive B2B or multi-service programmes run £5,000–10,000 a month, and enterprise work starts around £10,000.
+Most UK businesses pay £2,000–5,000 a month for AI search optimisation (AEO), plus a one-off audit or setup fee of roughly £1,500–5,000. Starter packages begin around £800 a month, competitive B2B or multi-service programmes run £5,000–10,000 a month, and enterprise work starts around £10,000.
 
 See [our pricing](/pricing) for the full price list and a builder that totals a plan before you talk to anyone.
 
-AEO (often called GEO, generative engine optimisation, in the UK) is the work of getting your business named and cited when people ask ChatGPT, Google AI Overviews or Perplexity for a recommendation.
-
-## UK AEO prices at a glance (2026)
+## UK AEO agency monthly fees and setup costs at a glance (2026)
 
 | What you're buying | Typical UK price | What it should include |
 |---|---|---|
@@ -30,7 +28,7 @@ AEO (often called GEO, generative engine optimisation, in the UK) is the work of
 
 Ranges drawn from [Prox Digital's 2026 UK GEO cost guide](https://proxdigitalagency.co.uk/blogs/how-much-does-geo-cost-in-the-uk/) (September 2026) and [MarGen's UK AEO pricing guide](https://www.margen.net/aeo-agency-pricing-uk/) (April 2026). Both are agency-published; Prox puts most UK businesses in the £2,000–5,000 band.
 
-## What UK agencies actually publish
+## What do UK AEO agencies publish as their prices?
 
 More UK agencies publish prices than UAE ones, but most still quote on request. Published figures as of October 2026:
 
@@ -42,18 +40,26 @@ More UK agencies publish prices than UAE ones, but most still quote on request. 
 
 Brandure wrote this guide, so treat our row the same way you'd treat any agency's own figures. We are a remote [AEO, SEO and web design agency for UK businesses](/aeo-agency-uk), working across the UK.
 
-## Why UK prices vary so much
+| Cost element | Typical UK range | When it's charged | Brandure |
+|---|---|---|---|
+| Monthly plan / retainer | £800–2,000 starter; £2,000–5,000 foundation | Every month | £1,400 Core / £2,600 Growth |
+| One-off setup or audit | £1,500–5,000 | Once, at the start | £750 one-off AI search and SEO setup |
+| Website work | Quoted per project | Added to a plan | £550 per new or rebuilt page; rebuilds from £2,600 (up to 10 pages) |
+
+Six months on Core = £750 setup + 6 × £1,400 = £9,150, excluding VAT. Six months on Growth = £750 + 6 × £2,600 = £16,350, excluding VAT.
+
+## What makes one AEO quote higher than another?
 
 1. **How many buying questions are tracked.** One category with 20–40 questions costs far less than several service lines across regions.
 2. **Third-party work.** Most AI citations come from sites other than yours: review platforms, directories, ranked lists, press, Reddit. Earning those placements is the expensive, effective part.
 3. **Regulated sectors.** Finance, legal and health typically cost 25–40% more for the same scope, because content needs compliance review ([MarGen](https://www.margen.net/aeo-agency-pricing-uk/)).
 4. **What the package measures.** Ask what changes in AI answers, per engine, as well as in Google rankings.
 
-## Is a starter package enough?
+## How much does AEO cost for a small UK business?
 
 For a local business in a low-competition category, a £800–1,500 starter package that fixes crawler access, schema and key pages can be enough. If competitors are already being recommended in ChatGPT or AI Overviews for your services, you'll usually need third-party citation work, which is what the £2,000+ programmes pay for.
 
-## What to check before you sign
+## How do setup fees and monthly fees compare before you sign?
 
 - **Per-engine reporting.** ChatGPT, Google AI Overviews and Perplexity often name different businesses for the same question.
 - **A baseline first.** See where you stand on named questions before month one.

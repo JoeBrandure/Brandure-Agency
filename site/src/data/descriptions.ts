@@ -18,7 +18,7 @@
  */
 export const PAGE_DESCRIPTIONS = {
   '/':
-    'Brandure is a remote AI search (AEO), SEO and web design agency for UK and UAE businesses, getting you named by ChatGPT, Google AI Overviews & Perplexity.',
+    'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE brands. Get named by ChatGPT, Google AI Overviews & Perplexity.',
   '/services':
     'AI search optimisation (AEO), SEO and web design as one plan for UK and UAE businesses. Core at AED 6,500 a month or Growth at AED 12,000, plus setup.',
   '/ai-ready-websites':

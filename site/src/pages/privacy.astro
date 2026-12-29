@@ -32,27 +32,32 @@ const schema = {
 };
 ---
 <BaseLayout
-  title="Brandure privacy policy: data we collect and your rights"
+  title="Privacy policy: data we collect and your rights | Brandure"
   fullTitle
   description="What personal data Brandure collects, why we use it, who processes it, how long it is kept, and how to ask for it to be corrected or deleted."
   schemas={[schema]}
 >
-  <section class="hero hero--short">
-    <div class="mesh" aria-hidden="true">
-      <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
-      <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
-    </div>
-    <div class="wrap res-hero" data-load>
-      <h1 class="statement statement--sub" data-split>Privacy policy</h1>
-      <p class="lede">
-        Last updated <time datetime={iso}>{human}</time>
-      </p>
-    </div>
-  </section>
+  {/* ARTICLE-LITE. The same shell, type and measure as a guide — breadcrumb,
+      chip, title, dateline, prose — without the contents rail, the related
+      list or the closing CTA band. A legal notice is read the way an article
+      is read; it just has nothing to sell at the end of it. */}
+  <div class="rs-shell">
+    <nav aria-label="Breadcrumb" class="wrap-narrow meta rs-crumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span> Privacy
+    </nav>
 
-  <section class="section section--sunk">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
+    <article class="wrap-narrow rs" data-load>
+      <header class="rs__head">
+        <p class="rs__chip"><span class="cs-chip">Legal</span></p>
+        <h1 class="rs__t">Privacy policy</h1>
+        <p class="rs__by">
+          <a href="/about">Brandure</a>
+          <span class="rs__sep" aria-hidden="true">{' · '}</span>
+          Last updated <time datetime={iso}>{human}</time>
+        </p>
+      </header>
+
+      <div class="prose rs__body">
         <p>
           Brandure (&ldquo;we&rdquo;) runs this website. This page explains what
           personal data we collect, why, and what you can do about it.
@@ -122,8 +127,11 @@ const schema = {
           You can ask to see, correct or delete your data, object to how we use
           it, or withdraw consent. Email{' '}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can change your
-          cookie choice at any time with
-          <button type="button" class="prose-btn" data-cookie-settings>Cookie settings</button>
+          cookie choice at any time with{' '}
+          {/* The spaces are written. Astro collapses the whitespace between
+              text and an element on the next line, which is how this read
+              "withCookie settingsin the footer". */}
+          <button type="button" class="prose-btn" data-cookie-settings>Cookie settings</button>{' '}
           in the footer. If you&rsquo;re in the UK, you can also complain to the
           Information Commissioner&rsquo;s Office
           (<a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>).
@@ -135,8 +143,8 @@ const schema = {
           page.
         </p>
       </div>
-    </div>
-  </section>
+    </article>
+  </div>
 </BaseLayout>
 
 <style>

@@ -173,7 +173,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Can I buy a website on its own?',
-    a: 'No. Website work is added to a Core or Growth plan, because the site and the ongoing AI search and SEO work only pay off together.',
+    a: 'Website work is added to a Core or Growth plan, because the site and the ongoing AI search and SEO work only pay off together.',
   },
   {
     q: 'Is SEO included?',
@@ -204,7 +204,7 @@ export const PRICING_FAQS = [
 export const WEB_FAQS = [
   {
     q: 'Do you build websites on their own?',
-    a: 'No. Website work comes with a Core or Growth plan, because the site and the ongoing AI search and SEO work only pay off together.',
+    a: 'Website work is added to a Core or Growth plan, because the site and the ongoing AI search and SEO work only pay off together.',
   },
   {
     q: 'Can you work on my existing WordPress or Shopify site?',

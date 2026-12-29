@@ -50,7 +50,7 @@ export const ENGINE_MARKS: Engine[] = [
   { slug: 'claude',     name: 'Claude',             short: 'Claude',     colour: '#D97757', ink: '#B4522F' },
   { slug: 'perplexity', name: 'Perplexity',         short: 'Perplexity', colour: '#22B8CD', ink: '#166069' },
   { slug: 'gemini',     name: 'Gemini',             short: 'Gemini',     colour: '#3186FF', ink: '#1A62D4' },
-  { slug: 'google',     name: 'Google AI Overview', short: 'Google AIO', colour: '#EA4335', ink: '#B5271B' },
+  { slug: 'google',     name: 'Google AI Overviews', short: 'Google AI Overviews', colour: '#EA4335', ink: '#B5271B' },
   { slug: 'copilot',    name: 'Copilot',            short: 'Copilot',    colour: '#0D91E1', ink: '#075E96' },
 ];
 

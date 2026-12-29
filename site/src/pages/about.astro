@@ -12,8 +12,17 @@
  * /about#person and Organization.founder are all unchanged in substance —
  * every research article's byline and Article author reference that @id, so
  * it is load-bearing, not decoration.
+ *
+ * REBUILT ON THE BATCH A–C LAYOUT, 2026-12-29. It was one column of prose
+ * under five headings. The same sentences are now the things they describe:
+ * three service cards, three principles, the founder as a card, and the proof
+ * — two case studies and three research pieces — which the page claimed in
+ * words and never showed.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseCard from '../components/CaseCard.astro';
+import ResearchStrip from '../components/ResearchStrip.astro';
+import CtaBand from '../components/article/CtaBand.astro';
 import { SITE } from '../consts';
 
 /* The Person node for @id https://brandure.io/about#person is NOT defined
@@ -42,9 +51,55 @@ const aboutPageSchema = {
   publisher: { '@id': `${SITE.url}/#organization` },
   mainEntity: { '@id': `${SITE.url}/#organization` },
 };
+
+/* The three services, as the "What we do" list stated them. */
+const SERVICES = [
+  {
+    a: 'cobalt',
+    t: 'AI search optimisation (AEO)',
+    d: 'Getting you named when buyers ask ChatGPT, Google AI Overviews and Perplexity who to use.',
+    href: '/services#ai-search',
+    go: 'What we do',
+  },
+  {
+    a: 'violet',
+    t: 'SEO',
+    d: 'Ranking on Google for the searches that bring buyers. Most of the groundwork overlaps with AI search, so it is included in every plan.',
+    href: '/pricing',
+    go: 'Pricing',
+  },
+  {
+    a: 'teal',
+    t: 'Web design',
+    d: 'New pages or a full rebuild on the platform you already use, built so Google and AI assistants can read, trust and recommend you.',
+    href: '/ai-ready-websites',
+    go: 'How we build',
+  },
+] as const;
+
+/* Three principles, each one a sentence the page already made. The second
+   came out of the AEO bullet and the third out of the founder section, so
+   neither is said twice; the first is the clause the opening paragraph above
+   leads on, which is the one thing worth stating in both places. */
+const PRINCIPLES = [
+  {
+    t: 'Measured first',
+    d: 'Every engagement starts by measuring where a business stands across those three engines.',
+  },
+  {
+    t: 'Each engine reported separately',
+    d: 'Each engine is measured and reported separately, because the same business can be named in one and missing from another.',
+  },
+  {
+    t: 'We publish our own measurement',
+    d: 'The research index carries the questions asked, the market, the engines and the run count behind every figure.',
+    href: '/research',
+    go: 'Research',
+  },
+] as const;
 ---
 <BaseLayout
-  title="About Brandure: AEO, SEO and web design agency, UK & UAE"
+  title="About: AEO, SEO and web design agency, UK & UAE | Brandure"
   fullTitle
   description="Brandure is a remote AEO, SEO and web design agency serving the UK and UAE. We get businesses named in ChatGPT, Google AI Overviews and Perplexity."
   schemas={[aboutPageSchema]}
@@ -56,73 +111,86 @@ const aboutPageSchema = {
     </div>
     <div class="wrap res-hero" data-load>
       <h1 class="statement" data-split>About Brandure: a remote AEO, SEO and web design agency</h1>
-      {/* THE OPENING, written to be quoted whole as the answer to "What is
-          Brandure?". It states the three services, the two markets and the
-          method in one paragraph, so a retriever that reads only the top of
-          the page still gets the entity. */}
+      {/* THE OPENING SENTENCE ALONE. It names the three services and the two
+          markets, which is what a retriever reading only the top of the page
+          needs, and it is the AboutPage description word for word. What the
+          work is and how it starts carries on below, under "What we do". */}
       <p class="lede">
         Brandure is a remote AEO, SEO and web design agency serving the UK and
-        UAE. We help businesses get named and cited in the answers ChatGPT,
-        Google AI Overviews and Perplexity give their buyers, and ranked on
-        Google for the same questions. Every engagement starts by measuring
-        where a business stands across those three engines, each reported
-        separately, then fixing the website, entity data, answer-ready content
-        and the third-party sources the engines cite.
+        UAE.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2>What we do</h2>
-        <ul>
-          <li>
-            AI search optimisation (AEO). Getting you named when buyers ask
-            ChatGPT, Google AI Overviews and Perplexity who to use. Each engine
-            is measured and reported separately, because the same business can
-            be named in one and missing from another.
-          </li>
-          <li>
-            SEO. Ranking on Google for the searches that bring buyers. Most of
-            the groundwork overlaps with AI search, so it is included in every
-            plan.
-          </li>
-          <li>
-            Web design. New pages or a full rebuild on the platform you already
-            use, built so Google and AI assistants can read, trust and
-            recommend you. <a href="/ai-ready-websites">How we build</a>.
-          </li>
-        </ul>
-
-        <p>
-          <a href="/services">What we do</a> &middot; <a href="/pricing">Pricing</a>
+  <!-- 1. What we do, as three things rather than three bullets. -->
+  <section class="section" aria-labelledby="do-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="do-h">What we do</h2>
+        {/* The rest of the opening paragraph, moved here whole when the hero
+            was cut to its first sentence. */}
+        <p class="lede">
+          We help businesses get named and cited in the answers ChatGPT, Google
+          AI Overviews and Perplexity give their buyers, and ranked on Google
+          for the same questions. Every engagement starts by measuring where a
+          business stands across those three engines, each reported separately,
+          then fixing the website, entity data, answer-ready content and the
+          third-party sources the engines cite.
         </p>
+      </div>
+      <ul class="abt3" role="list">
+        {SERVICES.map((s) => (
+          <li class:list={['abt3__c', `stages--${s.a}`]}>
+            <h3 class="abt3__t">{s.t}</h3>
+            <p class="abt3__d">{s.d}</p>
+            <p class="abt3__go"><a href={s.href}>{s.go} &rarr;</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-        <h2>Who we work with</h2>
-        <p>
+  <!-- 2. How we think about the work. -->
+  <section class="section section--sunk" aria-labelledby="prin-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="prin-h">Principles</h2>
+      </div>
+      <ul class="abt3" role="list">
+        {PRINCIPLES.map((p) => (
+          <li class="abt3__c abt3__c--plain">
+            <h3 class="abt3__t">{p.t}</h3>
+            <p class="abt3__d">{p.d}</p>
+            {'href' in p && <p class="abt3__go"><a href={p.href}>{p.go} &rarr;</a></p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Who we work with. -->
+  <section class="section section--tight" aria-labelledby="who-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="who-h">Who we work with</h2>
+        <p class="lede">
           We work with businesses in the UK and the UAE that want to be named
           when buyers ask ChatGPT, Google AI Overviews or Perplexity who to
           use, and to rank on Google for the same questions. See
           {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
           {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
         </p>
-
-        <h2>How we work</h2>
-        <p>
-          We work remotely across the UK and the UAE, with Dubai as our base.
-          Tracking, citations, SEO and website work are all done remotely, and
-          calls are on phone or video. <a href="/method">How we work</a>
-          {' '}&middot; <a href="/research">Research</a>
-        </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--sunk">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2>Founder</h2>
+  <!-- 4. The founder. -->
+  <section class="section" aria-labelledby="founder-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="founder-h">Founder</h2>
+      </div>
+      <div class="card abt-f">
         <p>
           Joe Hickman is the founder of Brandure, a remote AEO, SEO and web
           design agency serving the UK and UAE: how businesses get named in
@@ -132,22 +200,87 @@ const aboutPageSchema = {
           He has a background in paid social across Meta, Google, TikTok and
           LinkedIn.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The proof the two sections above claim: client work, and our own
+       published measurement. -->
+  <section class="section section--sunk" aria-labelledby="proof-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="proof-h">The work</h2>
+      </div>
+      <ul class="cs-index cs-index--2">
+        <CaseCard slug="little-lockets-london" label="Client" />
+        <CaseCard slug="moneyvs" label="Our own site" />
+      </ul>
+
+      <div class="abt-res">
+        <ResearchStrip heading="Research we’ve conducted" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How the work actually runs, and how to start it. -->
+  <section class="section" aria-labelledby="remote-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="remote-h">How we work</h2>
+      </div>
+      <div class="prose">
         <p>
-          Brandure publishes its own measurement. The research index carries
-          the questions asked, the market, the engines and the run count behind
-          every figure.
+          We work remotely across the UK and the UAE, with Dubai as our base.
+          Tracking, citations, SEO and website work are all done remotely, and
+          calls are on phone or video. <a href="/method">How we work</a>
+          {' '}&middot; <a href="/research">Research</a>
         </p>
 
-        <h2>Contact</h2>
+        <h3>Contact</h3>
         <p>
           Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
           Phone: {SITE.phoneDisplay}
         </p>
       </div>
-
-      <p class="center-row mt-2">
-        <a class="btn" href="/#report">Get a free visibility report</a>
-      </p>
     </div>
   </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal><CtaBand /></div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Three cards, one row from 52rem, each with its own accent rail where the
+     services use one. The principles share the page's accent, because they
+     are not three things you buy. */
+  .abt3 { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+  @media (min-width: 52rem) { .abt3 { grid-template-columns: repeat(3, 1fr); } }
+  .abt3__c {
+    position: relative; display: grid; gap: 0.5rem; align-content: start;
+    padding: 1.15rem 1.25rem 1.15rem 1.35rem;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface-card);
+  }
+  .abt3__c.stages--cobalt { --sa: var(--cobalt); }
+  .abt3__c.stages--violet { --sa: var(--violet); }
+  .abt3__c.stages--teal   { --sa: var(--teal); }
+  .abt3__c:not(.abt3__c--plain)::before {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+    background: var(--sa); border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .abt3__c--plain { padding-left: 1.25rem; }
+  .abt3__t { margin: 0; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.015em; }
+  .abt3__d { margin: 0; font-size: var(--small); color: var(--muted); }
+  .abt3__go { margin: 0.2rem 0 0; font-size: var(--small); font-weight: 600; }
+
+  .abt-f { padding: 1.3rem 1.4rem; }
+  .abt-f p { margin: 0 0 0.8rem; font-size: var(--small); max-width: 68ch; }
+  .abt-f p:last-child { margin-bottom: 0; }
+
+  .abt-res { margin-top: 2rem; }
+
+  /* The index lists two cards in one column; here they sit side by side. */
+  .cs-index--2 { margin: 1.1rem 0 0; }
+  @media (min-width: 52rem) { .cs-index--2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+</style>

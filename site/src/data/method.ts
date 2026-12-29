@@ -49,7 +49,7 @@ export const SCAN: Stage[] = [
       'Google rankings for the same buying questions, alongside AI visibility.',
     ],
     rules:
-      'The idea that checking ChatGPT tells you where you stand. The six disagree constantly. One averaged score won’t tell you which is costing you business.',
+      'What this settles: why checking ChatGPT alone doesn’t show where you stand. ChatGPT, Google AI Overviews and Perplexity disagree constantly, and one averaged score won’t tell you which is costing you business.',
   },
   {
     k: 'C',
@@ -64,7 +64,7 @@ export const SCAN: Stage[] = [
       'Site readiness. We check whether search engines and AI assistants can read, render and trust your site: crawler access, page structure, structured data, mobile speed, and whether your pages answer the questions buyers ask. A failing score means the site is part of the cause.',
     ],
     rules:
-      'The assumption that one fix covers it. Publishing more pages helps with the second problem and does nothing for the other two. That’s why “just write more content” is the advice everyone gives and nobody gets much from.',
+      'What this settles: which of the three problems is keeping you out, because each needs a different fix. Publishing more pages helps with the second problem and does nothing for the other two.',
   },
   {
     k: 'A',
@@ -79,7 +79,7 @@ export const SCAN: Stage[] = [
       'Rebuild where the site is the blocker. If site readiness fails, the first action is new or rebuilt pages, or a full rebuild, before any other optimisation.'
     ],
     rules:
-      'The assumption that this is a website job. Most of an AI answer comes from what other sites say about you, so most of the work happens somewhere you don’t control.',
+      'What this settles: where the work happens. Most of an AI answer comes from what other sites say about you, so most of the work happens on sites you don’t control.',
   },
   {
     k: 'N',
@@ -98,7 +98,7 @@ export const SCAN: Stage[] = [
       'The gap between them is your net gain, and it’s the first number in the report.',
     ],
     rules:
-      'A number that went up being sold to you as a result. These engines move on their own. Models get updated, competitors do things, sources get re-indexed. Part of any rise was never down to your agency. Everyone else reports the rise. We report the share we caused.',
+      'What this settles: how much of any rise was down to our work. These engines move on their own. Models get updated, competitors do things, sources get re-indexed, so part of any rise is never down to us. We report the share we caused.',
   },
 ];
 
@@ -112,7 +112,7 @@ export const NULL_CASES = [
   {
     t: 'The ones we worked on moved. The ones we left alone didn’t.',
     verdict: 'Net gain. That was us.',
-    d: 'The gap between the two lines is what you paid for. It’s the first number in your report. Most agencies can’t show you this picture, because they never set anything aside to compare against.',
+    d: 'The gap between the two lines is what you paid for. It’s the first number in your report. We set aside a group of questions at the start, so this picture is in every report.',
     a: 'teal',
     tracked: [18, 22, 30, 44, 58, 70],
     control: [20, 19, 22, 21, 23, 22],
@@ -135,9 +135,14 @@ export const NULL_CASES = [
   },
 ] as const;
 
-/** What SCAN deliberately is not. Short, because the point is the contrast. */
-export const NOT_SCAN = [
-  { t: 'Not a single visibility score', d: 'One number covering three engines can’t tell you which one to go and fix. You get each engine on its own, every time.' },
-  { t: 'Not a dashboard login', d: 'A live chart you can’t check is just a claim with a graph attached. Every figure we give you traces back to a run you can look at.' },
-  { t: 'Not a list of what we did', d: 'Hours worked isn’t a result. The report opens with your net gain on each engine, then explains what caused it.' },
+/**
+ * What SCAN gives you. This was NOT_SCAN — three cards headed "Not a single
+ * visibility score", "Not a dashboard login", "Not a list of what we did".
+ * Every one of them named a thing we don't do before naming the thing we do,
+ * so a reader skimming the headings read three denials and no offer.
+ */
+export const SCAN_GIVES = [
+  { t: 'A score for each engine', d: 'ChatGPT, Google AI Overviews and Perplexity each reported on their own, every time, so you can see which one to fix.' },
+  { t: 'Figures you can check', d: 'Every figure we give you traces back to a run you can look at.' },
+  { t: 'Results first', d: 'The report opens with your net gain on each engine, then explains what caused it.' },
 ] as const;

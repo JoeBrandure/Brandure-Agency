@@ -97,7 +97,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 /* The only answer on the site that renders links. Written once as HTML, with
    the schema's plain text derived from it rather than typed out twice. */
 const REVIEWS_ANSWER =
-  'Client testimonials are on our <a href="/">homepage</a>. Independent reviews of Brandure are collected on <a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and <a href="https://clutch.co/profile/brandure-0">Clutch</a>. Brandure was founded by Joe Hickman and works remotely with businesses in the UK and the United Arab Emirates.';
+  'Client testimonials are on the <a href="/">Brandure homepage</a>. Independent reviews of Brandure are collected on <a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and <a href="https://clutch.co/profile/brandure-0">Clutch</a>. Brandure was founded by Joe Hickman and works remotely with businesses in the UK and the United Arab Emirates.';
 
 export const FAQS = [
   /* ---- The basics ---- */

@@ -197,7 +197,7 @@ export const PRICING_FAQS = [
       { aed: 12000, gbp: 2600, usd: 3300 },
       { aed: 3500, gbp: 750, usd: 950 },
     ],
-    link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai page' },
+    link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai' },
     link2: { href: '/guides/aeo-cost-uk', text: 'how much AEO costs in the UK' },
     link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
   },

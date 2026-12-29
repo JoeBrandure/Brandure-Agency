@@ -347,8 +347,9 @@ const faqSchema = {
         </p>
         <div class="table-scroll">
           <table>
+            <caption>Eight questions for any AEO agency, and how Brandure answers them</caption>
             <thead>
-              <tr><th>What to look for</th><th>Why it matters</th><th>How Brandure answers</th></tr>
+              <tr><th scope="col">What to look for</th><th scope="col">Why it matters</th><th scope="col">How Brandure answers</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -416,15 +417,22 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* B-8: one case study, the client whose result this page can show. */}
+  {/* B-8: both case studies, the UK client first and our own site second. */}
   <section class="section section--tight" aria-labelledby="cs-h">
-    <div class="wrap-narrow" data-reveal>
+    <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="cs-h">What this looks like in practice</h2>
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design
+          agency for businesses in the UK and UAE. Little Lockets London is a
+          UK client; MoneyVS is our own site in the UAE.
+        </p>
       </div>
-      <ul class="cs-index uk-case-one">
+      <ul class="cs-index">
         <CaseCard slug="little-lockets-london" label="Client" />
+        <CaseCard slug="moneyvs" label="Our own site" />
       </ul>
+      <p class="mt-2"><a class="textlink" href="/case-studies">See both case studies</a></p>
     </div>
   </section>
 
@@ -575,5 +583,4 @@ const faqSchema = {
      would otherwise have supplied. */
   .uk-after-cards { margin-top: 1.75rem; }
   .uk-range { margin-top: 2rem; }
-  .uk-case-one { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
 </style>

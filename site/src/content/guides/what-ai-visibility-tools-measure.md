@@ -15,6 +15,8 @@ AI visibility tools tell you where your business stands in AI-generated answers 
 
 Most tools in this category track a consistent set of metrics across the engines you care about. The terminology varies by product, but the underlying measurements are broadly the same.
 
+Table: What AI visibility tools measure
+
 | Metric | What it means |
 | --- | --- |
 | **Mention rate** | The percentage of relevant prompts in which your brand is named at all |
@@ -51,6 +53,8 @@ If your business appears when someone asks "best accountants in Dubai" but not w
 ## What AI visibility tools do not do
 
 This is the distinction that matters most, and it is the one most often glossed over in tool marketing. Measuring visibility and changing visibility are two entirely different activities.
+
+Table: What a tracking tool does and does not do
 
 | What a tool does | What a tool does not do |
 | --- | --- |

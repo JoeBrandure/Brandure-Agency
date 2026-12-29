@@ -23,7 +23,7 @@ Google AI Overviews were already sitting above the organic results in four of ou
 
 What you cannot do is choose the page it credits. We ran one query three times. Google AI Overviews named the same three companies every time, the organic results underneath were identical every time, and the sources it cited changed on every run.
 
-This is the third of three pieces from our September test. [Piece 1](/research/dubai-companies-writing-the-sources-ai-quotes) looks at companies writing the articles AI quotes about them. [Piece 2](/research/ai-engines-disagree-best-in-dubai) measures how often the engines agree on who's best.
+This is the third of three pieces from our September test. The first, [Dubai companies writing the articles AI quotes](/research/dubai-companies-writing-the-sources-ai-quotes), looks at companies writing the articles AI quotes about them. The second, [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai), measures how often the engines agree on who's best.
 
 ## What did we test?
 
@@ -32,6 +32,8 @@ We are a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-duba
 ## How much have Google AI Overviews grown in Dubai?
 
 They haven't grown. They are already there, and that's the more useful finding. Google AI Overviews fired on 4 of our 7 queries in September, and on the same 4 of 7 in our clean August baseline five weeks earlier. Same four categories both times.
+
+Table: Whether Google AI Overviews appeared, by category, Dubai, August and September 2026
 
 | Category | August, signed out | September |
 |---|---|---|
@@ -47,6 +49,8 @@ The four with Google AI Overviews are the categories people research before they
 
 One number we are not publishing, and why. Our first August scan recorded Google AI Overviews on 1 of 7 queries, boutique hotels alone. That scan ran on a signed-in profile. We re-ran those cells signed out on 17 August and got 4 of 7 — and hotels, the only category the signed-in scan found, had lost them. We use the signed-out run as the baseline because it is the one that matches September's conditions. Comparing September against the signed-in figure would show coverage tripling in a month, which reads well and is an artefact of a sign-in change. Both runs are single samples, so we cannot separate personalisation from a platform change or from ordinary run-to-run variance.
 
+Table: Businesses named and sources cited in Google AI Overviews, Dubai, September 2026
+
 | Category | Named in Google AI Overviews | Sources cited |
 |---|---|---|
 | Law firms | Law firms A, C and B | Legal 500 (×2) |
@@ -59,6 +63,8 @@ For a Dubai business in one of those four categories, the practical reading is t
 ## Can you get cited in Google AI Overviews on purpose?
 
 You can get into the pool. You can't pick the citation. We ran the manufacturer query three times. Google AI Overviews named the same three companies every time, and the organic results below it were identical every time. The sources it cited changed on every run.
+
+Table: Google AI Overviews for the manufacturers question, three runs, Dubai, September 2026
 
 | Run | Brands named | Sources cited |
 |---|---|---|
@@ -79,6 +85,8 @@ For a buyer, this is the useful part. Being one of the pages Google considers ci
 
 Whatever authority exists in the category. Where there's a directory, ChatGPT uses the directory. Where there's trade press, it spreads across the trade press. Where there's neither, it ranks on ratings and review volume and cites nothing against individual businesses.
 
+Table: What grounded ChatGPT's answers by category, Dubai, September 2026
+
 | Category | What grounded the answer | Businesses with their own citation | What moves the answer |
 |---|---|---|---|
 | Law firms | Legal 500, sole source | 8 of 8 | Directory standing |
@@ -93,13 +101,15 @@ They read different kinds of source. Perplexity leaned on editorial coverage in 
 
 Perplexity also shows two answers at once on local queries, a Places module and a written answer, and they can disagree completely. For boutique hotels, the Places module led with Hotel E (4.9, 14,933 reviews), Hotel F and Hotel G. The written answer recommended Hotels H, I, J, A and K. None of the hotels in one appeared in the other. The Places module follows review volume; the written answer follows editors.
 
-[Piece 2](/research/ai-engines-disagree-best-in-dubai) measures how far apart the engines land as a result.
+[ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai) measures how far apart the engines land as a result.
 
 ## What does this mean for a Dubai business?
 
 For most local businesses, the Google Business Profile and the reviews on it are doing more AI work than the website.
 
 Look at Dubai's industrial local pack. The top three listings in September were Manufacturer O, rated 4.5 on 35 reviews; Manufacturer P, 5.0 on 16; and Manufacturer G, 4.8 on 6. Manufacturer G, with six reviews, also appeared in ChatGPT's manufacturer shortlist in two of three runs. Six reviews is the whole of third place in an entire category's local pack. That is how little it currently takes to be visible here.
+
+Table: Where to start, by type of category
 
 | If your category looks like... | The engine answer is built from... | Where to start |
 |---|---|---|
@@ -122,6 +132,8 @@ ChatGPT and Perplexity keep citing pages that rank on Google, and Google AI Over
 
 ---
 
-Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Where to read reviews is answered on our [questions page](/faq#reviews).
+Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Where to read reviews is answered on our [Brandure questions page](/faq#reviews).
+
+For a dated example on our own site, see [how MoneyVS nearly doubled its share of AI answers](/case-studies/moneyvs). If you are comparing suppliers, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
 
 **[Check your own category](/guides/check-whether-chatgpt-recommends-your-business) in two minutes.** Search for the best [your category] in Dubai, signed out, from your market. If Google AI Overviews appear above the organic results, that layer is deciding who gets named before anyone scrolls, and the sources it cites are where to start. If you want a second opinion on what you find, email [joe@brandure.io](mailto:joe@brandure.io) with the screenshot.

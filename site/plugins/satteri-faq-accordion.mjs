@@ -105,6 +105,10 @@ function headerRow(table) {
   return undefined;
 }
 
+/** Markdown has no caption syntax, so an article writes one as a paragraph on
+ *  its own directly above the table: `Table: UK prices, October 2026`. */
+const CAPTION = /^Table:\s+/;
+
 export default function satteriFaqAccordion() {
   return defineHastPlugin({
     name: 'brandure-faq-accordion',
@@ -123,7 +127,27 @@ export default function satteriFaqAccordion() {
         visit(node, ctx) {
           const head = headerRow(node);
           if (!head) return;
-          const names = cellsOf(head).map((c) => ctx.textContent(c).trim());
+          const heads = cellsOf(head);
+          const names = heads.map((c) => ctx.textContent(c).trim());
+          for (const c of heads) ctx.setProperty(c, 'scope', 'col');
+
+          /* The caption paragraph moves inside the table, without its prefix. */
+          const parent = ctx.parent(node);
+          const idx = ctx.indexOf(node);
+          if (parent && idx !== undefined) {
+            const above = (parent.children ?? []).slice(0, idx).filter((n) => !blank(n)).pop();
+            const said = isEl(above, 'p') ? ctx.textContent(above).trim() : '';
+            if (CAPTION.test(said)) {
+              ctx.prependChild(node, {
+                type: 'element',
+                tagName: 'caption',
+                properties: {},
+                children: [{ type: 'text', value: said.replace(CAPTION, '') }],
+              });
+              ctx.removeNode(above);
+            }
+          }
+
           if (names.length < 3) return;
 
           for (const section of node.children ?? []) {

@@ -42,6 +42,8 @@ That matters in the UAE because many agencies now mention AI search, but not all
 
 ## How should you compare AEO agencies in the UAE?
 
+Table: What to compare between AEO agencies in the UAE
+
 | What to compare | What to ask | Why it matters |
 |---|---|---|
 | Service model | Is AI search the main service, or part of an SEO retainer? | Some buyers need a specialist; others want AI search inside a broader SEO programme. |
@@ -52,6 +54,8 @@ That matters in the UAE because many agencies now mention AI search, but not all
 | Best fit | SMEs, larger brands, or buyers who want AI search as the main job? | The right agency depends on size, budget and how commercially important AI answers already are. |
 
 ## The agencies
+
+Table: AEO agencies serving the UAE, compared (prices as published, October 2026)
 
 | Agency | AI search offering | Published price | Best suited to | Named by AI in our tracking |
 |---|---|---|---|---|
@@ -80,7 +84,7 @@ Offerings and prices are taken from each agency's site or from [Web Tonic's Duba
 - **If you need Arabic and English:** ask specifically how they handle each language, because AI engines treat them as separate markets (Arab SEO, AIIMS Group).
 - **If AI engines are recommending competitors and you need that changed:** a specialist that reports each engine separately and earns third-party citations. That's the gap Brandure was set up for.
 
-Brandure is a remote AI search optimisation (AEO), SEO and web design agency [based in Dubai](/aeo-agency-dubai). Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk).
+Brandure is a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai). Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk).
 
 ## Frequently asked questions
 

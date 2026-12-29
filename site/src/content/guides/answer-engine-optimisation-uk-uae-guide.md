@@ -21,6 +21,8 @@ If the answer is the destination, the question becomes who the answer names.
 
 They don't agree, and they don't read the same sources. We tested `best [category] in Dubai` across seven categories, logged out with a UAE location, in August and again in September 2026 ([full results and method](/research/ai-engines-disagree-best-in-dubai)).
 
+Table: What each AI engine mostly draws on, from our Dubai testing, August and September 2026
+
 | Engine | What it mostly draws on | What that means for you |
 |---|---|---|
 | ChatGPT | Whatever third-party authority exists in the category: a directory, trade press, or review volume | Your standing in those sources matters more than your own pages |
@@ -74,11 +76,13 @@ Our first-party testing is Dubai only, so treat the category patterns above as a
 
 Per engine, repeated, logged out. Three rules:
 
-- **Report each engine separately.** Low overlap between engines is the norm, so a [blended score](/guides/what-ai-visibility-tools-measure) hides where you're winning and losing.
+- **Report each engine separately.** Low overlap between engines is the norm, so a blended score hides where you're winning and losing. See [what AI visibility tools measure](/guides/what-ai-visibility-tools-measure).
 - **Run each prompt more than once.** In our test, ChatGPT asked the same clinics question three times, minutes apart, kept the same first place but changed the clinics below it. A single run is a snapshot, not a position.
 - **Record the source, not just the mention.** Who the engine cited tells you which lever to pull.
 
-Then add the first-party data that exists. Search Console's generative AI report shows impressions in Google's AI results by page, but no clicks or queries ([TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)). Nothing equivalent exists yet for ChatGPT or Perplexity, so manual sampling fills that gap. Our [step-by-step guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business) covers how to run it, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) covers what to ask if you hand it to someone else.
+Then add the first-party data that exists. Search Console's generative AI report shows impressions in Google's AI results by page, but no clicks or queries ([TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)). Nothing equivalent exists yet for ChatGPT or Perplexity, so manual sampling fills that gap. Our [step-by-step guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business) covers how to run it, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) covers what to ask if you hand it to someone else. For a side-by-side of suppliers, see [AEO agencies in the UK compared](/guides/aeo-agencies-uk).
+
+For how we do this work in each market, see [AEO agency in the UK](/aeo-agency-uk) and [AEO agency in Dubai](/aeo-agency-dubai).
 
 ## FAQs
 
@@ -105,4 +109,4 @@ No. Answers change month to month, the same engine varies between runs, and comp
 - [Google Search Central: Introducing Search Generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
 - [TechWyse: Google Search Console now tracks AI search visibility](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)
 - [Search Engine Journal: Google's new AI search guide calls AEO and GEO still SEO](https://searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026)
-- Brandure first-party testing: `best [category] in Dubai`, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [the research](/research/ai-engines-disagree-best-in-dubai).
+- Brandure first-party testing: `best [category] in Dubai`, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).

@@ -13,6 +13,8 @@ date: 2026-10-31
 
 Most UAE businesses pay AED 5,000–15,000 a month for AI search optimisation (AEO), plus a one-off audit or setup. Mid-market programmes covering several service lines run AED 15,000–35,000 a month, and enterprise work, often bilingual, goes higher still. Published ranges from Dubai agencies broadly agree on these bands, though most agencies still quote on request.
 
+Table: Typical UAE AEO prices in AED, 2026
+
 | What you're buying | Typical UAE price | When it's charged | What it should include |
 |---|---|---|---|
 | One-off audit | AED 3,500–10,000 | Once, at the start | Your visibility across the main AI engines, which competitors and sources are named instead, crawler access, entity problems, and a prioritised plan |
@@ -27,15 +29,19 @@ Ranges drawn from [Udjat Agency's 2026 GEO cost guide](https://udjat.ae/geo-cost
 
 Most UAE agencies don't publish AEO prices. Those that do, as listed on their own sites or reported in October 2026:
 
+Table: AEO prices published by Dubai agencies, October 2026
+
 | Agency | Published price | What it covers |
 |---|---|---|
 | Tenet | AED 7,500 / 12,000 / 15,000 a month | SEO packages with AI citation audits and GEO included in every tier ([Tenet](https://www.wearetenet.com/seo-packages-in-dubai)) |
 | Arab SEO | AI SEO from AED 5,500 a month | Dedicated AI SEO service ([reported by Web Tonic](https://www.webtonic.io/blog/best-generative-engine-optimization-agencies-dubai)) |
 | SEO Tech Experts | SEO from AED 2,999 a month | SEO, AEO and GEO as core lines ([GrowAxis](https://www.growaxis.net/insights/geo-agencies-dubai-2026)) |
 | Henry Digital Hub | GEO from AED 2,000 a month | GEO alongside local and technical SEO ([GrowAxis](https://www.growaxis.net/insights/geo-agencies-dubai-2026)) |
-| Brandure | AED 6,500 a month (Core) or AED 12,000 (Growth), plus AED 3,500 setup | AI search (AEO) with SEO included, tracked separately across ChatGPT, Google AI Overviews and Perplexity; website builds available as an add-on ([our pricing](/pricing)) |
+| Brandure | AED 6,500 a month (Core) or AED 12,000 (Growth), plus AED 3,500 setup | AI search (AEO) with SEO included, tracked separately across ChatGPT, Google AI Overviews and Perplexity; website builds available as an add-on ([Brandure pricing](/pricing)) |
 
 Brandure wrote this guide, so treat our row the same way you'd treat any agency's own figures. We are a remote [AEO, SEO and web design agency in Dubai](/aeo-agency-dubai), working across the UAE.
+
+Table: Brandure's UAE prices in AED (excludes 5% VAT)
 
 | Brandure in the UAE | Price | Billing | What you get |
 |---|---|---|---|

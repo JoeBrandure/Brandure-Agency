@@ -238,8 +238,9 @@ const faqSchema = {
       <div class="prose">
         <div class="table-scroll">
           <table>
+            <caption>Website work, added to a Core or Growth plan (excludes VAT)</caption>
             <thead>
-              <tr><th>Website work</th><th>Price</th><th>What it covers</th></tr>
+              <tr><th scope="col">Website work</th><th scope="col">Price</th><th scope="col">What it covers</th></tr>
             </thead>
             <tbody>
               {PRICE_ROWS.map((a) => (
@@ -258,6 +259,10 @@ const faqSchema = {
           (<Price m={PLANS[1].monthly} /> a month) plan, plus the one-off AI
           search &amp; SEO setup at <Price m={SETUP_FEE.price} />. Prices
           exclude VAT. <a href="/pricing#builder">Build your plan</a>
+        </p>
+        <p>
+          Websites are one part of our
+          {' '}<a href="/services">AEO, SEO and web design services</a>.
         </p>
       </div>
     </div>

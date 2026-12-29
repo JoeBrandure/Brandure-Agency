@@ -14,9 +14,11 @@ updated: 2026-12-07
 
 Most UK businesses pay £2,000–5,000 a month for AI search optimisation (AEO), plus a one-off audit or setup fee of roughly £1,500–5,000. Starter packages begin around £800 a month, competitive B2B or multi-service programmes run £5,000–10,000 a month, and enterprise work starts around £10,000.
 
-See [our pricing](/pricing) for the full price list and a builder that totals a plan before you talk to anyone.
+See [Brandure pricing](/pricing) for the full price list and a builder that totals a plan before you talk to anyone.
 
 ## UK AEO agency monthly fees and setup costs at a glance (2026)
+
+Table: Typical UK AEO prices, 2026
 
 | What you're buying | Typical UK price | What it should include |
 |---|---|---|
@@ -32,13 +34,17 @@ Ranges drawn from [Prox Digital's 2026 UK GEO cost guide](https://proxdigitalage
 
 More UK agencies publish prices than UAE ones, but most still quote on request. Published figures as of October 2026:
 
+Table: AEO prices published by UK agencies, October 2026
+
 | Agency | Published price | What it covers |
 |---|---|---|
 | Straight Up Search | GEO add-ons £595 and £995 a month; SEO + GEO bundle from £1,990 | Rolling monthly terms, excl. VAT ([reported by GTMLab](https://www.gtmlab.ai/blog/best-geo-agencies-united-kingdom)) |
 | MarGen | £2,950 audit; £2,950, £5,950 and from £12,950 a month | Audit credited against month one ([MarGen](https://www.margen.net/aeo-agency-pricing-uk/)) |
-| Brandure | £1,400 a month (Core) or £2,600 (Growth), plus a one-off £750 setup | AI search (AEO) with SEO included, tracked separately across ChatGPT, Google AI Overviews and Perplexity; website builds available as an add-on ([our pricing](/pricing)) |
+| Brandure | £1,400 a month (Core) or £2,600 (Growth), plus a one-off £750 setup | AI search (AEO) with SEO included, tracked separately across ChatGPT, Google AI Overviews and Perplexity; website builds available as an add-on ([Brandure pricing](/pricing)) |
 
 Brandure wrote this guide, so treat our row the same way you'd treat any agency's own figures. We are a remote [AEO, SEO and web design agency for UK businesses](/aeo-agency-uk), working across the UK.
+
+Table: UK AEO costs by pricing model, 2026
 
 | Cost element | Typical UK range | When it's charged | Brandure |
 |---|---|---|---|

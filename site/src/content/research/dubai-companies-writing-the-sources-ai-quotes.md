@@ -25,7 +25,7 @@ SaaS company A, a Dubai HR software company, publishes an article called "10 Bes
 
 A company writing the list and then being quoted from it is still working in Dubai in September 2026, but only on some engines. ChatGPT has stopped citing companies about themselves. Perplexity hasn't. And where the play does work, the bigger threat to the company running it isn't the AI engines catching on. It's a competitor publishing the same article and taking the slot.
 
-This is the first of three pieces from our September test. [Piece 2](/research/ai-engines-disagree-best-in-dubai) measures how often the engines agree. [Piece 3](/research/google-ai-overview-dubai) looks at Google AI Overviews and what each engine reads before it answers.
+This is the first of three pieces from our September test. The second, [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai), measures how often the engines agree. The third, [Google AI Overviews in Dubai: 4 of 7 categories](/research/google-ai-overview-dubai), looks at Google AI Overviews and what each engine reads before it answers.
 
 ## What did we test?
 
@@ -34,6 +34,8 @@ We are a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-duba
 ## Where does self-citation still work?
 
 On Perplexity. It was the only AI engine in our test where a business's own website grounded its own recommendation.
+
+Table: Self-cited sources by engine, Dubai, September 2026
 
 | Surface | Self-citation in September |
 |---|---|
@@ -53,6 +55,8 @@ On ChatGPT. Across all 11 ChatGPT answers we recorded zero self-cited sources. E
 SaaS company A shows what that looks like in practice. In our August scan, ChatGPT's entry for it was grounded on its own article. In September, ChatGPT still named it first and called it the best overall Dubai SaaS company, but the citations were eChai Ventures, Analytics Insight and DXBStart. The position stayed. The source changed.
 
 That's the most useful thing in the data for anyone considering the play. The list got SaaS company A into the category answer. Third-party coverage is what holds it there on ChatGPT now.
+
+Table: What ChatGPT cited by category, Dubai, September 2026
 
 | Category | What ChatGPT cited | Businesses with their own citation |
 |---|---|---|
@@ -90,6 +94,8 @@ It doesn't carry across engines. ChatGPT's universities answer didn't mention Un
 
 Someone else is writing your category's list. In B2B SaaS and law firms, the page Google ranks for "best in Dubai" was written by a company in the category. On Perplexity, that page can become the answer.
 
+Table: What the data says for each situation
+
 | Situation | What the data says |
 |---|---|
 | A competitor's list ranks for your category | On Perplexity it can ground the answer. On ChatGPT it won't be cited, but the position it built can outlast it. |
@@ -115,5 +121,7 @@ The list is where the position starts. Third-party coverage keeps it on ChatGPT,
 ---
 
 Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. There is more on [About Brandure](/about).
+
+For a dated example on our own site, see [how MoneyVS nearly doubled its share of AI answers](/case-studies/moneyvs). If you are comparing suppliers, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
 
 **Holding the slot is ongoing work.** If a competitor's article is currently defining your category, or you hold the position and want to keep it, [book a 15-minute call](https://calendly.com/joe-brandure/15min) and we'll go through who is writing your category's answer.

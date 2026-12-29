@@ -131,4 +131,4 @@ No. Logged-in answers are personalised to you. Your buyers aren't seeing your hi
 
 - [Google Search Central: Introducing Search Generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
 - [TechWyse: Google Search Console now tracks AI search visibility](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)
-- Brandure first-party testing: `best [category] in Dubai`, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).
+- Brandure first-party testing: “best [category] in Dubai”, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).

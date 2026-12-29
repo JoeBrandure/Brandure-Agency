@@ -20,7 +20,7 @@ If the answer is the destination, the question becomes who the answer names.
 
 ## How does each AI engine decide which businesses to name?
 
-They don't agree, and they don't read the same sources. We tested `best [category] in Dubai` across seven categories, logged out with a UAE location, in August and again in September 2026 ([full results and method](/research/ai-engines-disagree-best-in-dubai)).
+They don't agree, and they don't read the same sources. We tested “best [category] in Dubai” across seven categories, logged out with a UAE location, in August and again in September 2026 ([full results and method](/research/ai-engines-disagree-best-in-dubai)).
 
 Table: What each AI engine mostly draws on, from our Dubai testing, August and September 2026
 
@@ -110,4 +110,4 @@ No. Answers change month to month, the same engine varies between runs, and comp
 - [Google Search Central: Introducing Search Generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
 - [TechWyse: Google Search Console now tracks AI search visibility](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)
 - [Search Engine Journal: Google's new AI search guide calls AEO and GEO still SEO](https://searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026)
-- Brandure first-party testing: `best [category] in Dubai`, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).
+- Brandure first-party testing: “best [category] in Dubai”, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).

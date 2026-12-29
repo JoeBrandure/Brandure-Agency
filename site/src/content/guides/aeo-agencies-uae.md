@@ -8,6 +8,7 @@ market: UAE
 byline: "Brandure | Joe Hickman, Founder"
 researchDate: 2026-10-30
 date: 2026-10-31
+updated: 2026-12-29
 ---
 **Brandure wrote this comparison and is one of the agencies in it.** Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses; see our [AEO agency in Dubai](/aeo-agency-dubai) page. We've kept every entry to what each agency publishes on its own site or what independent write-ups report, with sources linked, so you can check it yourself.
 
@@ -42,6 +43,8 @@ That matters in the UAE because many agencies now mention AI search, but not all
 
 ## How should you compare AEO agencies in the UAE?
 
+Table: What to compare between AEO agencies in the UAE
+
 | What to compare | What to ask | Why it matters |
 |---|---|---|
 | Service model | Is AI search the main service, or part of an SEO retainer? | Some buyers need a specialist; others want AI search inside a broader SEO programme. |
@@ -53,9 +56,11 @@ That matters in the UAE because many agencies now mention AI search, but not all
 
 ## The agencies
 
+Table: AEO agencies serving the UAE, compared (prices as published, October 2026)
+
 | Agency | AI search offering | Published price | Best suited to | Named by AI in our tracking |
 |---|---|---|---|---|
-| **Brandure** | AI search (AEO) with SEO included; each AI engine tracked and reported separately; third-party citation placements; AI-ready website builds available | AED 6,500 or 12,000 a month + AED 3,500 setup | UK and UAE businesses that want AEO, SEO and web design in one plan | Not yet |
+| **Brandure** | AI search (AEO) with SEO included; each AI engine tracked and reported separately; third-party citation placements; AI-ready website builds available | AED 6,500 or 12,000 a month + AED 3,500 setup | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% visibility across all our tracked prompts, including questions that name Brandure (from our own tracking, 23–29 Dec 2026) |
 | **SEO Sherpa** (seosherpa.com) | Dedicated GEO service within a large SEO agency | Quote only | Larger brands wanting SEO and AI search together | Yes |
 | **Tenet** (wearetenet.com) | GEO and AI citation audits included in every SEO package | AED 7,500 / 12,000 / 15,000 a month | Businesses buying SEO first, with AI search included | Yes |
 | **Arab SEO** (arabseo.ae) | Dedicated AI SEO service | AI SEO from AED 5,500 a month | Arabic and English search in the Gulf | Named in Google AI Mode answers |
@@ -67,6 +72,10 @@ That matters in the UAE because many agencies now mention AI search, but not all
 | **Zenerom** (zenerom.ae) | Separate GEO and AEO service pages | SEO from AED 3,750 a month | SMEs buying SEO with AI search | — |
 
 Offerings and prices are taken from each agency's site or from [Web Tonic's Dubai GEO agency review](https://www.webtonic.io/blog/best-generative-engine-optimization-agencies-dubai) (updated October 2026) and [GrowAxis's UAE GEO agency guide](https://www.growaxis.net/insights/geo-agencies-dubai-2026) (checked October 2026). Tenet's prices are from [its own package page](https://www.wearetenet.com/seo-packages-in-dubai). "—" means the agency wasn't in the top 20 named in the AI answers we tracked that week; it doesn't mean AI never names them.
+
+**Brandure's own AI visibility.** Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. We measure our own visibility using the branded and unbranded prompts in our own tracking across ChatGPT, Google AI Overviews and Perplexity. Brandure was mentioned in 11.4% of tracked AI answers, and our homepage was cited 150 times (our own tracking, 23–29 Dec 2026, data through 28 Dec 2026). These are combined results across all tracked prompts and locations.
+
+Brandure figures last checked: 29 Dec 2026.
 
 ## What the comparison shows
 
@@ -80,7 +89,7 @@ Offerings and prices are taken from each agency's site or from [Web Tonic's Duba
 - **If you need Arabic and English:** ask specifically how they handle each language, because AI engines treat them as separate markets (Arab SEO, AIIMS Group).
 - **If AI engines are recommending competitors and you need that changed:** a specialist that reports each engine separately and earns third-party citations. That's the gap Brandure was set up for.
 
-Brandure is a remote AI search optimisation (AEO), SEO and web design agency [based in Dubai](/aeo-agency-dubai). Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk).
+Brandure is a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai). Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk).
 
 ## Frequently asked questions
 

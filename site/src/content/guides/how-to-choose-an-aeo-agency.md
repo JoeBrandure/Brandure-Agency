@@ -6,6 +6,7 @@ summary: "Eight checks before hiring an AEO agency: pricing, contract and exit t
 slug: how-to-choose-an-aeo-agency
 byline: Brandure
 date: 2026-10-21
+updated: 2026-12-29
 ---
 To choose an AEO agency, check how it prices and measures the work before you look at what it promises: per-engine reporting, a logged-out baseline, and a plan weighted towards earned third-party placements are the clearest signs it knows what moves AI answers. Walk away from anyone guaranteeing a position or a citation in ChatGPT, Google AI Overviews or Perplexity, because no one controls those.
 
@@ -40,6 +41,8 @@ It should. ChatGPT, Google AI Overviews and Perplexity draw on different sources
 A single blended "AI visibility score" averages those positions together and tells you nothing you can act on. You could be first on one engine and missing from another.
 
 Ask also how many times each prompt is run. We asked ChatGPT the same aesthetic clinics question three times, minutes apart: first place held, and the clinics below it changed.
+
+Table: ChatGPT's aesthetic clinics answer in two of the runs, Dubai, September 2026
 
 | Position | Run 1 | Run 2 |
 |---|---|---|
@@ -95,6 +98,8 @@ A credible plan sequences the faster levers first so you can see motion, and say
 
 ## The checklist at a glance
 
+Table: Eight checks for an AEO agency
+
 | Check | Ask | Good answer | Red flag |
 |---|---|---|---|
 | Pricing | What's inside the fee? | Clear split of measurement, on-site and off-site work | Mostly a tool subscription |
@@ -111,8 +116,8 @@ A credible plan sequences the faster levers first so you can see motion, and say
 **How much should an AEO agency cost?**
 It depends on scope and market. HubSpot's 2026 roundup shows agency retainers ranging from a few hundred dollars to over $15,000 a month. Compare what's inside the fee, not the headline number.
 
-**Should I hire an AEO agency or use a [tracking tool](/guides/what-ai-visibility-tools-measure) myself?**
-A tool tells you where you stand. It doesn't get you into the directories, press and profiles that change the answer. If you have someone in-house to do that work, a tool may be enough.
+**Should I hire an AEO agency or use a tracking tool myself?**
+A tool tells you where you stand. It doesn't get you into the directories, press and profiles that change the answer. If you have someone in-house to do that work, a tool may be enough. See [what AI visibility tools measure](/guides/what-ai-visibility-tools-measure).
 
 **Is a three-month minimum contract reasonable?**
 Usually, yes. Answers take time to move and some engines update slowly. What matters more is a clear exit and that you own what's been built.
@@ -123,7 +128,7 @@ No. No agency controls what an AI engine names. A credible agency commits to pro
 **Do I need separate agencies for SEO and AEO?**
 Not necessarily. Most engines search the web before answering commercial questions, so the two overlap. What you need is someone who measures and reports each AI engine separately. Our [guide to answer engine optimisation](/guides/answer-engine-optimisation-uk-uae-guide) explains how the engines differ.
 
-Once you have the checks, compare current UK agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk). For UAE agencies, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
+Once you have the checks, compare current UK agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk). For UAE agencies, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae). To see what we offer in each market, see [AEO agency in the UK](/aeo-agency-uk) and [AEO agency in Dubai](/aeo-agency-dubai).
 
 ---
 
@@ -133,4 +138,4 @@ Once you have the checks, compare current UK agencies in [AEO agencies in the UK
 - [Google Search Central: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)
 - [Search Engine Journal: Google's new AI search guide calls AEO and GEO still SEO (May 2026)](https://searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026)
 - [Search Engine Journal: Google says it's fine to use llms.txt (June 2026)](https://www.searchenginejournal.com/googles-says-its-fine-to-use-llms-txt-for-ai-seo/579608/)
-- Brandure first-party testing: `best [category] in Dubai`, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [the research](/research/ai-engines-disagree-best-in-dubai).
+- Brandure first-party testing: “best [category] in Dubai”, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).

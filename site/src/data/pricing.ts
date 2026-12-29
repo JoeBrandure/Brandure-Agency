@@ -23,6 +23,8 @@ export const money = (m: Money) => ({
   usd: `$${m.usd.toLocaleString('en-GB')}`,
   /** The form every crawler and AI assistant should be able to quote. */
   both: `AED ${m.aed.toLocaleString('en-GB')} / £${m.gbp.toLocaleString('en-GB')} / $${m.usd.toLocaleString('en-GB')}`,
+  /** The same three, pounds first, for the pages that lead with pounds. */
+  gbpFirst: `£${m.gbp.toLocaleString('en-GB')} / AED ${m.aed.toLocaleString('en-GB')} / $${m.usd.toLocaleString('en-GB')}`,
 });
 
 /**
@@ -65,7 +67,7 @@ export const PLANS = [
 export const SETUP_FEE = {
   name: 'AI search & SEO setup',
   price: { aed: 3500, gbp: 750, usd: 950 },
-  note: 'included with every plan',
+  note: 'plus a one-off setup',
   d: 'Technical SEO audit and fixes, schema, AI crawler access, entity fixes, Google Business Profile, Search Console and GA4 tracking, and your AI visibility baseline. Ten working days.',
 } as const;
 
@@ -168,6 +170,39 @@ export const NUDGE_FROM_PAGES = 5;
 
 export const PRICING_FAQS = [
   {
+    /* THE QUESTION A BUYER TYPES, answered from PLANS and SETUP_FEE rather
+       than written out, so it cannot quote a price this file has stopped
+       charging. First, because it is the summary someone lands on from a
+       search; the three after it take its parts one at a time. */
+    q: 'How much does an AEO agency cost in the UK and UAE?',
+    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each plus a one-off {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
+    money: [
+      { aed: 6500, gbp: 1400, usd: 1800 },
+      { aed: 12000, gbp: 2600, usd: 3300 },
+      { aed: 3500, gbp: 750, usd: 950 },
+    ],
+    link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai' },
+    link2: { href: '/guides/aeo-cost-uk', text: 'how much AEO costs in the UK' },
+    link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
+  },
+  {
+    q: 'What are Brandure’s monthly fees?',
+    a: 'Core is {0} a month and Growth is {1} a month, excluding VAT.',
+    money: [
+      { aed: 6500, gbp: 1400, usd: 1800 },
+      { aed: 12000, gbp: 2600, usd: 3300 },
+    ],
+  },
+  {
+    q: 'Is there a setup fee?',
+    a: 'Yes, a one-off AI search and SEO setup of {0}, excluding VAT, completed over ten working days before monthly work starts.',
+    money: [{ aed: 3500, gbp: 750, usd: 950 }],
+  },
+  {
+    q: 'What’s the minimum term?',
+    a: TERM_AND_EXIT,
+  },
+  {
     q: 'Do I need a new website?',
     a: 'Usually not. Most businesses start with AI search & SEO setup. We recommend new pages or a rebuild only when the audit shows your site is stopping AI and Google from recommending you.',
   },
@@ -182,22 +217,6 @@ export const PRICING_FAQS = [
   {
     q: 'Do prices include VAT?',
     a: 'No. UAE prices exclude 5% VAT and UK prices exclude 20% VAT.',
-  },
-  {
-    /* THE QUESTION A BUYER TYPES, answered from PLANS and SETUP_FEE rather
-       than written out, so it cannot quote a price this file has stopped
-       charging. Last, because the four above are about what you get; this one
-       is the summary someone lands on from a search. */
-    q: 'How much does an AEO agency cost in the UK and UAE?',
-    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each plus a one-off {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
-    money: [
-      { aed: 6500, gbp: 1400, usd: 1800 },
-      { aed: 12000, gbp: 2600, usd: 3300 },
-      { aed: 3500, gbp: 750, usd: 950 },
-    ],
-    link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai page' },
-    link2: { href: '/guides/aeo-cost-uk', text: 'how much AEO costs in the UK' },
-    link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
   },
 ] as const;
 
@@ -255,7 +274,7 @@ export const DEFAULT_CURRENCY = 'usd' as const;
  * An FAQ answer as plain text, with every {n} slot filled with all three
  * currencies. Used for the FAQPage schema and anywhere an answer has to be a
  * string; the page itself renders the same answer through Price so it follows
- * the switch.
+ * the switch. `order` is the order Price writes the figures in on that page.
  */
 export const faqText = (f: {
   a: string;
@@ -263,9 +282,9 @@ export const faqText = (f: {
   link?: { href: string; text: string };
   link2?: { href: string; text: string };
   link3?: { href: string; text: string };
-}) => {
+}, order: 'both' | 'gbpFirst' = 'both') => {
   let out = f.money
-    ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)]).both)
+    ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)])[order])
     : f.a;
   /* The link flattens to its anchor text: that is what a reader sees once the
      <a> is stripped, so the schema answer stays the visible answer. */

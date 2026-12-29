@@ -71,12 +71,15 @@ const schema = {
   description:
     'Answer engine research published by Brandure. Every piece carries the questions asked, the market, the engines and the run count.',
   url: `${SITE.url}/research`,
+  inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
 };
 ---
 <BaseLayout
   title="AI search research: Dubai tests, method included | Brandure"
   fullTitle
+  crumb="Research"
   description="The research we've conducted on AI Search. Every piece carries the exact questions we asked, the market, the engines and how many times we ran it."
   schemas={[schema]}
 >
@@ -181,6 +184,12 @@ const schema = {
           to check where you stand yourself</a>.
         </p>
       </div>
+      <p>
+        The testing behind these pieces uses <a href="/method">the SCAN method</a>.
+        {' '}To see it applied to our own site, read the
+        {' '}<a href="/case-studies/moneyvs">MoneyVS case study</a>, and for what we
+        {' '}do in this market, see <a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
+      </p>
       <p class="center-row"><a class="textlink" href="/guides">Read the guides &rarr;</a></p>
     </div>
   </section>

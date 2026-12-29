@@ -40,12 +40,12 @@ const aboutPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   '@id': `${url}#page`,
-  name: 'About Brandure: a remote AEO, SEO and web design agency',
+  name: 'About Brandure: a remote AI search optimisation (AEO), SEO and web design agency',
   description:
-    'Brandure is a remote AEO, SEO and web design agency serving the UK and UAE.',
+    'Brandure is a remote AI search optimisation (AEO), SEO and web design agency serving the UK and UAE.',
   url,
   inLanguage: 'en-GB',
-  dateModified: '2026-12-07',
+  dateModified: '2026-12-29',
   isPartOf: { '@id': `${SITE.url}/#website` },
   about: { '@id': `${SITE.url}/#organization` },
   publisher: { '@id': `${SITE.url}/#organization` },
@@ -101,7 +101,8 @@ const PRINCIPLES = [
 <BaseLayout
   title="About: AEO, SEO and web design agency, UK & UAE | Brandure"
   fullTitle
-  description="Brandure is a remote AEO, SEO and web design agency serving the UK and UAE. We get businesses named in ChatGPT, Google AI Overviews and Perplexity."
+  crumb="About"
+  description="Brandure is a remote AI search optimisation (AEO), SEO and web design agency for the UK and UAE. Get named in ChatGPT, Google AI Overviews and Perplexity."
   schemas={[aboutPageSchema]}
 >
   <section class="hero hero--short">
@@ -110,14 +111,14 @@ const PRINCIPLES = [
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
     <div class="wrap res-hero" data-load>
-      <h1 class="statement" data-split>About Brandure: a remote AEO, SEO and web design agency</h1>
+      <h1 class="statement" data-split>About Brandure: a remote AI search optimisation (AEO), SEO and web design agency</h1>
       {/* THE OPENING SENTENCE ALONE. It names the three services and the two
           markets, which is what a retriever reading only the top of the page
           needs, and it is the AboutPage description word for word. What the
           work is and how it starts carries on below, under "What we do". */}
       <p class="lede">
-        Brandure is a remote AEO, SEO and web design agency serving the UK and
-        UAE.
+        Brandure is a remote AI search optimisation (AEO), SEO and web design
+        agency serving the UK and UAE.
       </p>
     </div>
   </section>
@@ -178,7 +179,9 @@ const PRINCIPLES = [
           when buyers ask ChatGPT, Google AI Overviews or Perplexity who to
           use, and to rank on Google for the same questions. See
           {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
-          {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
+          {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>. If you are
+          comparing suppliers, see
+          {' '}<a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.
         </p>
       </div>
     </div>
@@ -192,8 +195,8 @@ const PRINCIPLES = [
       </div>
       <div class="card abt-f">
         <p>
-          Joe Hickman is the founder of Brandure, a remote AEO, SEO and web
-          design agency serving the UK and UAE: how businesses get named in
+          Joe Hickman is the founder of Brandure, a remote AI search
+          optimisation (AEO), SEO and web design agency serving the UK and UAE: how businesses get named in
           ChatGPT, Google AI Overviews and Perplexity, and found on Google.
         </p>
         <p>
@@ -210,6 +213,14 @@ const PRINCIPLES = [
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="proof-h">The work</h2>
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design
+          agency for businesses in the UK and UAE. Between November and
+          December 2026, the share of AI answers naming UK client Little
+          Lockets London went from 9.1% to 11.3%, and the share naming MoneyVS,
+          our own site in the UAE, went from 2.9% to 5.4%. See
+          {' '}<a href="/case-studies">all case studies</a>.
+        </p>
       </div>
       <ul class="cs-index cs-index--2">
         <CaseCard slug="little-lockets-london" label="Client" />

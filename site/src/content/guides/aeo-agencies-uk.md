@@ -8,6 +8,7 @@ market: UK
 byline: "Brandure | Joe Hickman, Founder"
 researchDate: 2026-10-30
 date: 2026-10-31
+updated: 2026-12-29
 ---
 **Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked, so you can check it yourself.
 
@@ -29,7 +30,7 @@ Each agency is described on five points:
 2. **Published pricing:** listed, or quote-only.
 3. **Focus:** who they mainly serve.
 4. **Proof:** whether a write-up cites a measurable AI search result.
-5. **Who AI names:** whether the agency was among the 20 most-named agencies in AI answers to the "best AEO / AI search agency" questions Brandure tracks across ChatGPT, Google AI Overviews and Perplexity (from our own tracking, 24–30 October 2026).
+5. **Who AI names:** whether the agency was among the 20 most-named agencies in AI answers to the "best AEO / AI search agency" questions Brandure tracks across ChatGPT, Google AI Overviews and Perplexity (from our own tracking, 24–30 October 2026). Brandure's entry shows its visibility across all tracked prompts (from our own tracking, 23–29 Dec 2026, data through 28 Dec 2026).
 
 We didn't score or rank agencies on results we can't verify.
 
@@ -60,6 +61,8 @@ The engines draw on a mix of signals when deciding which businesses to name for 
 
 The UK market splits into five types of provider. Use this table to see which type fits your situation, then use the agency table below to compare named agencies.
 
+Table: Types of AEO and GEO provider in the UK (prices as published, October 2026)
+
 | Type of provider | Built for | Published prices in this guide | Choose it when | Ask for |
 |---|---|---|---|---|
 | Established SEO agency with GEO inside its SEO work | Google rankings and AI visibility moved together | Quote only (The SEO Works, Exposure Ninja, Impression) | Your priority is organic search and you want AI visibility added | Before-and-after AI visibility on named questions, per engine |
@@ -72,9 +75,11 @@ Prices are those published by each agency as of October 2026 and quoted in the a
 
 ## The agencies
 
+Table: AEO agencies serving the UK, compared (prices as published, October 2026)
+
 | Agency | AI search offering | Published price | Best suited to | Named by AI in our tracking |
 |---|---|---|---|---|
-| **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month + £750 setup (AED 6,500 / 12,000 + AED 3,500) | UK and UAE businesses that want AI search as the main job | Not yet |
+| **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month + £750 setup (AED 6,500 / 12,000 + AED 3,500) | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% visibility across all our tracked prompts, including questions that name Brandure (from our own tracking, 23–29 Dec 2026) |
 | **The SEO Works** (seoworks.co.uk) | GEO within organic search: question research, structured content, business information consistency | Quote only | UK SMEs and mid-market wanting SEO and GEO together | Yes |
 | **Exposure Ninja** (exposureninja.com) | GEO alongside SEO and conversion work | Quote only | Growth-focused businesses wanting SEO, GEO and CRO in one place | Yes |
 | **Impression** (impressiondigital.com) | GEO across technical discoverability, content and off-site reputation | Quote only | Mid-market and larger brands; reported 1,793 Google AI Overviews citations for client Tensar | — |
@@ -86,12 +91,18 @@ Prices are those published by each agency as of October 2026 and quoted in the a
 
 Offerings, prices and proof are taken from each agency's site or from [GTMLab's UK GEO agency review](https://www.gtmlab.ai/blog/best-geo-agencies-united-kingdom) (pricing checked 15 October 2026). MarGen's prices are from [its own pricing guide](https://www.margen.net/aeo-agency-pricing-uk/). "—" means the agency wasn't in the top 20 named in the AI answers we tracked that week; it doesn't mean AI never names them.
 
+**Brandure's own AI visibility.** Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. We measure our own visibility using the branded and unbranded prompts in our own tracking across ChatGPT, Google AI Overviews and Perplexity. Brandure was mentioned in 11.4% of tracked AI answers, and our homepage was cited 150 times (our own tracking, 23–29 Dec 2026, data through 28 Dec 2026). These are combined results across all tracked prompts and locations.
+
+Brandure figures last checked: 29 Dec 2026.
+
 ## What the comparison shows
 
 - **GEO is mostly sold inside SEO in the UK,** which works if you need Google rankings and AI visibility moved together. If your Google rankings are fine and competitors keep getting recommended by ChatGPT or Google AI Overviews, look for per-engine reporting and earned third-party placements.
 - **Published prices are the exception.** Three of the nine agencies above list prices. Ask for a written scope and price early.
 - **Proof is thin across the market.** Few agencies publish measured AI search results; most case studies report Google traffic. Ask for before-and-after AI visibility on named questions, per engine.
 - **No agency dominates AI answers.** In the answers we track, the most-named agency appears in about 5% of them.
+
+Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. Our dated results are published in [Brandure case studies](/case-studies).
 
 ## What AEO services should a UK agency include?
 
@@ -121,6 +132,8 @@ If a face-to-face relationship matters to you, shortlist agencies with a London 
 
 ## What to ask before hiring an AEO or GEO agency
 
+Table: Questions to ask an AEO or GEO agency
+
 | Question to ask | What a strong answer looks like |
 |---|---|
 | Do you report ChatGPT, Google AI Overviews and Perplexity separately? | Yes, with per-engine mention rates on named questions |
@@ -133,7 +146,7 @@ If a face-to-face relationship matters to you, shortlist agencies with a London 
 
 For a full checklist, see [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency).
 
-Brandure is a remote AI search optimisation (AEO), SEO and web design agency [for UK businesses](/aeo-agency-uk). Whoever you speak to, get a baseline of your AI visibility on named questions before you sign. Our [free AI visibility report](/#report) covers ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UK](/guides/aeo-cost-uk). If you are buying for the Gulf as well, the same comparison for [AEO agencies serving the UAE](/guides/aeo-agencies-uae) is published separately. Typical UAE prices are in [how much AEO costs in the UAE](/guides/aeo-cost-uae).
+Brandure is a remote [AEO, SEO and web design agency for UK businesses](/aeo-agency-uk). Whoever you speak to, get a baseline of your AI visibility on named questions before you sign. Our [free AI visibility report](/#report) covers ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UK](/guides/aeo-cost-uk). If you are buying for the Gulf as well, the same comparison for [AEO agencies serving the UAE](/guides/aeo-agencies-uae) is published separately. Typical UAE prices are in [how much AEO costs in the UAE](/guides/aeo-cost-uae).
 
 ## Frequently asked questions
 

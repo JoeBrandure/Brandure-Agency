@@ -110,9 +110,9 @@ const human = (x: Date) =>
 const bylineHref = '/about';
 
 /* Author and publisher are bare {"@id"} references into the graph defined in
-   BaseLayout. The byline reads "By Brandure", so both point at the
-   organisation — attributing a guide to the Person node would contradict the
-   visible byline. */
+   BaseLayout, and the author follows the visible byline: a guide signed
+   "Brandure | Joe Hickman, Founder" is authored by the Person node, one signed
+   "Brandure" by the organisation. */
 /* The guide's own OG card, generated from its title by
    src/pages/og/guides/[slug].png.ts. Named as the Article's image because it
    is the image the page presents — Searchable's audit read the Article as
@@ -134,7 +134,11 @@ const articleSchema = {
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
   ...(d.researchDate ? { dateCreated: iso(d.researchDate) } : {}),
-  author: { '@id': `${SITE.url}/#organization` },
+  author: {
+    '@id': d.byline.includes('Joe Hickman')
+      ? `${SITE.url}/about#person`
+      : `${SITE.url}/#organization`,
+  },
   publisher: { '@id': `${SITE.url}/#organization` },
 };
 
@@ -183,6 +187,7 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
   fullTitle={useFullTitle}
   description={summary}
   ogImage={ogImage}
+  ogType="article"
   schemas={faqSchema ? [articleSchema, breadcrumbSchema, faqSchema] : [articleSchema, breadcrumbSchema]}
 >
   <div class="rs-shell">

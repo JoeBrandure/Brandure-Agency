@@ -8,6 +8,7 @@ import Timeline from '../components/viz/Timeline.astro';
 import { PACKAGES, ENGINES_SENTENCE, NOT_SEO, SETUP, TERMS, SERVICE_FAQS, STAGES } from '../data/content';
 import { PLANS, SETUP_FEE, ADDONS } from '../data/pricing';
 import Price from '../components/Price.astro';
+import PlanTable from '../components/PlanTable.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import { SCAN } from '../data/method';
 import { SITE } from '../consts';
@@ -57,6 +58,7 @@ const webPageSchema = {
   name: 'Services',
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
   about: { '@id': `${SITE.url}/#organization` },
   mainEntity: { '@id': `${SITE.url}/#service` },
 };
@@ -153,6 +155,7 @@ const FEEDS = [
 <BaseLayout
   title="AEO, SEO and web design services in one plan | Brandure"
   fullTitle
+  crumb="Services"
   description={PAGE_DESCRIPTIONS['/services']}
   schemas={[webPageSchema, ...allServiceSchemas, servicesCatalogSchema, faqSchema]}
 >
@@ -256,8 +259,7 @@ const FEEDS = [
         <h2>SEO</h2>
         <p class="lede">
           Most of what helps an AI understand you also helps Google rank you.
-          The same work does both, so SEO is in every plan rather than priced
-          beside it.
+          The same work does both, so SEO is included in every plan.
         </p>
       </div>
 
@@ -312,6 +314,8 @@ const FEEDS = [
           slow. When the audit finds that, we rebuild.
         </p>
       </div>
+
+      <CurrencySwitch />
 
       <div class="lev lev--teal">
         <div class="lev__t">
@@ -384,6 +388,11 @@ const FEEDS = [
         </ul>
         <p class="feeds__out"><strong>One plan, one monthly report</strong></p>
       </div>
+      <p class="mt-2">
+        Brandure is a remote AI search optimisation (AEO), SEO and web design
+        agency for businesses in the UK and UAE. See dated results in
+        {' '}<a href="/case-studies">Brandure case studies</a>.
+      </p>
     </div>
   </section>
 
@@ -434,10 +443,9 @@ const FEEDS = [
         <div>
           <h2 id="where-h">Where to start</h2>
           <p class="lede">
-            Sometimes the answer is &ldquo;don&rsquo;t bother yet&rdquo;. If
-            the first measurement shows your category sewn up by two
-            competitors with no way in, we&rsquo;ll tell you and turn the work
-            down.
+            If the first measurement shows your category is closed to new names
+            for now, we&rsquo;ll show you the evidence and recommend where to
+            start instead.
           </p>
         </div>
         <a class="btn cta-card__btn" href="#report">Start with the measurement</a>
@@ -473,7 +481,7 @@ const FEEDS = [
               <p class="pkg__lede">{p.lede}</p>
               <p class="pkg__price">
                 <span class="pkg__pn"><Price m={PLANS.find((x) => x.key === p.key)!.monthly} /></span>
-                <span class="pkg__pu">per month &middot; plus <Price m={SETUP_FEE.price} /> one time setup fee</span>
+                <span class="pkg__pu">per month &middot; plus <Price m={SETUP_FEE.price} /> one-off setup</span>
               </p>
             </div>
 
@@ -489,6 +497,12 @@ const FEEDS = [
             </div>
           </article>
         ))}
+      </div>
+
+      {/* N-12: the same two plans as a table, in the HTML, for a reader or an
+          engine that wants the difference between them in one place. */}
+      <div class="svc-plan-table">
+        <PlanTable caption="Core and Growth, compared (excludes VAT)" />
       </div>
 
       {/* Website work is the third thing we sell and the only one that is
@@ -562,7 +576,7 @@ const FEEDS = [
         ))}
       </div>
       <p class="mt-2">
-        <a class="btn btn--ghost" href="/pricing">See the full price list</a>
+        <a class="btn btn--ghost" href="/pricing">See pricing</a>
       </p>
     </div>
   </section>
@@ -715,4 +729,5 @@ const FEEDS = [
     background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
     border-color: transparent; color: #fff; font-size: var(--small);
   }
+  .svc-plan-table { margin: 2rem 0 1.5rem; }
 </style>

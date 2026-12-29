@@ -6,7 +6,7 @@ summary: "Across seven Dubai categories, 21 businesses appeared on both ChatGPT 
 piece: 2
 researchDate: 2026-09-10
 datePublished: 2026-09-25
-dateModified: 2026-12-14
+dateModified: 2026-12-29
 heroImage: /images/research/p2-hero-chatgpt-clinics-three-runs.webp
 heroAlt: "Table of ChatGPT's three runs of 'Best aesthetic clinics in Dubai', showing the same clinic first every time and ten different clinics filling the places below it, all labelled Clinic A to Clinic J"
 draft: false
@@ -27,7 +27,7 @@ The overlap is low, but it isn't zero, and where it exists it has a cause: a ran
 
 For a Dubai business, the practical point is that a [visibility score from one engine on one run](/guides/what-ai-visibility-tools-measure) tells you about that engine on that run. It won't tell you what the other engines say, or what the same engine says next time.
 
-This is the second of three pieces from our September test. [Piece 1](/research/dubai-companies-writing-the-sources-ai-quotes) covers companies writing the articles AI quotes about them. [Piece 3](/research/google-ai-overview-dubai) covers Google AI Overviews and what each engine reads before it answers.
+This is the second of three pieces from our September test. The first, [Dubai companies writing the articles AI quotes](/research/dubai-companies-writing-the-sources-ai-quotes), covers companies writing the articles AI quotes about them. The third, [Google AI Overviews in Dubai: 4 of 7 categories](/research/google-ai-overview-dubai), covers Google AI Overviews and what each engine reads before it answers.
 
 ## What did we test?
 
@@ -36,6 +36,8 @@ We are a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency-duba
 ## How often do the AI engines name the same businesses?
 
 We counted every business an engine recommended, including "also worth considering" lists and separate tiers, and excluded passing mentions in caveats. For clinics and manufacturers we pooled the three runs on each engine.
+
+Table: Businesses named by both ChatGPT and Perplexity, Dubai, September 2026
 
 | Category | Businesses on both ChatGPT and Perplexity |
 |---|---|
@@ -56,6 +58,8 @@ A business can lead one engine and be missing from the other. Only universities 
 
 They read different things. In almost every category, Perplexity grounded its answer on editorial coverage and ChatGPT grounded its answer on listings and directories.
 
+Table: Sources each engine leaned on, Dubai, September 2026
+
 | | Sources it leaned on |
 |---|---|
 | Perplexity | GRAZIA, Country & Town House, What's On, Upgraded Points, Manufacturing Digital, Legal 500 |
@@ -72,6 +76,8 @@ Same prompt, two readings of what a "manufacturer" is.
 
 Not below first place. We ran ChatGPT's aesthetic clinics answer three times, minutes apart.
 
+Table: ChatGPT's aesthetic clinics answer across three runs, Dubai, September 2026
+
 | Position | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
 | 1 | Clinic A | Clinic A | Clinic A |
@@ -85,6 +91,8 @@ Clinic A was first every time. Clinic D was the only other clinic in all three r
 
 The engines don't all vary the same amount:
 
+Table: How much each engine varied across three runs, Dubai, September 2026
+
 | Engine | Category | Same #1 in all three runs? | In every run | Different businesses named |
 |---|---|---|---|---|
 | ChatGPT | Clinics | Yes (Clinic A) | 2 | 10 |
@@ -97,6 +105,8 @@ Google's own results page didn't move at all. The organic results and local pack
 ## What happens when one business goes by two names?
 
 The engines split it. One Dubai aesthetic clinic in our results trades under two spellings of its name, which we'll call Name A and Name B. Each surface settled on a different version.
+
+Table: How each surface named one Dubai clinic, September 2026
 
 | Surface | How it named the clinic |
 |---|---|
@@ -116,6 +126,8 @@ Car dealerships showed the opposite. ChatGPT and Perplexity shared a single deal
 
 Google AI Overviews mostly picked from the same consensus names:
 
+Table: Businesses named in Google AI Overviews, and the other engines naming them, Dubai, September 2026
+
 | Category | Named in Google AI Overviews | Also named by |
 |---|---|---|
 | Industrial manufacturers | Manufacturer B, Manufacturer A | Both engines |
@@ -130,6 +142,8 @@ In manufacturers, universities and law firms, every business Google AI Overviews
 ## What does a single-engine, single-run score miss?
 
 Most of the picture. A score taken from one engine once can't show:
+
+Table: What a single-engine, single-run score misses
 
 | What it misses | Evidence from this test |
 |---|---|
@@ -154,5 +168,7 @@ Even the most anchored category reorders. ChatGPT's law firm answer was grounded
 - **Screenshots:** recaptured after the logged run. Answers shift between runs, so every number here comes from the run log.
 
 ---
+
+For a dated example on our own site, see [how MoneyVS nearly doubled its share of AI answers](/case-studies/moneyvs). If you are comparing suppliers, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
 
 **See your own spread across the engines.** Our [free AI visibility report](/#report) shows where your business appears across the AI engines, how you compare with three competitors, and which sources are recommending them instead of you. Delivered on a 15-minute call.

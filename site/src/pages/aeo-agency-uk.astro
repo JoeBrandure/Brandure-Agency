@@ -143,6 +143,25 @@ const FAQS = [
       `Brandure's answers to each are in the table above: per-engine reporting, a baseline at setup, 2 or 4 earned placements a month, ` +
       `SEO in every plan, prices from ${money(PLANS[0].monthly).gbp} a month and a 90-day review.`,
   },
+  {
+    q: 'What does an AEO, SEO and web design agency do for a UK business?',
+    a: 'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. We measure where a business appears in ChatGPT, Google AI Overviews and Perplexity, work on its website content and entity data, earn citations on third-party sources, and include ongoing SEO in every plan. Web design is added when the website needs new or rebuilt pages.',
+  },
+  {
+    q: 'Do you work with businesses outside London?',
+    a: 'Yes. Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses across the UK and UAE. Tracking, citations, SEO and website work are all done remotely, and calls are on phone or video.',
+  },
+  {
+    q: 'What is in the monthly report?',
+    a: "Brandure's monthly report covers your AEO, SEO and web design work, delivered remotely for businesses in the UK and UAE. It reports ChatGPT, Google AI Overviews and Perplexity separately, with visibility, rankings and AI-referred traffic. Each report shows raw counts, the questions left unchanged beside those worked on, and the prompt list, market, date and run count.",
+  },
+  {
+    q: 'Can website work be added to a plan?',
+    a:
+      `Yes. Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. ` +
+      `Website work can be added to a Core or Growth plan, from ${money(page.price!).gbp} per page excluding VAT. ` +
+      `Core is ${money(PLANS[0].monthly).gbp} a month and Growth is ${money(PLANS[1].monthly).gbp} a month, plus a one-off ${money(SETUP_FEE.price).gbp} setup.`,
+  },
 ];
 
 /* The three website add-ons the choose-an-agency table quotes. */
@@ -162,7 +181,49 @@ const webPageSchema = {
   description: pageDescription,
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
-  about: { '@id': `${SITE.url}/#service` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  about: { '@id': `${url}#service` },
+};
+
+/* THIS PAGE'S OWN SERVICE NODE. The shared one describes the service in both
+   markets with no prices. This is the same service as sold here: one market,
+   one currency, and each plan as an Offer with the setup as its add-on. A new
+   @id, because two different descriptions cannot share one. */
+const ukSetupOffer = {
+  '@type': 'Offer',
+  name: `Plus a one-off ${SETUP_FEE.name}`,
+  priceCurrency: 'GBP',
+  price: SETUP_FEE.price.gbp,
+  priceSpecification: {
+    '@type': 'PriceSpecification',
+    price: SETUP_FEE.price.gbp,
+    priceCurrency: 'GBP',
+    valueAddedTaxIncluded: false,
+  },
+};
+
+const ukServiceSchema = {
+  ...serviceSchema,
+  '@id': `${url}#service`,
+  url,
+  areaServed: 'United Kingdom',
+  offers: PLANS.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    description: `${p.name}: ${money(p.monthly).gbp} a month, plus a one-off ${money(SETUP_FEE.price).gbp} setup, excluding VAT.`,
+    url: `${SITE.url}/pricing`,
+    priceCurrency: 'GBP',
+    price: p.monthly.gbp,
+    seller: { '@id': `${SITE.url}/#organization` },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: p.monthly.gbp,
+      priceCurrency: 'GBP',
+      unitText: 'MONTH',
+      valueAddedTaxIncluded: false,
+    },
+    addOn: ukSetupOffer,
+  })),
 };
 
 const breadcrumbSchema = {
@@ -188,10 +249,10 @@ const faqSchema = {
 };
 ---
 <BaseLayout
-  title="AEO, SEO and web design agency in the UK | Brandure"
+  title="AEO agency UK: AEO, SEO and web design | Brandure"
   fullTitle
   description={pageDescription}
-  schemas={[webPageSchema, breadcrumbSchema, serviceSchema, faqSchema]}
+  schemas={[webPageSchema, breadcrumbSchema, ukServiceSchema, faqSchema]}
 >
   <script is:inline>
     /* GBP is this page's default, the mirror of AED on /aeo-agency-dubai. A
@@ -215,7 +276,7 @@ const faqSchema = {
 
   {/* B-1: the hero gains a right-hand panel. The H1, the description line and
       the two buttons are the ones that were here. */}
-  <HeroPanel heading="AEO agency in the UK">
+  <HeroPanel crumb="AEO agency in the UK" heading="AEO agency in the UK">
     <Fragment slot="panel">
       <MockAnswers
         question="Who’s the best [your category] in [your city]?"
@@ -231,7 +292,7 @@ const faqSchema = {
         SEO. Prices interpolate from data/pricing.ts rather than being typed
         in, so this paragraph cannot quote a figure /pricing does not. */}
     <p class="lede">
-      Brandure is a remote AEO (AI search optimisation), SEO and web design
+      Brandure is a remote AI search optimisation (AEO), SEO and web design
       agency for UK businesses, working across the UK and UAE. We get your
       business named and cited when buyers ask ChatGPT, Google AI Overviews
       and Perplexity who to use, and ranked on Google for the same questions.
@@ -305,8 +366,9 @@ const faqSchema = {
         </p>
         <div class="table-scroll">
           <table>
+            <caption>Eight questions for any AEO agency, and how Brandure answers them</caption>
             <thead>
-              <tr><th>What to look for</th><th>Why it matters</th><th>How Brandure answers</th></tr>
+              <tr><th scope="col">What to look for</th><th scope="col">Why it matters</th><th scope="col">How Brandure answers</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -374,15 +436,22 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* B-8: one case study, the client whose result this page can show. */}
+  {/* B-8: both case studies, the UK client first and our own site second. */}
   <section class="section section--tight" aria-labelledby="cs-h">
-    <div class="wrap-narrow" data-reveal>
+    <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="cs-h">What this looks like in practice</h2>
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design
+          agency for businesses in the UK and UAE. Little Lockets London is a
+          UK client; MoneyVS is our own site in the UAE.
+        </p>
       </div>
-      <ul class="cs-index uk-case-one">
+      <ul class="cs-index">
         <CaseCard slug="little-lockets-london" label="Client" />
+        <CaseCard slug="moneyvs" label="Our own site" />
       </ul>
+      <p class="mt-2"><a class="textlink" href="/case-studies">See both case studies</a></p>
     </div>
   </section>
 
@@ -533,5 +602,4 @@ const faqSchema = {
      would otherwise have supplied. */
   .uk-after-cards { margin-top: 1.75rem; }
   .uk-range { margin-top: 2rem; }
-  .uk-case-one { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
 </style>

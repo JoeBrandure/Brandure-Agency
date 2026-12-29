@@ -33,6 +33,10 @@ const LABEL: Record<string, string> = {
   'little-lockets-london': 'Client',
   moneyvs: 'Our own site',
 };
+const MARKET: Record<string, string> = {
+  'little-lockets-london': 'UK',
+  moneyvs: 'UAE',
+};
 const num = (s: string) => parseFloat(s);
 
 const collectionSchema = {
@@ -58,6 +62,7 @@ const collectionSchema = {
 <BaseLayout
   title="Case studies: real AI search results | Brandure"
   fullTitle
+  crumb="Case studies"
   description="Real AI search results for a client and for our own site, measured in ChatGPT, Google AI Overviews and Perplexity, with the dates and counts shown."
   schemas={[collectionSchema]}
 >
@@ -110,6 +115,48 @@ const collectionSchema = {
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <!-- The two headline pairs in one place, dated by month. -->
+  <section class="section section--tight" aria-labelledby="sum-h">
+    <div class="wrap" data-reveal>
+      <div class="prose prose--wide">
+        <h2 id="sum-h">The results in one table</h2>
+        <p>
+          How often AI answers named each business in November and December
+          2026, across ChatGPT, Google AI Overviews and Perplexity.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <caption>Visibility in AI answers, November and December 2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Case study</th><th scope="col">Market</th><th scope="col">Measure</th>
+                <th scope="col">November 2026</th><th scope="col">December 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CASE_STUDIES.map((c) => (
+                <tr>
+                  <td data-label="Case study">{c.chipName}</td>
+                  <td data-label="Market">{MARKET[c.slug]}</td>
+                  <td data-label="Measure">{MEASURE[c.slug].label}</td>
+                  <td data-label="November 2026">{MEASURE[c.slug].before}</td>
+                  <td data-label="December 2026">{MEASURE[c.slug].after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The work behind these results is our
+          {' '}<a href="/services">AEO, SEO and web design services</a>, run on
+          {' '}<a href="/method">the SCAN method</a>. For your market, see
+          {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> or
+          {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
+        </p>
+      </div>
     </div>
   </section>
 

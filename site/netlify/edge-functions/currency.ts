@@ -23,6 +23,13 @@ import type { Context } from "https://edge.netlify.com";
  */
 const AED_COUNTRIES = new Set(["AE", "SA", "QA", "KW", "BH", "OM"]);
 const GBP_COUNTRIES = new Set(["GB"]);
+/* Pages about the UAE market lead with dirhams wherever the request comes
+   from. A default, below the visitor's own stored choice. */
+const AED_PATHS = new Set([
+  "/aeo-agency-dubai",
+  "/guides/aeo-cost-uae",
+  "/guides/aeo-agencies-uae",
+]);
 const COOKIE = "brandure_cur";
 const VALID = new Set(["aed", "gbp", "usd"]);
 
@@ -40,9 +47,10 @@ export default async function (request: Request, context: Context) {
     ?.split("=")[1];
 
   const country = context.geo?.country?.code ?? "";
+  const path = new URL(request.url).pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
   const currency = VALID.has(chosen ?? "")
     ? chosen
-    : AED_COUNTRIES.has(country)
+    : AED_PATHS.has(path) || AED_COUNTRIES.has(country)
       ? "aed"
       : GBP_COUNTRIES.has(country)
         ? "gbp"

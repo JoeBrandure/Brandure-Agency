@@ -6,6 +6,7 @@ summary: "A step-by-step manual method to check if ChatGPT, Google AI Overviews 
 slug: check-whether-chatgpt-recommends-your-business
 byline: Brandure
 date: 2026-10-21
+updated: 2026-12-29
 ---
 To check whether ChatGPT recommends your business, ask it the questions your buyers ask, logged out, from your market, at least three times each, and record who it names, in what order and which sources it cites. Then repeat the same prompts on Google AI Overviews and Perplexity, because each engine reads different sources and will often give you a different answer.
 
@@ -63,6 +64,8 @@ For Google AI Overviews, run it three times even if your position looks stable. 
 
 Record the source as well as the name. Who the engine cited tells you which lever to pull.
 
+Table: What to record for each run
+
 | Field | What to write down | Why it matters |
 |---|---|---|
 | Date and time | When you ran it | Answers change month to month |
@@ -99,7 +102,7 @@ Rerun the same prompts monthly with the same setup. A single check is a snapshot
 
 ## Step 8: Which free first-party reports should you add?
 
-One platform now shows some AI data directly. **Google Search Console** has a generative AI report showing impressions in AI Overviews and AI Mode by page, but not clicks or queries ([Google Search Central](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports); [TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)).
+One platform now shows some AI data directly. **Google Search Console** has a generative AI report showing impressions in Google's AI results by page, but not clicks or queries ([Google Search Central](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports); [TechWyse](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)).
 
 It doesn't cover ChatGPT or Perplexity. For those, the manual method above is still the only way to see what buyers see.
 
@@ -128,4 +131,4 @@ No. Logged-in answers are personalised to you. Your buyers aren't seeing your hi
 
 - [Google Search Central: Introducing Search Generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
 - [TechWyse: Google Search Console now tracks AI search visibility](https://www.techwyse.com/blog/ai/google-search-console-ai-search-reporting)
-- Brandure first-party testing: `best [category] in Dubai`, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [the research](/research/ai-engines-disagree-best-in-dubai).
+- Brandure first-party testing: “best [category] in Dubai”, 7 categories, logged out, UAE location, August and September 2026. Engines covered and the full method are in [ChatGPT vs Perplexity in Dubai: 21 shared names](/research/ai-engines-disagree-best-in-dubai).

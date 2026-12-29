@@ -60,6 +60,7 @@ const schema = {
   name: 'Guides',
   description: 'Practical guides to answer engine optimisation for UK and UAE businesses.',
   url: `${SITE.url}/guides`,
+  inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
   publisher: { '@id': `${SITE.url}/#organization` },
   /* Bare references to each guide's own Article node, which that guide's page
@@ -71,6 +72,7 @@ const schema = {
 <BaseLayout
   title="AEO, SEO and web design guides, UK and UAE | Brandure"
   fullTitle
+  crumb="Guides"
   description="Guides from Brandure, an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses, on agencies, costs and AI visibility."
   schemas={[schema]}
 >
@@ -97,7 +99,7 @@ const schema = {
           and draws on our own testing in Dubai, where we ran the same buying
           questions across the engines and recorded who they named and which
           sources they cited. The underlying data is on our
-          {' '}<a href="/research">research pages</a>.
+          {' '}<a href="/research">Dubai AI search research</a>.
         </p>
       </div>
     </div>
@@ -188,6 +190,11 @@ const schema = {
         <p class="lede">Four guides, in this order, in about an hour.</p>
       </div>
       <StepStrip steps={SESSION} />
+      <p class="mt-2">
+        To see what we do in each market, see
+        {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
+        {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
+      </p>
       <p class="center-row mt-2"><a class="textlink" href="/research">Our published research &rarr;</a></p>
     </div>
   </section>

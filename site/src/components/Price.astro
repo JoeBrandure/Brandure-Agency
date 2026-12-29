@@ -10,14 +10,19 @@ import { money, type Money } from '../data/pricing';
  *
  *   default   one figure, the one the switch has chosen. What a plan card, a
  *             total or a sentence of prose wants.
- *   all       every figure, "AED 6,500 / £1,400 / $1,800". The full price
- *             list only, because that is the page meant to be quoted from and
- *             the one place a reader with no switch still needs all three.
+ *   all       every figure when JavaScript is off, because then there is no
+ *             switch to ask for the others with; the chosen one when it is on.
+ *             Inside .price-list (the full price list on /pricing) every
+ *             figure is shown either way: "£1,400 / AED 6,500 / $1,800".
  *
- * The separators are their own spans rather than literal text, because in the
- * selected-currency state a stray " / " either side of the figure would be
- * worse than useless. Which state applies is decided by data-cur-js on
- * <html>, set in the head, so this never reflows from three figures to one.
+ * WHICH COMES FIRST IN THE MARKUP depends on the page, because a reader of the
+ * text rather than the rendering takes the first figure it meets. The pages a
+ * UK buyer lands on lead with pounds; everything else, the Dubai page
+ * included, leads with dirhams. What a visitor sees is still the switch's.
+ *
+ * The separators are their own spans, hidden unless every figure is shown, so
+ * text extracted without CSS reads "£1,400 / AED 6,500" and not two figures
+ * run together.
  */
 interface Props {
   m: Money;
@@ -25,14 +30,14 @@ interface Props {
 }
 const { m, all = false } = Astro.props;
 const f = money(m);
+const GBP_FIRST = ['/', '/pricing', '/services', '/aeo-agency-uk'];
+const route =
+  Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
+const [a, b, c] = GBP_FIRST.includes(route)
+  ? (['gbp', 'aed', 'usd'] as const)
+  : (['aed', 'gbp', 'usd'] as const);
+const Wrap = all ? 'span' : Fragment;
+const attrs = all ? { class: 'price-all' } : {};
 ---
 
-{
-  all ? (
-    <span class="price-all"
-      ><span class="cur-aed">{f.aed}</span><span class="cur-sep"> / </span><span class="cur-gbp">{f.gbp}</span><span class="cur-sep"> / </span><span class="cur-usd">{f.usd}</span></span
-    >
-  ) : (
-    <><span class="cur-aed">{f.aed}</span><span class="cur-gbp">{f.gbp}</span><span class="cur-usd">{f.usd}</span></>
-  )
-}
+<Wrap {...attrs}><span class={`cur-${a}`}>{f[a]}</span><span class="cur-sep"> / </span><span class={`cur-${b}`}>{f[b]}</span><span class="cur-sep"> / </span><span class={`cur-${c}`}>{f[c]}</span></Wrap>

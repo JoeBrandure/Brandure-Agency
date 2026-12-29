@@ -54,6 +54,7 @@ const contactSchema = {
   description: pageDescription,
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
+  publisher: { '@id': `${SITE.url}/#organization` },
   /* References, not a second copy. The Organization block is defined once in
      BaseLayout; repeating it here would give a consumer two descriptions of
      the same entity to reconcile. */
@@ -127,7 +128,7 @@ const faqSchema = {
             <li class="card ct-card">
               <p class="ct-card__k">Listed on</p>
               <p class="ct-card__v">
-                <a href="https://www.designrush.com/agency/search-engine-optimization"
+                <a href="https://www.designrush.com/agency/profile/brandure-agency"
                    target="_blank" rel="noopener">DesignRush Verified Agency</a>
               </p>
             </li>
@@ -138,6 +139,9 @@ const faqSchema = {
             <p>
               We work remotely across the UK and the UAE, with Dubai as our
               base. Calls are on phone or video.
+            </p>
+            <p>
+              See our <a href="/services">AEO, SEO and web design services</a>.
             </p>
           </div>
         </div>

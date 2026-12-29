@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BrowserFrame from '../../components/BrowserFrame.astro';
+import CaseMethod from '../../components/CaseMethod.astro';
 import CaseLead from '../../components/CaseLead.astro';
 import { SITE } from '../../consts';
 import { CASE_STUDIES } from '../../data/case-studies';
 
 const cs = CASE_STUDIES[1];
 const url = `${SITE.url}/case-studies/${cs.slug}`;
+
+/* One pair of dates for the Article node and the visible line. MODIFIED moves
+   only when the page's content does. */
+const PUBLISHED = '2026-12-11';
+const MODIFIED = '2026-12-29';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -17,13 +23,26 @@ const articleSchema = {
     'MoneyVS went from 2.9% to 5.4% of AI answers between Day 0 on 10 Nov 2026 and 3–9 Dec 2026, measured separately in ChatGPT, Google AI Overviews and Perplexity.',
   url,
   mainEntityOfPage: url,
-  datePublished: '2026-12-11',
-  dateModified: '2026-12-11',
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED,
   image: [`${SITE.url}${cs.image}`],
   inLanguage: 'en-GB',
   author: { '@id': `${SITE.url}/about#person` },
   publisher: { '@id': `${SITE.url}/#organization` },
   isPartOf: { '@id': `${SITE.url}/#website` },
+};
+
+/* The page's own trail, through the hub. The one BaseLayout derives has no
+   entry for /case-studies and went straight from Home to the page title. */
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Case studies', item: `${SITE.url}/case-studies` },
+    { '@type': 'ListItem', position: 3, name: 'MoneyVS case study', item: url },
+  ],
 };
 
 /* Citations of MoneyVS pages in the 3–9 Dec read. Google AI Overviews is nil,
@@ -45,14 +64,19 @@ const CIRC = 2 * Math.PI * R;
 ---
 
 <BaseLayout
-  title="MoneyVS case study: AEO, SEO and web design"
+  title="MoneyVS case study: AEO, SEO and web design | Brandure"
+  fullTitle
+  ogType="article"
   description="MoneyVS nearly doubled its share of AI answers, 2.9% to 5.4%, between 10 Nov and 9 Dec 2026. Our own site, measured per engine and reported in full."
-  schemas={[articleSchema]}
+  schemas={[articleSchema, breadcrumbSchema]}
 >
   <article class="cs">
     <!-- 1 — chip, headline, own-site label, where it started / what we did, image -->
     <section class="section cs-top">
       <div class="wrap">
+        <nav aria-label="Breadcrumb" class="meta rs-crumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/case-studies">Case studies</a>
+        </nav>
         <p class="cs-chip">{cs.chip}</p>
         <h1 class="cs-h1">{cs.headline}</h1>
 
@@ -118,8 +142,8 @@ const CIRC = 2 * Math.PI * R;
         { label: 'Citations of MoneyVS pages', before: '68', after: '195' },
         { label: 'Mentions', before: '58', after: '116' },
       ]}
-      source="From our own tracking: questions that don&rsquo;t name the business, across all three engines."
-      footnote="The set of tracked questions grew from 164 to 195 between these reads, so mention and citation counts aren't like-for-like. Visibility, a share of answers, is the fairer comparison."
+      source="From our own tracking: questions that don’t name the business, across all three engines."
+      footnote="The set of tracked questions grew from 40 to 56 between these reads (November to December 2026), so visibility isn’t strictly like-for-like."
     />
 
     <!-- 3 — chart cards -->
@@ -228,10 +252,28 @@ const CIRC = 2 * Math.PI * R;
       </div>
     </section>
 
+    <!-- how it was measured, and when the page last changed -->
+    <CaseMethod questions={[40, 56]} published={PUBLISHED} modified={MODIFIED} />
+
     <!-- 5 — closing -->
     <section class="section section--tight" aria-labelledby="close-h">
       <div class="wrap cs-close">
         <h2 id="close-h" class="cs-close__t">Services: AEO, SEO and web design.</h2>
+        <div class="cs-close__more">
+          <p>
+            Brandure is a remote AI search optimisation (AEO), SEO and web design agency
+            working across the UK and UAE.
+          </p>
+          <ul>
+            <li><a href="/services">AEO, SEO and web design services</a></li>
+            <li><a href="/aeo-agency-uk">AEO, SEO and web design agency for UK businesses</a></li>
+            <li><a href="/aeo-agency-dubai">AEO, SEO and web design agency in Dubai</a></li>
+            <li><a href="/guides/aeo-agencies-uae">AEO agencies in the UAE compared</a></li>
+            <li><a href="/research/dubai-companies-writing-the-sources-ai-quotes">Dubai companies writing the articles AI quotes</a></li>
+            <li><a href="/case-studies">All case studies</a></li>
+            <li><a href="/contact">Contact Brandure</a></li>
+          </ul>
+        </div>
         <a class="btn" href="/#report">Get your free AI visibility report</a>
       </div>
     </section>

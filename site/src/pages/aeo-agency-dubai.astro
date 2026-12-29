@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
+import PlanTable from '../components/PlanTable.astro';
 import PlanCards from '../components/PlanCards.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Price from '../components/Price.astro';
@@ -18,8 +19,7 @@ import MockAnswers from '../components/viz/MockAnswers.astro';
 import CardGrid from '../components/viz/CardGrid.astro';
 import StepStrip from '../components/viz/StepStrip.astro';
 import Range from '../components/viz/Range.astro';
-/* The shared Service node: one definition, emitted here as on / and
-   /pricing, pointing at the one priced catalog on /pricing. */
+/* The shared Service node, which this page narrows to Dubai below. */
 import { serviceSchema } from '../lib/schema';
 
 /* AEO AGENCY DUBAI — a local landing page for "AEO agency Dubai".
@@ -40,6 +40,14 @@ const url = `${SITE.url}/aeo-agency-dubai`;
 const page = ADDONS.find((a) => a.key === 'page')!;
 const tom = TESTIMONIALS.find((t) => t.brand === 'Lurio')!;
 
+/* The price table under "Prices in Dubai", in the HTML for a reader or an
+   engine that takes tables. Same source as the cards above it. */
+const DUBAI_PRICES = [
+  ...PLANS.map((p) => ({ item: `${p.name} plan`, price: p.monthly, billing: 'Monthly' })),
+  { item: SETUP_FEE.name, price: SETUP_FEE.price, billing: 'One-off' },
+  { item: page.label, price: page.price!, billing: 'Per page, one-off' },
+];
+
 /* THE COST ANSWER, ONCE. It is the bottom FAQ's answer and the body answer
    under "How much does an AEO agency cost in Dubai?", so the two cannot say
    different things, and the figures interpolate from data/pricing.ts rather
@@ -54,13 +62,23 @@ const DUBAI_COST_ANSWER =
    press, and Google AI Overviews draws from its own eligible pool and rotates
    which source it credits" — said the same thing in one run-on clause that
    named two engines jointly. Split per engine it is the same claim, readable
-   one card at a time, which is how an answer engine takes it. */
-const ENGINE_CARDS = [
-  { h: 'ChatGPT', p: 'Leans on the directories and ranked lists your category already has.' },
-  { h: 'Perplexity', p: 'Leans on editorial and press.' },
+   one row at a time. The last column is the work this page already describes
+   for each of them, under "What does an AEO agency do". */
+const ENGINE_ROWS = [
   {
-    h: 'Google AI Overviews',
-    p: 'Draws from its own eligible pool and rotates which source it credits.',
+    engine: 'ChatGPT',
+    reads: 'Leans on the directories and ranked lists your category already has.',
+    work: 'Placements on the Dubai directories and ranked lists it quotes.',
+  },
+  {
+    engine: 'Perplexity',
+    reads: 'Leans on editorial and press.',
+    work: 'Placements in the publications it quotes.',
+  },
+  {
+    engine: 'Google AI Overviews',
+    reads: 'Draws from its own eligible pool and rotates which source it credits.',
+    work: 'Google Business Profile and entity fixes, so your name, category and location stay consistent.',
   },
 ];
 
@@ -101,6 +119,14 @@ const FAQS = [
     a: DUBAI_COST_ANSWER,
   },
   {
+    q: 'Is there a setup fee for AEO in Dubai?',
+    a: `Yes. Brandure charges a one-off ${money(SETUP_FEE.price).aed} AI search and SEO setup on top of your monthly plan, completed in 10 working days, before monthly work starts. It excludes 5% VAT.`,
+  },
+  {
+    q: 'What’s the minimum term for a Dubai business?',
+    a: 'A six-month initial term with a 90-day review. If your citation share hasn’t moved against your baseline by day 90, you can end the engagement. After six months it’s rolling monthly.',
+  },
+  {
     q: 'How long does AEO take to work in Dubai?',
     a: 'Technical and Google Business Profile fixes can show within weeks. Earned citations usually take two to three months to show consistently across the engines.',
   },
@@ -129,6 +155,13 @@ const FAQS = [
 const pageDescription =
   'Brandure is an AI search optimisation (AEO), SEO and web design agency in Dubai. Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity.';
 
+/* The last time this page's content changed, shown at the foot of the page and
+   used as the WebPage's dateModified. Not a build date. */
+const UPDATED = '2026-12-29';
+const updatedHuman = new Date(UPDATED).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric',
+});
+
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -137,8 +170,51 @@ const webPageSchema = {
   name: 'AEO agency in Dubai',
   description: pageDescription,
   inLanguage: 'en-GB',
+  dateModified: UPDATED,
   isPartOf: { '@id': `${SITE.url}/#website` },
-  about: { '@id': `${SITE.url}/#service` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+  about: { '@id': `${url}#service` },
+};
+
+/* THIS PAGE'S OWN SERVICE NODE. The shared one describes the service in both
+   markets with no prices. This is the same service as sold here: one market,
+   one currency, and each plan as an Offer with the setup as its add-on. A new
+   @id, because two different descriptions cannot share one. */
+const dubaiSetupOffer = {
+  '@type': 'Offer',
+  name: `Plus a one-off ${SETUP_FEE.name}`,
+  priceCurrency: 'AED',
+  price: SETUP_FEE.price.aed,
+  priceSpecification: {
+    '@type': 'PriceSpecification',
+    price: SETUP_FEE.price.aed,
+    priceCurrency: 'AED',
+    valueAddedTaxIncluded: false,
+  },
+};
+
+const dubaiServiceSchema = {
+  ...serviceSchema,
+  '@id': `${url}#service`,
+  url,
+  areaServed: 'United Arab Emirates',
+  offers: PLANS.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    description: `${p.name}: ${money(p.monthly).aed} a month, plus a one-off ${money(SETUP_FEE.price).aed} setup, excluding VAT.`,
+    url: `${SITE.url}/pricing`,
+    priceCurrency: 'AED',
+    price: p.monthly.aed,
+    seller: { '@id': `${SITE.url}/#organization` },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: p.monthly.aed,
+      priceCurrency: 'AED',
+      unitText: 'MONTH',
+      valueAddedTaxIncluded: false,
+    },
+    addOn: dubaiSetupOffer,
+  })),
 };
 
 const breadcrumbSchema = {
@@ -183,10 +259,10 @@ const faqSchema = {
 };
 ---
 <BaseLayout
-  title="AEO, SEO and web design agency in Dubai | Brandure"
+  title="AEO agency Dubai: AEO, SEO and web design | Brandure"
   fullTitle
   description={pageDescription}
-  schemas={[webPageSchema, breadcrumbSchema, serviceSchema, faqSchema]}
+  schemas={[webPageSchema, breadcrumbSchema, dubaiServiceSchema, faqSchema]}
 >
   <script is:inline>
     /* AED is this page's default. A visitor who has already picked pounds
@@ -217,7 +293,7 @@ const faqSchema = {
       the two buttons are the ones that were here; what is new beside them is a
       picture of the problem the page then sells against — one question, three
       engines, three different answers. */}
-  <HeroPanel heading="AEO agency in Dubai">
+  <HeroPanel crumb="AEO agency in Dubai" heading="AEO agency in Dubai">
     <Fragment slot="panel">
       <MockAnswers
         question="Who’s the best [your category] in [your city]?"
@@ -254,6 +330,22 @@ const faqSchema = {
     </div>
   </HeroPanel>
 
+  {/* N-08: what it costs, straight after the hero. The full answer, with the
+      market range, is under #cost-h further down. */}
+  <section class="section section--tight" aria-labelledby="brief-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2 id="brief-h">What our Dubai plans cost</h2>
+        <p>
+          Brandure charges <Price m={PLANS[0].monthly} /> a month ({PLANS[0].name})
+          {' '}or <Price m={PLANS[1].monthly} /> a month ({PLANS[1].name}), plus a
+          {' '}one-off <Price m={SETUP_FEE.price} /> AI search and SEO setup,
+          {' '}excluding 5% VAT. See <a href="#cost-h">what Dubai businesses usually pay</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
   {/* B-2: the proof strip. Three of the shared market figures and one of our
       own Dubai measurement, each with its picture drawn beside it. The Seer
       Interactive 35% figure came out of the shared set entirely in Batch B. */}
@@ -278,7 +370,7 @@ const faqSchema = {
       <div class="prose">
         <h2>Who Brandure is</h2>
         <p>
-          Brandure is a remote AEO (AI search optimisation), SEO and web design
+          Brandure is a remote AI search optimisation (AEO), SEO and web design
           agency serving the UAE and the UK, with Dubai as its base. We help
           businesses get named and cited in the answers ChatGPT, Google AI
           Overviews and Perplexity give their buyers, and ranked on Google for
@@ -310,10 +402,26 @@ const faqSchema = {
         </p>
       </div>
 
-      {/* B-4: what each engine reads, one card each. Same claim the paragraph
-          above used to carry in a single run-on clause that named two of the
-          three jointly. */}
-      <CardGrid cols={3} items={ENGINE_CARDS} />
+      {/* What each engine reads, one row each. */}
+      <div class="prose dub-after-cards">
+        <div class="table-scroll">
+          <table>
+            <caption>What each AI engine reads in Dubai, and what we do about it</caption>
+            <thead>
+              <tr><th scope="col">Engine</th><th scope="col">What it reads</th><th scope="col">What we work on</th></tr>
+            </thead>
+            <tbody>
+              {ENGINE_ROWS.map((r) => (
+                <tr>
+                  <td data-label="Engine">{r.engine}</td>
+                  <td data-label="What it reads">{r.reads}</td>
+                  <td data-label="What we work on">{r.work}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <div class="prose dub-after-cards">
         <p>
@@ -328,9 +436,13 @@ const faqSchema = {
           everyone else, and a breakdown of <a href="/guides/aeo-cost-uae">what
           AEO costs in Dubai and the UAE</a> at each level.
         </p>
+        <p>
+          One of our tests looked at
+          {' '}<a href="/research/dubai-companies-writing-the-sources-ai-quotes">Dubai companies writing the articles AI quotes</a>.
+        </p>
         <p><a href="/research">Read our Dubai research &rarr;</a></p>
 
-        <h2>What we do for Dubai businesses</h2>
+        <h2>What does an AEO agency do for Dubai businesses?</h2>
       </div>
       <CardGrid cols={3} items={DO_CARDS} />
       <div class="prose dub-after-cards">
@@ -349,6 +461,15 @@ const faqSchema = {
       <ul class="cs-index dub-case-one">
         <CaseCard slug="moneyvs" label="Our own site" />
       </ul>
+      <p class="mt-2">
+        Brandure is a remote AI search optimisation (AEO), SEO and web design
+        agency for businesses in the UK and UAE. MoneyVS is our own site in the
+        UAE: between November and December 2026, its share of AI answers went
+        from 2.9% to 5.4%. In the UK, Google AI Overviews named our client
+        Little Lockets London in 38 of 70 answers in November 2026; read the
+        {' '}<a href="/case-studies/little-lockets-london">Little Lockets London case study</a>
+        {' '}or see <a href="/case-studies">all case studies</a>.
+      </p>
     </div>
   </section>
 
@@ -379,15 +500,16 @@ const faqSchema = {
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
         <h2 id="incl-h">What&rsquo;s included</h2>
-        <ul>
-          <li>ChatGPT, Google AI Overviews and Perplexity, each tracked separately.</li>
-          <li>Ongoing SEO for your priority pages.</li>
-          <li>Earned citation placements each month, on the sources the engines quote.</li>
-          <li>{SETUP_FEE.name}, a one-off fee on top of your monthly plan.</li>
-          <li>Website work, added to your plan when your site is the blocker.</li>
-        </ul>
+      </div>
+      <PlanTable caption="What the Core and Growth plans include in Dubai" prices={false} />
+      <div class="prose dub-after-cards">
+        <p>
+          Earned citation placements are on the sources the engines quote.
+          Website work is added to your plan when your site is the blocker.
+        </p>
+        <p>Every plan starts with {SETUP_FEE.name}, a one-off fee on top of your monthly plan.</p>
 
-        <h2>How we measure</h2>
+        <h2>How do you measure AEO results in Dubai?</h2>
         <p>
           We track whether you are named and cited in ChatGPT, Google AI
           Overviews and Perplexity, each reported separately, against a
@@ -432,6 +554,23 @@ const faqSchema = {
       </div>
 
       <div class="prose">
+        <div class="table-scroll">
+          <table>
+            <caption>Brandure prices in Dubai (excludes 5% VAT)</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Billing</th></tr>
+            </thead>
+            <tbody>
+              {DUBAI_PRICES.map((r) => (
+                <tr>
+                  <td data-label="Item">{r.item}</td>
+                  <td data-label="Price"><Price m={r.price} /></td>
+                  <td data-label="Billing">{r.billing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {/* Astro collapses the newline between a close tag and the text on the
             next line, which is how "a month." and "One category" ran together
             in the list this replaced. Every space that has to survive is
@@ -525,6 +664,7 @@ const faqSchema = {
           </details>
         ))}
       </div>
+      <p class="note-sm mt-2">Last updated <time datetime={UPDATED}>{updatedHuman}</time></p>
     </div>
   </section>
 

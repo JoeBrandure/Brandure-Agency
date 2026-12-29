@@ -100,6 +100,7 @@ const SETS = PROMPT_SETS.map((s) => ({
 
       <div class="table-scroll" tabindex="0" role="region" aria-label={`${s.sector} example prompts across ${TRACKED_MARKS.length} answer engines`}>
         <table class="surface-table">
+          <caption class="sr-only">{`${s.sector}: example buyer questions, and what each engine shows`}</caption>
           <thead>
             <tr>
               <th scope="col">Prompt</th>

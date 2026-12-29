@@ -28,9 +28,23 @@ interface Props {
   schemas?: object[];
   /** Path to the generated OG image for this page. */
   ogImage?: string;
+  /** Open Graph type. 'article' on guides, research and case studies. */
+  ogType?: 'website' | 'article';
+  /** The page's short name, for the last rung of the derived breadcrumb. The
+   *  <title> is a result-page line with a brand suffix, not a page name. */
+  crumb?: string;
 }
 
-const { title, description, noindex = false, schemas = [], ogImage, fullTitle = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  schemas = [],
+  ogImage,
+  fullTitle = false,
+  ogType = 'website',
+  crumb,
+} = Astro.props;
 
 /* With `build.format: 'file'`, Astro.url.pathname is the OUTPUT FILE PATH —
    /index.html, /research/foo.html — not the route Netlify serves. This was
@@ -98,6 +112,22 @@ const organizationSchema = {
   },
   /* Deduplicated at build time rather than trusted to stay unique by hand. */
   sameAs: [...new Set(SITE.sameAs)],
+  /* Where this site itself talks about the organisation's results and
+     reviews. Pages of ours, so they are not sameAs, which is for profiles of
+     the same entity elsewhere. No Review or AggregateRating markup. */
+  subjectOf: [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE.url}/case-studies#page`,
+      url: `${SITE.url}/case-studies`,
+      name: 'Case studies',
+    },
+    {
+      '@type': 'WebPage',
+      url: `${SITE.url}/faq#reviews`,
+      name: 'Reviews of Brandure',
+    },
+  ],
   /* All three services this agency sells, each under the name it is sold
      by, plus the synonyms the field has not settled on. "Web design" was
      the gap: the list had "AI-ready websites", which is what we call the
@@ -190,7 +220,7 @@ function breadcrumbTrail() {
   if (segments.length > 1 && SECTIONS[segments[0]]) {
     items.push({ name: SECTIONS[segments[0]], item: `${SITE.url}/${segments[0]}` });
   }
-  items.push({ name: title, item: canonical.href });
+  items.push({ name: crumb ?? title, item: canonical.href });
 
   return {
     '@context': 'https://schema.org',
@@ -226,7 +256,7 @@ const allSchemas = [
 <html lang="en-GB" class="no-js" data-cur="usd">
   <head>
     <meta charset="utf-8" />
-    {/* THE FULL PRICE LIST NEEDS TO KNOW JS EXISTS BEFORE FIRST PAINT. It
+    {/* AN "ALL" PRICE NEEDS TO KNOW JS EXISTS BEFORE FIRST PAINT. It
         prints all three currencies by default, because without a working
         switch a reader cannot ask for the other two; with JS it follows the
         chosen one like every other price. Deciding that here rather than when
@@ -244,7 +274,7 @@ const allSchemas = [
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

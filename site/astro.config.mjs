@@ -151,6 +151,19 @@ function gitLastmod(fileFromRepoRoot) {
   }
 }
 
+/* Use when the latest change to a route's mapped files did not change that
+   route's published content. ignoredThrough = the latest non-content commit
+   time; contentDate = the time of the last real content change. A later commit
+   takes precedence automatically. Remove an entry once it is superseded. */
+/** @type {Record<string, { ignoredThrough: string, contentDate: string }>} */
+const LASTMOD_NON_CONTENT = {
+  // 9bcd3ef added a publisher and a short breadcrumb name to the markup only.
+  '/privacy': {
+    ignoredThrough: '2026-12-29T22:08:49Z',
+    contentDate: '2026-12-29T18:39:09Z',
+  },
+};
+
 /* The file each URL is actually built from. Guides and research pieces map to
    their Markdown, never to [slug].astro: the template is older than the
    content and would date every piece to the same commit. /faq and /pricing
@@ -186,6 +199,11 @@ function lastmodFor(url) {
   const files = PAGE_SOURCES[path] ?? collectionSource(path);
   if (!files) return undefined;
   const dates = files.map(gitLastmod).filter(Boolean).sort();
+  const held = LASTMOD_NON_CONTENT[path];
+  if (held && dates.length) {
+    const latest = dates[dates.length - 1];
+    if (Date.parse(latest) <= Date.parse(held.ignoredThrough)) return held.contentDate;
+  }
   return dates.length ? dates[dates.length - 1] : undefined;
 }
 

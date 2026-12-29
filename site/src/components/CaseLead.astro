@@ -3,11 +3,14 @@
  * The lead numbers block: four before/after pairs, each showing the two dated
  * values side by side.
  *
- * Deliberately has no percentage badge, no arrow and no computed delta. Two of
- * the four rows are counts taken from question sets of different sizes, so a
+ * The pairs deliberately have no percentage badge and no arrow. Two of the
+ * four rows are counts taken from question sets of different sizes, so a
  * single "+44%" next to them would be arithmetic presented as a result. The
- * footnote says so, and the pair shows both dated values and lets the reader
- * do the comparison the footnote recommends.
+ * footnote says so.
+ *
+ * Under them, the same figures as a real table for a reader or an engine that
+ * takes tables. Its Change column is the plain difference between the two
+ * values printed beside it: points for a share, a count for a count.
  */
 interface Pair {
   label: string;
@@ -26,6 +29,17 @@ interface Props {
 }
 const { heading, subheading, beforeLabel, afterLabel, pairs, source, footnote, id = 'lead' } =
   Astro.props;
+
+/* The pairs' labels are short because the heading above them carries the year.
+   The table is quoted on its own, so its heads carry the full dates. */
+const y = (l: string) => `${l} 2026`;
+
+const change = (p: Pair) => {
+  const share = p.before.endsWith('%');
+  const d = parseFloat(p.after) - parseFloat(p.before);
+  const n = Math.abs(d).toFixed(share ? 1 : 0);
+  return `${d < 0 ? '−' : '+'}${n}${share ? ' points' : ''}`;
+};
 ---
 
 <section class="section section--tight cs-lead" aria-labelledby={`${id}-h`}>
@@ -53,5 +67,29 @@ const { heading, subheading, beforeLabel, afterLabel, pairs, source, footnote, i
 
     <p class="cs-src">{source}</p>
     <p class="cs-note">{footnote}</p>
+
+    <details class="fa cs-lead__t">
+      <summary class="fa__q">The same figures as a table</summary>
+      <div class="fa__a prose">
+        <div class="table-scroll">
+          <table>
+            <caption>Unbranded questions, all three engines: {y(beforeLabel)}, and {y(afterLabel)}</caption>
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col">{y(beforeLabel)}</th><th scope="col">{y(afterLabel)}</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody>
+              {pairs.map((p) => (
+                <tr>
+                  <td data-label="Metric">{p.label}</td>
+                  <td data-label={y(beforeLabel)}>{p.before}</td>
+                  <td data-label={y(afterLabel)}>{p.after}</td>
+                  <td data-label="Change">{change(p)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </div>
 </section>

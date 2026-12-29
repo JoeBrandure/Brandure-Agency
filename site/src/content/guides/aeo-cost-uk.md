@@ -83,8 +83,14 @@ Most UK businesses pay £2,000–5,000 a month. Starter packages begin around £
 **How much does a GEO or AEO audit cost in the UK?**
 Usually £1,500–5,000 as a one-off. Some agencies credit the audit against the first month, and some, including Brandure, offer a free initial visibility report.
 
-**Is GEO more expensive than AEO?**
-Agencies use the terms interchangeably in the UK. Price follows scope (how many questions, markets and placements), not the label.
+**How much is an AEO agency setup fee in the UK?**
+A one-off audit or setup typically costs £1,500–5,000. Brandure’s is a one-off £750, on top of either plan, excluding 20% VAT.
+
+**What’s the minimum contract for an AEO agency in the UK?**
+It varies by agency, so ask for it in writing. Brandure’s is a six-month initial term with a 90-day review: if your citation share hasn’t moved against your baseline by day 90, you can end the engagement.
+
+**How much does AEO cost for a small business in the UK?**
+Starter programmes typically run £800–2,000 a month. Brandure’s Core plan is £1,400 a month plus a one-off £750 setup, excluding 20% VAT.
 
 **How long before AEO shows results?**
 Technical and entity fixes can show within weeks. Third-party citation work usually takes two to three months to show consistently across engines.

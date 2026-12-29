@@ -86,6 +86,15 @@ No. GEO and AEO describe the same work in the UAE market, and agencies price the
 **How much does an AI visibility audit cost in the UAE?**
 Usually AED 3,500–10,000 as a one-off. Some agencies, including Brandure, offer a free initial visibility report before any paid work.
 
+**How much is an AEO agency setup fee in the UAE?**
+A one-off audit typically costs AED 3,500–10,000, and a setup project AED 5,000–25,000. Brandure’s setup is a one-off AED 3,500, on top of either plan, excluding 5% VAT.
+
+**What’s the minimum contract for an AEO agency in the UAE?**
+It varies by agency, so ask for it in writing. Brandure’s is a six-month initial term with a 90-day review: if your citation share hasn’t moved against your baseline by day 90, you can end the engagement.
+
+**How much does AEO cost for a small business in the UAE?**
+SME programmes typically run AED 5,000–15,000 a month. Brandure’s Core plan is AED 6,500 a month plus a one-off AED 3,500 setup, excluding 5% VAT.
+
 **How long before AEO shows results?**
 Technical and entity fixes can change what AI engines say within weeks. Third-party citation work usually takes two to three months to show up consistently across engines.
 

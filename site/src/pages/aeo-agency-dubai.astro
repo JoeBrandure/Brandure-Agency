@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
+import PlanTable from '../components/PlanTable.astro';
 import PlanCards from '../components/PlanCards.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Price from '../components/Price.astro';
@@ -39,6 +40,14 @@ const url = `${SITE.url}/aeo-agency-dubai`;
 const page = ADDONS.find((a) => a.key === 'page')!;
 const tom = TESTIMONIALS.find((t) => t.brand === 'Lurio')!;
 
+/* The price table under "Prices in Dubai", in the HTML for a reader or an
+   engine that takes tables. Same source as the cards above it. */
+const DUBAI_PRICES = [
+  ...PLANS.map((p) => ({ item: `${p.name} plan`, price: p.monthly, billing: 'Monthly' })),
+  { item: SETUP_FEE.name, price: SETUP_FEE.price, billing: 'One-off' },
+  { item: page.label, price: page.price!, billing: 'Per page, one-off' },
+];
+
 /* THE COST ANSWER, ONCE. It is the bottom FAQ's answer and the body answer
    under "How much does an AEO agency cost in Dubai?", so the two cannot say
    different things, and the figures interpolate from data/pricing.ts rather
@@ -53,13 +62,23 @@ const DUBAI_COST_ANSWER =
    press, and Google AI Overviews draws from its own eligible pool and rotates
    which source it credits" — said the same thing in one run-on clause that
    named two engines jointly. Split per engine it is the same claim, readable
-   one card at a time, which is how an answer engine takes it. */
-const ENGINE_CARDS = [
-  { h: 'ChatGPT', p: 'Leans on the directories and ranked lists your category already has.' },
-  { h: 'Perplexity', p: 'Leans on editorial and press.' },
+   one row at a time. The last column is the work this page already describes
+   for each of them, under "What does an AEO agency do". */
+const ENGINE_ROWS = [
   {
-    h: 'Google AI Overviews',
-    p: 'Draws from its own eligible pool and rotates which source it credits.',
+    engine: 'ChatGPT',
+    reads: 'Leans on the directories and ranked lists your category already has.',
+    work: 'Placements on the Dubai directories and ranked lists it quotes.',
+  },
+  {
+    engine: 'Perplexity',
+    reads: 'Leans on editorial and press.',
+    work: 'Placements in the publications it quotes.',
+  },
+  {
+    engine: 'Google AI Overviews',
+    reads: 'Draws from its own eligible pool and rotates which source it credits.',
+    work: 'Google Business Profile and entity fixes, so your name, category and location stay consistent.',
   },
 ];
 
@@ -303,6 +322,22 @@ const faqSchema = {
     </div>
   </HeroPanel>
 
+  {/* N-08: what it costs, straight after the hero. The full answer, with the
+      market range, is under #cost-h further down. */}
+  <section class="section section--tight" aria-labelledby="brief-h">
+    <div class="wrap-narrow" data-reveal>
+      <div class="prose">
+        <h2 id="brief-h">What our Dubai plans cost</h2>
+        <p>
+          Brandure charges <Price m={PLANS[0].monthly} /> a month ({PLANS[0].name})
+          {' '}or <Price m={PLANS[1].monthly} /> a month ({PLANS[1].name}), plus a
+          {' '}one-off <Price m={SETUP_FEE.price} /> AI search and SEO setup,
+          {' '}excluding 5% VAT. See <a href="#cost-h">what Dubai businesses usually pay</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
   {/* B-2: the proof strip. Three of the shared market figures and one of our
       own Dubai measurement, each with its picture drawn beside it. The Seer
       Interactive 35% figure came out of the shared set entirely in Batch B. */}
@@ -359,10 +394,26 @@ const faqSchema = {
         </p>
       </div>
 
-      {/* B-4: what each engine reads, one card each. Same claim the paragraph
-          above used to carry in a single run-on clause that named two of the
-          three jointly. */}
-      <CardGrid cols={3} items={ENGINE_CARDS} />
+      {/* What each engine reads, one row each. */}
+      <div class="prose dub-after-cards">
+        <div class="table-scroll">
+          <table>
+            <caption>What each AI engine reads in Dubai, and what we do about it</caption>
+            <thead>
+              <tr><th scope="col">Engine</th><th scope="col">What it reads</th><th scope="col">What we work on</th></tr>
+            </thead>
+            <tbody>
+              {ENGINE_ROWS.map((r) => (
+                <tr>
+                  <td data-label="Engine">{r.engine}</td>
+                  <td data-label="What it reads">{r.reads}</td>
+                  <td data-label="What we work on">{r.work}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <div class="prose dub-after-cards">
         <p>
@@ -379,7 +430,7 @@ const faqSchema = {
         </p>
         <p><a href="/research">Read our Dubai research &rarr;</a></p>
 
-        <h2>What we do for Dubai businesses</h2>
+        <h2>What does an AEO agency do for Dubai businesses?</h2>
       </div>
       <CardGrid cols={3} items={DO_CARDS} />
       <div class="prose dub-after-cards">
@@ -428,15 +479,16 @@ const faqSchema = {
     <div class="wrap-narrow" data-reveal>
       <div class="prose">
         <h2 id="incl-h">What&rsquo;s included</h2>
-        <ul>
-          <li>ChatGPT, Google AI Overviews and Perplexity, each tracked separately.</li>
-          <li>Ongoing SEO for your priority pages.</li>
-          <li>Earned citation placements each month, on the sources the engines quote.</li>
-          <li>{SETUP_FEE.name}, a one-off fee on top of your monthly plan.</li>
-          <li>Website work, added to your plan when your site is the blocker.</li>
-        </ul>
+      </div>
+      <PlanTable caption="What the Core and Growth plans include in Dubai" prices={false} />
+      <div class="prose dub-after-cards">
+        <p>
+          Earned citation placements are on the sources the engines quote.
+          Website work is added to your plan when your site is the blocker.
+        </p>
+        <p>Every plan starts with {SETUP_FEE.name}, a one-off fee on top of your monthly plan.</p>
 
-        <h2>How we measure</h2>
+        <h2>How do you measure AEO results in Dubai?</h2>
         <p>
           We track whether you are named and cited in ChatGPT, Google AI
           Overviews and Perplexity, each reported separately, against a
@@ -481,6 +533,23 @@ const faqSchema = {
       </div>
 
       <div class="prose">
+        <div class="table-scroll">
+          <table>
+            <caption>Brandure prices in Dubai (excludes 5% VAT)</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Billing</th></tr>
+            </thead>
+            <tbody>
+              {DUBAI_PRICES.map((r) => (
+                <tr>
+                  <td data-label="Item">{r.item}</td>
+                  <td data-label="Price"><Price m={r.price} /></td>
+                  <td data-label="Billing">{r.billing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {/* Astro collapses the newline between a close tag and the text on the
             next line, which is how "a month." and "One category" ran together
             in the list this replaced. Every space that has to survive is

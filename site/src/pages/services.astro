@@ -8,6 +8,7 @@ import Timeline from '../components/viz/Timeline.astro';
 import { PACKAGES, ENGINES_SENTENCE, NOT_SEO, SETUP, TERMS, SERVICE_FAQS, STAGES } from '../data/content';
 import { PLANS, SETUP_FEE, ADDONS } from '../data/pricing';
 import Price from '../components/Price.astro';
+import PlanTable from '../components/PlanTable.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import { SCAN } from '../data/method';
 import { SITE } from '../consts';
@@ -494,6 +495,12 @@ const FEEDS = [
         ))}
       </div>
 
+      {/* N-12: the same two plans as a table, in the HTML, for a reader or an
+          engine that wants the difference between them in one place. */}
+      <div class="svc-plan-table">
+        <PlanTable caption="Core and Growth, compared (excludes VAT)" />
+      </div>
+
       {/* Website work is the third thing we sell and the only one that is
           not in a plan, so it is stated here rather than left to the section
           three up. Same Price component, so it follows the switch. */}
@@ -718,4 +725,5 @@ const FEEDS = [
     background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
     border-color: transparent; color: #fff; font-size: var(--small);
   }
+  .svc-plan-table { margin: 2rem 0 1.5rem; }
 </style>

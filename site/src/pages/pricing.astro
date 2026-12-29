@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { PACKAGES, FREE_OFFER } from '../data/content';
 import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, faqText, money, TERM_AND_EXIT } from '../data/pricing';
 import FaqAnswer from '../components/FaqAnswer.astro';
+import PlanTable from '../components/PlanTable.astro';
 import PriceBuilder from '../components/PriceBuilder.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
@@ -52,22 +53,6 @@ const TILES = [
   'Setup in 10 working days',
   TERM_AND_EXIT,
   'Prices exclude VAT (UAE 5%, UK 20%)',
-] as const;
-
-/* THE PLAN COMPARISON, FROM data/pricing.ts.
- *
- * Every cell is either a sentence already on the plan card or a figure out of
- * the price list. Where the two tiers are identical the sentence is written in
- * both columns rather than shortened to "same": on a phone each row becomes
- * its own card, and a card reading "Engines tracked — same" answers nothing.
- */
-const COMPARE_ROWS = [
-  { k: 'Who it is for', core: core.who, growth: growth.who },
-  { k: 'Categories or service lines', core: 'One category', growth: 'Up to three categories or service lines, with a wider set of questions tracked' },
-  { k: 'Engines tracked', core: core.bullets[0], growth: core.bullets[0] },
-  { k: 'Ongoing SEO', core: core.bullets[1], growth: core.bullets[1] },
-  { k: 'Earned citation placements a month', core: '2', growth: '4' },
-  { k: 'Competitor displacement plan', core: 'Not included', growth: 'Included' },
 ] as const;
 
 /* Website work, priced. Same five rows as the builder's tiles and the schema
@@ -269,35 +254,7 @@ const faqSchema = {
       <div class="section-head">
         <h2 id="cmp-h">Core and Growth, compared</h2>
       </div>
-      <div class="prose">
-        <div class="table-scroll">
-          <table>
-            <caption>What the Core and Growth plans include</caption>
-            <thead>
-              <tr><th scope="col">What you get</th><th scope="col">{core.name}</th><th scope="col">{growth.name}</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="What you get">Monthly price</td>
-                <td data-label={core.name}><Price m={core.monthly} /> a month</td>
-                <td data-label={growth.name}><Price m={growth.monthly} /> a month</td>
-              </tr>
-              {COMPARE_ROWS.map((r) => (
-                <tr>
-                  <td data-label="What you get">{r.k}</td>
-                  <td data-label={core.name}>{r.core}</td>
-                  <td data-label={growth.name}>{r.growth}</td>
-                </tr>
-              ))}
-              <tr>
-                <td data-label="What you get">{SETUP_FEE.name}</td>
-                <td data-label={core.name}><Price m={SETUP_FEE.price} /> one-off</td>
-                <td data-label={growth.name}><Price m={SETUP_FEE.price} /> one-off</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <PlanTable caption="What the Core and Growth plans include" />
 
       {/* WHERE THE TWO PLANS SIT AGAINST THE MARKET. One axis per currency,
           because the band is a published market range in that currency and

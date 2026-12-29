@@ -1,0 +1,68 @@
+---
+/**
+ * Core and Growth side by side, as a table in the page's own HTML.
+ *
+ * One component for /pricing, /services and /aeo-agency-dubai, because three
+ * copies of "what Growth has that Core does not" is three chances to disagree.
+ * Every cell is either a sentence already on the plan card or a figure out of
+ * data/pricing.ts.
+ *
+ * Where the two tiers are identical the sentence is written in both columns
+ * rather than shortened to "same": on a phone each row becomes its own card,
+ * and a card reading "Engines tracked — same" answers nothing.
+ */
+import { PLANS, SETUP_FEE } from '../data/pricing';
+import Price from './Price.astro';
+
+interface Props {
+  caption: string;
+  /** The monthly price and setup rows. Off where the page prices the plans in
+   *  its own section. */
+  prices?: boolean;
+}
+const { caption, prices = true } = Astro.props;
+const core = PLANS.find((p) => p.key === 'core')!;
+const growth = PLANS.find((p) => p.key === 'growth')!;
+
+const ROWS = [
+  { k: 'Who it is for', core: core.who, growth: growth.who },
+  { k: 'Categories or service lines', core: 'One category', growth: 'Up to three categories or service lines, with a wider set of questions tracked' },
+  { k: 'Engines tracked', core: core.bullets[0], growth: core.bullets[0] },
+  { k: 'Ongoing SEO', core: core.bullets[1], growth: core.bullets[1] },
+  { k: 'Earned citation placements a month', core: '2', growth: '4' },
+  { k: 'Competitor displacement plan', core: 'Not included', growth: 'Included' },
+] as const;
+---
+<div class="prose">
+  <div class="table-scroll">
+    <table>
+      <caption>{caption}</caption>
+      <thead>
+        <tr><th scope="col">What you get</th><th scope="col">{core.name}</th><th scope="col">{growth.name}</th></tr>
+      </thead>
+      <tbody>
+        {prices && (
+          <tr>
+            <td data-label="What you get">Monthly price</td>
+            <td data-label={core.name}><Price m={core.monthly} /> a month</td>
+            <td data-label={growth.name}><Price m={growth.monthly} /> a month</td>
+          </tr>
+        )}
+        {ROWS.map((r) => (
+          <tr>
+            <td data-label="What you get">{r.k}</td>
+            <td data-label={core.name}>{r.core}</td>
+            <td data-label={growth.name}>{r.growth}</td>
+          </tr>
+        ))}
+        {prices && (
+          <tr>
+            <td data-label="What you get">{SETUP_FEE.name}</td>
+            <td data-label={core.name}><Price m={SETUP_FEE.price} /> one-off</td>
+            <td data-label={growth.name}><Price m={SETUP_FEE.price} /> one-off</td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</div>

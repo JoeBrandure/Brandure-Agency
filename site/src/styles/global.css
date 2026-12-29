@@ -2839,8 +2839,12 @@ html[data-cur='usd'] .cur-usd { display: inline; }
 html:not([data-cur]) .cur-usd { display: inline; }
 
 /* ---------- Price.astro, all-currencies variant ----------
-   The full price list on /pricing: the one place that shows every currency at
-   once, switch or no switch.
+   A single price that does not depend on the switch working. A reader with no
+   JS gets "AED 6,500 / £1,400 / $1,800", because without the switch there is
+   no way for them to ask for the others. Once JS confirms the switch can run
+   — data-cur-js, set in the head so this is decided before first paint and
+   never reflows — it follows the chosen currency like everything else
+   and the separators go.
 
    Specificity note: these need to beat the single-currency rules above, which
    is why each one carries the html[] qualifier rather than relying on order. */
@@ -2848,6 +2852,21 @@ html .price-all .cur-aed,
 html .price-all .cur-gbp,
 html .price-all .cur-usd,
 html .price-all .cur-sep { display: inline; }
+html[data-cur-js] .price-all .cur-sep { display: none; }
+html[data-cur-js] .price-all .cur-aed,
+html[data-cur-js] .price-all .cur-gbp,
+html[data-cur-js] .price-all .cur-usd { display: none; }
+html[data-cur-js][data-cur='aed'] .price-all .cur-aed,
+html[data-cur-js][data-cur='gbp'] .price-all .cur-gbp,
+html[data-cur-js][data-cur='usd'] .price-all .cur-usd { display: inline; }
+
+/* The full price list on /pricing, which prints every currency whatever the
+   switch says. Declared after the rules above, with one more class than they
+   have, because the cell holds a .price-all too. */
+html .price-list .price-all .cur-aed.cur-aed,
+html .price-list .price-all .cur-gbp.cur-gbp,
+html .price-list .price-all .cur-usd.cur-usd,
+html .price-list .price-all .cur-sep.cur-sep { display: inline; }
 
 /* A WHOLE BLOCK THAT FOLLOWS THE SWITCH, not a figure inside a sentence.
    The spans above are inline by necessity — they sit mid-paragraph. A market
@@ -3055,6 +3074,14 @@ html:not([data-cur]) .cur-block--usd { display: block; }
   text-align: left; caption-side: top;
   padding: 0.75rem 0.9rem; font-size: var(--small); color: var(--muted);
 }
+/* Three short columns fit the reading column, so these tables wrap their
+   words. The global 54rem minimum is for the engine matrix; inside a 48rem
+   column it pushed the last column out of view. */
+.prose > .table-scroll > table:has(td[data-label]) { min-width: 0; }
+.prose > .table-scroll + p { margin-top: 1.25rem; }
+/* A .prose block that fills the wrap: its headings start where its text does,
+   not at the edge of a centred reading column. */
+.prose--wide > h2 { max-width: none; margin-inline: 0; }
 
 .cs-close__t { font-size: var(--h3); margin: 0; }
 /* Where to go next: its own full-width row between the heading and the
@@ -3808,6 +3835,12 @@ html:not([data-cur]) .cur-block--usd { display: block; }
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+  /* The caption was sized by the hidden head and wrapped at a word a line. */
+  table:has(td[data-label]) > caption { display: block; padding: 0 0 0.75rem; }
+  /* Each row is its own card, so the frame around all of them goes. */
+  .prose > .table-scroll:has(td[data-label]) {
+    border: 0; border-radius: 0; background: none; box-shadow: none;
   }
   table:has(td[data-label]) tbody { display: block; }
   table:has(td[data-label]) tbody tr {

@@ -10,9 +10,10 @@ import { money, type Money } from '../data/pricing';
  *
  *   default   one figure, the one the switch has chosen. What a plan card, a
  *             total or a sentence of prose wants.
- *   all       every figure, always: "£1,400 / AED 6,500 / $1,800". The full
- *             price list on /pricing, the one place meant to be quoted from
- *             in any currency.
+ *   all       every figure when JavaScript is off, because then there is no
+ *             switch to ask for the others with; the chosen one when it is on.
+ *             Inside .price-list (the full price list on /pricing) every
+ *             figure is shown either way: "£1,400 / AED 6,500 / $1,800".
  *
  * WHICH COMES FIRST IN THE MARKUP depends on the page, because a reader of the
  * text rather than the rendering takes the first figure it meets. The pages a

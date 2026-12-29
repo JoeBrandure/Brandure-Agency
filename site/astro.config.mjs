@@ -151,11 +151,6 @@ function gitLastmod(fileFromRepoRoot) {
   }
 }
 
-/* The file each URL is actually built from. Guides and research pieces map to
-   their Markdown, never to [slug].astro: the template is older than the
-   content and would date every piece to the same commit. /faq and /pricing
-   take the later of the page and the data module that holds their answers,
-   because an answer changing is the page changing. */
 /* Use when the latest change to a route's mapped files did not change that
    route's published content. ignoredThrough = the latest non-content commit
    time; contentDate = the time of the last real content change. A later commit
@@ -168,6 +163,12 @@ const LASTMOD_NON_CONTENT = {
     contentDate: '2026-12-29T18:39:09Z',
   },
 };
+
+/* The file each URL is actually built from. Guides and research pieces map to
+   their Markdown, never to [slug].astro: the template is older than the
+   content and would date every piece to the same commit. /faq and /pricing
+   take the later of the page and the data module that holds their answers,
+   because an answer changing is the page changing. */
 const PAGE_SOURCES = {
   '/': ['site/src/pages/index.astro'],
   '/about': ['site/src/pages/about.astro'],

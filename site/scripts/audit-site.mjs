@@ -89,6 +89,10 @@ const MARKET_COPY = [
      only: they are surveyed figures from the cost guides, which
      FOREIGN_PRICE_PAGES already exempts for the same reason. */
   '.rng__ml', '.rng__v', '.rng__tick',
+  /* The full price list on /pricing prints every currency side by side, on
+     purpose: it is the table meant to be quoted without the switch. The rest
+     of the page is still checked. */
+  '.price-list',
 ];
 
 /* NOT_A_READING_COLUMN went with check 6 on 2026-12-18. It listed the

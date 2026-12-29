@@ -111,18 +111,13 @@ const PRINCIPLES = [
     </div>
     <div class="wrap res-hero" data-load>
       <h1 class="statement" data-split>About Brandure: a remote AEO, SEO and web design agency</h1>
-      {/* THE OPENING, written to be quoted whole as the answer to "What is
-          Brandure?". It states the three services, the two markets and the
-          method in one paragraph, so a retriever that reads only the top of
-          the page still gets the entity. */}
+      {/* THE OPENING SENTENCE ALONE. It names the three services and the two
+          markets, which is what a retriever reading only the top of the page
+          needs, and it is the AboutPage description word for word. What the
+          work is and how it starts carries on below, under "What we do". */}
       <p class="lede">
         Brandure is a remote AEO, SEO and web design agency serving the UK and
-        UAE. We help businesses get named and cited in the answers ChatGPT,
-        Google AI Overviews and Perplexity give their buyers, and ranked on
-        Google for the same questions. Every engagement starts by measuring
-        where a business stands across those three engines, each reported
-        separately, then fixing the website, entity data, answer-ready content
-        and the third-party sources the engines cite.
+        UAE.
       </p>
     </div>
   </section>
@@ -132,6 +127,16 @@ const PRINCIPLES = [
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="do-h">What we do</h2>
+        {/* The rest of the opening paragraph, moved here whole when the hero
+            was cut to its first sentence. */}
+        <p class="lede">
+          We help businesses get named and cited in the answers ChatGPT, Google
+          AI Overviews and Perplexity give their buyers, and ranked on Google
+          for the same questions. Every engagement starts by measuring where a
+          business stands across those three engines, each reported separately,
+          then fixing the website, entity data, answer-ready content and the
+          third-party sources the engines cite.
+        </p>
       </div>
       <ul class="abt3" role="list">
         {SERVICES.map((s) => (

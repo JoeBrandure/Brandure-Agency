@@ -195,7 +195,7 @@ export const FAQS = [
   {
     group: 'What actually moves it',
     q: 'Can we just publish more content?',
-    a: 'On its own, usually not. Studies of tens of millions of AI citations keep finding the same thing. Most point at sites the brand doesn’t own. Press, directories, review platforms, forums. You can add pages to your own domain all year and watch the answer stay where it was.',
+    a: 'On its own, usually not. Most AI citations point at sites the brand doesn’t own: press, directories, review platforms, forums. You can add pages to your own site all year and watch the answer stay where it was.',
   },
   {
     group: 'What actually moves it',
@@ -205,7 +205,7 @@ export const FAQS = [
   {
     group: 'What actually moves it',
     q: 'Do you do Reddit and forum posting?',
-    a: 'Not fake ones. These models lean heavily on community sites, so being genuinely useful there does matter. Planted posts get spotted, deleted, and traced back to the brand that paid for them. It’s not a risk worth taking with your name on it.',
+    a: 'Only genuine contributions. These models lean heavily on community sites, so being useful there matters, and we keep it to real, useful posts that carry your name openly.',
   },
   {
     group: 'What actually moves it',
@@ -215,7 +215,7 @@ export const FAQS = [
   {
     group: 'What actually moves it',
     q: 'Can you guarantee we appear in AI answers?',
-    a: 'No, and be careful of anyone who says they can. These tools change how they build answers without telling anybody. What we can do is show you where you stand now, work on the causes we can influence, then measure again. You will see what changed and why.',
+    a: 'No. These tools change how they build answers without telling anybody. What we do is show you where you stand now, work on the causes we can influence, then measure again, so you see what changed and why.',
   },
   {
     group: 'What actually moves it',
@@ -260,8 +260,8 @@ export const FAQS = [
   },
   {
     group: 'Working together',
-    q: 'Who is this not for?',
-    a: 'Anyone who wants a guaranteed position. Anyone who wants a set number of blog posts a month. And anyone in a category where buyers aren’t using AI to choose suppliers yet. Better to find that out in the free report than three months into a retainer.',
+    q: 'Who is this for?',
+    a: 'Businesses whose buyers already use AI to choose suppliers, and who want to see measured movement in how often they are named and cited. We report results against your baseline each month. The free report shows where you stand before you commit to anything.',
   },
 ] as const;
 

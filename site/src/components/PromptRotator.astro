@@ -23,9 +23,9 @@ interface Props {
 }
 const { single = false, fullEngineNames = false } = Astro.props;
 
-/* data/engines.ts has `name: 'Google AI Overview'`, singular. The site writes
-   it plural everywhere a reader sees it, so the full-name variant spells it
-   out here rather than editing the shared record, which /method also reads. */
+/* Kept as a map even though data/engines.ts now carries the plural name
+   itself: the short form is what the narrow table columns use, and this is
+   where a page asks for the spelled-out one instead. */
 const FULL_NAME: Record<string, string> = {
   chatgpt: 'ChatGPT',
   google: 'Google AI Overviews',
@@ -155,7 +155,7 @@ const SETS = PROMPT_SETS.map((s) => ({
               <dl class="qcard__engines">
                 {row.cells.map((cell) => (
                   <div class={`qcard__row qcard__row--${cell.status}`}>
-                    <dt class="qcard__eng"><EngineMark slug={cell.engine.slug} short /></dt>
+                    <dt class="qcard__eng"><EngineMark slug={cell.engine.slug} short={!fullEngineNames} /></dt>
                     <dd class="qcard__val">
                       <StatusCell status={cell.status} />
                       {cell.citation && <span class="cite">{cell.citation}</span>}

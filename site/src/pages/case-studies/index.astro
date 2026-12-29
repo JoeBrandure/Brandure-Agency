@@ -1,10 +1,39 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CaseCard from '../../components/CaseCard.astro';
+import Pair from '../../components/viz/Pair.astro';
+import ResearchStrip from '../../components/ResearchStrip.astro';
+import CtaBand from '../../components/article/CtaBand.astro';
 import { SITE } from '../../consts';
 import { CASE_STUDIES } from '../../data/case-studies';
 
+/* THE INDEX. Two studies, so two large cards rather than a list: the shot,
+   what kind of client it was, the page's own headline, and the one measure
+   both studies lead on, before and after.
+ *
+ * THE FIGURES ARE EACH PAGE'S OWN. `measure` repeats the before/after pair
+ * from the study's results table word for word — same label, same values,
+ * same dates — so the card cannot quote a number the study has moved on
+ * from. If one changes there, change it here; nothing derives it, because
+ * the two studies report different measures under different labels. */
 const url = `${SITE.url}/case-studies`;
+
+const MEASURE: Record<string, { label: string; before: string; after: string }> = {
+  'little-lockets-london': {
+    label: 'Share of AI answers naming Little Lockets',
+    before: '9.1%',
+    after: '11.3%',
+  },
+  moneyvs: {
+    label: 'Share of AI answers naming MoneyVS',
+    before: '2.9%',
+    after: '5.4%',
+  },
+};
+const LABEL: Record<string, string> = {
+  'little-lockets-london': 'Client',
+  moneyvs: 'Our own site',
+};
+const num = (s: string) => parseFloat(s);
 
 const collectionSchema = {
   '@context': 'https://schema.org',
@@ -27,20 +56,104 @@ const collectionSchema = {
 ---
 
 <BaseLayout
-  title="Case studies: AEO, SEO and web design results"
+  title="Case studies: real AI search results | Brandure"
+  fullTitle
   description="Real AI search results for a client and for our own site, measured in ChatGPT, Google AI Overviews and Perplexity, with the dates and counts shown."
   schemas={[collectionSchema]}
 >
-  <section class="section cs-top">
-    <div class="wrap">
-      <h1>Case studies</h1>
+  <section class="hero hero--short">
+    <div class="mesh" aria-hidden="true">
+      <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
+      <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
+    </div>
+    <div class="wrap res-hero" data-load>
+      <h1 class="statement statement--sub" data-split>Case studies</h1>
       <p class="lede">
         Real AI search results, measured in ChatGPT, Google AI Overviews and Perplexity.
       </p>
+    </div>
+  </section>
 
-      <ul class="cs-index">
-        {CASE_STUDIES.map((c) => <CaseCard slug={c.slug} />)}
+  <section class="section">
+    <div class="wrap" data-reveal>
+      <ul class="csx" role="list">
+        {CASE_STUDIES.map((c) => (
+          <li class="csx__i">
+            <article class="csx__c">
+              {/* Not a link. The headline and the line under the figures both
+                  go to the study, and a third link wrapping the shot would
+                  read the whole alt text out as link text. */}
+              <span class="csx__shot">
+                <img
+                  src={c.image}
+                  alt={c.imageAlt}
+                  width={c.width}
+                  height={c.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <div class="csx__b">
+                <p class="csx__chip"><span class="cs-chip">{LABEL[c.slug]}</span></p>
+                <h2 class="csx__h">
+                  <a href={`/case-studies/${c.slug}`}>{c.headline}</a>
+                </h2>
+                <p class="csx__m">{MEASURE[c.slug].label}</p>
+                <Pair
+                  before={{ n: MEASURE[c.slug].before, when: 'Day 0, 10 Nov', v: num(MEASURE[c.slug].before) }}
+                  after={{ n: MEASURE[c.slug].after, when: '3–9 Dec', v: num(MEASURE[c.slug].after) }}
+                  ariaLabel={`${MEASURE[c.slug].label}: ${MEASURE[c.slug].before} on day zero, 10 November, and ${MEASURE[c.slug].after} between 3 and 9 December`}
+                />
+                <p class="csx__go"><a href={`/case-studies/${c.slug}`}>Read the case study &rarr;</a></p>
+              </div>
+            </article>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
+
+  <!-- How the numbers above are produced, published in full. -->
+  <section class="section section--sunk" aria-labelledby="how-h">
+    <div class="wrap" data-reveal>
+      <ResearchStrip
+        heading="How we measure"
+        lede="Three parts of one September 2026 test in Dubai, with the questions, the market, the engines and the run count behind every figure."
+      />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal><CtaBand /></div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Two studies, so two large cards: the shot beside the figures from 56rem,
+     stacked below it. The old index used the small shared CaseCard, which is
+     built for a market page listing one study among other content. */
+  /* `max-width: none` on the item: the site caps a list item at a reading
+     measure, which held these cards to half the page. */
+  .csx { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .csx__i { max-width: none; }
+  .csx__c {
+    overflow: hidden;
+    border: 1px solid var(--border); border-radius: var(--radius-lg, var(--radius));
+    background: var(--surface-card);
+  }
+  @media (min-width: 56rem) {
+    .csx__c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  }
+  /* A fixed shape, so a tall screenshot and a wide one crop the same way
+     and the two cards line up. */
+  .csx__shot { display: block; background: var(--surface-sunk, var(--bg)); aspect-ratio: 16 / 10; }
+  @media (min-width: 56rem) { .csx__shot { aspect-ratio: auto; } }
+  .csx__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .csx__b { padding: 1.4rem 1.5rem; display: grid; gap: 0.6rem; align-content: start; }
+  .csx__chip { margin: 0; }
+  .csx__h { margin: 0; font-size: var(--h3); line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; }
+  .csx__h a { text-decoration: none; color: inherit; }
+  .csx__h a:hover { color: var(--link); }
+  .csx__m { margin: 0.4rem 0 0; font-size: var(--small); color: var(--muted); }
+  .csx__go { margin: 0.2rem 0 0; font-size: var(--small); font-weight: 600; }
+</style>

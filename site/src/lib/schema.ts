@@ -87,7 +87,7 @@ export const webServiceSchema = {
   name: 'AI-ready website design',
   serviceType: 'Website design and development',
   description:
-    'Websites built so Google and AI assistants can read, trust and recommend your business, on WordPress, Shopify, Webflow or our own stack. Added to a monthly AI search and SEO plan rather than sold on its own.',
+    'Websites built so Google and AI assistants can read, trust and recommend your business, on WordPress, Shopify, Webflow or our own stack. Added to a monthly AI search and SEO plan.',
   provider: { '@id': `${SITE.url}/#organization` },
   areaServed: ['United Arab Emirates', 'United Kingdom'],
   url: `${SITE.url}/ai-ready-websites`,

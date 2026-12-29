@@ -1,0 +1,60 @@
+---
+/**
+ * The three research pieces as a compact strip.
+ *
+ * /research lists them as large numbered cards with their headline figure;
+ * this is the short form, for pages that cite the research as proof rather
+ * than publish it — /about and /case-studies. The titles and summaries come
+ * from the collection, so a card here cannot describe a piece in words the
+ * piece does not use, and the series order is the one /research uses.
+ */
+import { getCollection } from 'astro:content';
+import { listable } from '../lib/research';
+
+interface Props {
+  /** Heading above the strip. Omit for a strip that sits under one already. */
+  heading?: string;
+  lede?: string;
+}
+const { heading, lede } = Astro.props;
+
+const ordered = [...listable(await getCollection('research'))].sort(
+  (a, b) => (a.data.piece ?? 99) - (b.data.piece ?? 99),
+);
+---
+{heading && (
+  <div class="section-head">
+    <h2>{heading}</h2>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+)}
+<ul class="rstrip" role="list">
+  {ordered.map((p, i) => (
+    <li class="rstrip__i">
+      <a class="rstrip__c" href={`/research/${p.id}`}>
+        <span class="rstrip__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="rstrip__t">{p.data.title}</span>
+        <span class="rstrip__d">{p.data.summary ?? p.data.description}</span>
+        <span class="rstrip__go">Read the research &rarr;</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .rstrip { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+  @media (min-width: 52rem) { .rstrip { grid-template-columns: repeat(3, 1fr); } }
+  .rstrip__i { display: grid; }
+  .rstrip__c {
+    display: grid; gap: 0.45rem; align-content: start;
+    padding: 1.1rem 1.2rem; height: 100%;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface-card); text-decoration: none; color: inherit;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+  .rstrip__c:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .rstrip__n { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+  .rstrip__t { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; line-height: 1.25; letter-spacing: -0.015em; }
+  .rstrip__d { font-size: var(--small); color: var(--muted); }
+  .rstrip__go { margin-top: 0.2rem; font-size: var(--small); font-weight: 600; color: var(--link); }
+</style>

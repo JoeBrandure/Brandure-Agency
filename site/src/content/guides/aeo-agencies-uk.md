@@ -10,7 +10,7 @@ researchDate: 2026-10-30
 date: 2026-10-31
 updated: 2026-12-29
 ---
-**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked, so you can check it yourself.
+**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked, so you can check it yourself. This guide compares UK agencies; if you want to work with Brandure, see our [AEO, SEO and web design agency for UK businesses](/aeo-agency-uk).
 
 **The short answer:** most established UK SEO agencies now sell GEO, the UK's usual name for AEO, as part of organic search. A smaller group treats it as a separate service. Published prices range from £595 a month for add-ons to £12,950+ a month for enterprise programmes. If AI engines are already recommending your competitors, look for an agency that reports each engine separately and earns third-party citations.
 
@@ -79,7 +79,7 @@ Table: AEO agencies serving the UK, compared (prices as published, October 2026)
 
 | Agency | AI search offering | Published price | Best suited to | Named by AI in our tracking |
 |---|---|---|---|---|
-| **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month + £750 setup (AED 6,500 / 12,000 + AED 3,500) | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% visibility across all our tracked prompts, including questions that name Brandure (from our own tracking, 23–29 Dec 2026) |
+| **Brandure** | AEO, SEO and web design together; each AI engine tracked and reported separately; third-party citation placements; website builds added to a plan when the site is the blocker | £1,400 or £2,600 a month plus a one-off £750 setup (AED 6,500 or 12,000 plus a one-off AED 3,500 setup) | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% (own tracking, incl. branded questions, Dec 2026) |
 | **The SEO Works** (seoworks.co.uk) | GEO within organic search: question research, structured content, business information consistency | Quote only | UK SMEs and mid-market wanting SEO and GEO together | Yes |
 | **Exposure Ninja** (exposureninja.com) | GEO alongside SEO and conversion work | Quote only | Growth-focused businesses wanting SEO, GEO and CRO in one place | Yes |
 | **Impression** (impressiondigital.com) | GEO across technical discoverability, content and off-site reputation | Quote only | Mid-market and larger brands; reported 1,793 Google AI Overviews citations for client Tensar | — |

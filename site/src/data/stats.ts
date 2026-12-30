@@ -132,7 +132,7 @@ export const DUBAI_AIO_STAT: Stat = {
 export const UK_LOCKETS_STAT: Stat = {
   n: '38',
   suffix: ' of 70',
-  label: 'answers naming Little Lockets, Google AI Overviews, UK, 13–19 Nov 2026',
+  label: 'answers naming Little Lockets, Google AI Overviews, UK, November 2026',
   source: 'Brandure case study',
   href: '/case-studies/little-lockets-london',
   scale: {

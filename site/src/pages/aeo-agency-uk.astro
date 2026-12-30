@@ -4,8 +4,9 @@ import CurrencySwitch from '../components/CurrencySwitch.astro';
 import PlanCards from '../components/PlanCards.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Price from '../components/Price.astro';
+import FaqAnswer from '../components/FaqAnswer.astro';
 import { SITE } from '../consts';
-import { PLANS, SETUP_FEE, ADDONS, money, TERM_AND_EXIT } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, money, faqText, TERM_AND_EXIT } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
 import { STAGES } from '../data/content';
 import { stat, UK_LOCKETS_STAT } from '../data/stats';
@@ -141,7 +142,9 @@ const FAQS = [
       `Ask whether the agency reports ChatGPT, Google AI Overviews and Perplexity separately, takes a baseline before it starts, ` +
       `earns placements on third-party sources, includes SEO, publishes its prices and states exit terms. ` +
       `Brandure's answers to each are in the table above: per-engine reporting, a baseline at setup, 2 or 4 earned placements a month, ` +
-      `SEO in every plan, prices from ${money(PLANS[0].monthly).gbp} a month and a 90-day review.`,
+      `SEO in every plan, prices from ${money(PLANS[0].monthly).gbp} a month and a 90-day review. ` +
+      `For a side-by-side view, see {link}.`,
+    link: { href: '/guides/aeo-agencies-uk', text: 'AEO agencies in the UK compared' },
   },
   {
     q: 'What does an AEO, SEO and web design agency do for a UK business?',
@@ -244,7 +247,7 @@ const faqSchema = {
   mainEntity: FAQS.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: faqText(f) },
   })),
 };
 ---
@@ -575,7 +578,7 @@ const faqSchema = {
         {FAQS.map((f) => (
           <details>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p><FaqAnswer a={f.a} link={f.link} /></p>
           </details>
         ))}
       </div>

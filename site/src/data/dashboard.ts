@@ -30,7 +30,6 @@ export const DASHBOARD = {
   ],
 
   footnote:
-    "Most of these answers came from questions that mention Brandure by name. "
-    + "When the question doesn’t, we’re named in 0.3% of answers.",
+    "Most of these answers came from questions that mention Brandure by name.",
   source: 'From our own tracking, 3–9 December 2026.',
 } as const;

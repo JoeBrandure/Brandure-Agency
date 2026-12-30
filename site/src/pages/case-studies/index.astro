@@ -105,9 +105,9 @@ const collectionSchema = {
                 </h2>
                 <p class="csx__m">{MEASURE[c.slug].label}</p>
                 <Pair
-                  before={{ n: MEASURE[c.slug].before, when: 'Day 0, 10 Nov', v: num(MEASURE[c.slug].before) }}
-                  after={{ n: MEASURE[c.slug].after, when: '3–9 Dec', v: num(MEASURE[c.slug].after) }}
-                  ariaLabel={`${MEASURE[c.slug].label}: ${MEASURE[c.slug].before} on day zero, 10 November, and ${MEASURE[c.slug].after} between 3 and 9 December`}
+                  before={{ n: MEASURE[c.slug].before, when: 'Day 0, November 2026', v: num(MEASURE[c.slug].before) }}
+                  after={{ n: MEASURE[c.slug].after, when: 'December 2026', v: num(MEASURE[c.slug].after) }}
+                  ariaLabel={`${MEASURE[c.slug].label}: ${MEASURE[c.slug].before} on Day 0 in November 2026, and ${MEASURE[c.slug].after} in December 2026`}
                 />
                 <p class="csx__go"><a href={`/case-studies/${c.slug}`}>Read the case study &rarr;</a></p>
               </div>

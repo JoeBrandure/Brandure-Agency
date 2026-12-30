@@ -220,6 +220,12 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
         Published <time datetime={iso(published)}>{human(published)}</time>
         <span class="rs__sep" aria-hidden="true">{' · '}</span>
         Last updated <time datetime={iso(modified)}>{human(modified)}</time>
+        {(d.slug === 'aeo-cost-uk' || d.slug === 'aeo-cost-uae') && (
+          <>
+            <span class="rs__sep" aria-hidden="true">{' · '}</span>
+            <span>Prices checked December 2026</span>
+          </>
+        )}
         <span class="rs__sep" aria-hidden="true">{' · '}</span>
         {minutes} min read
       </p>

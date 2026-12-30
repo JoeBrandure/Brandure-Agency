@@ -60,10 +60,10 @@ Table: AEO agencies serving the UAE, compared (prices as published, October 2026
 
 | Agency | AI search offering | Published price | Best suited to | Named by AI in our tracking |
 |---|---|---|---|---|
-| **Brandure** | AI search (AEO) with SEO included; each AI engine tracked and reported separately; third-party citation placements; AI-ready website builds available | AED 6,500 or 12,000 a month + AED 3,500 setup | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% visibility across all our tracked prompts, including questions that name Brandure (from our own tracking, 23–29 Dec 2026) |
+| **Brandure** | AI search (AEO) with SEO included; each AI engine tracked and reported separately; third-party citation placements; AI-ready website builds available | AED 6,500 or 12,000 a month plus a one-off AED 3,500 setup | UK and UAE businesses that want AEO, SEO and web design in one plan | 11.4% (own tracking, incl. branded questions, Dec 2026) |
 | **SEO Sherpa** (seosherpa.com) | Dedicated GEO service within a large SEO agency | Quote only | Larger brands wanting SEO and AI search together | Yes |
 | **Tenet** (wearetenet.com) | GEO and AI citation audits included in every SEO package | AED 7,500 / 12,000 / 15,000 a month | Businesses buying SEO first, with AI search included | Yes |
-| **Arab SEO** (arabseo.ae) | Dedicated AI SEO service | AI SEO from AED 5,500 a month | Arabic and English search in the Gulf | Named in Google AI Mode answers |
+| **Arab SEO** (arabseo.ae) | Dedicated AI SEO service | AI SEO from AED 3,399 a month | Arabic and English search in the Gulf | Named in Google AI Mode answers |
 | **SEO Tech Experts** (seotechexperts.ae) | SEO, AEO and GEO as core service lines | SEO from AED 2,999 a month | SMEs on a tighter budget | — |
 | **Digital Gravity** (digitalgravity.ae) | Dedicated GEO service alongside web design and SEO | Quote only | Businesses wanting a site build and SEO together | — |
 | **Global Media Insight** (globalmediainsight.com) | GEO service plus AI SEO / LLM optimisation pages | Quote only | Mid-size and larger UAE businesses | — |
@@ -97,7 +97,7 @@ Brandure is a remote [AEO, SEO and web design agency based in Dubai](/aeo-agency
 It depends on what you need. Large SEO agencies such as SEO Sherpa and Tenet include AI search in SEO retainers; Brandure combines AI search (AEO), SEO and web design in one plan and reports each engine separately. No agency dominates AI answers yet.
 
 **Which UAE agencies publish AEO prices?**
-Tenet (AED 7,500–15,000 a month), Arab SEO (AI SEO from AED 5,500), SEO Tech Experts (SEO from AED 2,999), Zenerom (SEO from AED 3,750) and Brandure (AED 6,500 or 12,000 a month) publish prices. Most others quote on request.
+Tenet (AED 7,500–15,000 a month), Arab SEO (AI SEO from AED 3,399), SEO Tech Experts (SEO from AED 2,999), Zenerom (SEO from AED 3,750) and Brandure (AED 6,500 or 12,000 a month) publish prices. Most others quote on request.
 
 **Is GEO the same as AEO?**
 Yes, in practice. Both mean getting your business named and cited in AI-generated answers. Agencies in the UAE use either term.

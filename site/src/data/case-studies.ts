@@ -13,7 +13,7 @@ export const CASE_STUDIES = [
     chipName: 'Little Lockets London',
     chip: 'Case study · Little Lockets London',
     headline:
-      'Google AI Overviews named Little Lockets in 38 of 70 answers, UK, 13–19 Nov 2026.',
+      'Google AI Overviews named Little Lockets in 38 of 70 answers, UK, November 2026.',
     image: '/images/case-studies/ll-bouquet-charms.webp',
     imageAlt:
       "The client's Bouquet Charms page: a bridal bouquet of cream roses and freesia tied with pink ribbon, a silver heart locket and a blue crystal charm hanging from it, under the heading Bouquet Charms",
@@ -25,7 +25,7 @@ export const CASE_STUDIES = [
     chipName: 'MoneyVS (our own site)',
     chip: 'Case study · MoneyVS · our own site',
     headline:
-      'From Day 0 to 9 December, MoneyVS nearly doubled its share of AI answers: 2.9% to 5.4%.',
+      'From Day 0 to December 2026, MoneyVS nearly doubled its share of AI answers: 2.9% to 5.4%.',
     image: '/images/case-studies/mvs-home.webp',
     imageAlt:
       'The MoneyVS homepage on a blue background, headed "Find the credit card that pays you back", with the card finder asking for a monthly salary and credit cards arranged around it',

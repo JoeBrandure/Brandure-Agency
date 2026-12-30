@@ -7,7 +7,7 @@ import StatsBand from '../components/StatsBand.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
-import { PLANS, ADDONS } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT } from '../data/pricing';
 import Price from '../components/Price.astro';
 import { FAQS, FAQS_HOME, PROBLEMS, STAGES } from '../data/content';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
@@ -136,10 +136,7 @@ const faqSchema = {
         <h2 id="cases-h">Real results</h2>
         <p class="lede">
           Brandure is a remote AI search optimisation (AEO), SEO and web design
-          agency for businesses in the UK and UAE. Between November and
-          December 2026, the share of AI answers naming Little Lockets London
-          (UK) went from 9.1% to 11.3%, and the share naming MoneyVS (our own
-          site, UAE) went from 2.9% to 5.4%.
+          agency for businesses in the UK and UAE.
         </p>
       </div>
 
@@ -233,7 +230,10 @@ const faqSchema = {
 
           <p class="svc__d">Based in Dubai. See our <a href="/aeo-agency-dubai">AEO agency in Dubai</a> page, and <a href="/guides/aeo-agencies-uae">AEO agencies in the UAE compared</a>.</p>
           <p class="svc__d">Working with UK businesses. See our <a href="/aeo-agency-uk">AEO agency in the UK</a> page, and <a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.</p>
-          <p class="svc__p">Plans from <strong><Price m={PLANS[0].monthly} all /></strong> a month</p>
+          <p class="svc__p"><strong><Price m={PLANS[0].monthly} all /></strong> a month (Core) or <strong><Price m={PLANS[1].monthly} all /></strong> a month (Growth)</p>
+          <p class="svc__d">Each plan has a one-off <Price m={SETUP_FEE.price} all /> AI search and SEO setup.</p>
+          <p class="svc__d">{TERM_AND_EXIT}</p>
+          <p class="svc__d">ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month.</p>
         </div>
 
         <!-- b) SEO -->

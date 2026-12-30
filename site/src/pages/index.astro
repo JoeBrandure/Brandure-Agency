@@ -1,39 +1,60 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReportForm from '../components/ReportForm.astro';
-import PromptRotator from '../components/PromptRotator.astro';
-import EngineSprite from '../components/EngineSprite.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
 import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT } from '../data/pricing';
 import Price from '../components/Price.astro';
-import { FAQS, FAQS_HOME, PROBLEMS, STAGES } from '../data/content';
+import { FAQS_HOME, STAGES } from '../data/content';
+import { HOME_STATS } from '../data/stats';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
-import { DASHBOARD } from '../data/dashboard';
 import { CASE_STUDIES } from '../data/case-studies';
-import { getCollection } from 'astro:content';
-import { listable } from '../lib/research';
 
 const WEB_PAGE = ADDONS.find((a) => a.key === 'page')!;
 
-/* The research line under the stats band. `titleTag` is each piece's short
-   form — the `title` fields run 61 to 85 characters, which is a paragraph in
-   a one-line row — less the brand suffix, which belongs in a browser tab
-   rather than in a list of three links. Read from the collection, so a
-   retitled piece cannot leave a stale label here. */
-const PIECES = listable(await getCollection('research'))
-  .slice(0, 3)
-  .map((p) => ({
-    id: p.id,
-    short: (p.data.titleTag ?? p.data.title).replace(/\s*[|—–-]\s*Brandure$/, ''),
-  }));
+/* Three services, one line and three bullets each. The heading is the link;
+   its ::after covers the card. */
+const SERVICES = [
+  {
+    t: 'AI Search (AEO)',
+    href: '/services#ai-search',
+    d: 'Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity.',
+    b: ['The questions your buyers ask, tracked monthly', 'Citations earned on the sources AI quotes', 'Answer-ready content and entity data'],
+  },
+  {
+    t: 'SEO',
+    href: '/services#seo',
+    d: 'Rank on Google for the searches that bring buyers.',
+    b: ['Included in every plan', 'Technical SEO, schema and structured data', 'Google Business Profile and rankings reports'],
+  },
+  {
+    t: 'Web design',
+    href: '/services#websites',
+    d: 'New pages or a full rebuild on your platform.',
+    b: ['Fast, and readable by Google and AI', 'Structured data on every key page', 'Pages from'],
+    price: WEB_PAGE.price,
+  },
+];
 
-/* The first problem card carried the headline and the two sentences the panel
-   below now uses. The other three cards are gone; this one's words are not,
-   so they are still read from the same place rather than retyped here. */
-const LEDE_PROBLEM = PROBLEMS[0];
+/* The two dated results, number first. Each figure is on the case study it
+   links to; the shot comes from the same record that page uses. */
+const shot = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug)!;
+const PROOF = [
+  {
+    ...shot('moneyvs'),
+    n: 'Nearly 2×',
+    d: 'MoneyVS’s share of AI answers, 2.9% to 5.4%, November to December 2026',
+    k: 'Our own site, UAE',
+  },
+  {
+    ...shot('little-lockets-london'),
+    n: '38 of 70',
+    d: 'Google AI Overviews answers naming Little Lockets London, UK, November 2026',
+    k: 'Client',
+  },
+];
 
 /* Defined once in src/lib/schema.ts and emitted here, on /service and on
    /pricing, so the three pages cannot describe the service differently. */
@@ -59,11 +80,8 @@ const faqSchema = {
   description={PAGE_DESCRIPTIONS['/']}
   schemas={[...allServiceSchemas, faqSchema]}
 >
-  <!-- Every engine mark, defined once; the marks below reference it. -->
-  <EngineSprite />
-
-  <!-- 1 — HERO -->
-  <section class="hero hero--tight">
+  <!-- 1. HERO -->
+  <section class="hero">
     <div class="mesh" aria-hidden="true">
       <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
@@ -71,15 +89,10 @@ const faqSchema = {
     </div>
     <div class="wrap hero-grid">
       <div data-load class="is-in">
-        <h1 class="statement" data-split>Turning AI Search from a blind spot into a revenue channel.</h1>
-        {/* THE ENTITY SENTENCE. What we are, in the plain form an engine quotes
-            back when someone asks what Brandure is. The selling subline that
-            used to sit above it went in the phase 2 rebuild: the page now
-            answers that question with the dashboard directly below. */}
-        <p class="note-sm hero-who">
-          Brandure is a remote AI search optimisation (AEO), SEO and web
-          design agency for UK and UAE brands.
-          {' '}<a href="/about">About Brandure</a>.
+        <h1 class="statement" data-split>Get named when your buyers ask AI.</h1>
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
+          and UAE businesses.
         </p>
         <div class="hero-actions">
           <a class="btn" href="#report">Show me where I stand</a>
@@ -89,233 +102,91 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 2 — CONCEPT DASHBOARD. Values and date come from data/dashboard.ts. -->
-  <section class="section section--tight" aria-labelledby="dash-h">
-    <div class="wrap" data-reveal>
-      <p class="dash__label" id="dash-h">{DASHBOARD.label}</p>
-
-      <div class="card dash">
-        <div class="dash__tiles">
-          {DASHBOARD.tiles.map((t) => (
-            <div class="dash__tile">
-              <span class="dash__n">{t.n}</span>
-              <span class="dash__l">{t.l}</span>
-            </div>
-          ))}
-        </div>
-
-        <div class="dash__bars">
-          <p class="dash__bt">{DASHBOARD.barsTitle}</p>
-          <ul class="dash__list">
-            {DASHBOARD.bars.map((b) => (
-              <li class="dash__row">
-                <span class="dash__eng">{b.engine}</span>
-                <span class="dash__track">
-                  {/* Widths are relative to 20%, so three figures around 12–13%
-                      read as three different bars rather than three full ones. */}
-                  <span class="dash__fill" style={`width:${(b.pct / 20) * 100}%`}></span>
-                </span>
-                <span class="dash__pct">{b.pct.toFixed(1)}%</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p class="dash__note">{DASHBOARD.footnote}</p>
-        <p class="dash__src">{DASHBOARD.source}</p>
-      </div>
+  <!-- 2. WHY IT MATTERS: four sourced figures and one line. -->
+  <section class="section section--sunk" aria-labelledby="why-h">
+    <div class="wrap">
+      <StatsBand
+        id="why-h"
+        heading="Your buyers ask AI before they ask Google."
+        cards={HOME_STATS}
+        line="If AI doesn’t name you, the buyer never reaches you, and nothing shows in your reporting."
+      />
     </div>
   </section>
 
-  <!-- 3 — CASE STUDY ROW. Headlines come from the same record the case study
-       pages and /case-studies read, so a card cannot describe a page the page
-       does not describe itself. -->
-  <section class="section section--tight" aria-labelledby="cases-h">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2 id="cases-h">Real results</h2>
-        <p class="lede">
-          Brandure is a remote AI search optimisation (AEO), SEO and web design
-          agency for businesses in the UK and UAE.
-        </p>
-      </div>
-
-      <ul class="hcases" data-stagger>
-        {CASE_STUDIES.map((c, i) => (
-          <li class="card card--link hcase">
-            <a href={`/case-studies/${c.slug}`}>
-              <span class="hcase__shot">
-                <img src={c.image} alt={c.imageAlt} width={c.width} height={c.height}
-                     loading="lazy" decoding="async" />
-              </span>
-              <span class="hcase__k">{i === 0 ? 'Client' : 'Our own site'}</span>
-              <span class="hcase__n">{i === 0 ? 'Little Lockets London' : 'MoneyVS'}</span>
-              <span class="hcase__d">{c.headline}</span>
-              <span class="hcase__go">Read the story &rarr;</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <p class="center-row mt-2"><a class="textlink" href="/case-studies">All case studies &rarr;</a></p>
-    </div>
-  </section>
-
-  <!-- 4 — THE PROBLEM, on the navy band -->
-  <section class="section section--inv" aria-labelledby="prob-h">
-    <div class="wrap" data-reveal>
-      <div class="prob">
-        <div class="prob__text">
-          <p class="prob__k">The problem</p>
-          <h2 id="prob-h">{LEDE_PROBLEM.t}</h2>
-          <p class="lede">{LEDE_PROBLEM.p}</p>
-          <p class="lede">{LEDE_PROBLEM.e}</p>
-          <ul class="prob__chips">
-            <li>It doesn&rsquo;t know who you are</li>
-            <li>It can&rsquo;t find you anywhere it trusts</li>
-            <li>It prefers a competitor</li>
-          </ul>
-        </div>
-
-        {/* An illustration, labelled as one. No engine is named on it, and the
-            businesses in it are A, B and C: an invented answer attributed to a
-            real engine would be the thing this agency argues against. */}
-        <figure class="chat">
-          <figcaption class="chat__k">An illustration, not a real answer</figcaption>
-          <div class="chat__q">Who are the best [your category] in [your city]?</div>
-          <div class="chat__a">
-            <p>Here are three well-regarded options:</p>
-            <ol>
-              <li>Competitor A</li>
-              <li>Competitor B</li>
-              <li>Competitor C</li>
-            </ol>
-          </div>
-          <p class="chat__f">Your business isn&rsquo;t on the list.</p>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 — SERVICES -->
+  <!-- 3. WHAT WE DO, then the plans that buy it. -->
   <section class="section" aria-labelledby="svc-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="svc-h">AEO, SEO and web design, in one plan.</h2>
-        <p class="lede">Here&rsquo;s what each one covers.</p>
       </div>
 
       <div class="svcs" data-stagger>
-        <!-- a) AI Search (AEO) -->
-        <div class="card svc">
-          <h3 class="svc__h"><a class="svc__main" href="/services#ai-search">AI Search (AEO)</a></h3>
-          <p class="svc__d">Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity.</p>
-
-          <div class="panel">
-            <p class="panel__k">An illustration, not your results</p>
-            <ul class="panel__rows">
-              {[
-                { e: 'ChatGPT', named: true },
-                { e: 'Google AI Overviews', named: false },
-                { e: 'Perplexity', named: true },
-              ].map((r) => (
-                <li class="panel__row">
-                  <span class="panel__e">{r.e}</span>
-                  <span class:list={['panel__dot', r.named && 'is-on']} aria-hidden="true"></span>
-                  <span class="panel__s">{r.named ? 'Named' : 'Not named'}</span>
+        {SERVICES.map((s) => (
+          <div class="card svc">
+            <h3 class="svc__h"><a class="svc__main" href={s.href}>{s.t}</a></h3>
+            <p class="svc__d">{s.d}</p>
+            <ul class="panel__check">
+              {s.b.map((x, i) => (
+                <li>
+                  <span>
+                    {x}{s.price && i === s.b.length - 1 && <>{' '}<Price m={s.price} all /></>}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
-
-          <p class="svc__d">Based in Dubai. See our <a href="/aeo-agency-dubai">AEO agency in Dubai</a> page, and <a href="/guides/aeo-agencies-uae">AEO agencies in the UAE compared</a>.</p>
-          <p class="svc__d">Working with UK businesses. See our <a href="/aeo-agency-uk">AEO agency in the UK</a> page, and <a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.</p>
-          <p class="svc__p"><strong><Price m={PLANS[0].monthly} all /></strong> a month (Core) or <strong><Price m={PLANS[1].monthly} all /></strong> a month (Growth)</p>
-          <p class="svc__d">Each plan has a one-off <Price m={SETUP_FEE.price} all /> AI search and SEO setup.</p>
-          <p class="svc__d">{TERM_AND_EXIT}</p>
-          <p class="svc__d">ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month.</p>
-        </div>
-
-        <!-- b) SEO -->
-        <div class="card svc">
-          <h3 class="svc__h"><a class="svc__main" href="/services#seo">SEO</a></h3>
-          <p class="svc__d">Rank on Google for the searches that bring buyers.</p>
-
-          <div class="panel">
-            <ul class="panel__check">
-              <li>Technical SEO</li>
-              <li>Schema and structured data</li>
-              <li>Google Business Profile</li>
-              <li>Monthly report: Google rankings and AI mentions</li>
-            </ul>
-          </div>
-
-          <p class="svc__p">Included in every plan</p>
-        </div>
-
-        <!-- c) Web design -->
-        <div class="card svc">
-          <h3 class="svc__h"><a class="svc__main" href="/services#websites">Web design</a></h3>
-          <p class="svc__d">New pages or a full rebuild on your platform, so Google and AI can read you.</p>
-
-          <div class="panel">
-            <ul class="panel__check">
-              <li>Clear page title</li>
-              <li>Readable without scripts</li>
-              <li>Structured data on every key page</li>
-              <li>Fast to load</li>
-            </ul>
-          </div>
-
-          <p class="svc__p">Pages from <strong><Price m={WEB_PAGE.price} all /></strong></p>
-        </div>
-      </div>
-
-      <p class="center-row mt-2"><a class="textlink" href="/pricing">See full pricing &rarr;</a></p>
-    </div>
-  </section>
-
-  <!-- 6 — STATS. The four figures, their wording and their sources are
-       untouched; the band draws a scale beside each one here only. -->
-  <section class="section section--tight" aria-labelledby="market-h">
-    <div class="wrap">
-      <StatsBand
-        as="h2"
-        id="market-h"
-        terms={false}
-        scales
-        heading="Ranking on Google isn’t enough any more."
-      />
-
-      {/* /research lost its four home-page links when the teaser went. This
-          row puts them back in one line, which is what the teaser was for. */}
-      <p class="rsrow">
-        <span class="rsrow__k">From our research:</span>
-        {PIECES.map((p) => (
-          <a class="textlink" href={`/research/${p.id}`}>{p.short}</a>
         ))}
-        <a class="textlink rsrow__all" href="/research">All research &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 7 — SECTOR EXAMPLE. One responsive table, engines named in full. -->
-  <section class="section" aria-labelledby="sect-h">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2 id="sect-h">One question. Three different answers.</h2>
-        <p class="lede">Pick a sector and see.</p>
       </div>
-      <PromptRotator single fullEngineNames />
+
+      <p class="where">
+        <span>Working in the UK and Dubai:</span>
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
+        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
+        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
+      </p>
+
+      <div class="card plans">
+        <p class="plans__p"><strong><Price m={PLANS[0].monthly} all /></strong> a month (Core) or <strong><Price m={PLANS[1].monthly} all /></strong> a month (Growth)</p>
+        <p>Each plan has a one-off <Price m={SETUP_FEE.price} all /> AI search and SEO setup.</p>
+        <p>{TERM_AND_EXIT}</p>
+        <p>ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month.</p>
+        <p><a class="textlink" href="/pricing">See full pricing &rarr;</a></p>
+      </div>
     </div>
   </section>
 
-  <!-- 8 — SCAN. Stages, timings and descriptions come from the same record
-       /method reads, so the strip cannot describe a stage differently. -->
-  <section class="section section--tight" aria-labelledby="scan-h">
+  <!-- 4. PROOF -->
+  <section class="section section--sunk" aria-labelledby="cases-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 id="scan-h">Every engagement runs the same four stages.</h2>
+        <h2 id="cases-h">Real results</h2>
+      </div>
+      <ul class="hcases" data-stagger>
+        {PROOF.map((c) => (
+          <li class="card card--link hcase">
+            <a class="hstat" href={`/case-studies/${c.slug}`}>
+              <span class="hstat__n">{c.n}</span>
+              <span class="hstat__d">{c.d}</span>
+              <span class="hstat__k">{c.k}</span>
+              <span class="hstat__shot">
+                <img src={c.image} alt={c.imageAlt} width={c.width} height={c.height}
+                     loading="lazy" decoding="async" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="center-row mt-2"><a class="textlink" href="/case-studies">All case studies &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- 5. HOW IT WORKS. The stages come from the record /method reads. -->
+  <section class="section" aria-labelledby="scan-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="scan-h">How it works</h2>
       </div>
       <ol class="scan" data-stagger>
         {STAGES.map((st) => (
@@ -331,10 +202,10 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 9 — TESTIMONIALS, unchanged -->
+  <!-- 6. TESTIMONIALS -->
   <Testimonials />
 
-  <!-- 10 — FAQ, then the closing call to action -->
+  <!-- 7. FAQ -->
   <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
@@ -344,17 +215,14 @@ const faqSchema = {
         {FAQS_HOME.map((f) => (
           <details>
             <summary>{f.q}</summary>
-            {'aHtml' in f && f.aHtml ? <p set:html={f.aHtml} /> : <p>{f.a}</p>}
+            <p>{f.a}</p>
           </details>
         ))}
       </div>
       <p class="center-row mt-2">
-        <a class="btn btn--ghost" href="/faq">See all {FAQS.length} questions</a>
+        <a class="btn btn--ghost" href="/faq">See all questions</a>
+        <a class="textlink" href="/guides">Read the guides &rarr;</a>
       </p>
-      {/* The home page carried no link to /guides before this rebuild, only
-          the nav item. The longer answers live there, so the question block
-          is where a reader is most likely to want them. */}
-      <p class="center-row mt-1"><a class="textlink" href="/guides">Read the guides &rarr;</a></p>
     </div>
   </section>
 
@@ -373,3 +241,21 @@ const faqSchema = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .plans { margin-top: clamp(1.75rem, 3vw, 2.5rem); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 0.6rem; justify-items: center; }
+  .plans p { margin: 0; max-width: 62ch; }
+  .plans__p { font-size: var(--h3); line-height: 1.35; }
+
+  /* The number is the headline, so it leads and the shot closes the card. */
+  .hstat { display: flex; flex-direction: column; gap: 0.5rem; }
+  .hstat__n {
+    font-family: var(--font-display); font-weight: 700; color: var(--cobalt);
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 3.75rem); line-height: 1.05;
+    letter-spacing: -0.03em; padding: 1.5rem 1.25rem 0;
+  }
+  .hstat__d { padding: 0 1.25rem; max-width: 40ch; }
+  .hstat__k { font-size: var(--small); color: var(--muted); padding: 0 1.25rem 1.25rem; }
+  .hstat__shot { display: block; width: 100%; margin-top: auto; border-top: 1px solid var(--border); }
+  .hstat__shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+</style>

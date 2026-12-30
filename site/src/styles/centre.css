@@ -162,76 +162,118 @@
 @media (max-width: 25.99rem) { .site-nav { gap: 0.4rem 0.8rem; flex-wrap: wrap; } }
 
 /* =========================================================================
-   LEFT BELOW THE HERO, 2026-12-18.
-   Joe's call after reading the live site on a phone. The 2026-10-26 pass
-   above centred page-level framing; on a narrow screen that left section
-   headings, stat cards, source lines and link rows centred over body copy
-   that is left-aligned, so every section started on a different axis and the
-   page read as drifting.
+   CENTRED FRAMING, LEFT READING, 2026-12-30.
+   Joe's call on the recovery preview, replacing the "left below the hero"
+   rule of 2026-12-18. One rule at every width:
 
-   The rule is now one line: the hero block is centred, the closing CTA band
-   is centred, and everything below the hero is left-aligned at every width.
-   This block is deliberately last in the file so it wins against the rules
-   above it without touching them — delete it and the previous layout
-   returns intact, which is the same guarantee that pass gave.
+     CENTRED  every heading (H1 to H3), hero ledes, section intros, stat
+              tiles, card titles and their one-line descriptions, price
+              strips, testimonial cards, CTA blocks and buttons
+     LEFT     bulleted lists, tables, FAQ answers, form fields, and the body
+              text of guides, research and the case-study narratives
+
+   #main, not a class: component styles are scoped and load after this sheet,
+   so a rule at class weight loses to them silently. Check 18 in
+   scripts/audit-site.mjs enforces both halves.
    ========================================================================= */
+#main :is(h1, h2, h3) { text-align: center; margin-inline: auto; }
 
-/* --- section framing ---------------------------------------------------- */
-:where(.section) .section-head {
-  align-items: flex-start;
-  text-align: left;
-  margin-inline: 0;
+#main .section-head {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
   max-width: 48rem;
 }
-:where(.section) .section-head h2,
-:where(.section) .section-head .lede { text-align: left; margin-inline: 0; }
-:where(.section) .section-head h2 { max-width: 24ch; }
+#main .section-head h2 { max-width: 28ch; }
+#main :is(.lede, .hero-who, .section-head p) { text-align: center; margin-inline: auto; }
 
-/* --- the stat cards -----------------------------------------------------
-   Left-aligned in StatsBand.astro itself, not here: a component's scoped
-   styles load after these sheets and win at equal specificity, so the
-   override that used to sit here was quietly doing nothing. The hero
-   variant, which is not a .section, keeps the rule it needs. */
-.section .metric-grid .metric { text-align: left; align-items: flex-start; }
-.section .metric-grid .metric__l { text-align: left; margin-inline: 0; max-width: 28ch; }
+/* --- cards: the title and its one line ---------------------------------- */
+#main :is(
+  .svc__d, .svc__p, .cg__p, .cg__n, .two__k, .two__d, .lev__tag, .lev__go,
+  .abt3__d, .abt3__go, .abt-f p, .scan__w, .scan__d, .sstrip__p, .sstrip__w,
+  .csx__chip, .csx__m, .csx__go, .ct-card__k, .ct-card__v,
+  .pcard__n, .pcard__who, .problem__p, .mth-tiles__t, .problem__effect p,
+  .pkg__lede, .pkg__setup, .svc-sub, .feeds__t, .feeds__d, .feeds__out, .pr-band__t,
+  .nul__t, .nul__v, .nul__d, .nul__foot, .mth-net__g, .plan-both,
+  [data-form-intro]
+) { text-align: center; margin-inline: auto; }
+#main .pkg__price { justify-content: center; }
+#main .pkg__cta { align-self: center; margin-top: 1rem; }
+#main .rng + .cs-src { text-align: center; margin-inline: auto; }
+#main :is(.jump, .chips, .nul__key) { justify-content: center; text-align: center; }
+/* Whole-card links: their spans carry their own side margins. */
+#main :is(.rstrip__c, .gcard > a, .cs-ix > a, .hstat),
+#main :is(.rstrip__c, .gcard > a, .cs-ix > a, .hstat) span { text-align: center; }
+#main :is(.scan__c, .svc) { align-items: center; }
+#main .svc ul { align-self: stretch; }
+#main .pcard__price { justify-content: center; }
+#main .sstrip__k { display: grid; margin-inline: auto; }
+#main .cs-ix .cs-chip { align-self: center; margin-inline: auto; }
+#main .gcard__meta { justify-content: center; }
 
-/* --- link rows and notes ------------------------------------------------ */
-.section .center-row { justify-content: flex-start; text-align: left; }
-.section .center-row .note-sm { text-align: left; margin-inline: 0; }
+/* --- figures and strips ------------------------------------------------- */
+#main .metric { text-align: center; }
+#main :is(.metric p, .metric__n, .ptiles__t, .fq-tiles__t, .plans p,
+          .stat-band__terms, .svc-rule, .where) { text-align: center; margin-inline: auto; }
+#main .metric { align-items: center; }
+#main .metric__n { justify-content: center; }
+#main .metric .scale { margin-inline: auto; }
+#main .scale__blocks { justify-content: center; }
+#main .stat-band__foot { align-items: center; }
+#main .center-row { justify-content: center; align-items: center; text-align: center; }
+#main .center-row .note-sm { text-align: center; margin-inline: auto; }
+#main .keyans__k { text-align: center; margin-inline: auto; }
 
-/* --- the 85% prize ------------------------------------------------------ */
-.section .prize { justify-items: start; text-align: left; }
-.section .prize__stat { justify-items: start; }
-.section .prize__claim,
-.section .prize__point { text-align: left; margin-inline: 0; }
+/* --- testimonials ------------------------------------------------------- */
+#main .tst__card { text-align: center; }
+#main .tst__card blockquote > p { text-align: center; margin-inline: auto; }
+#main .tst__card footer { justify-content: center; }
 
-/* --- the four SCAN stages ----------------------------------------------- */
-@media (min-width: 56rem) {
-  .section .stages__node { left: 0; margin-left: -0.575rem; }
-  .section .stages__card { text-align: left; }
-  .section .stages__t,
-  .section .stages__d,
-  .section .stages__when { text-align: left; margin-inline: 0; }
-}
+/* --- closing blocks and buttons ----------------------------------------- */
+#main .ctaband__in { flex-direction: column; justify-content: center; text-align: center; }
+#main .ctaband__p { text-align: center; margin-inline: auto; }
+#main :is(.cta-card, .cs-close) { justify-items: center; text-align: center; }
+#main .cta-card > div { align-items: center; }
+#main .cta-card p { text-align: center; margin-inline: auto; }
+#main .hero-actions { justify-content: center; }
+#main p:has(> :is(.btn, .textlink):only-child),
+#main p:has(> .btn[type='submit']) { text-align: center; margin-inline: auto; }
+#main .hstat__d { margin-inline: auto; }
+#main .pkg__head { text-align: center; }
+/* The engine matrix on /method is a table, so its cells read left. */
+#main .surface-table :is(td, th) { text-align: left; }
+#main .surface-table td.cell .cite { text-align: left; }
 
-/* --- /method's own centred pieces, below its hero ----------------------- */
-.section .mth-track__l { justify-content: flex-start; }
+/* --- article frames: the crumb, chip, byline and closing links centre with
+       the H1; everything between them is reading text and stays left -------- */
+#main :is(.rs-crumb, .rs__chip, .rs__by, .rs__all) { text-align: center; margin-inline: auto; }
+#main .cs-cols { justify-content: center; }
+#main .cs-cols .cs-col { justify-items: center; text-align: center; }
+#main .ct-where p { text-align: center; margin-inline: auto; }
+#main .webwhy__p { max-width: 24rem; margin-inline: auto; }
+#main .rel__c a { justify-items: center; align-items: center; text-align: center; }
 
-/* --- the exception, stated once ----------------------------------------
-   The closing band is the one block below the hero that stays centred: it is
-   a full-width panel with one line and one button, not a section of reading.
-   `.ctaband` (the Batch A band) is a flex row and was never centred. */
-.section .cta-card { justify-items: center; text-align: center; }
-.section .cta-card > div { align-items: center; }
-.section .cta-card h2,
-.section .cta-card p,
-.section .cta-card .lede { text-align: center; margin-inline: auto; }
+/* --- case studies: the frame and the stat tiles. The narrative stays left. */
+#main .cs-top :is(.cs-own, .cs-sub) { text-align: center; margin-inline: auto; }
+#main .cs-top .cs-chip { display: table; margin-inline: auto; }
+#main :is(.cs-lead__sub, .cs-pair__label, .cs-big, .cs-card__t, .cs-meta, .shot__cap) { text-align: center; margin-inline: auto; }
+#main .cs-pair { text-align: center; }
+#main .cs-pair__values { justify-content: center; }
+#main .cs-lead :is(.cs-src, .cs-note), #main .cs-card .cs-src { text-align: center; margin-inline: auto; }
+#main .cs-ring { margin-inline: auto; }
 
-/* ...and the exception to the exception. A gradient card in the MIDDLE of a
-   page is a section wearing a card, not a closing band, so it aligns like
-   every other section. /services' refusal panel is the one that is. */
-.section .cta-card--left { justify-items: start; text-align: left; }
-.section .cta-card--left > div { align-items: flex-start; }
-.section .cta-card--left h2,
-.section .cta-card--left p,
-.section .cta-card--left .lede { text-align: left; margin-inline: 0; }
+/* --- the key figure at the head of a guide or research piece ------------- */
+#main .keyans__v :is(.cs-cap, .cs-src) { text-align: center; margin-inline: auto; }
+#main .keyans__v .dotrow { justify-content: center; }
+/* With no answer panel under it (the two cost guides), the card closes itself
+   instead of running into the first heading. */
+#main .keyans:has(+ .rs__body) { border-bottom: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 2rem; }
+
+/* --- the crumb row, the quote card and the closing block of a case study -- */
+#main .rs-crumb { display: flex; justify-content: center; }
+#main :is(.cs-quote__q, .cs-quote__q p, .cs-quote__who) { text-align: center; margin-inline: auto; }
+#main .cs-grid100 { width: 100%; margin-inline: auto; }
+#main .cs-card .cs-cap { text-align: center; margin-inline: auto; }
+#main .cs-close { flex-direction: column; justify-content: center; }
+#main .cs-close__more :is(p, li) { text-align: center; margin-inline: auto; }
+#main .cs-close__more ul { justify-content: center; }

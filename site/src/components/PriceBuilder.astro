@@ -1,5 +1,5 @@
 ---
-import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, NUDGE_FROM_PAGES, money } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, NUDGE_FROM_PAGES, money } from '../data/pricing';
 import PlanCards from './PlanCards.astro';
 import Price from './Price.astro';
 
@@ -54,7 +54,7 @@ const monthly0 = money(PLANS[0].monthly);
 ---
 <section class="section pbx-sec" id="builder" aria-labelledby="pbx-h">
   <div class="wrap">
-    <h2 class="sr-only" id="pbx-h">Build your plan</h2>
+    <h2 class="pbx__h" id="pbx-h">Build your plan</h2>
 
     <form class="pbx" id="price-builder">
       <div class="pbx__main">
@@ -64,7 +64,7 @@ const monthly0 = money(PLANS[0].monthly);
           <div class="pbx__plans">
             {/* No "Most chosen" badge: it recommends a tier before the
                 reader has told the builder anything about their business. */}
-            <PlanCards mode="choose" badge={false} />
+            <PlanCards mode="choose" badge={false} bullets={false} />
           </div>
         </fieldset>
 
@@ -77,7 +77,6 @@ const monthly0 = money(PLANS[0].monthly);
             </span>
             <span>
               <strong>{SETUP_FEE.name}: <Price m={SETUP_FEE.price} /></strong>, one-off, 10 working days
-              <span class="scard__d">Technical SEO, schema, AI crawler access, entity fixes, tracking and your visibility baseline.</span>
             </span>
           </div>
         </fieldset>
@@ -177,7 +176,7 @@ const monthly0 = money(PLANS[0].monthly);
             <li><span>{PLANS[0].name} plan</span><span><Price m={PLANS[0].monthly} />/mo</span></li>
           </ul>
 
-          <p class="note-sm pbx__terms">{VAT_TERMS}</p>
+          <p class="note-sm pbx__terms">Prices exclude VAT.</p>
           <p class="pbx__cta"><a class="btn" id="pb-cta" href="/services#book">Book a call with this plan</a></p>
           <p class="note-sm pbx__nojs">See the full price list below for every figure in AED, pounds and dollars.</p>
         </div>

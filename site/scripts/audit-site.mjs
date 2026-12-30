@@ -263,14 +263,8 @@ for (const view of ['desktop', 'mobile']) {
          /service as far as "does this page exist" goes. */
       for (const l of links) internalLinks.set(l.split('#')[0].split('?')[0] || path, path);
 
-      /* 6 — RETIRED, 2026-12-18. This required every reading column and
-         section heading to sit on the page's centre axis, which was correct
-         while the 2026-10-26 centred pass stood. The mobile polish pass
-         replaced that rule with its opposite — centre the hero and the
-         closing band, left-align everything below — so this check now fails
-         every page on the site for doing the right thing. Its successor is
-         check 18, which catches the thing the old rule was really guarding
-         against: two different axes inside one block. */
+      /* 6 — RETIRED, 2026-12-18, with the rule it enforced. Check 18 now holds
+         the whole alignment rule: what is centred and what reads left. */
 
       /* 7 — accent border at rest */
       const accented = await page.evaluate((selection) => {
@@ -569,28 +563,69 @@ for (const view of ['desktop', 'mobile']) {
         if (wide.length) fail(path, view, cur, 'table wider than the screen', wide.join(' | '));
       }
 
-      /* 18 — a section heading is not centred over left-aligned content.
-         The two axes in one block is the thing that made the site read as
-         drifting: a centred heading, then a left-aligned paragraph starting
-         somewhere else entirely. */
-      const mixed = await page.evaluate(() => {
+      /* 18 — the alignment rule of 2026-12-30, enforced both ways.
+         CENTRED: every H1 to H3, hero ledes, section intros, stat tiles, card
+         titles and their one line, price strips, testimonials, CTA blocks and
+         buttons. LEFT: bulleted lists, tables, FAQ questions and answers,
+         form fields, and the body text of guides, research and case studies.
+         Two tests per centred block: the computed alignment, and that its box
+         sits on its parent's axis, because a narrow block with no auto
+         margins is centred text in a left-hand box. */
+      const axis = await page.evaluate(() => {
         const out = [];
-        for (const head of document.querySelectorAll('main .section-head')) {
-          const h = head.querySelector('h2, h3');
-          if (!h || !h.offsetWidth) continue;
-          if (getComputedStyle(h).textAlign !== 'center') continue;
-          /* The closing CTA band is the stated exception. */
-          if (h.closest('.cta-card, .ctaband, .hero')) continue;
-          const section = head.closest('section') || head.parentElement;
-          const body = [...section.querySelectorAll('p, li, td')]
-            .find((n) => n.offsetWidth && (n.textContent || '').trim().length > 40 && !head.contains(n));
-          if (body && getComputedStyle(body).textAlign !== 'center') {
-            out.push(`"${h.textContent.trim().slice(0, 34)}" centred over left-aligned copy`);
-          }
+        const shown = (n) => n.offsetWidth > 2 && n.offsetHeight > 2 && !n.closest('.sr-only, [hidden], .hp');
+        const name = (n) => `${n.tagName.toLowerCase()}.${(n.getAttribute('class') || '?').split(/\s+/)[0]} ` +
+          `"${(n.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`;
+        const mid = (n) => {
+          const r = n.getBoundingClientRect(), c = getComputedStyle(n);
+          return (r.left + parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft) +
+                  r.right - parseFloat(c.borderRightWidth) - parseFloat(c.paddingRight)) / 2;
+        };
+        const CENTRED = ['h1', 'h2', 'h3', '.hero .lede', '.section-head p',
+          '.metric p', '.hstat span', '.svc__d', '.two__k', '.two__d', '.cg__p', '.cg__n',
+          '.sstrip__p', '.scan__d', '.pcard__n', '.pcard__who', '.pkg__lede', '.pkg__setup',
+          '.plans p', '.plan-both', '.feeds__i', '.feeds__out', '.where', '.center-row',
+          '.tst__card blockquote > p', '.ctaband__p', '.cta-card p', '.csx__m', '.csx__go',
+          '.ct-card__k', '.ct-card__v', '.cs-pair__label', '.cs-card__t', '.cs-quote__q p', '.cs-close__more p', '.cs-lead__sub', '.keyans__k', '.keyans__v .cs-cap', '.rs-crumb', '.rs__chip', '.rs__by', '.rs__all', '.rel__t', '[data-form-intro]'];
+        for (const n of document.querySelectorAll(CENTRED.map((s) => `main ${s}`).join(','))) {
+          if (!shown(n)) continue;
+          const c = getComputedStyle(n);
+          if (c.textAlign !== 'center' && c.justifyContent !== 'center') { out.push(`${name(n)} is not centred`); continue; }
+          /* Its box, against its parent's content box. A row parent places
+             its own children, so only stacked ones are measured. */
+          const p = n.parentElement, pc = getComputedStyle(p);
+          if (c.display.startsWith('inline') || (pc.display.includes('flex') && pc.flexDirection.startsWith('row'))) continue;
+          if (pc.display.includes('grid') && pc.gridTemplateColumns.split(' ').length > 1) continue;
+          const r = n.getBoundingClientRect();
+          if (Math.abs((r.left + r.right) / 2 - mid(p)) > 3) out.push(`${name(n)} sits off its column's centre`);
         }
-        return [...new Set(out)].slice(0, 3);
+        /* A button, or a row of them, sits on the centre of its block. */
+        for (const row of new Set([...document.querySelectorAll('main .btn')].map((b) => b.parentElement))) {
+          if (!shown(row) || row.closest('.pbx__bar, .pbx__side, .pbx__sum')) continue;
+          const kids = [...row.children].filter(shown).filter((k) => k.matches('.btn, .textlink'));
+          if (!kids.length) continue;
+          const pos = getComputedStyle(kids[0].closest('.pbx') || kids[0]);
+          if (pos.position === 'fixed' || pos.position === 'sticky') continue;
+          const pc = getComputedStyle(row);
+          if (kids.length < row.children.length && pc.display.includes('flex') && pc.flexDirection.startsWith('row')) continue;
+          /* Same line by vertical middle: a text link is shorter than a button. */
+          const vmid = (r) => (r.top + r.bottom) / 2;
+          const rects = kids.map((k) => k.getBoundingClientRect());
+          const line = rects.filter((r) => Math.abs(vmid(r) - vmid(rects[0])) < 8);
+          const c = (Math.min(...line.map((r) => r.left)) + Math.max(...line.map((r) => r.right))) / 2;
+          if (Math.abs(c - mid(row)) > 4) out.push(`${name(kids[0])} button is off centre`);
+        }
+        const LEFT = ['td', 'tbody th', '.prose li', '.panel__check li', '.two__l li', '.pcard__bul > span',
+          '.qa summary', '.qa details > p', 'form label', 'form input', 'form textarea', 'form select',
+          '.rs__body > p', '.art__body > p', '.cs-body > p', '.prose > p'];
+        for (const n of document.querySelectorAll(LEFT.map((s) => `main ${s}`).join(','))) {
+          if (!shown(n) || n.closest('.scard, .pbx, .cur, .section-head, .center-row, .ct-where')) continue;
+          if (n.matches('.prose > p') && n.querySelector(':scope > :is(.btn, .textlink):only-child')) continue;
+          if (getComputedStyle(n).textAlign === 'center') out.push(`${name(n)} is centred reading text`);
+        }
+        return [...new Set(out)];
       });
-      if (mixed.length) fail(path, view, cur, 'heading centred over left copy', mixed.join(' | '));
+      if (axis.length) fail(path, view, cur, 'alignment', `${axis.length}: ${axis.slice(0, 4).join(' | ')}`);
 
       /* 19 — a table of three or more columns does not stay a table on a
          phone. Check 17 only catches one that overflows the screen; a

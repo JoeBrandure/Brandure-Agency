@@ -183,10 +183,10 @@ const NET_HELD = [
           </span>
         ))}
       </h1>
-      {/* No lede. The H1 above already spells the four letters out with their
-          names underneath, so a paragraph restating them was the third time
-          the page said SCAN before saying anything else. The strip below
-          states what the method produces instead. */}
+      <p class="lede">
+        Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
+          and UAE businesses.
+      </p>
       <ul class="mth-tiles">
         {TILES.map((t) => <li class="mth-tiles__t">{t}</li>)}
       </ul>
@@ -310,11 +310,7 @@ const NET_HELD = [
           <li><EngineMark slug={e.slug} /></li>
         ))}
       </ul>
-      <p class="mt-2">
-        Brandure is a remote AI search optimisation (AEO), SEO and web design
-        agency for businesses in the UK and UAE. See how we applied this in
-        {' '}<a href="/case-studies">Brandure case studies</a>.
-      </p>
+      <p class="center-row mt-2"><a class="textlink" href="/case-studies">See it applied in our case studies &rarr;</a></p>
     </div>
   </section>
 
@@ -402,12 +398,10 @@ const NET_HELD = [
         <h2>What SCAN gives you</h2>
       </div>
       <CardGrid cols={3} items={SCAN_GIVES.map((n) => ({ h: n.t, p: n.d }))} />
-      <p class="mt-2">
-        For how this runs in each market, see
-        {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
-        {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>. To compare
-        suppliers, see
-        {' '}<a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.
+      <p class="where">
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
+        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
       </p>
     </div>
   </section>

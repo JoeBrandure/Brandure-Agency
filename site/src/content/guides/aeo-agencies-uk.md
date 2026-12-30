@@ -10,7 +10,7 @@ researchDate: 2026-10-30
 date: 2026-10-31
 updated: 2026-12-29
 ---
-**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked, so you can check it yourself. This guide compares UK agencies; if you want to work with Brandure, see our [AEO, SEO and web design agency for UK businesses](/aeo-agency-uk).
+**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked, so you can check it yourself. Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses; see our [AEO agency in the UK](/aeo-agency-uk) page.
 
 **The short answer:** most established UK SEO agencies now sell GEO, the UK's usual name for AEO, as part of organic search. A smaller group treats it as a separate service. Published prices range from £595 a month for add-ons to £12,950+ a month for enterprise programmes. If AI engines are already recommending your competitors, look for an agency that reports each engine separately and earns third-party citations.
 
@@ -91,7 +91,7 @@ Table: AEO agencies serving the UK, compared (prices as published, October 2026)
 
 Offerings, prices and proof are taken from each agency's site or from [GTMLab's UK GEO agency review](https://www.gtmlab.ai/blog/best-geo-agencies-united-kingdom) (pricing checked 15 October 2026). MarGen's prices are from [its own pricing guide](https://www.margen.net/aeo-agency-pricing-uk/). "—" means the agency wasn't in the top 20 named in the AI answers we tracked that week; it doesn't mean AI never names them.
 
-**Brandure's own AI visibility.** Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. We measure our own visibility using the branded and unbranded prompts in our own tracking across ChatGPT, Google AI Overviews and Perplexity. Brandure was mentioned in 11.4% of tracked AI answers, and our homepage was cited 150 times (our own tracking, 23–29 Dec 2026, data through 28 Dec 2026). These are combined results across all tracked prompts and locations.
+**Brandure's own AI visibility.** We measure our own visibility using the branded and unbranded prompts in our own tracking across ChatGPT, Google AI Overviews and Perplexity. Brandure was mentioned in 11.4% of tracked AI answers, and our homepage was cited 150 times (our own tracking, 23–29 Dec 2026, data through 28 Dec 2026). These are combined results across all tracked prompts and locations.
 
 Brandure figures last checked: 29 Dec 2026.
 
@@ -102,7 +102,7 @@ Brandure figures last checked: 29 Dec 2026.
 - **Proof is thin across the market.** Few agencies publish measured AI search results; most case studies report Google traffic. Ask for before-and-after AI visibility on named questions, per engine.
 - **No agency dominates AI answers.** In the answers we track, the most-named agency appears in about 5% of them.
 
-Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. Our dated results are published in [Brandure case studies](/case-studies).
+Our dated results are published in [Brandure case studies](/case-studies).
 
 ## What AEO services should a UK agency include?
 

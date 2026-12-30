@@ -39,6 +39,7 @@ import { TESTIMONIALS } from '../data/testimonials';
  * empty column, and the dots and the swipe track exist for a list long
  * enough to need them.
  */
+/* `lede=""` drops the intro line. */
 interface Props { picks?: string[]; heading?: string; lede?: string; }
 const { picks, heading = 'What our clients say', lede } = Astro.props;
 
@@ -84,9 +85,9 @@ const qid = (t: (typeof flat)[number]) => `tst-q${flat.indexOf(t) + 1}`;
   <div class="wrap" data-reveal>
     <div class="section-head">
       <h2 id="tst-h">{heading}</h2>
-      <p class="lede">
+      {lede !== '' && <p class="lede">
         {lede ?? 'The measurement is the product, so the thing worth hearing is whether it changed how they see their own category.'}
-      </p>
+      </p>}
     </div>
 
     {anyPlaceholder && (

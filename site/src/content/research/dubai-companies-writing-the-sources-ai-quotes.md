@@ -120,7 +120,7 @@ The list is where the position starts. Third-party coverage keeps it on ChatGPT,
 
 ---
 
-Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. There is more on [About Brandure](/about).
+There is more on [About Brandure](/about).
 
 For a dated example on our own site, see [how MoneyVS nearly doubled its share of AI answers](/case-studies/moneyvs). If you are comparing suppliers, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
 

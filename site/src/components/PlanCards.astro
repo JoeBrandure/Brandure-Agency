@@ -31,8 +31,11 @@ interface Props {
    *  place you choose, it recommends a plan the reader cannot pick there, and
    *  it is the one claim in the pair that nothing on the page supports. */
   badge?: boolean;
+  /** The three bullets. Off in the builder, which sits under the comparison
+   *  table that already lists them. */
+  bullets?: boolean;
 }
-const { mode, badge = true } = Astro.props;
+const { mode, badge = true, bullets = true } = Astro.props;
 const choose = mode === 'choose';
 ---
 
@@ -60,9 +63,11 @@ const choose = mode === 'choose';
             <span class="pcard__big"><Price m={p.monthly} /></span>
             <span class="pcard__per">/month</span>
           </span>
-          <span class="pcard__bul">
-            {p.bullets.map((b) => <span>{b}</span>)}
-          </span>
+          {bullets && (
+            <span class="pcard__bul">
+              {p.bullets.map((b) => <span>{b}</span>)}
+            </span>
+          )}
         </span>
       </Tag>
     );

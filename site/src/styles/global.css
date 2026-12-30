@@ -3197,75 +3197,13 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 
 .hero--tight { padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
 
-/* --- concept dashboard --------------------------------------------------- */
-.dash__label {
-  font-family: var(--font-label); font-size: var(--label); color: var(--muted);
-  letter-spacing: var(--ls-label); margin: 0 0 0.7rem; max-width: 86ch;
-}
-.dash { display: grid; gap: 1.5rem; }
-.dash__tiles { display: grid; gap: 1rem; }
-@media (min-width: 40rem) { .dash__tiles { grid-template-columns: repeat(3, 1fr); } }
-.dash__tile {
-  display: flex; flex-direction: column; gap: 0.2rem;
-  border-left: 3px solid var(--cobalt); padding-left: 0.9rem;
-}
-.dash__n {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); line-height: 1.05;
-  color: var(--cobalt); font-variant-numeric: tabular-nums;
-}
-.dash__l { font-size: var(--small); color: var(--muted); }
-.dash__bt { font-size: var(--small); font-weight: 600; margin: 0 0 0.6rem; max-width: none; }
-.dash__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-.dash__row {
-  display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr auto;
-  gap: 0.75rem; align-items: center; font-size: var(--small);
-}
-.dash__eng { color: var(--muted); }
-.dash__track { height: 10px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
-.dash__fill {
-  display: block; height: 100%; border-radius: 999px;
-  background: linear-gradient(90deg, var(--cobalt-deep), var(--cobalt));
-}
-.dash__pct { font-variant-numeric: tabular-nums; font-weight: 600; }
-.dash__note, .dash__src {
-  font-family: var(--font-label); font-size: var(--label); color: var(--muted);
-  margin: 0; max-width: none;
-}
-.dash__src { margin-top: -0.9rem; }
-@media (max-width: 30rem) {
-  .dash__row { grid-template-columns: 1fr auto; }
-  .dash__track { grid-column: 1 / -1; order: 3; }
-}
-
 /* --- case-study row ------------------------------------------------------ */
 .hcases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 @media (min-width: 52rem) { .hcases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hcase { padding: 0; overflow: hidden; }
 .hcase > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
-.hcase__shot { display: block; border-bottom: 1px solid var(--border); }
-.hcase__shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-.hcase__k {
-  font-family: var(--font-label); font-size: var(--label); color: var(--cobalt-deep);
-  letter-spacing: var(--ls-label); margin: 1.1rem 1.25rem 0.35rem;
-}
-.hcase__n { font-family: var(--font-display); font-weight: 700; font-size: var(--h3); margin: 0 1.25rem 0.4rem; }
-.hcase__d { font-size: var(--small); color: var(--muted); margin: 0 1.25rem; }
-.hcase__go { color: var(--cobalt); font-size: var(--small); margin: 0.9rem 1.25rem 1.25rem auto; }
 
-/* --- the problem --------------------------------------------------------- */
-.prob { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 58rem) { .prob { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; } }
-.prob__k {
-  font-family: var(--font-label); font-size: var(--label); color: var(--accent-inv);
-  letter-spacing: var(--ls-label); margin: 0 0 0.7rem;
-}
-.prob__chips { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.prob__chips li {
-  border: 1px solid color-mix(in srgb, var(--ink-inv) 28%, transparent);
-  border-radius: 999px; padding: 0.3rem 0.8rem;
-  font-size: var(--small); color: var(--ink-inv); max-width: none;
-}
+/* --- mock answer --------------------------------------------------------- */
 .chat {
   margin: 0; border-radius: var(--radius);
   background: color-mix(in srgb, #fff 8%, transparent);
@@ -3358,21 +3296,7 @@ html:not([data-cur]) .cur-block--usd { display: block; }
    column past the prompt it sits beside. */
 .col-engine__full { font-size: var(--label); line-height: 1.2; display: inline-block; max-width: 7rem; }
 
-/* The research line under the stats band: one row on a desktop, wrapping on
-   a phone. Separators are drawn between items rather than typed, so the last
-   one cannot be left dangling when the row wraps. */
-.rsrow {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 0.35rem 0.9rem; justify-content: center;
-  margin: 1.5rem 0 0; max-width: none;
-  font-size: var(--label);
-}
-/* --label, not --small: the three short titles and the label come to about
-   173 characters, which at --small needs three lines on a 1,216px wrap. The
-   brief asks for one line on a desktop and small text, and this is both. */
-.rsrow__k { font-family: var(--font-label); color: var(--muted); }
-.rsrow .textlink { font-size: var(--label); }
-.rsrow__all { white-space: nowrap; }
+
 
 
 /* ===========================================================================
@@ -3885,3 +3809,6 @@ html:not([data-cur]) .cur-block--usd { display: block; }
     margin-bottom: 0.1rem;
   }
 }
+
+/* One centred line of links to the market pages and their comparisons. */
+.where { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; margin: 1.75rem auto 0; max-width: none; }

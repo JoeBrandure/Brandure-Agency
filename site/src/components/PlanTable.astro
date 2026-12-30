@@ -10,6 +10,12 @@
  * Where the two tiers are identical the sentence is written in both columns
  * rather than shortened to "same": on a phone each row becomes its own card,
  * and a card reading "Engines tracked — same" answers nothing.
+ *
+ * WHAT BOTH PLANS SHARE IS ONE LINE UNDER THE TABLE, so the rows are only
+ * the differences.
+ *
+ * THE TERM IS NOT A ROW. It is the same for both plans, and every page that
+ * renders this table states it once beside the prices.
  */
 import { PLANS, SETUP_FEE } from '../data/pricing';
 import Price from './Price.astro';
@@ -26,14 +32,11 @@ const growth = PLANS.find((p) => p.key === 'growth')!;
 
 const ROWS = [
   { k: 'Who it is for', core: core.who, growth: growth.who },
-  { k: 'Categories or service lines', core: 'One category', growth: 'Up to three categories or service lines, with a wider set of questions tracked' },
-  { k: 'Engines tracked', core: core.bullets[0], growth: core.bullets[0] },
-  { k: 'Ongoing SEO', core: core.bullets[1], growth: core.bullets[1] },
+  { k: 'Categories or service lines', core: 'One category', growth: 'Up to three, with a wider set of questions tracked' },
   { k: 'Earned citation placements a month', core: '2', growth: '4' },
   { k: 'Category authority asset', core: 'Quarterly', growth: 'Monthly' },
-  { k: 'Competitor displacement plan', core: 'Not included', growth: 'Included' },
-  { k: 'Reporting', core: 'Monthly, on AI visibility, rankings and AI-referred traffic', growth: 'Monthly, on AI visibility, rankings and AI-referred traffic' },
-  { k: 'Term', core: 'Six-month initial term with a 90-day review', growth: 'Six-month initial term with a 90-day review' },
+  { k: 'Competitor displacement plan', core: 'Growth only', growth: 'Named targets, quarterly plan' },
+  { k: 'Entity correction on third-party sources', core: 'Growth only', growth: 'Included' },
 ] as const;
 ---
 <div class="prose">
@@ -69,3 +72,12 @@ const ROWS = [
     </table>
   </div>
 </div>
+<p class="note-sm plan-both">
+  Both plans: ChatGPT, Google AI Overviews and Perplexity tracked separately, ongoing SEO for your
+  priority pages, and a monthly report on mention rate, share of voice, rankings and AI-referred
+  traffic. English, UK or UAE.
+</p>
+
+<style>
+  .plan-both { margin: 1rem auto 0; max-width: 62ch; text-align: center; }
+</style>

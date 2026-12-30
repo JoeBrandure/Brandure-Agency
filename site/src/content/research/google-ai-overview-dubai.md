@@ -132,7 +132,7 @@ ChatGPT and Perplexity keep citing pages that rank on Google, and Google AI Over
 
 ---
 
-Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Where to read reviews is answered on our [Brandure questions page](/faq#reviews).
+Where to read reviews is answered on our [Brandure questions page](/faq#reviews).
 
 For a dated example on our own site, see [how MoneyVS nearly doubled its share of AI answers](/case-studies/moneyvs). If you are comparing suppliers, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae).
 

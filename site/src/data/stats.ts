@@ -73,6 +73,33 @@ export const MARKET_STATS: Stat[] = [
   },
 ];
 
+/**
+ * The home page's four tiles: a number, one short line, a source. The market
+ * pages keep the fuller labels above.
+ *
+ * "1 billion+" links to OpenAI's own post, which gives more than 1 billion
+ * weekly active users.
+ */
+export const HOME_STATS: Stat[] = [
+  {
+    n: '1',
+    suffix: ' billion+',
+    label: 'people use ChatGPT every week',
+    source: 'OpenAI, September 2026',
+    href: 'https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/',
+    external: true,
+  },
+  {
+    ...MARKET_STATS[0],
+    label: 'fewer clicks on Google’s normal results when an AI answer appears',
+  },
+  {
+    ...MARKET_STATS[1],
+    label: 'the value of a visitor from AI search compared with one from Google',
+  },
+  { ...MARKET_STATS[2], href: '/research' },
+];
+
 /* The band's own words. Kept here so the home page and /aeo-agency-dubai
    cannot drift apart on them. */
 export const MARKET_BAND = {

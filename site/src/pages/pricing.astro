@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PACKAGES, FREE_OFFER } from '../data/content';
-import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, faqText, money, TERM_AND_EXIT } from '../data/pricing';
+import { FREE_OFFER } from '../data/content';
+import { PLANS, SETUP_FEE, ADDONS, VAT_TERMS, PRICING_FAQS, faqText, money } from '../data/pricing';
 import FaqAnswer from '../components/FaqAnswer.astro';
 import PlanTable from '../components/PlanTable.astro';
 import PriceBuilder from '../components/PriceBuilder.astro';
@@ -25,19 +25,16 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
  * the same module the home page and /services read. Prices cannot drift between
  * the three pages because there is only one of each.
  *
- * REBUILT ON THE BATCH A/B LAYOUT, 2026-12-21. Same words, same figures, same
- * builder — the order is the one a buyer reads in: what it costs, what the two
- * plans differ on, then the tool that totals it. Two things that were prose
- * are now tables (the plan comparison, the website price list), so each one
- * stacks into cards on a phone instead of being read as a paragraph of
- * figures. Nothing was moved behind a script: every figure is still in the
- * HTML in all three currencies.
+ * TRIMMED 2026-12-30: the answer, the comparison, the builder, one price list
+ * and the questions. Each plan fact is stated once. The website table and the
+ * price list were the same rows twice and are now one table, with every
+ * currency on every row.
  */
 
 /* The last time the words or figures on this page changed. Drives the visible
    "Prices updated" line and the WebPage's dateModified, so the two agree. Not
    a build date: change it when the content changes. */
-const UPDATED = '2026-12-29';
+const UPDATED = '2026-12-30';
 
 const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
 
@@ -46,33 +43,24 @@ const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
 const core = PLANS.find((p) => p.key === 'core')!;
 const growth = PLANS.find((p) => p.key === 'growth')!;
 
-/* The three facts that apply to every line on the page, so they are stated
-   once above the prices rather than repeated beside each of them. Each is a
-   sentence the page already carried. */
-const TILES = [
-  'Setup in 10 working days',
-  TERM_AND_EXIT,
-  'Prices exclude VAT (UAE 5%, UK 20%)',
-] as const;
-
-/* Website work, priced. Same five rows as the builder's tiles and the schema
-   below, read out of the same array, with the lead time each one carries. */
+/* How long each kind of website work takes. */
 const WEB_WHEN: Record<string, string> = {
   page: 'Two to three weeks',
   rebuild10: 'Four to six weeks',
   rebuild20: 'Four to six weeks',
-  ecommerce: 'Scoped with you before anything starts',
+  ecommerce: 'Scoped with you first',
   copy: 'Written alongside the build',
 };
 
-/* Every line on the price list, with how it is billed. */
+/* Every line on the price list: what it is, how it is billed, what it covers. */
 const PRICE_LIST = [
-  ...PLANS.map((p) => ({ item: `${p.name} plan`, price: p.monthly, billing: 'Monthly' })),
-  { item: SETUP_FEE.name, price: SETUP_FEE.price, billing: 'One-off' },
+  ...PLANS.map((p) => ({ item: `${p.name} plan`, price: p.monthly, per: ' a month', covers: p.key === 'core' ? 'One category' : 'Up to three categories' })),
+  { item: SETUP_FEE.name, price: SETUP_FEE.price, per: ' one-off', covers: SETUP_FEE.d },
   ...ADDONS.map((a) => ({
     item: a.label,
     price: a.price,
-    billing: a.perPage ? 'Per page, one-off' : a.price ? 'One-off' : 'Quoted per project',
+    per: a.perPage ? ' per page' : ' one-off',
+    covers: `${a.notes.replace(/\.$/, '')}. ${WEB_WHEN[a.key]}.`,
   })),
 ];
 
@@ -183,65 +171,33 @@ const faqSchema = {
   description={PAGE_DESCRIPTIONS['/pricing']}
   schemas={[webPageSchema, ...allServiceSchemas, catalogSchema, faqSchema]}
 >
-  {/* 1 · HERO, with the currency switch beside it. The switch belongs to every
-      figure on the page, not to the builder it used to sit above, so it is
-      settled before the first price is read rather than four sections in. */}
-  <section class="hero hero--short pr-hero">
+  <section class="hero hero--short">
     <div class="mesh" aria-hidden="true">
       <div class="mesh__layer mesh__layer--1"><div class="mesh__blob mesh__blob--1"></div></div>
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
-    <div class="wrap pr-hero__in" data-load>
-      <div class="pr-hero__t">
-        <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
-        <p class="lede">
-          Brandure, a remote AI search optimisation (AEO), SEO and web design
-          agency for UK and UAE businesses, charges <Price m={core.monthly} />
-          {' '}a month ({core.name}) or <Price m={growth.monthly} /> a month
-          {' '}({growth.name}), plus a one-off <Price m={SETUP_FEE.price} />
-          {' '}AI search and SEO setup, excluding VAT.
-        </p>
-      </div>
-      <div class="pr-hero__cur"><CurrencySwitch /></div>
+    <div class="wrap" data-load>
+      <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
+      <p class="lede">
+        Two monthly plans and a one-off setup, priced in pounds, dirhams and dollars.
+      </p>
+      <CurrencySwitch />
     </div>
   </section>
 
-  {/* THE QUESTION THIS PAGE IS THE ANSWER TO, in the form an engine can lift:
-      heading, then the figures in one short block. Every figure is a <Price>,
-      so this cannot drift from the builder below or from the plan cards;
-      VAT_TERMS carries the VAT line and the term. */}
+  {/* THE QUESTION THIS PAGE IS THE ANSWER TO, in the form an engine can lift. */}
   <section class="section section--tight" aria-labelledby="cost-h">
     <div class="wrap-narrow" data-reveal>
-      <div class="prose">
+      <div class="section-head pr-answer">
         <h2 id="cost-h">How much does an AEO agency cost in the UK and UAE?</h2>
-        <p>
-          Brandure prices AI search optimisation (AEO), SEO and web design as
-          one monthly plan: {core.name} at <Price m={core.monthly} /> a month
-          and {growth.name} at <Price m={growth.monthly} /> a month, each plus
-          a one-off {SETUP_FEE.name} at <Price m={SETUP_FEE.price} />.
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
+          and UAE businesses. It charges <Price m={core.monthly} /> a month ({core.name}) or
+          {' '}<Price m={growth.monthly} /> a month ({growth.name}), plus a one-off
+          {' '}<Price m={SETUP_FEE.price} /> AI search and SEO setup.
         </p>
         <p class="note-sm">{VAT_TERMS}</p>
       </div>
-    </div>
-  </section>
-
-  {/* 2 · The three terms that apply to every figure below. */}
-  <section class="section section--tight" aria-label="Terms that apply to every price">
-    <div class="wrap-narrow" data-reveal>
-      <ul class="ptiles">
-        {TILES.map((t) => <li class="ptiles__t">{t}</li>)}
-      </ul>
-      <p class="note-sm mt-2">
-        Brandure is a remote AI search optimisation (AEO), SEO and web design
-        agency for businesses in the UK and UAE. Over the six-month initial
-        term, one team delivers all three in one plan: we track and work to
-        improve how often you appear in ChatGPT, Google AI Overviews and
-        Perplexity, carry out ongoing SEO for your priority pages, and add web
-        design when you choose to add website work. Monthly reports compare
-        results with your baseline, and the 90-day review checks your citation
-        share against that baseline. After the initial term it runs rolling
-        monthly.
-      </p>
     </div>
   </section>
 
@@ -254,7 +210,7 @@ const faqSchema = {
       <div class="section-head">
         <h2 id="cmp-h">Core and Growth, compared</h2>
       </div>
-      <PlanTable caption="What the Core and Growth plans include" />
+      <PlanTable caption="What the Core and Growth plans include" prices={false} />
 
       {/* WHERE THE TWO PLANS SIT AGAINST THE MARKET. One axis per currency,
           because the band is a published market range in that currency and
@@ -315,133 +271,52 @@ const faqSchema = {
   {/* 4 · THE BUILDER. This is what the page is for. */}
   <PriceBuilder />
 
-  {/* 5 · What lands on your desk, one card per line, per plan. The detail the
-      comparison above deliberately leaves out. */}
-  <section class="section section--sunk" aria-labelledby="incl-h">
+  {/* 5 · ONE PRICE LIST, every figure in every currency at once. It does not
+      follow the switch, so it can be quoted or read without one, and it is
+      what the builder's no-JS line points at. */}
+  <section class="section" aria-labelledby="list-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 id="incl-h">What&rsquo;s in each plan</h2>
-      </div>
-      {PACKAGES.map((p) => (
-        <div class="pgets">
-          <div class="pgets__head">
-            <h3 class="pgets__n">{p.name}</h3>
-            <p class="pgets__lede">{p.lede}</p>
-            <p class="pgets__price">
-              <Price m={PLANS.find((x) => x.key === p.key)!.monthly} /> per month
-              &middot; plus <Price m={SETUP_FEE.price} /> one-off setup
-            </p>
-          </div>
-          {p.summary && <p class="pgets__s">{p.summary}</p>}
-          <p class="pgets__k">What lands on your desk</p>
-          <ul class:list={['pgets__grid', `stages--${p.a}`]}>
-            {p.gets.map((g) => <li class="pgets__c">{g}</li>)}
-          </ul>
-          <p class="note-sm pgets__honest">{p.honest}</p>
-        </div>
-      ))}
-      <p class="mt-1"><a class="btn" href="#builder">Build this plan</a></p>
-    </div>
-  </section>
-
-  {/* 6 · WEBSITE WORK, PRICED. Every row carries all three currencies in the
-      HTML, so a crawler and a reader with no JS get every figure; the CSS
-      shows the selected one. Nothing is removed from the page in any state —
-      the whole point of this section is that the numbers are addressable. */}
-  <section class="section" aria-labelledby="web-h">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2 id="web-h">Website work</h2>
-        {/* The space before the link is written, not left to the newline:
-            Astro collapses the whitespace between text and an element on the
-            next line, which is how this read "More onhow we build". */}
+        <h2 id="list-h">Full price list</h2>
         <p class="lede">
           Website work is added to a Core or Growth plan. More on{' '}
           <a href="/ai-ready-websites">how we build</a>.
         </p>
-      </div>
-
-      <CurrencySwitch />
-
-      <div class="prose">
-        <div class="table-scroll">
-          <table>
-            <caption>Website work, added to a Core or Growth plan (excludes VAT)</caption>
-            <thead>
-              <tr><th scope="col">Website work</th><th scope="col">Price</th><th scope="col">What it covers</th></tr>
-            </thead>
-            <tbody>
-              {ADDONS.map((a) => (
-                <tr>
-                  <td data-label="Website work">{a.label}</td>
-                  <td data-label="Price">
-                    {a.price
-                      ? <><Price m={a.price} />{a.perPage ? ' per page' : ''}</>
-                      : 'Quoted'}
-                  </td>
-                  <td data-label="What it covers">{a.notes} {WEB_WHEN[a.key]}.</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <p class="pr-strip">Page projects take two to three weeks; rebuilds take four to six weeks.</p>
-
-      <p class="note-sm">{VAT_TERMS}</p>
-      {/* ONE SENTENCE, ONE BLOCK: a bare "UAE | UK" pair did not say where
-          either link went. */}
-      <p class="note-sm">
-        How our prices compare with other agencies:{' '}
-        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a> &middot;{' '}
-        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>.
-        {' '}For a side-by-side of UK agencies, see{' '}
-        <a class="textlink" href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>.
-        {' '}For UAE agencies, see{' '}
-        <a class="textlink" href="/guides/aeo-agencies-uae">AEO agencies in the UAE compared</a>.
-        {' '}For what our plans cover for UK businesses, see{' '}
-        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>.
-      </p>
-    </div>
-  </section>
-
-  {/* 7 · THE FULL PRICE LIST, every figure in every currency at once. The rest
-      of the page follows the switch; this table does not, so it can be quoted
-      or read without one, and it is what the builder's no-JS line points at.
-      Every row is read from data/pricing.ts. */}
-  <section class="section section--tight" aria-labelledby="list-h">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2 id="list-h">Full price list</h2>
       </div>
       <div class="prose">
         <div class="table-scroll price-list">
           <table>
             <caption>Full price list (excludes VAT)</caption>
             <thead>
-              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Billing</th></tr>
+              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">What it covers</th></tr>
             </thead>
             <tbody>
               {PRICE_LIST.map((r) => (
                 <tr>
                   <td data-label="Item">{r.item}</td>
-                  <td data-label="Price">{r.price ? <Price m={r.price} all /> : 'Quoted'}</td>
-                  <td data-label="Billing">{r.billing}</td>
+                  <td data-label="Price">{r.price ? <><Price m={r.price} all />{r.per}</> : 'Quoted per project'}</td>
+                  <td data-label="What it covers">{r.covers}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
-      <p class="note-sm">
+      <p class="note-sm pr-date">
         Price list updated <time datetime={UPDATED}>{updatedHuman}</time>. Each
         currency has its own fixed price.
+      </p>
+      <p class="where">
+        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>
+        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a>
+        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
+        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
       </p>
     </div>
   </section>
 
-  {/* 8 · FAQs, then the band for the reader who is not buying today. */}
+  {/* 6 · FAQs, then the band for the reader who is not buying today. */}
   <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
@@ -463,8 +338,8 @@ const faqSchema = {
           </details>
         ))}
       </div>
-      <p class="mt-2">
-        <a class="textlink" href="/services#buy">Everything in both, in full &rarr;</a>
+      <p class="center-row mt-2">
+        <a class="textlink" href="/services#buy">What we do &rarr;</a>
       </p>
     </div>
   </section>
@@ -480,73 +355,17 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
-  /* The switch beside the hero from 62rem, under it below that — the same
-     breakpoint the article hero uses for its panel, so the two heroes break
-     to one column at the same width. */
-  .pr-hero__in { display: grid; gap: 1.25rem; align-items: center; }
-  .pr-hero__cur { display: flex; justify-content: center; }
-  @media (min-width: 62rem) {
-    .pr-hero__in { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; }
-    .pr-hero__t { text-align: left; }
-    .pr-hero__t :global(.statement),
-    .pr-hero__t :global(.lede) { text-align: left; margin-inline: 0; }
-    .pr-hero__cur { justify-content: flex-end; }
-  }
+  .hero :global(.lede) { margin-bottom: 1.25rem; }
+  .pr-answer .note-sm { margin-top: 0.75rem; max-width: 62ch; }
+  .pr-date { text-align: center; margin: 1rem auto 0; }
 
-  /* Three facts, three cells. Not a chart and not a list of features: these
-     are the terms every figure on the page is quoted under. */
-  .ptiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-  @media (min-width: 46rem) { .ptiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .ptiles__t {
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--surface-card); padding: 0.85rem 1rem;
-    font-size: var(--small); line-height: 1.45; min-width: 0;
-  }
-
-  /* The axis sits in the wide column with the table, but a range bar is a
-     diagram, not a table: given the full 76rem its value column is squeezed
-     against the right edge and the unit clips. Capped at the reading width,
-     left-aligned with everything else below the hero. */
-  .pr-range { margin-top: 2rem; max-width: var(--wrap-narrow); }
-
-  /* What lands on your desk. One card per line, so a six-item list reads as
-     six things rather than as a paragraph with bullets. */
-  .pgets { margin-top: 2rem; }
-  .pgets:first-of-type { margin-top: 0; }
-  .pgets__head { display: grid; gap: 0.2rem; }
-  .pgets__n { margin: 0; font-size: var(--h3); }
-  .pgets__lede { margin: 0; font-size: var(--small); color: var(--muted); }
-  .pgets__price { margin: 0.15rem 0 0; font-size: var(--small); }
-  .pgets__s { margin: 0.75rem 0 0; font-size: var(--small); color: var(--muted); }
-  .pgets__k { margin: 0.9rem 0 0; font-weight: 600; font-size: var(--small); }
-  .pgets__grid { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
-  @media (min-width: 40rem) { .pgets__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 60rem) { .pgets__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .pgets__grid.stages--cobalt { --sa: var(--cobalt); }
-  .pgets__grid.stages--violet { --sa: var(--violet); }
-  .pgets__c {
-    position: relative; min-width: 0;
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--surface-card); padding: 0.85rem 1rem 0.85rem 1.9rem;
-    font-size: var(--small); line-height: 1.5;
-  }
-  .pgets__c::before {
-    content: ''; position: absolute; left: 1rem; top: 1.25em;
-    width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--sa);
-  }
-  .pgets__honest { margin: 0.75rem 0 0; }
-
-  .pr-strip {
-    margin: 1.1rem 0 1.25rem; padding: 0.85rem 1.1rem;
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--surface-sunk); font-size: var(--small);
-  }
+  /* The axis is a diagram, not a table: capped at the reading width. */
+  .pr-range { margin: 2rem auto 0; max-width: var(--wrap-narrow); }
 
   .pr-band {
-    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
-    justify-content: space-between;
+    display: flex; flex-direction: column; gap: 1rem; align-items: center;
     border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--surface-sunk); padding: 1rem 1.25rem;
+    background: var(--surface-sunk); padding: 1.5rem 1.25rem;
   }
-  .pr-band__t { margin: 0; font-size: var(--small); }
+  .pr-band__t { margin: 0; font-size: var(--small); text-align: center; }
 </style>

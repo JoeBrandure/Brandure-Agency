@@ -15,9 +15,9 @@
  * TWO ARE NOW THE CLIENTS' OWN WORDS: Marc (Williams International), supplied
  * 2026-10-31, and Joanne (Little Lockets London), confirmed 2026-11-11. Both
  * carry a REAL note at the entry. They are the only two quoted on /service
- * and /method, which exist to answer the charge that there is no independent
- * proof here — a sentence we wrote would make that charge true on the two
- * pages meant to answer it. The home page still rolls all six.
+ * and /method. Since 2026-12-30 they are the only two shown anywhere on the
+ * site: the home page and /aeo-agency-dubai dropped the other four, which are
+ * kept below unpublished.
  *
  * `placeholder` is kept on the interface and still works — set one back to
  * true and its card carries a flag again, and the banner returns above the

@@ -22,7 +22,7 @@ const articleSchema = {
   '@id': `${url}#article`,
   headline: cs.headline,
   description:
-    'Google AI Overviews named Little Lockets in 38 of 70 answers, UK, 13–19 Nov 2026, with visibility, share of voice, mentions and citations tracked per engine.',
+    'Google AI Overviews named Little Lockets in 38 of 70 answers, UK, November 2026, with visibility, share of voice, mentions and citations tracked per engine.',
   url,
   mainEntityOfPage: url,
   datePublished: PUBLISHED,
@@ -72,7 +72,7 @@ const OUT_OF = 70;
   title="Little Lockets AEO, SEO and web design case study | Brandure"
   fullTitle
   ogType="article"
-  description="Google AI Overviews named Little Lockets in 38 of 70 answers in the UK, 13–19 Nov 2026, and 6.3% of visits came from ChatGPT. Measured per engine."
+  description="Google AI Overviews named Little Lockets in 38 of 70 answers in the UK, November 2026, and 6.3% of visits came from ChatGPT. Measured per engine."
   schemas={[articleSchema, breadcrumbSchema]}
 >
   <article class="cs">
@@ -82,36 +82,31 @@ const OUT_OF = 70;
         <nav aria-label="Breadcrumb" class="meta rs-crumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/case-studies">Case studies</a>
         </nav>
-        <p class="cs-chip">{cs.chip}</p>
-        <h1 class="cs-h1">{cs.headline}</h1>
+        <h1 class="cs-h1">Little Lockets London case study</h1>
+        <p class="lede cs-lede">Google AI Overviews named Little Lockets in 38 of 70 answers, UK, November 2026.</p>
         <p class="cs-sub">
-          Client: Little Lockets London, handmade wedding and memorial charms, UK.
-          Services: AEO, SEO and web design.
+          Handmade wedding and memorial charms, UK.
         </p>
 
         <div class="cs-intro">
           <div class="cs-intro__text">
             <h2>Where they started</h2>
             <p>
-              When brides asked AI where to buy a bouquet charm, the answers mostly
-              pointed to the big marketplaces. Little Lockets&rsquo; own site was rarely
-              the source, and its homepage description still used an old trading name.
+              When brides asked AI where to buy a bouquet charm, answers mostly
+              pointed to the big marketplaces. The homepage still used an old trading name.
             </p>
 
             <h2>What we did</h2>
             <ul class="cs-did">
               <li>
-                Measured first: the questions their customers ask, tracked separately in
-                ChatGPT, Google AI Overviews and Perplexity.
+                Measured the questions their customers ask, engine by engine.
               </li>
-              <li>Fixed the name and gave every profile the same description.</li>
+              <li>Gave every profile one name and description.</li>
               <li>
-                Added question-and-answer sections and a buying guide to the pages that
-                matter most.
+                Added Q&amp;A sections and a buying guide.
               </li>
               <li>
-                Added product data with star ratings, which the owners pasted into Shopify
-                from a step-by-step card.
+                Added product data with star ratings.
               </li>
             </ul>
           </div>
@@ -122,7 +117,7 @@ const OUT_OF = 70;
               alt={cs.imageAlt}
               width={cs.width}
               height={cs.height}
-              caption="Real capture of the client's Bouquet Charms page, 11 Dec 2026"
+              caption="Real capture of the client's Bouquet Charms page, December 2026"
               eager
             />
           </div>
@@ -133,29 +128,27 @@ const OUT_OF = 70;
     <!-- 2 — lead numbers -->
     <CaseLead
       heading="Day 0 to now"
-      subheading="Unbranded questions, all engines (ChatGPT, Google AI Overviews and Perplexity). Day 0 = Tue 10 Nov 2026 (read of 4–10 Nov). Latest = 3–9 Dec 2026."
-      beforeLabel="Day 0, 10 Nov"
-      afterLabel="3–9 Dec"
+      subheading="November 2026, then December 2026. Unbranded questions, all three engines. Our own tracking."
+      beforeLabel="Day 0, November"
+      afterLabel="December"
       pairs={[
-        { label: 'Visibility (share of answers naming Little Lockets)', before: '9.1%', after: '11.3%' },
-        { label: 'Share of voice', before: '3.8%', after: '4.1%' },
-        { label: 'Mentions', before: '111', after: '160' },
-        { label: 'Citations of Little Lockets pages', before: '86', after: '115' },
+        { short: 'Visibility', label: 'Visibility (share of answers naming Little Lockets)', before: '9.1%', after: '11.3%' },
+        { short: 'Share of voice', label: 'Share of voice', before: '3.8%', after: '4.1%' },
+        { short: 'Mentions', label: 'Mentions', before: '111', after: '160' },
+        { short: 'Citations', label: 'Citations of Little Lockets pages', before: '86', after: '115' },
       ]}
-      source="From our own tracking: questions that don’t name the business, across all three engines."
-      footnote="The set of tracked questions grew from 50 to 57 between these reads (November to December 2026), so visibility isn’t strictly like-for-like."
     />
 
     <!-- 3 — chart cards -->
     <section class="section section--tight" aria-labelledby="charts-h">
       <div class="wrap">
-        <h2 id="charts-h" class="sr-only">By engine, and where the visits came from</h2>
+        <h2 id="charts-h" class="sr-only">Results by engine</h2>
         <div class="cs-cards cs-cards--2">
           <div class="card cs-card">
             <p class="cs-big">38 of 70</p>
             <p class="cs-card__t">
-              Answers naming Little Lockets, out of 70 per engine (10 buying questions, UK,
-              13–19 Nov 2026).
+              Answers naming Little Lockets, per engine (10 buying questions, UK,
+              November 2026).
             </p>
             <ul class="cs-bars">
               {ENGINES.map((e) => (
@@ -168,20 +161,18 @@ const OUT_OF = 70;
                 </li>
               ))}
             </ul>
-            <p class="cs-src">From our own tracking, 13–19 November 2026.</p>
           </div>
 
           <div class="card cs-card">
             <p class="cs-big">6.3%</p>
             <p class="cs-card__t">
-              of all visits came from ChatGPT: 80 of 1,261 visits, 27 Oct – 23 Nov 2026.
+              of visits came from ChatGPT: 80 of 1,261, October to November 2026.
             </p>
             <div class="cs-grid100" role="img" aria-label="A grid of 100 blocks with 6 filled, showing that about 6 of every 100 visits came from ChatGPT">
               {Array.from({ length: 100 }).map((_, i) => (
                 <span class:list={['cs-blk', i < 6 && 'is-on']}></span>
               ))}
             </div>
-            <p class="cs-cap">Of every 100 visits, about 6 came from ChatGPT.</p>
             <p class="cs-src">Google Analytics, client property.</p>
           </div>
         </div>
@@ -194,10 +185,10 @@ const OUT_OF = 70;
         <div class="cs-cards cs-cards--2">
           <div class="card cs-card">
             <h2 id="eg-h" class="cs-card__h">
-              Real example: four buying questions, Google AI Overviews, UK, 13–19 Nov 2026
+              Real example: four buying questions, Google AI Overviews, UK, November 2026
             </h2>
             <p class="cs-cap">
-              One dot per daily answer. Filled = named Little Lockets. 27 of 28 answers.
+              One dot per daily answer. Filled = named: 27 of 28.
             </p>
             <ul class="cs-dots">
               {QUESTIONS.map((row) => (
@@ -232,9 +223,8 @@ const OUT_OF = 70;
     <CaseMethod questions={[50, 57]} published={PUBLISHED} modified={MODIFIED} />
 
     <!-- 5 — closing -->
-    <section class="section section--tight" aria-labelledby="close-h">
+    <section class="section section--tight" aria-label="About Brandure">
       <div class="wrap cs-close">
-        <h2 id="close-h" class="cs-close__t">Services: AEO, SEO and web design.</h2>
         <div class="cs-close__more">
           <p>
             Brandure is a remote AI search optimisation (AEO), SEO and web design agency

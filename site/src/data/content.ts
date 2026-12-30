@@ -32,46 +32,6 @@ export const ENGINES_SENTENCE = 'ChatGPT, Google AI Overviews and Perplexity';
    sourced market band in src/data/stats.ts instead. The client TESTIMONIALS
    are untouched; it is the numbers that went. */
 
-/* ============================ PROBLEM GRID ============================
- * Plain language. The field's own vocabulary — entity resolution, grounding,
- * control sets — reads as competence to someone already in AEO and as noise
- * to the person actually buying, who has simply noticed they are not coming
- * up. Cause and consequence stay split: the consequence is the half a buyer
- * recognises.
- *
- * `accent` picks one of the four existing brand hues. No new colours.
- */
-export const PROBLEMS = [
-  {
-    n: '01',
-    accent: 'cobalt',
-    t: 'You\u2019re losing deals you\u2019ll never hear about.',
-    p: 'Someone asks ChatGPT, Google AI Overviews or Perplexity for a supplier. They get three names back. They call one. You were never in the running.',
-    e: 'There\u2019s no click to lose, so nothing lands in your reporting. It just looks like a quiet month.',
-  },
-  {
-    n: '02',
-    accent: 'violet',
-    t: 'Every AI tells your buyer something different.',
-    p: 'Ask ChatGPT, Google AI Overviews and Perplexity the same question today and you\u2019ll get three different lists.',
-    e: 'So one “AI visibility score” is an average of three answers. It might tell you there\u2019s a problem. It won\u2019t tell you where.',
-  },
-  {
-    n: '03',
-    accent: 'teal',
-    t: 'Your website isn\u2019t what decides this.',
-    p: 'These answers get built from other people\u2019s pages. Directories, trade press, review sites, forums. Yours is a small part of it.',
-    e: 'You could publish twenty pages this month and the answer wouldn\u2019t move. Getting mentioned elsewhere is what moves it.',
-  },
-  {
-    n: '04',
-    accent: 'deep',
-    t: 'Nobody\u2019s told you why you\u2019re missing.',
-    p: 'There are three reasons an AI leaves you out. It doesn\u2019t know who you are, it can\u2019t find you anywhere it trusts, or it just prefers a competitor.',
-    e: 'Each one needs completely different work. Anyone quoting you a monthly fee before they\u2019ve found out which is guessing.',
-  },
-] as const;
-
 /* ============================ THE FOUR STAGES ============================
  * Stated, not narrated. The previous copy asked rhetorical questions and
  * answered them, which is the register that gives away machine-written
@@ -97,7 +57,7 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 /* The only answer on the site that renders links. Written once as HTML, with
    the schema's plain text derived from it rather than typed out twice. */
 const REVIEWS_ANSWER =
-  'Client testimonials are on the <a href="/">Brandure homepage</a>. Independent reviews of Brandure are collected on <a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and <a href="https://clutch.co/profile/brandure-0">Clutch</a>. Brandure was founded by Joe Hickman and works remotely with businesses in the UK and the United Arab Emirates.';
+  'Client testimonials are on the <a href="/">Brandure homepage</a>. Independent reviews of Brandure are collected on <a href="https://www.trustpilot.com/review/brandure.io">Trustpilot</a> and <a href="https://clutch.co/profile/brandure-0">Clutch</a>.';
 
 export const FAQS = [
   /* ---- The basics ---- */
@@ -115,7 +75,7 @@ export const FAQS = [
   {
     group: 'The basics',
     q: 'What does Brandure do?',
-    a: 'Brandure is a remote agency for UK and UAE businesses. We do three things: AI search optimisation (AEO), which gets you named and cited when people ask ChatGPT, Google AI Overviews and Perplexity who to use; SEO, so you rank on Google for the same questions; and web design, building sites that AI engines and search engines can read easily. We measure each engine separately.',
+    a: 'We do three things. AI search optimisation (AEO) gets you named and cited when people ask ChatGPT, Google AI Overviews and Perplexity who to use, and SEO ranks you on Google for the same questions. Web design builds sites that AI engines and search engines can read easily.',
   },
   {
     group: 'The basics',
@@ -126,128 +86,128 @@ export const FAQS = [
   {
     group: 'The basics',
     q: 'What is answer engine optimisation?',
-    a: 'Getting your brand named and recommended inside the answers AI tools give. ChatGPT, Google AI Overviews and Perplexity. A search engine hands your buyer a list of options. An answer engine hands them a decision.',
+    a: 'Getting your brand named and recommended inside the answers ChatGPT, Google AI Overviews and Perplexity give. A search engine hands your buyer a list of options. An answer engine hands them a decision.',
   },
   {
     group: 'The basics',
     q: 'How is this different from SEO?',
-    a: 'Ranking third on Google still gets you seen. Coming third in an AI’s judgement usually means it doesn’t mention you at all. The work differs too. SEO is mostly about your own site. AEO is mostly about whether the AI knows who you are, and whether the sources it trusts talk about you.',
+    a: 'Ranking third on Google still gets you seen; coming third in an AI’s judgement usually means it doesn’t mention you at all. SEO is mostly about your own site. AEO is mostly about whether the AI knows who you are, and whether the sources it trusts talk about you.',
   },
   {
     group: 'The basics',
     q: 'Does our SEO still matter?',
-    a: 'Yes, and we wouldn’t tell you to drop it. Good search fundamentals help an AI find you and trust you, and plenty of buyers still use the ordinary results page. The problem is that a top ranking stops earning when an answer appears above it and nobody scrolls. Treat this as something you add to SEO, not something you swap it for.',
+    a: 'Yes. Good search fundamentals help an AI find and trust you, and plenty of buyers still use the ordinary results page. Treat this as something you add to SEO, not something you swap it for.',
   },
   {
     group: 'The basics',
     q: 'Is this the same as GEO, LLMO or AI SEO?',
-    a: 'Broadly, yes. The field is new and nobody has settled on a name. GEO, LLMO, AI SEO and AEO all describe the same problem. We say AEO because the thing you’re trying to get into is the answer.',
+    a: 'Broadly, yes. The field is new and nobody has settled on a name. We say AEO because the thing you’re trying to get into is the answer.',
   },
   {
     group: 'The basics',
     q: 'Is it too early to bother with this?',
-    a: 'It depends on your category, and that’s worth finding out before you spend anything. In some sectors buyers are already choosing suppliers this way. In others it hasn’t arrived yet. The free report will show you which one you’re in, and we’ll tell you plainly where you stand and what would change it.',
+    a: 'It depends on your category. In some sectors buyers are already choosing suppliers this way; in others it hasn’t arrived yet. The free report shows you which one you’re in, and what would change it.',
   },
 
   /* ---- What gets measured ---- */
   {
     group: 'What gets measured',
     q: 'Which engines do you measure?',
-    a: 'ChatGPT, Google AI Overviews and Perplexity, each reported on its own. They disagree with each other far more than people expect, so averaging them into one score hides the part you actually need.',
+    a: 'ChatGPT, Google AI Overviews and Perplexity, each reported on its own. They disagree with each other far more than people expect, so one averaged score hides the part you need.',
   },
   {
     group: 'What gets measured',
     q: 'How do you decide which questions to test?',
-    a: 'We agree them with you up front, then leave them alone. They’re the questions someone types when they’re close to buying. Comparisons, alternatives, “best X for Y”. Not the ones they type when they’re reading around a subject. If the questions change between runs, you can’t compare the results.',
+    a: 'We agree them with you up front, then leave them alone, because results only compare if the questions stay the same. They’re what someone types when they’re close to buying: comparisons, alternatives, “best X for Y”.',
   },
   {
     group: 'What gets measured',
     q: 'Do you add our city or country to the questions?',
-    a: 'Only if your buyers do. If nobody types “in Dubai” when they look for what you sell, adding it gives you a different test rather than a sharper one. B2B software is the clearest case. Put a city in and you get a local-services answer that has nothing to do with how anyone buys it. We work this out with you rather than guessing.',
+    a: 'Only if your buyers do. If nobody types “in Dubai” when they look for what you sell, adding it gives you a different test rather than a sharper one. B2B software is the clearest case: put a city in and you get a local-services answer that has nothing to do with how anyone buys it.',
   },
   {
     group: 'What gets measured',
     q: 'How do you stop your own search history skewing the results?',
-    a: 'Every run is signed out, with no history and no personalisation. If we stayed logged in we’d be measuring our own browsing rather than your market. We also note the model version each time, because an AI update can look exactly like a change in your position.',
+    a: 'Every run is signed out, with no history and no personalisation. We also note the model version each time, because an AI update can look exactly like a change in your position.',
   },
   {
     group: 'What gets measured',
     q: 'How often do you re-measure?',
-    a: 'Monthly on a retainer, using the same questions every time. These answers shift on their own, sometimes a lot, so one reading tells you where you were on that day rather than where you stand.',
+    a: 'Monthly on a retainer, using the same questions every time. These answers shift on their own, so one reading tells you where you were on that day rather than where you stand.',
   },
   {
     group: 'What gets measured',
     q: 'What is a control set and why does it matter?',
-    a: 'A group of your questions that we deliberately leave alone for the whole engagement. If the ones we work on improve and the ones we left alone improve by the same amount, your category moved and we didn’t cause it. That’s how you get a net figure rather than a number nobody can explain.',
+    a: 'A group of your questions that we leave alone for the whole engagement. If those improve as much as the ones we work on, your category moved and we didn’t cause it. That’s how you get a net figure.',
   },
   {
     group: 'What gets measured',
     q: 'How many times do you run each prompt?',
-    a: 'More than once, and we print the number in the report. Ask the same AI the same question twice and you can get two different lists of companies, so one run tells you very little. If a report doesn’t say how many runs are behind it, ask.',
+    a: 'More than once, and we print the number in the report. Ask the same AI the same question twice and you can get two different lists of companies, so one run tells you very little.',
   },
 
   /* ---- What actually moves it ---- */
   {
     group: 'What actually moves it',
     q: 'What actually changes whether an AI names us?',
-    a: 'Three things. Whether the AI can work out who you are and what you sell. Whether the sources it draws on mention you. And whether your own pages are written so an answer can be lifted straight out of them. Most of the weight sits on the second one, which is the awkward one, because you can’t publish your way to it.',
+    a: 'Three things: whether the AI can work out who you are and what you sell, whether the sources it draws on mention you, and whether an answer can be lifted straight out of your own pages. Most of the weight sits on the second one, and you can’t publish your way to it.',
   },
   {
     group: 'What actually moves it',
     q: 'Can we just publish more content?',
-    a: 'On its own, usually not. Most AI citations point at sites the brand doesn’t own: press, directories, review platforms, forums. You can add pages to your own site all year and watch the answer stay where it was.',
+    a: 'On its own, usually not. Most AI citations point at sites the brand doesn’t own: press, directories, review platforms, forums.',
   },
   {
     group: 'What actually moves it',
     q: 'Does schema and structured data help?',
-    a: 'It helps the AI work out who you are, which is a real problem worth fixing. On its own it won’t get you named. We do it early because it’s quick and cheap and it takes one of the three causes off the table. Then we get on with the part that actually moves the answer.',
+    a: 'It helps the AI work out who you are, which is a real problem worth fixing. On its own it won’t get you named. We do it early because it’s quick and takes one of the three causes off the table.',
   },
   {
     group: 'What actually moves it',
     q: 'Do you do Reddit and forum posting?',
-    a: 'Only genuine contributions. These models lean heavily on community sites, so being useful there matters, and we keep it to real, useful posts that carry your name openly.',
+    a: 'Only genuine contributions. These models lean heavily on community sites, so we keep it to useful posts that carry your name openly.',
   },
   {
     group: 'What actually moves it',
     q: 'How long before anything moves?',
-    a: 'The technical fixes can show up within a few weeks. Getting mentioned on other people’s sites takes months, because it depends on people who don’t work for you. We’d rather re-measure every month and show you where it has got to than promise a date we can’t control.',
+    a: 'The technical fixes can show up within a few weeks. Getting mentioned on other people’s sites takes months, because it depends on people who don’t work for you. We re-measure every month and show you where it has got to.',
   },
   {
     group: 'What actually moves it',
     q: 'Can you guarantee we appear in AI answers?',
-    a: 'No. These tools change how they build answers without telling anybody. What we do is show you where you stand now, work on the causes we can influence, then measure again, so you see what changed and why.',
+    a: 'No. These tools change how they build answers without telling anybody. We show you where you stand now, work on the causes we can influence, then measure again, so you see what changed and why.',
   },
   {
     group: 'What actually moves it',
     q: 'What if a competitor is already dominant?',
-    a: 'Sometimes that settles it and often it doesn’t. A competitor who owns ChatGPT in your category is frequently missing from Perplexity entirely. The first measurement shows you which. If it shows your category is closed to new names for now, we’ll show you the evidence and recommend where to start instead.',
+    a: 'Sometimes that settles it and often it doesn’t: a competitor who owns ChatGPT in your category is frequently missing from Perplexity entirely. The first measurement shows you which. If your category is closed to new names for now, we’ll show you the evidence and recommend where to start instead.',
   },
 
   /* ---- Working together ---- */
   {
     group: 'Working together',
     q: 'What if our category is already locked up?',
-    a: 'Then we’ll show you the evidence and recommend where to start instead. Some categories really are sewn up by two incumbents with no way in. If our measurement always happened to conclude that you should hire us, it wouldn’t be worth much to you.',
+    a: 'Then we’ll show you the evidence and recommend where to start instead. Some categories really are sewn up by two incumbents with no way in.',
   },
   {
     group: 'Working together',
     q: 'What does the free report actually include?',
-    a: 'Your category run across all three engines: who gets named, in what order, and which sources each answer was built from. It’s the real thing, not a sample. Take it to your own team and act on it if you’d rather.',
+    a: 'Your category run across all three engines: who gets named, in what order, and which sources each answer was built from. You keep it either way.',
   },
   {
     group: 'Working together',
     q: 'Do you need access to our website?',
-    a: 'Not for the report. Once we start making changes we need either CMS access or a developer on your side. If you’d rather keep us out of your site entirely, we’ll write the changes up and hand them to your team.',
+    a: 'Not for the report. To make changes we need CMS access or a developer on your side, or we’ll write them up for your team.',
   },
   {
     group: 'Working together',
     q: 'Will you work with our existing SEO or PR agency?',
-    a: 'Yes, and it usually works better that way. Getting mentioned on third-party sites is most of what a PR team already does, and the technical fixes sit close to SEO. We’d rather brief the people you already pay than charge you twice for the same work.',
+    a: 'Yes, and it usually works better that way. Third-party mentions are most of what a PR team already does.',
   },
   {
     group: 'Working together',
     q: 'What does reporting look like?',
-    a: 'Every engine separately, never one blended score. Raw counts next to any summary figure. The questions we left alone shown beside the ones we worked on. And the prompt list, market, date and run count attached, so anything in the report can be traced back and checked.',
+    a: 'Every engine separately, never one blended score, with raw counts next to any summary figure. The questions we left alone sit beside the ones we worked on. The prompt list, market, date and run count are attached, so anything in it can be checked.',
   },
   {
     /* ChatGPT's read of Brandure lists the six-month commitment as a risk,
@@ -256,41 +216,36 @@ export const FAQS = [
        be described two ways. */
     group: 'Working together',
     q: 'Can I leave early?',
-    a: `Yes. ${TERM_AND_EXIT} After the initial term it runs rolling monthly, so you can stop with a month’s notice.`,
+    a: `Yes. ${TERM_AND_EXIT} After the initial term it runs rolling monthly.`,
   },
   {
     group: 'Working together',
     q: 'Who is this for?',
-    a: 'Businesses whose buyers already use AI to choose suppliers, and who want to see measured movement in how often they are named and cited. We report results against your baseline each month. The free report shows where you stand before you commit to anything.',
+    a: 'Businesses whose buyers already use AI to choose suppliers, and who want to see measured movement in how often they are named and cited. The free report shows where you stand before you commit to anything.',
   },
 ] as const;
 
 /**
- * THE SIX ON THE HOME PAGE, NAMED.
- *
- * This was FAQS.slice(0, 6), which quietly coupled the home page to the order
- * of /faq: adding two questions near the top of /faq on 2026-11-27 would have
- * pushed "Is this the same as GEO, LLMO or AI SEO?" and "Is it too early to
- * bother with this?" off the home page without anyone editing index.astro.
- * Named, so a change to /faq changes /faq. The throw is deliberate — renaming
- * a question here should fail the build, not silently shorten the home page.
+ * THE FOUR ON THE HOME PAGE, two sentences each. The questions are /faq's own,
+ * and the throw keeps it that way: renaming one there fails the build. The
+ * answers are written short here because the page that owns the long form is
+ * one click away. The page and its FAQPage schema both read this list.
  */
-const HOME_QUESTIONS = [
-  'What is Brandure?',
-  'What is answer engine optimisation?',
-  'How is this different from SEO?',
-  'Does our SEO still matter?',
-  'Is this the same as GEO, LLMO or AI SEO?',
-  'Is it too early to bother with this?',
-] as const;
+const HOME_ANSWERS: Record<string, string> = {
+  'What is Brandure?':
+    'Brandure gets businesses named in AI answers and ranked on Google, and builds websites both can read. It was founded by Joe Hickman and is based in Dubai.',
+  'What is answer engine optimisation?':
+    'Getting your brand named and recommended inside the answers ChatGPT, Google AI Overviews and Perplexity give. A search engine hands your buyer a list of options; an answer engine hands them a decision.',
+  'How is this different from SEO?':
+    'SEO is mostly about your own site and where it ranks. AEO is mostly about whether the AI knows who you are, and whether the sources it trusts talk about you.',
+  'Does our SEO still matter?':
+    'Yes. Good search fundamentals help an AI find and trust you, and plenty of buyers still use the ordinary results page.',
+};
 
-export const FAQS_HOME = HOME_QUESTIONS.map((q) => {
-  const found = FAQS.find((f) => f.q === q);
-  if (!found) throw new Error(`FAQS_HOME: no FAQ on /faq is titled "${q}"`);
-  return found;
+export const FAQS_HOME = Object.entries(HOME_ANSWERS).map(([q, a]) => {
+  if (!FAQS.some((f) => f.q === q)) throw new Error(`FAQS_HOME: no FAQ on /faq is titled "${q}"`);
+  return { q, a };
 });
-
-
 
 /* ============================ SERVICE PAGE ============================
  * The service page's job is to answer one question the home page raises and
@@ -495,7 +450,7 @@ export const PRIZE = {
  * "it gets pricier the longer you leave it" — each with a "Why it matters"
  * box under it.
  *
- * Removed 2026-11-17: the home page's PROBLEMS grid above makes the same
+ * Removed 2026-11-17: the home page's problem grid (itself since removed) made the same
  * argument to the same reader, four cards instead of three, and a buyer who
  * reached /services has already read it. #ai-search now opens on the
  * comparison table, which is the thing that page can say and the home page
@@ -506,7 +461,7 @@ export const PRIZE = {
 export const NOT_SEO = [
   {
     axis: 'What you are competing for',
-    seo: 'A place on a list your buyer then chooses from',
+    seo: 'A place on a list your buyer chooses from',
     aeo: 'A place on a shortlist the AI has already chosen',
   },
   {
@@ -516,13 +471,13 @@ export const NOT_SEO = [
   },
   {
     axis: 'What coming third gets you',
-    seo: 'Still on the page, still getting clicks',
+    seo: 'Still getting clicks',
     aeo: 'Usually no mention at all',
   },
   {
     axis: 'How you measure it',
     seo: 'Rank, impressions, clicks',
-    aeo: 'Named or not named, engine by engine',
+    aeo: 'Named or not, engine by engine',
   },
   {
     axis: 'What the report tells you',
@@ -563,52 +518,43 @@ const ENGINES_ANSWER =
   'ChatGPT, Google AI Overviews and Perplexity. Each is measured separately, because the same business can be named in one and missing from another.';
 
 const TIMING_ANSWER =
-  'Changes to your entity data and on-site content can start to show in AI answers within four to eight weeks. Earned citations usually take two to three months to show consistently across the engines. These are typical ranges, not guarantees: timing depends on your starting visibility, the engine, the type of work and how competitive your category is. That’s why we measure your starting position first.';
+  'Entity data and on-site changes can start to show within four to eight weeks, and earned citations usually take two to three months. Timing depends on your starting visibility, the engine and how competitive your category is.';
 
 export const SERVICE_FAQS = [
   /* SELF-CONTAINED, DELIBERATELY. These were one-sentence pointers back to
      the terms line under the plans — fine for a reader scrolling the page,
      useless to an engine, which lifts a single acceptedAnswer and shows it
-     with no page around it. "The full terms are stated beside the plans on
-     this page" answers nothing once it is the whole answer. Both now carry
-     the term themselves.
+     with no page around it.
 
-     They are literal strings rather than compositions of TERM_AND_EXIT. The
-     composed version WAS the repetition that put that paragraph on the page
-     three times, and these are deliberately shorter and plainer than it.
-     That means they can drift: if the six months, the 90-day review or the
-     rolling-monthly tail ever change, TERM_AND_EXIT in data/pricing.ts and
-     these two answers all have to change together. */
+     The term answer is a literal string rather than TERM_AND_EXIT, and
+     shorter than it. If the six months, the 90-day review or the
+     rolling-monthly tail ever change, both have to change together. */
   {
     q: 'Is there a minimum term?',
-    a: 'Yes. There\u2019s a six-month initial term with a 90-day review, then it runs month to month.',
-  },
-  {
-    q: 'Can I leave early?',
-    a: 'Yes. At the 90-day review you can end the engagement if your AI citation share hasn\u2019t moved against your baseline. After six months it\u2019s rolling monthly.',
+    a: 'Yes. There\u2019s a six-month initial term with a 90-day review, where you can leave if your citation share hasn\u2019t moved against your baseline. After six months it\u2019s rolling monthly.',
   },
   { q: 'How soon will we see results?', a: TIMING_ANSWER },
   { q: 'Which AI engines do you track?', a: ENGINES_ANSWER },
   {
     q: 'How much does it cost?',
     a:
-      `Core is ${money(core.monthly).both} a month, and Growth is ${money(growth.monthly).both} a month. ` +
-      `There’s a one-off setup fee of ${money(SETUP_FEE.price).both}. Full details are on the pricing page.`,
+      `Core is ${money(core.monthly).both} a month and Growth is ${money(growth.monthly).both}, ` +
+      `plus a one-off setup of ${money(SETUP_FEE.price).both}.`,
   },
   {
     q: 'What happens before we sign anything?',
-    a: 'We run a free AI visibility report and go through it with you on a 15-minute call. It shows where you’re named, where competitors are named instead, and which sources the answers are built from.',
+    a: 'We run a free AI visibility report and go through it with you on a 15-minute call. It shows where you and your competitors are named, and which sources the answers are built from.',
   },
 ] as const;
 
 export const METHOD_FAQS = [
   {
     q: 'What does SCAN stand for?',
-    a: 'Surface, cause, act, net: the four stages behind every Brandure engagement. We surface where you stand, find the cause, act on the fixes, and net out what actually moved.',
+    a: 'Surface, cause, act, net: the four stages behind every Brandure engagement.',
   },
   {
     q: 'Why do you hold some of our questions back?',
-    a: 'We keep a control set of questions we don’t work on. If the questions we’ve worked on move and the control set doesn’t, the movement came from the work, not from the engines changing.',
+    a: 'We keep a control set of questions we don’t work on. If only the questions we’ve worked on move, the movement came from the work.',
   },
   {
     q: 'Which AI engines does SCAN measure?',

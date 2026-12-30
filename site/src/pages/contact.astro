@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReportForm from '../components/ReportForm.astro';
 import CaseCard from '../components/CaseCard.astro';
-import CtaBand from '../components/article/CtaBand.astro';
 import { SITE } from '../consts';
 import { FAQS } from '../data/content';
 
@@ -96,10 +95,10 @@ const faqSchema = {
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
     <div class="wrap-narrow" data-load>
-      <h1 class="statement statement--sub" data-split>Contact Brandure</h1>
+      <h1 class="statement statement--sub" data-split>Talk to us.</h1>
       <p class="lede">
         Brandure is a remote AI search optimisation (AEO), SEO and web design
-        agency for UK and UAE brands.
+        agency for UK and UAE businesses.
       </p>
     </div>
   </section>
@@ -137,11 +136,8 @@ const faqSchema = {
           <div class="prose ct-where">
             <h2>Where we work</h2>
             <p>
-              We work remotely across the UK and the UAE, with Dubai as our
-              base. Calls are on phone or video.
-            </p>
-            <p>
-              See our <a href="/services">AEO, SEO and web design services</a>.
+              Across the UK and the UAE, from Dubai.
+              {' '}<a href="/services">See our services</a>.
             </p>
           </div>
         </div>
@@ -156,14 +152,10 @@ const faqSchema = {
       </div>
       <div class="prose">
         <ol>
-          <li>You send the form.</li>
+          
           <li>We run your category across ChatGPT, Google AI Overviews and Perplexity.</li>
-          <li>We walk you through it on a 15-minute call, and you keep the report either way.</li>
+          <li>We&rsquo;re usually in touch within two working days.</li>
         </ol>
-        <p class="note-sm">
-          Expect to hear from us on the address you gave, usually within two
-          working days.
-        </p>
       </div>
     </div>
   </section>
@@ -174,8 +166,8 @@ const faqSchema = {
         <h2 id="proof-h">What this looks like in practice</h2>
       </div>
       <ul class="cs-index">
-        <CaseCard slug="little-lockets-london" label="Client" />
-        <CaseCard slug="moneyvs" label="Our own site" />
+        <CaseCard slug="little-lockets-london" label="Client, UK" />
+        <CaseCard slug="moneyvs" label="Our own site, UAE" />
       </ul>
     </div>
   </section>
@@ -193,18 +185,13 @@ const faqSchema = {
           </details>
         ))}
       </div>
-      <div class="prose ct-close">
-        <p>
-          More on who we are in <a href="/about">About Brandure</a>, and what
-          it costs on <a href="/pricing">See pricing</a>.
-        </p>
-      </div>
+      <p class="where">
+        <a class="textlink" href="/about">About Brandure</a>
+        <a class="textlink" href="/pricing">See pricing</a>
+      </p>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap" data-reveal><CtaBand /></div>
-  </section>
 </BaseLayout>
 
 <style>

@@ -1822,16 +1822,26 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
    the scroll CONTAINER is itself forced to 54rem, so the page scrolls
    sideways instead of the table — 494px of horizontal overflow at 390px wide.
    The cells still size to their content inside, which is what scrolls. */
+/* 24px before whatever follows a table straight away. */
+.rs__body :is(table, .table-scroll) + :is(p, details) { margin-top: 1.5rem; }
 .rs__body > table,
 .rs__body .table-scroll { display: block; overflow-x: auto; min-width: 0; max-width: 100%; }
 .rs__body th, .rs__body td {
   padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border);
   text-align: left; vertical-align: top;
 }
-.rs__body thead th { background: var(--surface-sunk); font-weight: 600; white-space: nowrap; }
+.rs__body thead th { background: var(--surface-sunk); font-weight: 600; white-space: normal; }
 
 .rs__faq { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .rs__faq > h2 { margin-bottom: 1.25rem; }
+/* Article H2s sit a clear step below the article's H1. The site's --h2 is for
+   section headings on the service pages, and reaches 64px against the 52px
+   this layout gives its title. */
+:is(.rs__body, .rs__faq, .rs__bio) h2,
+.cs .prose h2 {
+  font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem); line-height: 1.2;
+}
+.rs__lede { margin: 0.9rem 0 1rem; max-width: 54ch; }
 .rs__q { margin-bottom: 1.4rem; }
 .rs__q h3 { margin: 0 0 0.4rem; font-size: var(--h3); }
 .rs__q p { margin: 0; }
@@ -2337,7 +2347,7 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
   font-size: 0.875rem; font-weight: 700; letter-spacing: normal;
   color: var(--muted);
 }
-.pkg__gets { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; gap: 0.55rem; }
+.pkg__gets { list-style: none; margin: 1.1rem 0 1.3rem; padding: 0; display: grid; gap: 0.55rem; }
 .pkg__gets li {
   position: relative; margin: 0; max-width: none; padding-left: 1.5rem;
   font-size: var(--small); line-height: 1.5;
@@ -2540,114 +2550,8 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
 .qcard__score .score { flex-direction: row; align-items: center; gap: 0.55rem; }
 .qcard__score .score__bar { width: 4.5rem; }
 
-/* ---------- Testimonials ----------
-   Three columns scrolling vertically at different speeds, masked at both
-   ends. Rebuilt from a React + framer-motion + Tailwind component: the visual
-   idea is the same, the implementation is three CSS animations. Each column
-   ships once in the HTML; the duplicate the loop needs is cloned at runtime
-   by Motion.astro, so crawlers read every quote once. */
-
-.tst__warn {
-  max-width: 62rem; margin: 0 auto 2rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--status-partial) 12%, transparent);
-  border-left: 3px solid var(--status-partial);
-  font-size: var(--small); line-height: 1.55;
-}
-.tst__warn strong { color: var(--status-partial-deep); }
-
-/* The rolling three-column treatment is a wide-screen flourish. Below 68rem
-   there is no room for three tracks, and the earlier version handled that by
-   hiding columns two and three — which silently dropped four of the six
-   quotes on a phone. Narrow screens get every quote instead, as an ordinary
-   static grid: the whole point of the section is that the words get read. */
-.tst__cols {
-  display: grid; grid-template-columns: 1fr; gap: 1.25rem;
-}
-@media (min-width: 46rem) { .tst__cols { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 68rem) {
-  .tst__cols { grid-template-columns: repeat(3, 1fr); }
-  /* The clipped, masked window only exists while the columns roll. A static
-     grid (no JS, reduced motion, automated agents) shows every card whole. */
-  /* THE WINDOW MUST BE SHORTER THAN ONE LOOP. Each column is cloned once and
-     translated half its own height, so if the window is taller than that half
-     the original and its clone are on screen together — measured at 640px of
-     window against a 488px loop half, which put three quotes on the page
-     twice. 26rem keeps the window inside one pass. */
-  .tst__cols:has(.tst__col[data-looping]) {
-    max-height: 26rem; overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  }
-}
-
+/* ---------- Testimonials ---------- */
 .tst__col { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; align-content: start; }
-/* The duplicate half of each column exists only to make the loop seamless.
-   Where nothing loops it is every quote printed twice, so it goes. */
-@media (max-width: 67.99rem) {
-  .tst__card[aria-hidden='true'] { display: none; }
-}
-/* ---- Phones get a carousel, not three of six quotes ----
-   This used to hide the second card in every column, on the reasoning that
-   six stacked quotes ran 1,800px down a phone. It did halve the section, and
-   it also meant Gary, Marc and Simon never appeared on a phone at all — half
-   the testimonials, including the only real quote, were desktop-only. A
-   swipeable carousel shows one card at a time, so all six cost the height of
-   one.
-
-   The track is .tst__cols itself and the three <ul>s become display: contents,
-   so the six cards are the scroller's own children and each can snap. Laying
-   them out in a single row cannot be done with the <ul> boxes in the way, and
-   moving the cards with script would mean rebuilding the DOM after paint. The
-   role="list" on each column is explicit in the markup, which is what keeps
-   the list semantics a display: contents <ul> would otherwise drop.
-
-   CSS only, at a media query, so there is no shift: the dots are rendered
-   server-side as links to each card and the script only adds smooth scrolling
-   and the current-dot state on top. */
-@media (max-width: 45.99rem) {
-  .tst__cols {
-    display: flex; gap: 1rem;
-    overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    /* The cards carry a shadow; without this the track clips it. */
-    padding: 0.35rem 0.15rem;
-    /* The swipe is the affordance and the dots are the indicator, so the bar
-       itself is noise. It stays keyboard- and wheel-scrollable either way. */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .tst__cols::-webkit-scrollbar { display: none; }
-  .tst__col { display: contents; }
-  /* One card per view. Default row stretch already equalises their heights,
-     so the dots below never move as you swipe. */
-  .tst__card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
-
-  .tst__dots {
-    display: flex; justify-content: center; align-items: center;
-    gap: 0.5rem; height: 2.75rem; margin: 0;
-  }
-  .tst__dot {
-    /* 0.5rem of ink inside a 44px touch target. */
-    display: grid; place-items: center;
-    width: 2.75rem; height: 2.75rem; padding: 0;
-    border: 0; background: none; cursor: pointer; appearance: none;
-    text-decoration: none;
-  }
-  .tst__dot::before {
-    content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%;
-    background: var(--border);
-    transition: background 160ms ease, transform 160ms ease;
-  }
-  .tst__dot[aria-current='true']::before { background: var(--accent); transform: scale(1.4); }
-  .tst__dot:focus-visible { outline: 2px solid var(--focus); outline-offset: -0.5rem; border-radius: var(--radius-sm); }
-}
-/* The dots are a phone affordance. The 2-column grid and the rolling columns
-   above 46rem show every quote without one. */
-@media (min-width: 46rem) {
-  .tst__dots { display: none; }
-}
 
 .tst__card {
   margin: 0; max-width: none;
@@ -3127,6 +3031,7 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 .cs-h1 { font-size: clamp(1.8rem, 1rem + 2.1vw, 2.6rem); max-width: 30ch; margin-bottom: 0.9rem; }
 .cs-own { margin-bottom: 0.9rem; padding: 0.7rem 0.9rem; }
 .cs-sub { margin-bottom: 1.2rem; }
+.cs-lede { margin: 0 0 0.9rem; }
 .cs-did li { margin-bottom: 0.3rem; }
 @media (min-width: 60rem) {
   .cs-intro { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 2.25rem; }
@@ -3153,8 +3058,7 @@ html:not([data-cur]) .cur-block--usd { display: block; }
    It reflows rather than scrolling because the audit forbids the engine
    matrix scrolling sideways on a phone, and it is right to: at 390px the
    scroller is 348px and the prompt column takes 320 of them, so a reader
-   swipes three engines through a 28px slot. The two-view variant on /method
-   solves that with a card copy; this one solves it without a second copy. */
+   swipes three engines through a 28px slot. */
 @media (max-width: 47.99rem) {
   .rotator--single .table-scroll { overflow: visible; }
   /* .surface-table carries min-width: 64rem and table-layout: fixed for the
@@ -3179,8 +3083,10 @@ html:not([data-cur]) .cur-block--usd { display: block; }
   .rotator--single .surface-table td {
     display: grid; grid-template-columns: minmax(8rem, 10rem) 1fr;
     gap: 0.75rem; align-items: baseline;
-    border: 0; padding: 0.3rem 0; text-align: left;
+    border: 0; padding: 0.3rem 0.5rem; text-align: left;
   }
+  .rotator--single .surface-table td .status { justify-self: start; }
+  .rotator--single .surface-table td .cite { grid-column: 2; margin: 0; }
   .rotator--single .surface-table td::before {
     content: attr(data-h);
     font-family: var(--font-label); font-size: var(--label); color: var(--muted);
@@ -3197,75 +3103,13 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 
 .hero--tight { padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
 
-/* --- concept dashboard --------------------------------------------------- */
-.dash__label {
-  font-family: var(--font-label); font-size: var(--label); color: var(--muted);
-  letter-spacing: var(--ls-label); margin: 0 0 0.7rem; max-width: 86ch;
-}
-.dash { display: grid; gap: 1.5rem; }
-.dash__tiles { display: grid; gap: 1rem; }
-@media (min-width: 40rem) { .dash__tiles { grid-template-columns: repeat(3, 1fr); } }
-.dash__tile {
-  display: flex; flex-direction: column; gap: 0.2rem;
-  border-left: 3px solid var(--cobalt); padding-left: 0.9rem;
-}
-.dash__n {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); line-height: 1.05;
-  color: var(--cobalt); font-variant-numeric: tabular-nums;
-}
-.dash__l { font-size: var(--small); color: var(--muted); }
-.dash__bt { font-size: var(--small); font-weight: 600; margin: 0 0 0.6rem; max-width: none; }
-.dash__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-.dash__row {
-  display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr auto;
-  gap: 0.75rem; align-items: center; font-size: var(--small);
-}
-.dash__eng { color: var(--muted); }
-.dash__track { height: 10px; border-radius: 999px; background: var(--surface-sunk); overflow: hidden; }
-.dash__fill {
-  display: block; height: 100%; border-radius: 999px;
-  background: linear-gradient(90deg, var(--cobalt-deep), var(--cobalt));
-}
-.dash__pct { font-variant-numeric: tabular-nums; font-weight: 600; }
-.dash__note, .dash__src {
-  font-family: var(--font-label); font-size: var(--label); color: var(--muted);
-  margin: 0; max-width: none;
-}
-.dash__src { margin-top: -0.9rem; }
-@media (max-width: 30rem) {
-  .dash__row { grid-template-columns: 1fr auto; }
-  .dash__track { grid-column: 1 / -1; order: 3; }
-}
-
 /* --- case-study row ------------------------------------------------------ */
 .hcases { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 @media (min-width: 52rem) { .hcases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hcase { padding: 0; overflow: hidden; }
 .hcase > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
-.hcase__shot { display: block; border-bottom: 1px solid var(--border); }
-.hcase__shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-.hcase__k {
-  font-family: var(--font-label); font-size: var(--label); color: var(--cobalt-deep);
-  letter-spacing: var(--ls-label); margin: 1.1rem 1.25rem 0.35rem;
-}
-.hcase__n { font-family: var(--font-display); font-weight: 700; font-size: var(--h3); margin: 0 1.25rem 0.4rem; }
-.hcase__d { font-size: var(--small); color: var(--muted); margin: 0 1.25rem; }
-.hcase__go { color: var(--cobalt); font-size: var(--small); margin: 0.9rem 1.25rem 1.25rem auto; }
 
-/* --- the problem --------------------------------------------------------- */
-.prob { display: grid; gap: 2rem; align-items: center; }
-@media (min-width: 58rem) { .prob { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; } }
-.prob__k {
-  font-family: var(--font-label); font-size: var(--label); color: var(--accent-inv);
-  letter-spacing: var(--ls-label); margin: 0 0 0.7rem;
-}
-.prob__chips { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.prob__chips li {
-  border: 1px solid color-mix(in srgb, var(--ink-inv) 28%, transparent);
-  border-radius: 999px; padding: 0.3rem 0.8rem;
-  font-size: var(--small); color: var(--ink-inv); max-width: none;
-}
+/* --- mock answer --------------------------------------------------------- */
 .chat {
   margin: 0; border-radius: var(--radius);
   background: color-mix(in srgb, #fff 8%, transparent);
@@ -3358,21 +3202,7 @@ html:not([data-cur]) .cur-block--usd { display: block; }
    column past the prompt it sits beside. */
 .col-engine__full { font-size: var(--label); line-height: 1.2; display: inline-block; max-width: 7rem; }
 
-/* The research line under the stats band: one row on a desktop, wrapping on
-   a phone. Separators are drawn between items rather than typed, so the last
-   one cannot be left dangling when the row wraps. */
-.rsrow {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 0.35rem 0.9rem; justify-content: center;
-  margin: 1.5rem 0 0; max-width: none;
-  font-size: var(--label);
-}
-/* --label, not --small: the three short titles and the label come to about
-   173 characters, which at --small needs three lines on a 1,216px wrap. The
-   brief asks for one line on a desktop and small text, and this is both. */
-.rsrow__k { font-family: var(--font-label); color: var(--muted); }
-.rsrow .textlink { font-size: var(--label); }
-.rsrow__all { white-space: nowrap; }
+
 
 
 /* ===========================================================================
@@ -3622,18 +3452,6 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 /* A second figure under the first: the two stack as one card, so the join
    between them carries no rule and no radius. */
 .keyans--second { border-top: 0; border-radius: 0; margin-top: 0; }
-.keyans + .rs__body > p:first-child {
-  background: var(--surface-sunk);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--cobalt);
-  border-top: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
-  padding: 0 1.25rem 1.15rem;
-  margin-top: 0;
-  margin-bottom: 1.75rem;
-  max-width: none;
-  font-size: 1.0625rem;
-}
 
 /* --- FAQ accordion ------------------------------------------------------ */
 /* Built by plugins/rehype-faq-accordion.mjs from the body's own FAQ section,
@@ -3885,3 +3703,6 @@ html:not([data-cur]) .cur-block--usd { display: block; }
     margin-bottom: 0.1rem;
   }
 }
+
+/* One centred line of links to the market pages and their comparisons. */
+.where { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; margin: 1.75rem auto 0; max-width: none; }

@@ -1,16 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Testimonials from '../components/Testimonials.astro';
-import ReportForm from '../components/ReportForm.astro';
 import BookForm from '../components/BookForm.astro';
-import StepStrip from '../components/viz/StepStrip.astro';
-import Timeline from '../components/viz/Timeline.astro';
-import { PACKAGES, ENGINES_SENTENCE, NOT_SEO, SETUP, TERMS, SERVICE_FAQS, STAGES } from '../data/content';
+import { PACKAGES, NOT_SEO, TERMS, SERVICE_FAQS } from '../data/content';
 import { PLANS, SETUP_FEE, ADDONS } from '../data/pricing';
 import Price from '../components/Price.astro';
-import PlanTable from '../components/PlanTable.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
-import { SCAN } from '../data/method';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
@@ -28,24 +23,11 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
    in netlify.toml. #buy, #book and #report keep their ids, so every link ever
    published against them still lands.
 
-   REBUILT ON THE BATCH A/B LAYOUT, 2026-12-21. The three parts were a row of
-   summary cards that linked down to three sections saying the same thing
-   again; each part is now one section, carrying its summary, the panel the
-   home page uses for it, and the detail that was below. Same words in fewer
-   places. The three anchors are unchanged, and so is every heading a search
-   result points at. */
-
-/* THE SHAPE OF THIS PAGE, TOP TO BOTTOM.
-     hero          the three parts named in the H1, and three ways down
-     #ai-search    the summary, the panel, then the not-SEO table
-     #seo          what lands at setup, what runs every month
-     #websites     a summary of /ai-ready-websites, and the rule about plans
-     fits          three boxes into one
-     SCAN          the four stages, navy
-     timeline      when each kind of change shows
-     where         the refusal
-   then the commercial run, unchanged: price, booking, proof, questions and
-   the free report. */
+   TRIMMED 2026-12-30. One shape for all three parts: a heading, one line, the
+   cards, one link. Each plan card carries its bullets; /pricing has the
+   side-by-side table. The
+   illustration panels and the timeline went with their repeats. The three
+   anchors, #buy, #book and #report still land. */
 
 const WEB_PAGE = ADDONS.find((a) => a.key === 'page')!;
 const url = `${SITE.url}/services`;
@@ -100,49 +82,6 @@ const faqSchema = {
   })),
 };
 
-/* The summary of each part: the line, the three bullets and the commercial
-   fact about how it is bought. Data here rather than in a shared module
-   because nothing else renders them — the home page links at these anchors
-   instead of repeating the list. */
-const PARTS = [
-  {
-    id: 'ai-search',
-    a: 'cobalt',
-    t: 'AI Search (AEO)',
-    d: `Get named when your buyers ask ${ENGINES_SENTENCE}.`,
-    tag: 'Core or Growth plan',
-    b: [
-      'Each engine measured separately, never averaged',
-      'Mentions on the sites AI trusts',
-      'A monthly report on what changed because of us',
-    ],
-  },
-  {
-    id: 'seo',
-    a: 'violet',
-    t: 'SEO',
-    d: 'Rank on Google for the searches that bring buyers.',
-    tag: 'Included in every plan',
-    b: [
-      'Technical SEO, schema and crawler access at setup',
-      'Ongoing work on your priority pages',
-      'Measured on Google and in AI answers',
-    ],
-  },
-  {
-    id: 'websites',
-    a: 'teal',
-    t: 'Websites',
-    d: 'New pages or a full rebuild, on the platform you already use.',
-    tag: null,
-    b: [
-      'WordPress, Shopify, Webflow, Wix or Squarespace — or our stack',
-      'We build with your copy; copywriting if you need it',
-      'Pages in two to three weeks, rebuilds in four to six',
-    ],
-  },
-] as const;
-
 /* Three parts, one report. Stated as three feeding one rather than as a
    chain: they are bought together and they are reported together, and the
    old four-beat chain read as four things you buy in sequence. */
@@ -168,10 +107,10 @@ const FEEDS = [
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
     <div class="wrap-narrow" data-load>
-      <h1 class="statement" data-split>AEO, SEO and web design. One team, one plan.</h1>
+      <h1 class="statement" data-split>AEO, SEO and web design, one plan.</h1>
       <p class="lede">
-        Get found when buyers ask ChatGPT, Perplexity or Google AI Overviews,
-        and get a website they can all read.
+        Get found when buyers ask ChatGPT, Google AI Overviews or Perplexity,
+        with a website they can all read.
       </p>
       <nav class="jump" aria-label="Jump to a service">
         <a class="jump__l" href="#ai-search">AI Search</a>
@@ -179,53 +118,47 @@ const FEEDS = [
         <a class="jump__l" href="#websites">Websites</a>
       </nav>
       <div class="hero-actions">
-        <a class="btn" href="#report">Get a free report</a>
+        <a class="btn" href="/#report">Get a free report</a>
         <a class="btn btn--ghost" href="/pricing">Build your plan</a>
       </div>
     </div>
   </section>
 
-  <!-- 2a. AI SEARCH. The summary and the panel, then the one argument only
-       this page makes: that it is not an SEO retainer under a new name. -->
+  <!-- 2. Who we are, and how the three parts feed one plan. -->
+  <section class="section section--tight" aria-labelledby="fits-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="fits-h">How it fits together</h2>
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
+          and UAE businesses.
+        </p>
+      </div>
+      <div class="feeds">
+        <ul class="feeds__row">
+          {FEEDS.map((f) => (
+            <li class:list={['feeds__i', `stages--${f.a}`]}>
+              <span class="feeds__t">{f.t}</span>
+              <span class="feeds__d">{f.d}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="feeds__out"><strong>One plan, one monthly report</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3a. AI SEARCH, and how it differs from SEO. -->
   <section class="section" id="ai-search">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2>AI Search (AEO)</h2>
-        <p class="lede">Named, cited and recommended inside the answers your buyers are given.</p>
-      </div>
-
-      <div class="lev lev--cobalt">
-        <div class="lev__t">
-          <p class="lev__d">{PARTS[0].d}</p>
-          <ul class="lev__b">{PARTS[0].b.map((x) => <li>{x}</li>)}</ul>
-          <p class="lev__tag">{PARTS[0].tag}</p>
-          <p class="lev__go"><a href="/method">See how each stage works &rarr;</a></p>
-        </div>
-        <div class="panel lev__p">
-          <p class="panel__k">An illustration, not your results</p>
-          <ul class="panel__rows">
-            {[
-              { e: 'ChatGPT', named: true },
-              { e: 'Google AI Overviews', named: false },
-              { e: 'Perplexity', named: true },
-            ].map((r) => (
-              <li class="panel__row">
-                <span class="panel__e">{r.e}</span>
-                <span class:list={['panel__dot', r.named && 'is-on']} aria-hidden="true"></span>
-                <span class="panel__s">{r.named ? 'Named' : 'Not named'}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div class="section-head svc-sub-head svc-sub-head--gap">
-        <h3 class="svc-sub">AI Search has its own strategy, budget and reporting.</h3>
         <p class="lede">
-          In every Brandure plan it sits alongside SEO and web design, with
-          each engine reported separately.
+                    Named and cited in the answers buyers get, with its own strategy, budget and reporting.
         </p>
       </div>
+
+      <h3 class="svc-sub">Search engine or answer engine?</h3>
       <div class="compare" data-stagger>
         <div class="compare__head" aria-hidden="true">
           <span class="compare__t compare__t--axis">The difference</span>
@@ -243,46 +176,22 @@ const FEEDS = [
             </span>
           </div>
         ))}
-        <p class="compare__foot">
-          <strong>Both can be true on the same day.</strong> You can rank first
-          on Google and still be missing from the AI answer sitting above it.
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- 2b. SEO. The summary and the checklist, then what lands once and what
-       runs every month. -->
+  <!-- 3b. SEO: what lands once and what runs every month. -->
   <section class="section section--sunk" id="seo">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2>SEO</h2>
         <p class="lede">
-          Most of what helps an AI understand you also helps Google rank you.
-          The same work does both, so SEO is included in every plan.
+          Included in every plan, because what helps Google rank you helps AI understand you.
         </p>
       </div>
-
-      <div class="lev lev--violet">
-        <div class="lev__t">
-          <p class="lev__d">{PARTS[1].d}</p>
-          <ul class="lev__b">{PARTS[1].b.map((x) => <li>{x}</li>)}</ul>
-          <p class="lev__tag">{PARTS[1].tag}</p>
-          <p class="lev__go"><a href="/pricing">See what each plan includes &rarr;</a></p>
-        </div>
-        <div class="panel lev__p">
-          <ul class="panel__check">
-            <li>Technical SEO</li>
-            <li>Schema and structured data</li>
-            <li>Google Business Profile</li>
-            <li>Monthly report: Google rankings and AI mentions</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="two" data-stagger>
+      <div class="two two--top" data-stagger>
         <div class="card two__c stages--violet">
-          <p class="two__k">At setup</p>
+          <h3 class="two__k">At setup</h3>
           <ul class="two__l">
             <li>Technical SEO</li>
             <li>Schema and structured data</li>
@@ -291,60 +200,37 @@ const FEEDS = [
           </ul>
         </div>
         <div class="card two__c stages--cobalt">
-          <p class="two__k">Every month</p>
+          <h3 class="two__k">Every month</h3>
           <ul class="two__l">
             <li>Ongoing SEO on the pages that bring buyers</li>
-            <li>Monthly report: Google rankings and AI mentions</li>
+            <li>One report: Google rankings and AI mentions</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2c. WEBSITES. A summary of /ai-ready-websites, and the one rule that
-       page exists to state: website work is added to a plan, never sold
-       alone. -->
+  <!-- 3c. WEBSITES. A summary of /ai-ready-websites. -->
   <section class="section" id="websites">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2>Websites</h2>
         <p class="lede">
-          Some sites can&rsquo;t be optimised far enough &mdash; crawlers
-          can&rsquo;t read them, services are buried, mobile pages are too
-          slow. When the audit finds that, we rebuild.
+          When the audit finds a site crawlers can&rsquo;t read, or that&rsquo;s too slow, we
+          rebuild it.
         </p>
       </div>
-
-      <CurrencySwitch />
-
-      <div class="lev lev--teal">
-        <div class="lev__t">
-          <p class="lev__d">{PARTS[2].d}</p>
-          <ul class="lev__b">{PARTS[2].b.map((x) => <li>{x}</li>)}</ul>
-          <p class="lev__tag">Add to any plan, from <Price m={WEB_PAGE.price} /></p>
-          <p class="lev__go"><a href="/ai-ready-websites">How we build them &rarr;</a></p>
-        </div>
-        <div class="panel lev__p">
-          <ul class="panel__check">
-            <li>Clear page title</li>
-            <li>Readable without scripts</li>
-            <li>Structured data on every key page</li>
-            <li>Fast to load</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="two two--3" data-stagger>
+      <div class="two two--3 two--top" data-stagger>
         <div class="card two__c stages--teal">
-          <p class="two__k">Your platform</p>
-          <p class="two__d">WordPress, Shopify, Webflow, Wix and Squarespace, or our own stack for a fresh start.</p>
+          <h3 class="two__k">Your platform</h3>
+          <p class="two__d">WordPress, Shopify, Webflow, Wix, Squarespace or our own stack.</p>
         </div>
         <div class="card two__c stages--teal">
-          <p class="two__k">Your copy, our build</p>
-          <p class="two__d">We build with the copy you have. Copywriting only if you need pages written.</p>
+          <h3 class="two__k">Your copy, our build</h3>
+          <p class="two__d">Copywriting only if you need pages written.</p>
         </div>
         <div class="card two__c stages--teal">
-          <p class="two__k">From <Price m={WEB_PAGE.price} /> a page</p>
+          <h3 class="two__k">From <Price m={WEB_PAGE.price} /> a page</h3>
           <p class="two__d">Pages in two to three weeks. Full rebuilds in four to six.</p>
         </div>
       </div>
@@ -352,93 +238,29 @@ const FEEDS = [
         <strong>Websites are added to a Core or Growth plan.</strong>
         {' '}<a href="/ai-ready-websites">How we build them &rarr;</a>
       </p>
-
-      {/* The two markets the service is sold in, each with a page of its own.
-          Same sentence shape as the home page's AI Search card, which points
-          at the Dubai one. */}
-      <p class="svc3__where">
-        We work across the UK and the UAE. See our
-        {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
-        {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a> pages.
-        {' '}If you are comparing UK suppliers, see our
-        {' '}<a href="/guides/aeo-agencies-uk">AEO agencies in the UK</a> comparison.
-        {' '}If you are comparing UAE suppliers, see our
-        {' '}<a href="/guides/aeo-agencies-uae">AEO agencies in the UAE</a> comparison.
-        {' '}Typical market prices are in our guides to
-        {' '}<a href="/guides/aeo-cost-uk">how much AEO costs in the UK</a> and
-        {' '}<a href="/guides/aeo-cost-uae">how much AEO costs in the UAE</a>.
-      </p>
     </div>
   </section>
 
-  <!-- 3. How the three stack up: three into one. -->
-  <section class="section section--tight" aria-labelledby="fits-h">
+  <!-- 4. The four stages, one line each. The full method is on /method. -->
+  <section class="section section--sunk section--tight" aria-labelledby="scan-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 id="fits-h">How it fits together</h2>
+        <h2 id="scan-h">Four stages. We call it SCAN.</h2>
+        <p class="lede">
+          Surface where you stand, find the cause, act on the fixes, and net out what moved.
+        </p>
       </div>
-      <div class="feeds">
-        <ul class="feeds__row">
-          {FEEDS.map((f) => (
-            <li class:list={['feeds__i', `stages--${f.a}`]}>
-              <span class="feeds__t">{f.t}</span>
-              <span class="feeds__d">{f.d}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="feeds__out"><strong>One plan, one monthly report</strong></p>
-      </div>
-      <p class="mt-2">
-        Brandure is a remote AI search optimisation (AEO), SEO and web design
-        agency for businesses in the UK and UAE. See dated results in
-        {' '}<a href="/case-studies">Brandure case studies</a>.
+      <p class="center-row mt-2">
+        <a class="textlink" href="/method">See how each stage works &rarr;</a>
+        <a class="textlink" href="/case-studies">See dated results &rarr;</a>
       </p>
     </div>
   </section>
 
-  <!-- 4. The four stages, one line each. STAGES rather than SCAN: the full
-       stage descriptions live on /method, and this strip exists to show that
-       there are four and that they repeat, not to teach them. -->
-  <section class="section" aria-labelledby="scan-h">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2 id="scan-h">Every engagement runs the same four stages. We call it SCAN.</h2>
-      </div>
-      <StepStrip steps={STAGES.map((st) => ({ k: st.n, title: st.t, line: st.d, when: st.w }))} />
-      <p class="mt-2">
-        <a class="btn btn--ghost" href="/method">See how each stage works &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- 5. When each kind of change shows. Both figures are the ones the cost
-       guides already publish. -->
-  <section class="section section--tight" aria-labelledby="when-h">
-    <div class="wrap-narrow" data-reveal>
-      <div class="section-head">
-        <h2 id="when-h">When it shows</h2>
-      </div>
-      <Timeline
-        max={13}
-        unit="weeks from the start of the work"
-        ariaLabel="Two waiting periods on one axis: entity data and on-site content start to show between four and eight weeks, earned citations show consistently between two and three months"
-        spans={[
-          { label: 'Four to eight weeks: entity data and on-site content start to show in AI answers', from: 4, to: 8 },
-          { label: 'Two to three months: earned citations show consistently across the engines', from: 9, to: 13 },
-        ]}
-      />
-    </div>
-  </section>
-
-  <!-- 6. Where to start. Kept as its own moment because it’s the whole
-       positioning. -->
+  <!-- 5. Where to start. -->
   <section class="section section--tight" aria-labelledby="where-h">
     <div class="wrap" data-reveal>
-      {/* --left: this panel wears the gradient card, but it is the refusal —
-          a positioning statement in the middle of the page, not the closing
-          band at the foot of it. The band is the one block below a hero that
-          stays centred; this reads as a section and aligns like one. */}
-      <div class="cta-card cta-card--left">
+      <div class="cta-card">
         <span class="cta-card__glint" aria-hidden="true"><span class="cta-card__sheen"></span></span>
         <div>
           <h2 id="where-h">Where to start</h2>
@@ -448,7 +270,7 @@ const FEEDS = [
             start instead.
           </p>
         </div>
-        <a class="btn cta-card__btn" href="#report">Start with the measurement</a>
+        <a class="btn cta-card__btn" href="/#report">Start with the measurement</a>
       </div>
     </div>
   </section>
@@ -456,9 +278,6 @@ const FEEDS = [
   <section class="section" id="buy">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        {/* No subheading. The cards carry the price and the artefact list, and
-            a lede in between was softening the number before the reader
-            reached it. */}
         <h2>One plan, two sizes.</h2>
       </div>
 
@@ -469,62 +288,35 @@ const FEEDS = [
           <article class:list={['pkg__c', `stages--${p.a}`, p.primary && 'is-featured']}>
             {p.primary && <span class="feat-ring" aria-hidden="true"></span>}
             <div class="pkg__head">
-              <p class="pkg__covers">
-                <span class="pkg__letters" aria-hidden="true">
-                  {SCAN.map((s) => (
-                    <span class:list={['pkg__l', p.covers.includes(s.k) && 'is-on', `stages--${s.a}`]}>{s.k}</span>
-                  ))}
-                </span>
-                <span class="pkg__coversl">{p.coversLabel}</span>
-              </p>
               <h3 class="pkg__n">{p.name}</h3>
               <p class="pkg__lede">{p.lede}</p>
               <p class="pkg__price">
                 <span class="pkg__pn"><Price m={PLANS.find((x) => x.key === p.key)!.monthly} /></span>
-                <span class="pkg__pu">per month &middot; plus <Price m={SETUP_FEE.price} /> one-off setup</span>
+                <span class="pkg__pu">per month</span>
               </p>
-            </div>
-
-            <div class="pkg__body">
-              {p.summary && <p class="pkg__s">{p.summary}</p>}
-
-              <p class="pkg__k">What lands on your desk</p>
               <ul class="pkg__gets">
-                {p.gets.map((g) => <li>{g}</li>)}
+                {PLANS.find((x) => x.key === p.key)!.bullets.map((b) => <li>{b}</li>)}
               </ul>
-
               <a class:list={['btn', !p.primary && 'btn--ghost', 'pkg__cta']} href="#book">{p.cta}</a>
             </div>
           </article>
         ))}
       </div>
 
-      {/* N-12: the same two plans as a table, in the HTML, for a reader or an
-          engine that wants the difference between them in one place. */}
-      <div class="svc-plan-table">
-        <PlanTable caption="Core and Growth, compared (excludes VAT)" />
-      </div>
+      <p class="center-row mt-2"><a class="textlink" href="/pricing">Compare Core and Growth &rarr;</a></p>
 
-      {/* Website work is the third thing we sell and the only one that is
-          not in a plan, so it is stated here rather than left to the section
-          three up. Same Price component, so it follows the switch. */}
-      <p class="pkg__setup">
-        <strong>Websites &mdash; add to either plan, from <Price m={WEB_PAGE.price} /> a page.</strong>
-        {' '}<a href="#websites">What we build</a>.
+      <p class="pkg__setup">Plus a one-off <strong><Price m={SETUP_FEE.price} /></strong> AI search and SEO setup, completed in ten working days.</p>
+
+      <p class="pkg__setup">{TERMS}</p>
+      <p class="center-row mt-1"><a class="textlink" href="/pricing#builder">Build your plan &rarr;</a></p>
+      <p class="where">
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
+        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
+        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
+        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>
+        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a>
       </p>
-
-      {/* Setup is not a third card — it is bought alongside either tier, and
-          both cards already state it in their price line. It sits here as a
-          line so the ten-day lead time is visible before the terms. */}
-      <p class="pkg__setup">
-        <strong>{SETUP.name} &mdash; <Price m={SETUP_FEE.price} />.</strong> {SETUP.d}
-      </p>
-
-      {/* THE ONLY STATEMENT OF THE TERMS ON THIS PAGE. The two FAQ answers
-          below used to repeat this paragraph in full, which put it on the
-          page three times; they now give the clause and point back here. */}
-      <p class="mt-1"><span class="note-sm">{TERMS}</span></p>
-      <p class="mt-1"><a class="textlink" href="/pricing#builder">Build your plan &rarr;</a></p>
     </div>
   </section>
 
@@ -541,8 +333,7 @@ const FEEDS = [
       <div class="section-head">
         <h2 class="statement statement--sub">Book a call.</h2>
         <p class="lede">
-          Fifteen minutes on your category, what the three engines are saying
-          about it now, and which tier fits. No deck.
+          Fifteen minutes on your category and which plan fits.
         </p>
       </div>
       <BookForm id="book-form" heading="Tell us about your business" />
@@ -555,7 +346,7 @@ const FEEDS = [
       file. */}
   <Testimonials
     picks={['Williams International', 'Little Lockets London']}
-    lede="Two clients, in their own words."
+    lede=""
   />
 
   {/* The questions a buyer asks before the ask, and the ones an engine needs
@@ -575,27 +366,13 @@ const FEEDS = [
           </details>
         ))}
       </div>
-      <p class="mt-2">
+      {/* The form lives on the home page. This row keeps the id, so a link
+          already published against /services#report still lands on the way
+          to it. */}
+      <p class="center-row mt-2" id="report">
+        <a class="btn" href="/#report">Get your free AI visibility report</a>
         <a class="btn btn--ghost" href="/pricing">See pricing</a>
       </p>
-    </div>
-  </section>
-
-  <section class="section section--sunk" id="report">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div data-reveal>
-          {/* Verbatim copy of the canonical form section on the home page.
-              Keep the two in step — see the note there. */}
-          <h2 class="statement statement--sub" data-split>Find out what AI Search is telling your buyers right now.</h2>
-          <p class="lede">
-            Your category across all three engines. Who gets named, in what
-            order, and where each answer came from. It is a top-level read,
-            it is free, and there is no obligation attached to it.
-          </p>
-        </div>
-        <ReportForm id="report-form" heading="Get your free report" />
-      </div>
     </div>
   </section>
 </BaseLayout>
@@ -616,7 +393,7 @@ const FEEDS = [
   /* ---------- Hero jump links ---------- */
   /* Three chips, not three buttons. The hero already has two buttons and a
      row of five would make none of them read as the primary action. */
-  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0; }
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.1rem 0 0; }
   .jump__l {
     font-size: var(--small); font-weight: 600; text-decoration: none;
     color: var(--link); padding: 0.35rem 0.8rem;
@@ -625,47 +402,11 @@ const FEEDS = [
   }
   .jump__l:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
 
-  /* ---------- One lever: the summary beside its panel ---------- */
-  /* The three parts used to be a row of cards that linked down to three
-     sections repeating them. Each part is now its own section, and this is
-     its opening: what it is, the three things it buys, how it is bought, and
-     the panel the home page uses to picture it. */
-  .lev { display: grid; gap: 1.25rem; align-items: start; }
-  @media (min-width: 52rem) { .lev { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; } }
-  .lev--cobalt { --sa: var(--cobalt); }
-  .lev--violet { --sa: var(--violet); }
-  .lev--teal   { --sa: var(--teal); }
-  .lev__t { min-width: 0; }
-  .lev__d { margin: 0; font-size: var(--small); }
-  .lev__b { margin: 0.8rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
-  .lev__b li {
-    position: relative; padding-left: 1.1rem;
-    font-size: var(--small); line-height: 1.5; color: var(--muted);
-  }
-  .lev__b li::before {
-    content: ''; position: absolute; left: 0; top: 0.52em;
-    width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--sa);
-  }
-  .lev__tag {
-    margin: 0.9rem 0 0; padding-top: 0.9rem;
-    border-top: 1px solid var(--border);
-    font-size: var(--small); font-weight: 600; color: var(--sa);
-  }
-  .lev__go { margin: 0.5rem 0 0; font-size: var(--small); }
-  .lev__p { min-width: 0; }
-
-  /* ---------- Sub-headings inside a service section ----------
-     These sit under #ai-search's own h2, so they stay a step smaller than a
-     section heading. Left, like every other heading below a hero since
-     2026-12-18. */
+  /* ---------- Sub-heading inside a service section ---------- */
   .svc-sub {
-    text-align: left; max-width: 34ch; margin: 0 0 0.85rem;
+    margin: clamp(2.25rem, 4vw, 3.25rem) auto 1.25rem;
     font-size: var(--h3); line-height: 1.12; letter-spacing: -0.015em;
-    text-wrap: balance;
   }
-  /* Overrides .section-head's `margin: 0 auto ...` top value. Astro scopes
-     this block with an attribute selector, so it outranks the global class. */
-  .svc-sub-head--gap { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
 
   /* ---------- Two- and three-up fact cards ---------- */
   .two { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.75rem; }
@@ -673,6 +414,7 @@ const FEEDS = [
     .two { grid-template-columns: repeat(2, 1fr); }
     .two--3 { grid-template-columns: repeat(3, 1fr); }
   }
+  .two--top { margin-top: 0; }
   .two__c { position: relative; padding: 1.25rem 1.3rem; display: grid; gap: 0.6rem; align-content: start; }
   .two__c.stages--cobalt { --sa: var(--cobalt); }
   .two__c.stages--violet { --sa: var(--violet); }
@@ -690,11 +432,6 @@ const FEEDS = [
     background: var(--surface-card); font-size: var(--small);
   }
 
-  .svc3__where {
-    margin: 1.25rem 0 0; max-width: 62ch; text-align: left;
-    font-size: var(--small); color: var(--muted);
-  }
-
   /* ---------- Three into one ---------- */
   /* Three boxes feeding one, rather than a four-link chain: the three parts
      are bought together and reported together, and a chain read as four
@@ -703,6 +440,7 @@ const FEEDS = [
   .feeds { display: grid; gap: 1.9rem; }
   .feeds__row { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
   @media (min-width: 46rem) { .feeds__row { grid-template-columns: repeat(3, 1fr); } }
+  .feeds__i, .feeds__out { text-align: center; }
   .feeds__i {
     position: relative; display: grid; gap: 0.3rem; align-content: start;
     padding: 0.9rem 1rem 0.9rem 1.1rem;
@@ -729,5 +467,4 @@ const FEEDS = [
     background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
     border-color: transparent; color: #fff; font-size: var(--small);
   }
-  .svc-plan-table { margin: 2rem 0 1.5rem; }
 </style>

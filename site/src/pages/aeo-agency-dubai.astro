@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
-import PlanTable from '../components/PlanTable.astro';
 import PlanCards from '../components/PlanCards.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Price from '../components/Price.astro';
@@ -10,14 +9,12 @@ import { SITE } from '../consts';
    cards render from PlanCards, which imports PLANS itself. */
 import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT, money } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
-import { STAGES } from '../data/content';
 import { stat, DUBAI_AIO_STAT } from '../data/stats';
 import HeroPanel from '../components/article/HeroPanel.astro';
 import CtaBand from '../components/article/CtaBand.astro';
 import CaseCard from '../components/CaseCard.astro';
 import MockAnswers from '../components/viz/MockAnswers.astro';
 import CardGrid from '../components/viz/CardGrid.astro';
-import StepStrip from '../components/viz/StepStrip.astro';
 import Range from '../components/viz/Range.astro';
 /* The shared Service node, which this page narrows to Dubai below. */
 import { serviceSchema } from '../lib/schema';
@@ -38,22 +35,17 @@ import { serviceSchema } from '../lib/schema';
  */
 const url = `${SITE.url}/aeo-agency-dubai`;
 const page = ADDONS.find((a) => a.key === 'page')!;
-const tom = TESTIMONIALS.find((t) => t.brand === 'Lurio')!;
 
-/* The price table under "Prices in Dubai", in the HTML for a reader or an
-   engine that takes tables. Same source as the cards above it. */
-const DUBAI_PRICES = [
-  ...PLANS.map((p) => ({ item: `${p.name} plan`, price: p.monthly, billing: 'Monthly' })),
-  { item: SETUP_FEE.name, price: SETUP_FEE.price, billing: 'One-off' },
-  { item: page.label, price: page.price!, billing: 'Per page, one-off' },
-];
+/* A CONFIRMED quote: Marc's own words. See src/data/testimonials.ts. */
+const quote = TESTIMONIALS.find((t) => t.brand === 'Williams International' && t.confirmed)!;
 
-/* THE COST ANSWER, ONCE. It is the bottom FAQ's answer and the body answer
-   under "How much does an AEO agency cost in Dubai?", so the two cannot say
-   different things, and the figures interpolate from data/pricing.ts rather
-   than being typed in. */
+/* THE MARKET RANGE, ONCE. It opens the cost section and the matching FAQ
+   answer, so the two cannot say different things. Our own figures interpolate
+   from data/pricing.ts. */
+const DUBAI_RANGE =
+  'Most Dubai businesses pay between AED 5,000 and AED 15,000 a month, depending on how many services and questions are tracked.';
 const DUBAI_COST_ANSWER =
-  `Most Dubai businesses pay between AED 5,000 and AED 15,000 a month, depending on how many services and questions are tracked. ` +
+  `${DUBAI_RANGE} ` +
   `Brandure's plans are ${money(PLANS[0].monthly).aed} or ${money(PLANS[1].monthly).aed} a month, ` +
   `plus a one-off ${money(SETUP_FEE.price).aed} setup, excluding VAT.`;
 
@@ -82,35 +74,14 @@ const ENGINE_ROWS = [
   },
 ];
 
-/* WHAT WE DO, as six cards rather than five bullets. The first five are this
-   page's own list, title and line unchanged. The sixth is the monthly report
-   the "How it works" list and /method both already describe — the SCAN strip
-   below states it as a stage, and this states it as something you get. */
+/* WHAT WE DO, as six cards, one line each. */
 const DO_CARDS = [
-  {
-    h: 'Per-engine tracking',
-    p: 'The questions your Dubai buyers actually ask, across ChatGPT, Google AI Overviews and Perplexity, reported separately every month.',
-  },
-  {
-    h: 'Earned citations',
-    p: 'We get you placed on the Dubai directories, ranked lists and publications the engines quote.',
-  },
-  {
-    h: 'SEO included',
-    p: 'Technical SEO at setup and ongoing SEO for your priority pages, so you rank on Google as well.',
-  },
-  {
-    h: 'Google Business Profile and entity fixes',
-    p: 'Your name, category and location stay consistent everywhere AI looks, which matters for Google AI Overviews.',
-  },
-  {
-    h: 'AI-ready websites',
-    p: 'When your site is the blocker, we rebuild the pages that matter on your current platform.',
-  },
-  {
-    h: 'Monthly net-gain report',
-    p: 'Every month you see what moved because of us, with your market’s own movement taken out.',
-  },
+  { h: 'Per-engine tracking', p: 'Your buyers’ questions, reported engine by engine every month.' },
+  { h: 'Earned citations', p: 'Placements on the Dubai directories, lists and publications AI quotes.' },
+  { h: 'SEO included', p: 'Technical SEO at setup, then ongoing SEO for your priority pages.' },
+  { h: 'Google Business Profile and entity fixes', p: 'Your name, category and location, consistent everywhere AI looks.' },
+  { h: 'AI-ready websites', p: 'When your site is the blocker, we rebuild the pages that matter.' },
+  { h: 'Monthly net-gain report', p: 'What moved because of us, with your market’s own movement taken out.' },
 ];
 
 const FAQS = [
@@ -120,7 +91,7 @@ const FAQS = [
   },
   {
     q: 'Is there a setup fee for AEO in Dubai?',
-    a: `Yes. Brandure charges a one-off ${money(SETUP_FEE.price).aed} AI search and SEO setup on top of your monthly plan, completed in 10 working days, before monthly work starts. It excludes 5% VAT.`,
+    a: `Yes. Brandure charges a one-off ${money(SETUP_FEE.price).aed} AI search and SEO setup on top of your monthly plan, completed in 10 working days, before monthly work starts.`,
   },
   {
     q: 'What’s the minimum term for a Dubai business?',
@@ -144,7 +115,7 @@ const FAQS = [
        is how the work runs, not where a desk is. Self-contained, like every
        answer here, because an engine quotes one at a time. */
     q: 'Do you need to be in Dubai to work with Brandure?',
-    a: 'No. Brandure is a remote agency working across the UAE and the UK. Tracking, citations, SEO and website work are all done remotely, and calls are on phone or video.',
+    a: 'No. Tracking, citations, SEO and website work are all done remotely, and calls are on phone or video.',
   },
 ];
 
@@ -157,7 +128,7 @@ const pageDescription =
 
 /* The last time this page's content changed, shown at the foot of the page and
    used as the WebPage's dateModified. Not a build date. */
-const UPDATED = '2026-12-29';
+const UPDATED = '2026-12-30';
 const updatedHuman = new Date(UPDATED).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric',
 });
@@ -305,24 +276,9 @@ const faqSchema = {
       />
     </Fragment>
 
-    {/* THE FIRST SENTENCE IS THE ANSWER, and it names all three services,
-        because this is the page an engine quotes when someone asks who
-        does AEO in Dubai. It used to say "an AI search optimisation (AEO)
-        and SEO agency", which left web design out of the one sentence most
-        likely to be lifted whole.
-        The parenthetical "(brandure.io)" came out on 2026-12-04: it was
-        there to make the entity unambiguous, but it reads as a footnote in
-        a line meant to be spoken plainly, and the page already states the
-        domain in its canonical, its Organization schema and its footer. */}
     <p class="lede">
-      Brandure is a remote AI search optimisation (AEO), SEO and web design
-      agency for Dubai and UAE businesses. We get you named
-      when buyers ask ChatGPT, Google AI Overviews and Perplexity who to
-      use, and ranked on Google for the same questions.
-    </p>
-    <p class="note-sm hero-who">
-      For Dubai and UAE businesses that want to be named when buyers ask an
-      AI who to use.
+      Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity who
+      to use, and ranked on Google for the same questions.
     </p>
     <div class="hero-actions">
       <a class="btn" href="/#report">Get your free AI visibility report</a>
@@ -330,17 +286,14 @@ const faqSchema = {
     </div>
   </HeroPanel>
 
-  {/* N-08: what it costs, straight after the hero. The full answer, with the
-      market range, is under #cost-h further down. */}
-  <section class="section section--tight" aria-labelledby="brief-h">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2 id="brief-h">What our Dubai plans cost</h2>
-        <p>
-          Brandure charges <Price m={PLANS[0].monthly} /> a month ({PLANS[0].name})
-          {' '}or <Price m={PLANS[1].monthly} /> a month ({PLANS[1].name}), plus a
-          {' '}one-off <Price m={SETUP_FEE.price} /> AI search and SEO setup,
-          {' '}excluding 5% VAT. See <a href="#cost-h">what Dubai businesses usually pay</a>.
+  {/* Who we are, straight after the hero: the sentence an engine quotes. */}
+  <section class="section section--tight" aria-labelledby="who-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="who-h">Who Brandure is</h2>
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for
+          Dubai and UAE businesses. It was founded by Joe Hickman, with Dubai as its base.
         </p>
       </div>
     </div>
@@ -349,61 +302,29 @@ const faqSchema = {
   {/* B-2: the proof strip. Three of the shared market figures and one of our
       own Dubai measurement, each with its picture drawn beside it. The Seer
       Interactive 35% figure came out of the shared set entirely in Batch B. */}
-  <section class="section" aria-labelledby="res-h">
+  <section class="section section--sunk" aria-labelledby="res-h">
     <div class="wrap" data-reveal>
       <StatsBand
         as="h2"
         id="res-h"
         ctaHref="/#report"
+        terms={false}
         scales
         cards={[stat('93'), DUBAI_AIO_STAT, stat('47'), stat('4.4')]}
       />
     </div>
   </section>
 
-  {/* B2: the entity block. One clean definition of who Brandure is on the
-      commercial page, not only on /about. No street address: none is claimed
-      anywhere on the site, and the Organization schema carries the locality
-      only. */}
   <section class="section">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2>Who Brandure is</h2>
-        <p>
-          Brandure is a remote AI search optimisation (AEO), SEO and web design
-          agency serving the UAE and the UK, with Dubai as its base. We help
-          businesses get named and cited in the answers ChatGPT, Google AI
-          Overviews and Perplexity give their buyers, and ranked on Google for
-          the same questions. Brandure was founded by Joe Hickman.
-        </p>
-        <p>
-          We work with businesses across Dubai and the wider UAE, and with UK
-          businesses, entirely remotely: tracking, citations, SEO and website
-          work are done remotely and calls are on phone or video.
-        </p>
-        <p class="note-sm">
-          Phone: {SITE.phoneDisplay} &middot; Email:
-          {' '}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sunk">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
         <h2>Why AI search works differently in Dubai</h2>
-        <p>
-          We research how AI engines answer questions about Dubai businesses,
-          and the engines don&rsquo;t agree. Each one often names different
-          businesses for the same question, because each reads a different set
-          of sources. So a Dubai business can be recommended by one engine and
-          missing from the rest.
+        <p class="lede">
+          Each engine reads different sources, so a Dubai business can be recommended by one
+          and missing from the rest.
         </p>
       </div>
-
-      {/* What each engine reads, one row each. */}
-      <div class="prose dub-after-cards">
+      <div class="prose dub-col">
         <div class="table-scroll">
           <table>
             <caption>What each AI engine reads in Dubai, and what we do about it</caption>
@@ -422,68 +343,48 @@ const faqSchema = {
           </table>
         </div>
       </div>
-
-      <div class="prose dub-after-cards">
-        <p>
-          That&rsquo;s why we track and report each engine separately, and why
-          most of the work happens on the sites the engines read, not only on
-          yours.
-        </p>
-        <p>
-          If you are comparing suppliers before you commit, we publish a
-          side-by-side of <a href="/guides/aeo-agencies-uae">AEO agencies
-          serving the UAE</a>, with Brandure listed on the same terms as
-          everyone else, and a breakdown of <a href="/guides/aeo-cost-uae">what
-          AEO costs in Dubai and the UAE</a> at each level.
-        </p>
-        <p>
-          One of our tests looked at
-          {' '}<a href="/research/dubai-companies-writing-the-sources-ai-quotes">Dubai companies writing the articles AI quotes</a>.
-        </p>
-        <p><a href="/research">Read our Dubai research &rarr;</a></p>
-
-        <h2>What does an AEO agency do for Dubai businesses?</h2>
-      </div>
-      <CardGrid cols={3} items={DO_CARDS} />
-      <div class="prose dub-after-cards">
-        <p><a href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
-      </div>
+      <p class="where">
+        <a class="textlink" href="/research">Our Dubai research</a>
+        <a class="textlink" href="/research/dubai-companies-writing-the-sources-ai-quotes">Dubai companies writing the articles AI quotes</a>
+      </p>
     </div>
   </section>
 
-  {/* B-8: one case study. Our own site, labelled as ours, with its headline
-      read from the same record the case study page renders from. */}
+  <section class="section section--sunk">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2>What does an AEO agency do for Dubai businesses?</h2>
+      </div>
+      <CardGrid cols={3} items={DO_CARDS} />
+      <p class="center-row mt-2"><a class="textlink" href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
+    </div>
+  </section>
+
+  {/* Both case studies; each card carries its page's own dated headline. */}
   <section class="section section--tight" aria-labelledby="cs-h">
-    <div class="wrap-narrow" data-reveal>
+    <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="cs-h">What this looks like in practice</h2>
       </div>
-      <ul class="cs-index dub-case-one">
-        <CaseCard slug="moneyvs" label="Our own site" />
+      <ul class="cs-index">
+        <CaseCard slug="moneyvs" label="Our own site, UAE" />
+        <CaseCard slug="little-lockets-london" label="Client, UK" />
       </ul>
-      <p class="mt-2">
-        Brandure is a remote AI search optimisation (AEO), SEO and web design
-        agency for businesses in the UK and UAE. MoneyVS is our own site in the
-        UAE: between November and December 2026, its share of AI answers went
-        from 2.9% to 5.4%. In the UK, Google AI Overviews named our client
-        Little Lockets London in 38 of 70 answers in November 2026; read the
-        {' '}<a href="/case-studies/little-lockets-london">Little Lockets London case study</a>
-        {' '}or see <a href="/case-studies">all case studies</a>.
-      </p>
+      <p class="center-row mt-2"><a class="textlink" href="/case-studies">All case studies &rarr;</a></p>
     </div>
   </section>
 
   <section class="section section--tight">
     <div class="wrap-narrow" data-reveal>
       <ul class="tst__col dub-quote" role="list">
-        <li class:list={['tst__card', `tst--${tom.accent}`]}>
+        <li class:list={['tst__card', `tst--${quote.accent}`]}>
           <blockquote>
-            <p>{tom.quote}</p>
+            <p>{quote.quote}</p>
             <footer>
-              <span class="tst__mono" aria-hidden="true">{tom.initials}</span>
+              <span class="tst__mono" aria-hidden="true">{quote.initials}</span>
               <span class="tst__who">
-                <cite>{tom.name}</cite>
-                <span class="tst__role">{tom.role} &middot; {tom.brand}</span>
+                <cite>{quote.name}</cite>
+                <span class="tst__role">{quote.role} &middot; {quote.brand}</span>
               </span>
             </footer>
           </blockquote>
@@ -492,101 +393,28 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* WHAT YOU GET AND HOW IT IS JUDGED, directly above what it costs, so the
-      three questions a buyer asks in order sit together. Every line here is
-      already on /pricing or /method — the plan bullets, the setup, the
-      website add-on, the baseline — and nothing is added. */}
-  <section class="section" aria-labelledby="incl-h">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2 id="incl-h">What&rsquo;s included</h2>
-      </div>
-      <PlanTable caption="What the Core and Growth plans include in Dubai" prices={false} />
-      <div class="prose dub-after-cards">
-        <p>
-          Earned citation placements are on the sources the engines quote.
-          Website work is added to your plan when your site is the blocker.
-        </p>
-        <p>Every plan starts with {SETUP_FEE.name}, a one-off fee on top of your monthly plan.</p>
-
-        <h2>How do you measure AEO results in Dubai?</h2>
-        <p>
-          We track whether you are named and cited in ChatGPT, Google AI
-          Overviews and Perplexity, each reported separately, against a
-          baseline taken at setup. One blended score would hide the engine you
-          are losing on, which is the one worth fixing.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  {/* The question GSC shows this page ranking for, answered in the body
-      rather than only in the FAQ at the foot of the page. Same answer string
-      as that FAQ. */}
-  <section class="section section--tight" aria-labelledby="cost-h">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2 id="cost-h">How much does an AEO agency cost in Dubai?</h2>
-        <p>{DUBAI_COST_ANSWER}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sunk" aria-labelledby="pr-h">
+  {/* WHAT IT COSTS, IN ONE PLACE: the market range, the two plan cards,
+      the terms, and where the plans sit on that range. */}
+  <section class="section section--sunk" aria-labelledby="cost-h">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
-        <h2 id="pr-h">Prices in Dubai</h2>
+        <h2 id="cost-h">How much does an AEO agency cost in Dubai?</h2>
+        <p class="lede">{DUBAI_RANGE}</p>
       </div>
       <CurrencySwitch />
 
-      {/* THE SAME TWO CARDS AS /pricing, display-only. A bullet list of
-          figures reads as fine print on the page a buyer lands on from
-          "AEO agency Dubai" — the cards are what they will see when they get
-          to /pricing, so showing them here makes the two pages one journey
-          rather than two quotes. .pcard lives in global.css for exactly this
-          reason; the markup is an <a> instead of a <label> because there is
-          nothing to choose on this page.
-
-          Every figure comes from data/pricing.ts, so this cannot drift from
-          the builder. */}
+      {/* The same two cards as /aeo-agency-uk, from the same data. */}
       <div class="grid grid--2 dub-plans">
         <PlanCards mode="link" badge={false} />
       </div>
+      <p class="center-row"><a class="textlink" href="/pricing">Compare Core and Growth &rarr;</a></p>
 
-      <div class="prose">
-        <div class="table-scroll">
-          <table>
-            <caption>Brandure prices in Dubai (excludes 5% VAT)</caption>
-            <thead>
-              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Billing</th></tr>
-            </thead>
-            <tbody>
-              {DUBAI_PRICES.map((r) => (
-                <tr>
-                  <td data-label="Item">{r.item}</td>
-                  <td data-label="Price"><Price m={r.price} /></td>
-                  <td data-label="Billing">{r.billing}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {/* Astro collapses the newline between a close tag and the text on the
-            next line, which is how "a month." and "One category" ran together
-            in the list this replaced. Every space that has to survive is
-            written inside the text, never left to the indentation. */}
-        <p class="note-sm dub-plus">
-          Plus a one-off <strong>{SETUP_FEE.name}</strong>: <Price m={SETUP_FEE.price} />
-          &middot; <strong>Website work</strong> from <Price m={page.price} /> per page
-        </p>
-        <p class="note-sm">
-          Setup in 10 working days. Technical SEO, schema, AI crawler access,
-          Google Business Profile and your baseline.
-        </p>
-        <p class="note-sm">
-          Prices exclude 5% VAT. {TERM_AND_EXIT}
-        </p>
-      </div>
+      <p class="note-sm dub-terms">
+        Plus a one-off <strong><Price m={SETUP_FEE.price} /></strong> {SETUP_FEE.name}, done in 10 working
+        days: technical SEO, schema, AI crawler access, Google Business Profile and your baseline.
+        Website work is added from <Price m={page.price} /> per page.
+      </p>
+      <p class="note-sm dub-terms">Prices exclude 5% VAT. {TERM_AND_EXIT}</p>
 
       {/* B-6: our two plans against what the market charges, on one axis. The
           band is the one /guides/aeo-cost-uae publishes for an SME programme;
@@ -614,40 +442,41 @@ const faqSchema = {
         />
       </div>
 
-      <div class="prose">
-        <p>
-          <a class="btn" href="/pricing">Build your plan</a>
-        </p>
-        <p>
-          <a href="/guides/aeo-cost-uae">How much AEO costs in the UAE &rarr;</a>
-        </p>
-      </div>
+      <p class="center-row mt-2"><a class="btn" href="/pricing">Build your plan</a></p>
+      <p class="where">
+        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a>
+        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
+      </p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
         <h2>How it works</h2>
-      </div>
-      {/* B-7: the four stages, from the same data /method renders. The setup
-          line that was the second item here is now stated beside the price it
-          belongs to. */}
-      <StepStrip steps={STAGES.map((st) => ({ k: st.n, title: st.t, line: st.d, when: st.w }))} />
-      <div class="prose dub-after-cards">
-        <p><a href="/method">How we work &rarr;</a></p>
-
-        <h2>Talk to us</h2>
-        {/* No address. We work with Dubai businesses remotely, and a
-            landing page is the last place to imply premises. */}
-        <p>
-          We work with Dubai businesses remotely, so everything runs over
-          phone, email and video.<br />
-          Phone: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a><br />
-          Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <p class="lede">
+          We surface where you stand, find the cause, act on the fixes, and report the net gain
+          every month.
         </p>
-        <p><a class="btn" href="/services#book">Book a call</a></p>
       </div>
+      <p class="center-row mt-2"><a class="textlink" href="/method">How we work &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2>How do you measure AEO results in Dubai?</h2>
+        <p class="lede">
+          Named or cited, engine by engine, against a baseline taken at setup. 
+        </p>
+      </div>
+      {/* No address: we work with Dubai businesses remotely. */}
+      <p class="where">
+        <span>Phone: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></span>
+        <span>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+      </p>
+      <p class="center-row mt-1"><a class="btn" href="/services#book">Book a call</a></p>
     </div>
   </section>
 
@@ -664,7 +493,7 @@ const faqSchema = {
           </details>
         ))}
       </div>
-      <p class="note-sm mt-2">Last updated <time datetime={UPDATED}>{updatedHuman}</time></p>
+      <p class="note-sm mt-2 dub-terms">Last updated <time datetime={UPDATED}>{updatedHuman}</time></p>
     </div>
   </section>
 
@@ -674,25 +503,9 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
-  /* Reuses .case and .tst__card wholesale; these only place them on a page
-     that has one of each rather than a grid. */
-  /* ONE WIDTH, BOTH CENTRED. The result card ran the full column while the
-     quote under it was capped at 34rem and left-aligned, so the pair read as
-     two unrelated blocks rather than a result and the client who got it. */
-  .dub-case,
-  .dub-quote { max-width: 34rem; margin-inline: auto; }
-  .dub-case { margin-bottom: 1.5rem; }
-  .dub-quote { list-style: none; padding: 0; }
-  /* The cards sit between the currency switch and the prose, so they need the
-     gap the prose would otherwise have given them. The "Most chosen" tag
-     overhangs the card's top edge, hence the row of top padding. */
-  .dub-plans { margin: 0 0 1.5rem; padding-top: 0.65rem; }
-  .dub-plus { margin-top: 0; }
-  /* The card grids and the stage strip are full-column blocks dropped between
-     prose blocks, so the prose that follows one needs the top margin its own
-     first child would otherwise have supplied. */
-  .dub-after-cards { margin-top: 1.75rem; }
-  .dub-range { margin-top: 2rem; }
-  /* One case study in a grid built for two. */
-  .dub-case-one { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
+  .dub-quote { max-width: 34rem; margin-inline: auto; list-style: none; padding: 0; }
+  .dub-col { max-width: var(--wrap-narrow); margin-inline: auto; }
+  .dub-plans { margin: 1rem 0 1.5rem; }
+  .dub-terms { text-align: center; margin: 1rem auto 0; max-width: 62ch; }
+  .dub-range { margin: 2rem auto 0; }
 </style>

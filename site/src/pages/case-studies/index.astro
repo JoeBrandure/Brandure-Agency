@@ -30,12 +30,8 @@ const MEASURE: Record<string, { label: string; before: string; after: string }> 
   },
 };
 const LABEL: Record<string, string> = {
-  'little-lockets-london': 'Client',
-  moneyvs: 'Our own site',
-};
-const MARKET: Record<string, string> = {
-  'little-lockets-london': 'UK',
-  moneyvs: 'UAE',
+  'little-lockets-london': 'Client, UK',
+  moneyvs: 'Our own site, UAE',
 };
 const num = (s: string) => parseFloat(s);
 
@@ -105,9 +101,9 @@ const collectionSchema = {
                 </h2>
                 <p class="csx__m">{MEASURE[c.slug].label}</p>
                 <Pair
-                  before={{ n: MEASURE[c.slug].before, when: 'Day 0, 10 Nov', v: num(MEASURE[c.slug].before) }}
-                  after={{ n: MEASURE[c.slug].after, when: '3–9 Dec', v: num(MEASURE[c.slug].after) }}
-                  ariaLabel={`${MEASURE[c.slug].label}: ${MEASURE[c.slug].before} on day zero, 10 November, and ${MEASURE[c.slug].after} between 3 and 9 December`}
+                  before={{ n: MEASURE[c.slug].before, when: 'Day 0, November 2026', v: num(MEASURE[c.slug].before) }}
+                  after={{ n: MEASURE[c.slug].after, when: 'December 2026', v: num(MEASURE[c.slug].after) }}
+                  ariaLabel={`${MEASURE[c.slug].label}: ${MEASURE[c.slug].before} on Day 0 in November 2026, and ${MEASURE[c.slug].after} in December 2026`}
                 />
                 <p class="csx__go"><a href={`/case-studies/${c.slug}`}>Read the case study &rarr;</a></p>
               </div>
@@ -115,48 +111,12 @@ const collectionSchema = {
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <!-- The two headline pairs in one place, dated by month. -->
-  <section class="section section--tight" aria-labelledby="sum-h">
-    <div class="wrap" data-reveal>
-      <div class="prose prose--wide">
-        <h2 id="sum-h">The results in one table</h2>
-        <p>
-          How often AI answers named each business in November and December
-          2026, across ChatGPT, Google AI Overviews and Perplexity.
-        </p>
-        <div class="table-scroll">
-          <table>
-            <caption>Visibility in AI answers, November and December 2026</caption>
-            <thead>
-              <tr>
-                <th scope="col">Case study</th><th scope="col">Market</th><th scope="col">Measure</th>
-                <th scope="col">November 2026</th><th scope="col">December 2026</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CASE_STUDIES.map((c) => (
-                <tr>
-                  <td data-label="Case study">{c.chipName}</td>
-                  <td data-label="Market">{MARKET[c.slug]}</td>
-                  <td data-label="Measure">{MEASURE[c.slug].label}</td>
-                  <td data-label="November 2026">{MEASURE[c.slug].before}</td>
-                  <td data-label="December 2026">{MEASURE[c.slug].after}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          The work behind these results is our
-          {' '}<a href="/services">AEO, SEO and web design services</a>, run on
-          {' '}<a href="/method">the SCAN method</a>. For your market, see
-          {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> or
-          {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
-        </p>
-      </div>
+      <p class="where">
+        <a class="textlink" href="/services">AEO, SEO and web design services</a>
+        <a class="textlink" href="/method">The SCAN method</a>
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
+      </p>
     </div>
   </section>
 
@@ -164,8 +124,9 @@ const collectionSchema = {
   <section class="section section--sunk" aria-labelledby="how-h">
     <div class="wrap" data-reveal>
       <ResearchStrip
+                compact
         heading="How we measure"
-        lede="Three parts of one September 2026 test in Dubai, with the questions, the market, the engines and the run count behind every figure."
+        lede="One September 2026 test in Dubai, with the questions, engines and run counts published."
       />
     </div>
   </section>
@@ -174,6 +135,18 @@ const collectionSchema = {
     <div class="wrap" data-reveal><CtaBand /></div>
   </section>
 </BaseLayout>
+
+<style is:global>
+/* Month-and-year labels are longer than the day ranges they replaced. They wrap
+   to a second line, both columns keep one width, and both reserve the second
+   line so the two bars stand on the same baseline. The bars get a row of their
+   own: sharing the column with the labels squeezed the taller one, so 2.9% and
+   5.4% drew almost level. */
+#main .cs-cols { height: auto; }
+#main .cs-cols .cs-col { flex: 0 1 8.5rem; min-width: 0; height: auto; display: grid; grid-template: 5.5rem auto auto / 100%; }
+#main .cs-cols .cs-col__bar { align-self: end; }
+#main .cs-cols .cs-col__when { white-space: normal; line-height: 1.4; min-height: 2.8em; }
+</style>
 
 <style>
   /* Two studies, so two large cards: the shot beside the figures from 56rem,

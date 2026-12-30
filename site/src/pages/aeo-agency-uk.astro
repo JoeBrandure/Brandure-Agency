@@ -4,10 +4,10 @@ import CurrencySwitch from '../components/CurrencySwitch.astro';
 import PlanCards from '../components/PlanCards.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Price from '../components/Price.astro';
+import FaqAnswer from '../components/FaqAnswer.astro';
 import { SITE } from '../consts';
-import { PLANS, SETUP_FEE, ADDONS, money, TERM_AND_EXIT } from '../data/pricing';
+import { PLANS, SETUP_FEE, ADDONS, money, faqText, TERM_AND_EXIT } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
-import { STAGES } from '../data/content';
 import { stat, UK_LOCKETS_STAT } from '../data/stats';
 import { serviceSchema } from '../lib/schema';
 import HeroPanel from '../components/article/HeroPanel.astro';
@@ -15,7 +15,7 @@ import CtaBand from '../components/article/CtaBand.astro';
 import CaseCard from '../components/CaseCard.astro';
 import MockAnswers from '../components/viz/MockAnswers.astro';
 import CardGrid from '../components/viz/CardGrid.astro';
-import StepStrip from '../components/viz/StepStrip.astro';
+
 import Range from '../components/viz/Range.astro';
 
 /* AEO AGENCY UK — the UK counterpart of /aeo-agency-dubai.
@@ -59,49 +59,14 @@ const quote = TESTIMONIALS.find((t) => t.brand === 'Little Lockets London' && t.
    The market range is the one /guides/aeo-cost-uk already publishes, with the
    sources named there. Our own figures are composed from data/pricing.ts so
    they cannot drift from /pricing. */
-/* THE THREE ENGINES, one card each, DELIBERATELY UNATTRIBUTED.
-   The paragraph above states that each engine reads a different set of
-   sources — "directories and listings for one, ranked lists and press for
-   another" — without saying which engine is which, and that is as far as this
-   page's own evidence goes. Our engine-by-engine split is Dubai research;
-   applying it to the UK would be carrying a finding across a market it was
-   not measured in. So each card names an engine and carries the one line this
-   page already makes about all three, from its comparison table. */
-const ENGINE_LINE = 'Tracked and reported separately every month.';
-const ENGINE_CARDS = [
-  { h: 'ChatGPT', p: ENGINE_LINE },
-  { h: 'Google AI Overviews', p: ENGINE_LINE },
-  { h: 'Perplexity', p: ENGINE_LINE },
-];
-
-/* WHAT WE DO, as six cards rather than five bullets. The first five are this
-   page's own list, title and line unchanged. The sixth is the monthly report
-   the "How it works" list and /method both already describe. */
+/* WHAT WE DO, as six cards, one line each. */
 const DO_CARDS = [
-  {
-    h: 'Per-engine tracking',
-    p: 'The questions your buyers actually ask, across ChatGPT, Google AI Overviews and Perplexity, reported separately every month.',
-  },
-  {
-    h: 'Earned citations',
-    p: 'We get you placed on the UK directories, ranked lists and publications the engines quote.',
-  },
-  {
-    h: 'SEO included',
-    p: 'Technical SEO at setup and ongoing SEO for your priority pages, so you rank on Google as well.',
-  },
-  {
-    h: 'Google Business Profile and entity fixes',
-    p: 'Your name, category and location stay consistent everywhere AI looks, which matters for Google AI Overviews.',
-  },
-  {
-    h: 'AI-ready websites',
-    p: 'When your site is the blocker, we rebuild the pages that matter on your current platform.',
-  },
-  {
-    h: 'Monthly net-gain report',
-    p: 'Every month you see what moved because of us, with your market’s own movement taken out.',
-  },
+  { h: 'Per-engine tracking', p: 'Your buyers’ questions, reported engine by engine every month.' },
+  { h: 'Earned citations', p: 'Placements on the UK directories, lists and publications AI quotes.' },
+  { h: 'SEO included', p: 'Technical SEO at setup, then ongoing SEO for your priority pages.' },
+  { h: 'Google Business Profile and entity fixes', p: 'Your name, category and location, consistent everywhere AI looks.' },
+  { h: 'AI-ready websites', p: 'When your site is the blocker, we rebuild the pages that matter.' },
+  { h: 'Monthly net-gain report', p: 'What moved because of us, with your market’s own movement taken out.' },
 ];
 
 const FAQS = [
@@ -114,7 +79,7 @@ const FAQS = [
   },
   {
     q: 'Can I leave early?',
-    a: 'Yes. At the 90-day review you can end the engagement if your AI citation share hasn’t moved against your baseline. After six months it’s rolling monthly.',
+    a: 'Yes, at the 90-day review, if your citation share hasn’t moved against your baseline. After six months it’s rolling monthly.',
   },
   {
     q: 'How long does AEO take to work?',
@@ -125,47 +90,24 @@ const FAQS = [
     a: 'SEO gets you ranked on Google. AEO gets you named inside AI answers. Most of the groundwork overlaps, so every Brandure plan includes both.',
   },
   {
-    q: 'Which AI engines does Brandure track for UK businesses?',
-    a: 'ChatGPT, Google AI Overviews and Perplexity, each measured and reported separately, because the same business can be named in one and missing from another.',
-  },
-  {
     /* Answers "are you actually in the UK" without claiming premises. */
     q: 'Do you need to be in the UK to work with Brandure?',
-    a: 'No. We work with UK businesses remotely. Tracking, citations, SEO and website work are all done remotely, and calls are on video. We work across the UK and the UAE.',
+    a: 'No. Brandure works with businesses anywhere in the UK, inside and outside London. Tracking, citations, SEO and website work are all done remotely, and calls are on video.',
   },
   {
     /* Mirrors the comparison table above, so the answer and the table cannot
        say different things. Figures interpolate from data/pricing.ts. */
     q: 'How do I choose an AEO agency in the UK?',
-    a:
-      `Ask whether the agency reports ChatGPT, Google AI Overviews and Perplexity separately, takes a baseline before it starts, ` +
-      `earns placements on third-party sources, includes SEO, publishes its prices and states exit terms. ` +
-      `Brandure's answers to each are in the table above: per-engine reporting, a baseline at setup, 2 or 4 earned placements a month, ` +
-      `SEO in every plan, prices from ${money(PLANS[0].monthly).gbp} a month and a 90-day review.`,
-  },
-  {
-    q: 'What does an AEO, SEO and web design agency do for a UK business?',
-    a: 'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. We measure where a business appears in ChatGPT, Google AI Overviews and Perplexity, work on its website content and entity data, earn citations on third-party sources, and include ongoing SEO in every plan. Web design is added when the website needs new or rebuilt pages.',
-  },
-  {
-    q: 'Do you work with businesses outside London?',
-    a: 'Yes. Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses across the UK and UAE. Tracking, citations, SEO and website work are all done remotely, and calls are on phone or video.',
+    a: 'Ask whether it reports each engine separately, takes a baseline first, earns third-party citations, includes SEO, publishes prices and states exit terms. The table above has Brandure’s answers. For a side-by-side view, see {link}.',
+    link: { href: '/guides/aeo-agencies-uk', text: 'AEO agencies in the UK compared' },
   },
   {
     q: 'What is in the monthly report?',
-    a: "Brandure's monthly report covers your AEO, SEO and web design work, delivered remotely for businesses in the UK and UAE. It reports ChatGPT, Google AI Overviews and Perplexity separately, with visibility, rankings and AI-referred traffic. Each report shows raw counts, the questions left unchanged beside those worked on, and the prompt list, market, date and run count.",
-  },
-  {
-    q: 'Can website work be added to a plan?',
-    a:
-      `Yes. Brandure is a remote AI search optimisation (AEO), SEO and web design agency for businesses in the UK and UAE. ` +
-      `Website work can be added to a Core or Growth plan, from ${money(page.price!).gbp} per page excluding VAT. ` +
-      `Core is ${money(PLANS[0].monthly).gbp} a month and Growth is ${money(PLANS[1].monthly).gbp} a month, plus a one-off ${money(SETUP_FEE.price).gbp} setup.`,
+    a: 'Visibility, rankings and AI-referred traffic, engine by engine. Each report shows raw counts, the questions left unchanged beside those worked on, and the prompt list, market, date and run count.',
   },
 ];
 
-/* The three website add-ons the choose-an-agency table quotes. */
-const pageAddon = ADDONS.find((a) => a.key === 'page')!;
+/* The two rebuild prices quoted under the plans. */
 const rebuild10 = ADDONS.find((a) => a.key === 'rebuild10')!;
 const rebuild20 = ADDONS.find((a) => a.key === 'rebuild20')!;
 
@@ -244,7 +186,7 @@ const faqSchema = {
   mainEntity: FAQS.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: faqText(f) },
   })),
 };
 ---
@@ -288,18 +230,9 @@ const faqSchema = {
       />
     </Fragment>
 
-    {/* The opening names all three services; it used to stop at AEO and
-        SEO. Prices interpolate from data/pricing.ts rather than being typed
-        in, so this paragraph cannot quote a figure /pricing does not. */}
     <p class="lede">
-      Brandure is a remote AI search optimisation (AEO), SEO and web design
-      agency for UK businesses, working across the UK and UAE. We get your
-      business named and cited when buyers ask ChatGPT, Google AI Overviews
-      and Perplexity who to use, and ranked on Google for the same questions.
-      Plans start at <Price m={PLANS[0].monthly} /> a month (Core) or
-      {' '}<Price m={PLANS[1].monthly} /> a month (Growth), plus a one-off
-      {' '}<Price m={SETUP_FEE.price} /> AI search and SEO setup, excluding
-      20% VAT.
+      Get named when buyers ask ChatGPT, Google AI Overviews and Perplexity who
+      to use, and ranked on Google for the same questions.
     </p>
     <div class="hero-actions">
       <a class="btn" href="/#report">Get your free AI visibility report</a>
@@ -307,9 +240,20 @@ const faqSchema = {
     </div>
   </HeroPanel>
 
-  {/* B-2: the proof strip. Three of the shared market figures and one client
-      result of our own, each with its picture beside it. */}
-  <section class="section" aria-labelledby="res-h">
+  {/* Who we are, straight after the hero: the sentence an engine quotes. */}
+  <section class="section section--tight" aria-label="Who Brandure is">
+    <div class="wrap" data-reveal>
+      <div class="section-head uk-who">
+        <p class="lede">
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
+          businesses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* The proof strip: three market figures and one client result. */}
+  <section class="section section--sunk" aria-labelledby="res-h">
     <div class="wrap" data-reveal>
       <StatsBand
         as="h2"
@@ -319,120 +263,74 @@ const faqSchema = {
         scales
         cards={[stat('93'), stat('47'), stat('4.4'), UK_LOCKETS_STAT]}
       />
+      <p class="center-row mt-2"><a class="textlink" href="/research">Read our research &rarr;</a></p>
     </div>
   </section>
 
-  <section class="section section--sunk">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2>Why AI search needs its own work</h2>
-        <p>
-          We measure how AI engines answer buying questions, and the engines
-          don&rsquo;t agree with each other. Each one often names different
-          businesses for the same question, because each reads a different set
-          of sources: directories and listings for one, ranked lists and press
-          for another. So a business can be recommended by one engine and
-          missing from the rest.
-        </p>
-      </div>
-
-      {/* B-4: what each engine reads, one card each. */}
-      <CardGrid cols={3} items={ENGINE_CARDS} />
-
-      <div class="prose uk-after-cards">
-        <p>
-          That&rsquo;s why we track and report each engine separately, and why
-          most of the work happens on the sites the engines read, not only on
-          yours. Our published measurement is from our own market and carries
-          its method, dates and sample size so you can check it or run it
-          yourself.
-        </p>
-        <p>
-          If you are comparing suppliers before you commit, we publish a
-          side-by-side of <a href="/guides/aeo-agencies-uk">AEO agencies
-          serving the UK</a>, with Brandure listed on the same terms as
-          everyone else, and a breakdown of <a href="/guides/aeo-cost-uk">what
-          AEO costs in the UK</a> at each level.
-        </p>
-        <p><a href="/research">Read our research &rarr;</a></p>
-
-        {/* B1(b): the choose-an-agency table. Every figure interpolates from
-            data/pricing.ts — Core, Growth, setup, per-page and both rebuild
-            tiers — so the table cannot quote a price /pricing does not. */}
+  <section class="section">
+    <div class="wrap" data-reveal>
+      {/* The choose-an-agency table. Prices are in the section that owns them. */}
+      <div class="section-head">
         <h2>How to choose an AEO agency in the UK</h2>
-        <p>
-          Use these eight questions to compare any agency, including us. Here
-          is how Brandure answers each.
-        </p>
+      </div>
+      <div class="prose uk-col">
         <div class="table-scroll">
           <table>
             <caption>Eight questions for any AEO agency, and how Brandure answers them</caption>
             <thead>
-              <tr><th scope="col">What to look for</th><th scope="col">Why it matters</th><th scope="col">How Brandure answers</th></tr>
+              <tr><th scope="col">What to look for</th><th scope="col">How Brandure answers</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td data-label="What to look for">Reporting per engine</td>
-                <td data-label="Why it matters">ChatGPT, Google AI Overviews and Perplexity often name different businesses for the same question</td>
-                <td data-label="How Brandure answers">ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month</td>
+                <td data-label="How Brandure answers">ChatGPT, Google AI Overviews and Perplexity, each reported separately every month</td>
               </tr>
               <tr>
                 <td data-label="What to look for">A baseline before work starts</td>
-                <td data-label="Why it matters">You can only judge progress against where you began</td>
-                <td data-label="How Brandure answers">Your visibility baseline is taken during the 10-working-day setup</td>
+                <td data-label="How Brandure answers">Taken during the 10-working-day setup</td>
               </tr>
               <tr>
                 <td data-label="What to look for">Earned third-party citations</td>
-                <td data-label="Why it matters">Most AI citations come from sites other than yours</td>
-                <td data-label="How Brandure answers">2 earned citation placements a month on Core, 4 on Growth</td>
+                <td data-label="How Brandure answers">2 placements a month on Core, 4 on Growth</td>
               </tr>
               <tr>
                 <td data-label="What to look for">SEO and AEO together</td>
-                <td data-label="Why it matters">The groundwork overlaps, and you still need to rank on Google</td>
-                <td data-label="How Brandure answers">Technical SEO at setup and ongoing SEO for your priority pages are in both plans</td>
+                <td data-label="How Brandure answers">Technical SEO at setup and ongoing SEO, in both plans</td>
               </tr>
               <tr>
                 <td data-label="What to look for">Web design when the site is the blocker</td>
-                <td data-label="Why it matters">Pages that engines can&rsquo;t read or trust hold results back</td>
-                <td data-label="How Brandure answers">
-                  Website work is added to a plan: <Price m={pageAddon.price} /> per page,
-                  or a rebuild of up to 10 pages for <Price m={rebuild10.price} /> and up
-                  to 20 pages for <Price m={rebuild20.price} />
-                </td>
+                <td data-label="How Brandure answers">New pages or a rebuild, added to a plan</td>
               </tr>
               <tr>
                 <td data-label="What to look for">Published prices</td>
-                <td data-label="Why it matters">You can budget before you talk to anyone</td>
-                <td data-label="How Brandure answers">
-                  Core <Price m={PLANS[0].monthly} /> a month, Growth <Price m={PLANS[1].monthly} /> a month,
-                  setup <Price m={SETUP_FEE.price} /> one-off; all exclude 20% VAT
-                </td>
+                <td data-label="How Brandure answers">Every price is published, below and on our price list</td>
               </tr>
               <tr>
                 <td data-label="What to look for">Exit terms</td>
-                <td data-label="Why it matters">You should know what happens if nothing moves</td>
-                <td data-label="How Brandure answers">Six-month initial term with a 90-day review; if your citation share hasn&rsquo;t moved against your baseline by day 90 you can end the engagement, then it&rsquo;s rolling monthly</td>
+                <td data-label="How Brandure answers">A 90-day review, with the right to end the engagement</td>
               </tr>
               <tr>
                 <td data-label="What to look for">What the reporting contains</td>
-                <td data-label="Why it matters">Reports should show results, not activity</td>
-                <td data-label="How Brandure answers">Mention rate, share of voice and AI-referred traffic, per engine</td>
+                <td data-label="How Brandure answers">Mention rate, share of voice and AI-referred traffic</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>
-          <a href="/pricing">See the full price list</a> &middot;
-          {' '}<a href="/guides/aeo-cost-uk">How much AEO costs in the UK</a> &middot;
-          {' '}<a href="/guides/aeo-agencies-uk">AEO agencies in the UK compared</a>
-        </p>
+      </div>
+      <p class="where">
+        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
+        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>
+      </p>
+    </div>
+  </section>
 
+  <section class="section section--sunk">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
         <h2>What we do for UK businesses</h2>
       </div>
       <CardGrid cols={3} items={DO_CARDS} />
-      <div class="prose uk-after-cards">
-        <p><a href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
-      </div>
+      <p class="center-row mt-2"><a class="textlink" href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
     </div>
   </section>
 
@@ -441,17 +339,12 @@ const faqSchema = {
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="cs-h">What this looks like in practice</h2>
-        <p class="lede">
-          Brandure is a remote AI search optimisation (AEO), SEO and web design
-          agency for businesses in the UK and UAE. Little Lockets London is a
-          UK client; MoneyVS is our own site in the UAE.
-        </p>
       </div>
       <ul class="cs-index">
-        <CaseCard slug="little-lockets-london" label="Client" />
-        <CaseCard slug="moneyvs" label="Our own site" />
+        <CaseCard slug="little-lockets-london" label="Client, UK" />
+        <CaseCard slug="moneyvs" label="Our own site, UAE" />
       </ul>
-      <p class="mt-2"><a class="textlink" href="/case-studies">See both case studies</a></p>
+      <p class="center-row mt-2"><a class="textlink" href="/case-studies">All case studies &rarr;</a></p>
     </div>
   </section>
 
@@ -486,22 +379,15 @@ const faqSchema = {
         <PlanCards mode="link" badge={false} />
       </div>
 
-      <div class="prose">
-        {/* Every space that has to survive is written inside the text, never
-            left to the indentation: Astro collapses the newline between a
-            close tag and the text on the next line. */}
-        <p class="note-sm uk-plus">
-          Plus a one-off <strong>{SETUP_FEE.name}</strong>: <Price m={SETUP_FEE.price} />
-          &middot; <strong>Website work</strong> from <Price m={page.price} /> per page
-        </p>
-        <p class="note-sm">
-          Setup in 10 working days. Technical SEO, schema, AI crawler access,
-          Google Business Profile and your baseline.
-        </p>
-        <p class="note-sm">
-          Prices exclude 20% VAT. {TERM_AND_EXIT}
-        </p>
-      </div>
+      <p class="note-sm uk-terms">
+        Plus a one-off <strong><Price m={SETUP_FEE.price} /></strong> {SETUP_FEE.name}, done in 10 working
+        days: technical SEO, schema, AI crawler access, Google Business Profile and your baseline.
+      </p>
+      <p class="note-sm uk-terms">
+        Website work from <Price m={page.price} /> per page, or a rebuild at <Price m={rebuild10.price} /> up to
+        10 pages and <Price m={rebuild20.price} /> up to 20.
+      </p>
+      <p class="note-sm uk-terms">Prices exclude 20% VAT. {TERM_AND_EXIT}</p>
 
       {/* B-6: our two plans against what the market charges, on one axis. The
           band is the typical monthly figure /guides/aeo-cost-uk publishes,
@@ -529,40 +415,26 @@ const faqSchema = {
         />
       </div>
 
-      <div class="prose">
-        <p>
-          <a class="btn" href="/pricing">Build your plan</a>
-        </p>
-        <p>
-          <a href="/guides/aeo-cost-uk">How much AEO costs in the UK &rarr;</a>
-        </p>
-      </div>
+      <p class="center-row mt-2"><a class="btn" href="/pricing">Build your plan</a></p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <h2>How it works</h2>
-      </div>
-      {/* B-7: the four stages, from the same data /method renders. The setup
-          line that was the second item here is now stated beside the price it
-          belongs to. */}
-      <StepStrip steps={STAGES.map((st) => ({ k: st.n, title: st.t, line: st.d, when: st.w }))} />
-      <div class="prose uk-after-cards">
-        <p><a href="/method">How we work &rarr;</a></p>
-
-        <h2>Talk to us</h2>
-        {/* No address and no phone number. We work with UK clients remotely,
-            and a landing page is the last place to imply premises that are
-            not there. */}
-        <p>
-          We work with UK businesses remotely, so everything runs over email
-          and video.<br />
-          Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+                <h2>How it works</h2>
+        <p class="lede">
+          We surface where you stand, find the cause, act on the fixes, and report the net gain
+          every month.
         </p>
-        <p><a class="btn" href="/services#book">Book a call</a></p>
+
       </div>
+      <p class="center-row mt-2"><a class="textlink" href="/method">How we work &rarr;</a></p>
+      {/* No address and no phone number: we work with UK clients remotely. */}
+      <p class="where">
+        <span>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+      </p>
+      <p class="center-row mt-1"><a class="btn" href="/services#book">Book a call</a></p>
     </div>
   </section>
 
@@ -575,7 +447,7 @@ const faqSchema = {
         {FAQS.map((f) => (
           <details>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p><FaqAnswer a={f.a} link={f.link} /></p>
           </details>
         ))}
       </div>
@@ -588,18 +460,10 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
-  /* The same placements /aeo-agency-dubai uses for the single quote and the
-     plan pair: existing components, put on a page that has one of each
-     rather than a grid. */
   .uk-quote { max-width: 34rem; margin-inline: auto; list-style: none; padding: 0; }
-  /* The cards sit between the currency switch and the prose, so they need the
-     gap the prose would otherwise have given them. The "Most chosen" tag
-     overhangs the card's top edge, hence the row of top padding. */
-  .uk-plans { margin: 0 0 1.5rem; padding-top: 0.65rem; }
-  .uk-plus { margin-top: 0; }
-  /* The card grids and the stage strip are full-column blocks between prose
-     blocks, so the prose after one needs the top margin its own first child
-     would otherwise have supplied. */
-  .uk-after-cards { margin-top: 1.75rem; }
-  .uk-range { margin-top: 2rem; }
+  .uk-who { margin-bottom: 0; }
+  .uk-col { max-width: 62rem; margin-inline: auto; }
+  .uk-plans { margin: 1rem 0 1.5rem; }
+  .uk-terms { text-align: center; margin: 0.75rem auto 0; max-width: 62ch; }
+  .uk-range { margin: 2rem auto 0; }
 </style>

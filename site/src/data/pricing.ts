@@ -106,7 +106,7 @@ export const ADDONS = [
     label: 'Copywriting',
     price: { aed: 600, gbp: 130, usd: 165 },
     perPage: true,
-    notes: "Only if you don't have copy. We build with your existing copy by default.",
+    notes: "Only if you don't have copy.",
   },
 ] as const;
 
@@ -175,7 +175,7 @@ export const PRICING_FAQS = [
        charging. First, because it is the summary someone lands on from a
        search; the three after it take its parts one at a time. */
     q: 'How much does an AEO agency cost in the UK and UAE?',
-    a: 'Brandure prices AI search optimisation (AEO), SEO and web design as one monthly plan: Core at {0} a month and Growth at {1} a month, each plus a one-off {2} AI search & SEO setup. Prices exclude VAT (UAE 5%, UK 20%), on a six-month initial term with a 90-day review. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
+    a: 'Brandure charges {0} a month for Core or {1} a month for Growth, each plus a one-off {2} AI search and SEO setup. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
     money: [
       { aed: 6500, gbp: 1400, usd: 1800 },
       { aed: 12000, gbp: 2600, usd: 3300 },
@@ -186,21 +186,13 @@ export const PRICING_FAQS = [
     link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
   },
   {
-    q: 'What are Brandure’s monthly fees?',
-    a: 'Core is {0} a month and Growth is {1} a month, excluding VAT.',
-    money: [
-      { aed: 6500, gbp: 1400, usd: 1800 },
-      { aed: 12000, gbp: 2600, usd: 3300 },
-    ],
-  },
-  {
     q: 'Is there a setup fee?',
     a: 'Yes, a one-off AI search and SEO setup of {0}, excluding VAT, completed over ten working days before monthly work starts.',
     money: [{ aed: 3500, gbp: 750, usd: 950 }],
   },
   {
     q: 'What’s the minimum term?',
-    a: TERM_AND_EXIT,
+    a: `${TERM_AND_EXIT} After the initial term it runs rolling monthly.`,
   },
   {
     q: 'Do I need a new website?',
@@ -212,7 +204,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Is SEO included?',
-    a: 'Yes. Setup includes technical SEO, and both plans include ongoing SEO for your priority pages. Most of the work overlaps with AI search optimisation.',
+    a: 'Yes. Setup includes technical SEO, and both plans include ongoing SEO for your priority pages.',
   },
   {
     q: 'Do prices include VAT?',
@@ -227,7 +219,7 @@ export const WEB_FAQS = [
   },
   {
     q: 'Can you work on my existing WordPress or Shopify site?',
-    a: 'Yes. We build on the platform you already use, and only move you to a new stack if your current one is holding you back and you agree.',
+    a: 'Yes. We only move you to a new stack if your current one is holding you back and you agree.',
   },
   {
     /* AN ANSWER THAT QUOTES A PRICE IS WRITTEN WITH PLACEHOLDERS. These two
@@ -255,7 +247,7 @@ export const WEB_FAQS = [
   },
   {
     q: 'Will a new website get me recommended by ChatGPT?',
-    a: 'A site AI can read is the starting point. Being recommended also depends on what other sites say about you, which is what the monthly plan works on.',
+    a: 'It’s the starting point. Being recommended also depends on what other sites say about you, which the monthly plan works on.',
   },
 ] as const;
 

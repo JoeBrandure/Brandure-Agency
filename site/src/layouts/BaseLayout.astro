@@ -46,6 +46,13 @@ const {
   crumb,
 } = Astro.props;
 
+/* The identity sentence appears once per page. The page body is rendered
+   first so the footer can carry the sentence only where the body does not. */
+const body = await Astro.slots.render('default');
+const saysWhoWeAre = /AI search optimisation \(AEO\), SEO and web design agency/.test(
+  body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' '),
+);
+
 /* With `build.format: 'file'`, Astro.url.pathname is the OUTPUT FILE PATH —
    /index.html, /research/foo.html — not the route Netlify serves. This was
    built straight from it, so every page declared a canonical and an og:url
@@ -331,8 +338,8 @@ const allSchemas = [
     <BrandLogoDefs />
     <a class="skip" href="#main">Skip to content</a>
     <Header />
-    <main id="main"><slot /></main>
-    <Footer />
+    <main id="main"><Fragment set:html={body} /></main>
+    <Footer identity={!saysWhoWeAre} />
     <ConsentBanner />
     <Motion />
     <FormEnhance />

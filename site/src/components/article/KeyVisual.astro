@@ -36,7 +36,7 @@ const TRACKING = 'From our own tracking, September 2026. Full method on the page
 {path === '/guides/aeo-cost-uk' && (
   <KeyAnswer
     label="UK prices at a glance"
-    source="Published UK agency prices and market ranges, as set out in the table below. Sources: Prox Digital and MarGen."
+    source="Sources: Prox Digital and MarGen, as set out in the table below."
   >
     <Range
       max={20000}
@@ -66,7 +66,7 @@ const TRACKING = 'From our own tracking, September 2026. Full method on the page
 {path === '/guides/aeo-cost-uae' && (
   <KeyAnswer
     label="UAE prices at a glance"
-    source="Published UAE agency prices and market ranges, as set out in the table below."
+    source="Published market ranges, as set out in the table below."
   >
     <Range
       max={35000}
@@ -190,17 +190,17 @@ const TRACKING = 'From our own tracking, September 2026. Full method on the page
       items={[
         {
           h: 'ChatGPT',
-          p: 'Whatever third-party authority the category already has: a directory, trade press, or review volume.',
+          p: 'A directory, trade press or review volume.',
           note: 'Law firms: grounded on one directory',
         },
         {
           h: 'Perplexity',
-          p: 'Editorial content, plus a separate Places module — and it still trusts a brand writing about itself.',
+          p: 'Editorial content, plus a Places module.',
           note: 'Self-published lists still cited',
         },
         {
           h: 'Google AI Overviews',
-          p: 'Pages from the eligible pool, with the cited source rotating between runs.',
+          p: 'A pool of pages, rotated between runs.',
           note: '4 of 7 categories, both months',
         },
       ]}
@@ -212,16 +212,16 @@ const TRACKING = 'From our own tracking, September 2026. Full method on the page
   <KeyAnswer label="The test, start to finish">
     <Steps
       ariaLabel="The eight steps in this guide, in order"
-      strip="Run every prompt three times. One answer is one run, not a finding."
+      strip="One answer is one run, not a finding."
       steps={[
-        { n: '1', title: 'Choose the prompts your customers would type' },
-        { n: '2', title: 'Set up a clean, logged-out test' },
-        { n: '3', title: 'Make sure the answer is for your market' },
-        { n: '4', title: 'Decide how many times to run each prompt' },
-        { n: '5', title: 'Record the same things for every run' },
-        { n: '6', title: 'Look for what each engine needs you to look for' },
+        { n: '1', title: 'Choose the prompts' },
+        { n: '2', title: 'Go logged out' },
+        { n: '3', title: 'Set the market' },
+        { n: '4', title: 'Run each one three times' },
+        { n: '5', title: 'Record every run' },
+        { n: '6', title: 'Check each engine' },
         { n: '7', title: 'Read the results' },
-        { n: '8', title: 'Add the free first-party reports' },
+        { n: '8', title: 'Add Search Console' },
       ]}
     />
   </KeyAnswer>

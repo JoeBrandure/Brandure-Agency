@@ -73,6 +73,33 @@ export const MARKET_STATS: Stat[] = [
   },
 ];
 
+/**
+ * The home page's four tiles: a number, one short line, a source. The market
+ * pages keep the fuller labels above.
+ *
+ * "1 billion+" links to OpenAI's own post, which gives more than 1 billion
+ * weekly active users.
+ */
+export const HOME_STATS: Stat[] = [
+  {
+    n: '1',
+    suffix: '\u00a0billion+',
+    label: 'people use ChatGPT every week',
+    source: 'OpenAI, August 2026',
+    href: 'https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/',
+    external: true,
+  },
+  {
+    ...MARKET_STATS[0],
+    label: 'fewer clicks on Google’s normal results when an AI answer appears',
+  },
+  {
+    ...MARKET_STATS[1],
+    label: 'the value of a visitor from AI search compared with one from Google',
+  },
+  { ...MARKET_STATS[2], href: '/research' },
+];
+
 /* The band's own words. Kept here so the home page and /aeo-agency-dubai
    cannot drift apart on them. */
 export const MARKET_BAND = {
@@ -132,7 +159,7 @@ export const DUBAI_AIO_STAT: Stat = {
 export const UK_LOCKETS_STAT: Stat = {
   n: '38',
   suffix: ' of 70',
-  label: 'answers naming Little Lockets, Google AI Overviews, UK, 13–19 Nov 2026',
+  label: 'answers naming Little Lockets, Google AI Overviews, UK, November 2026',
   source: 'Brandure case study',
   href: '/case-studies/little-lockets-london',
   scale: {

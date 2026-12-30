@@ -1,6 +1,7 @@
 ---
 title: "How to choose an AEO agency: 8 things to check"
 titleTag: "How to choose an AEO agency: 8 things to check | Brandure"
+lede: "Look at how the work is priced and measured before you look at what it promises."
 meta_description: "Eight checks before hiring an AEO, SEO and web design agency: pricing, contracts, per-engine reporting, baselines, earned placements and Brandure's fit."
 summary: "Eight checks before hiring an AEO agency: pricing, contract and exit terms, per-engine reporting, baselines, earned placements, entity work, timelines and red flags."
 slug: how-to-choose-an-aeo-agency
@@ -8,37 +9,29 @@ byline: Brandure
 date: 2026-10-21
 updated: 2026-12-29
 ---
-To choose an AEO agency, check how it prices and measures the work before you look at what it promises: per-engine reporting, a logged-out baseline, and a plan weighted towards earned third-party placements are the clearest signs it knows what moves AI answers. Walk away from anyone guaranteeing a position or a citation in ChatGPT, Google AI Overviews or Perplexity, because no one controls those.
+To choose an AEO agency, look for three things: per-engine reporting, a logged-out baseline, and a plan weighted towards earned third-party placements. Walk away from anyone guaranteeing a position or a citation in ChatGPT, Google AI Overviews or Perplexity, because no one controls those.
 
-Brandure is an AEO, SEO and web design agency, so we have an interest here. These are the same checks we'd want a prospective client to run on us.
-
-The eight checks below are ordered by how much they protect you, starting with the money.
+Brandure is an AEO, SEO and web design agency, so we have an interest here.
 
 ## 1. How does the agency price the work, and what are you actually paying for?
 
-AEO is sold in a handful of models: a monthly retainer, a one-off audit, a fixed sprint, a software subscription, or a hybrid of audit-then-retainer or tool-plus-operator. HubSpot's September 2026 roundup lists agency retainers from around $249 a month at entry level to $10,000–$15,000+ for full-service programmes, diagnostic audits from free to a few hundred dollars with one-off audit sprints from around $3,000, and self-serve tracking tools from about $29 to $489 a month ([HubSpot](https://blog.hubspot.com/marketing/how-much-does-aeo-cost)). HubSpot sells its own AEO tool, so read those as market examples rather than benchmarks.
+HubSpot's September 2026 roundup lists agency retainers from around $249 a month at entry level to $10,000–$15,000+ for full-service programmes, diagnostic audits from free to a few hundred dollars with one-off audit sprints from around $3,000, and self-serve tracking tools from about $29 to $489 a month ([HubSpot](https://blog.hubspot.com/marketing/how-much-does-aeo-cost)). HubSpot sells its own AEO tool, so read those as market examples rather than benchmarks.
 
-The useful question is what sits inside the fee. Ask for the split between measurement, on-site work and off-site work, and whether link building, original research or PR are extra. HubSpot notes these are often add-ons.
+Ask for the split between measurement, on-site work and off-site work, and whether link building, original research or PR are extra. HubSpot notes these are often add-ons.
 
-Look for a fee that covers more than a tracking dashboard you could subscribe to yourself: analysis, earned placements and ongoing SEO.
-
-For typical UK figures, see [how much AEO costs in the UK](/guides/aeo-cost-uk). For typical UAE figures, see [how much AEO costs in the UAE](/guides/aeo-cost-uae).
+For typical figures, see [how much AEO costs in the UK](/guides/aeo-cost-uk) and [how much AEO costs in the UAE](/guides/aeo-cost-uae).
 
 ## 2. How long is the contract, and what happens when you leave?
 
-HubSpot notes some agencies ask for a three-month minimum. That's reasonable for work that needs time to show. What matters more is the exit:
+HubSpot notes some agencies ask for a three-month minimum. What matters more is the exit:
 
 - **Notice period.** How long after you decide to stop?
 - **Ownership.** Do you keep the content, the profile logins, the review platform accounts and the tracking history?
-- **What decays.** AI answers move month to month. In our September 2026 testing, ChatGPT's list of best Dubai law firms changed substantially from August: the previous first-place firm dropped out entirely, and the firm that was fourth moved up to first. A position has to be held, so ask what stops working when the retainer does.
-
-A clear answer to the third question shows the agency has planned for what happens after the retainer.
+- **What decays.** AI answers move month to month. In our September 2026 testing, ChatGPT's list of best Dubai law firms changed substantially from August: the previous first-place firm dropped out entirely, and the firm that was fourth moved up to first.
 
 ## 3. Does the agency report each AI engine separately?
 
-It should. ChatGPT, Google AI Overviews and Perplexity draw on different sources and rarely name the same businesses. In [our Dubai testing across seven categories](/research/ai-engines-disagree-best-in-dubai), overlap between engines came back low in most categories, with real agreement only where a strong third-party authority (such as a recognised directory or ranking) existed.
-
-A single blended "AI visibility score" averages those positions together and tells you nothing you can act on. You could be first on one engine and missing from another.
+It should. In [our Dubai testing across seven categories](/research/ai-engines-disagree-best-in-dubai), overlap between engines came back low in most categories, with real agreement only where a strong third-party authority (such as a recognised directory or ranking) existed. A single blended "AI visibility score" hides that you could be first on one engine and missing from another.
 
 Ask also how many times each prompt is run. We asked ChatGPT the same aesthetic clinics question three times, minutes apart: first place held, and the clinics below it changed.
 
@@ -52,47 +45,30 @@ Table: ChatGPT's aesthetic clinics answer in two of the runs, Dubai, September 2
 | 4 | Clinic D | Clinic D |
 | 5 | Clinic E | Clinic H |
 
-Single-run reports are snapshots, not positions.
-
 ## 4. Will they take a baseline before doing any work?
 
-Without a baseline there's no way to prove anything moved. A good baseline is:
+A good baseline is logged out, set to your market, repeated, and records which sources each engine cited.
 
-- **Logged out, on a clean browser profile.** Signed-in results are personalised.
-- **Location-set to your market.**
-- **Repeated**, not single-run.
-- **Source-recorded:** which publications or directories each engine cited, not just whether you were named.
-
-Google's own advice for hiring search help includes asking "what results should I expect, over what timeframe, and how do you measure success?" ([Google Search Central](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)). The baseline is where that answer starts. Our [guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business) sets out the method step by step, so you can run your own before talking to anyone.
+Google's own advice for hiring search help includes asking "what results should I expect, over what timeframe, and how do you measure success?" ([Google Search Central](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)). To run your own first, see our [guide to checking whether ChatGPT recommends your business](/guides/check-whether-chatgpt-recommends-your-business).
 
 ## 5. Is the plan weighted towards earned placements or your own website?
-
-This is the check that separates AEO from rebadged content marketing.
 
 Engines increasingly ground answers on sources that look independent. In our testing, one Dubai SaaS company held first place on ChatGPT in both August and September, but by September ChatGPT was backing that position with three third-party publications instead of the company's own "best of" article. ChatGPT had stopped citing self-published lists in every category we tested. Perplexity still cites them.
 
 Where a category has an authority layer, it dominates: Legal 500 was ChatGPT's only source for Dubai law firms. Where trade press exists, ChatGPT spreads across it. Where neither exists, review volume decides.
 
-So ask which third-party sources the engines cite in your category today, and what share of the plan goes on getting you into them. If the answer is mostly blog posts on your own site, the plan is aimed at the wrong layer for most engines.
-
 ## 6. Do they do entity and profile work?
 
-Engines have to know who you are before they can name you. One example from our data: one Dubai clinic appears under two spellings of its name. Perplexity treated it as one business, while Google showed one spelling and ChatGPT the other. Inconsistent names across listings split your visibility in two. It is an identity problem, fixed with consistent names, descriptions and profile data.
-
-An agency that never mentions profiles, directories or business identity is skipping the cheapest wins.
+Engines have to know who you are before they can name you. One Dubai clinic appears under two spellings of its name. Perplexity treated it as one business, while Google showed one spelling and ChatGPT the other. The fix is consistent names, descriptions and profile data.
 
 ## 7. Are their timelines realistic and tied to specific engines?
 
-Be wary of any fixed timeline quoted before a baseline exists. Speed differs by engine and lever. Profile and identity fixes are within your control and quick to ship; earned coverage and directory standing take longer to build. HubSpot's guidance is to "expect early signals, not certainty, in the first 60 to 90 days" ([HubSpot](https://blog.hubspot.com/marketing/how-much-does-aeo-cost)).
-
-A credible plan sequences the faster levers first so you can see motion, and says which engines it expects to move first and why.
+Be wary of any fixed timeline quoted before a baseline exists. Profile and identity fixes are quick to ship; earned coverage and directory standing take longer to build. HubSpot's guidance is to "expect early signals, not certainty, in the first 60 to 90 days" ([HubSpot](https://blog.hubspot.com/marketing/how-much-does-aeo-cost)).
 
 ## 8. What are the red flags?
 
-- **Guaranteed positions or citations.** Google's line on SEO applies here too: "No one can guarantee a #1 ranking on Google" ([Google Search Central](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)). For AI Overviews it's especially hollow. Across three identical searches we saw Google name the same three manufacturers each time but rotate which source it cited.
-- **llms.txt or special schema sold as the core deliverable.** Google's guidance says you don't need special files, markup or schema for its AI features, and that Google Search ignores llms.txt ([Search Engine Journal, May 2026](https://searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026); [Search Engine Journal, June 2026](https://www.searchenginejournal.com/googles-says-its-fine-to-use-llms-txt-for-ai-seo/579608/)). It's a half-day housekeeping task, not a retainer.
-- **One blended score, one engine, or one run.** See check 3.
-- **No sources in the report.** Without knowing who the engine cited, you can't tell which lever to pull.
+- **Guaranteed positions or citations.** Google's line on SEO applies here too: "No one can guarantee a #1 ranking on Google" ([Google Search Central](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)). Across three identical searches we saw Google name the same three manufacturers each time but rotate which source it cited.
+- **llms.txt or special schema sold as the core deliverable.** Google's guidance says you don't need special files, markup or schema for its AI features, and that Google Search ignores llms.txt ([Search Engine Journal, May 2026](https://searchenginejournal.com/googles-new-ai-search-guide-calls-aeo-and-geo-still-seo/575026); [Search Engine Journal, June 2026](https://www.searchenginejournal.com/googles-says-its-fine-to-use-llms-txt-for-ai-seo/579608/)).
 - **Charging separately for "AEO" and "GEO".** They're the same work.
 - **Case studies they can't show.** Ask for the prompt set, the dates and the logged-out conditions behind any claimed result.
 
@@ -114,21 +90,21 @@ Table: Eight checks for an AEO agency
 ## FAQs
 
 **How much should an AEO agency cost?**
-It depends on scope and market. HubSpot's 2026 roundup shows agency retainers ranging from a few hundred dollars to over $15,000 a month. Compare what's inside the fee, not the headline number.
+HubSpot's 2026 roundup shows agency retainers ranging from a few hundred dollars to over $15,000 a month, depending on scope.
 
 **Should I hire an AEO agency or use a tracking tool myself?**
-A tool tells you where you stand. It doesn't get you into the directories, press and profiles that change the answer. If you have someone in-house to do that work, a tool may be enough. See [what AI visibility tools measure](/guides/what-ai-visibility-tools-measure).
+A tool tells you where you stand. If you have someone in-house to win the directories, press and profiles that change the answer, a tool may be enough. See [what AI visibility tools measure](/guides/what-ai-visibility-tools-measure).
 
 **Is a three-month minimum contract reasonable?**
-Usually, yes. Answers take time to move and some engines update slowly. What matters more is a clear exit and that you own what's been built.
+Usually, yes. Answers take time to move.
 
 **Can an AEO agency guarantee I'll appear in ChatGPT?**
-No. No agency controls what an AI engine names. A credible agency commits to process, measurement and the sources it will target, not to a position.
+No. A credible agency commits to process, measurement and the sources it will target, not to a position.
 
 **Do I need separate agencies for SEO and AEO?**
-Not necessarily. Most engines search the web before answering commercial questions, so the two overlap. What you need is someone who measures and reports each AI engine separately. Our [guide to answer engine optimisation](/guides/answer-engine-optimisation-uk-uae-guide) explains how the engines differ.
+Not necessarily. Most engines search the web before answering commercial questions, so the two overlap. Our [guide to answer engine optimisation](/guides/answer-engine-optimisation-uk-uae-guide) explains how the engines differ.
 
-Once you have the checks, compare current UK agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk). For UAE agencies, see [AEO agencies in the UAE compared](/guides/aeo-agencies-uae). To see what we offer in each market, see [AEO agency in the UK](/aeo-agency-uk) and [AEO agency in Dubai](/aeo-agency-dubai).
+Once you have the checks, compare agencies in [AEO agencies in the UK compared](/guides/aeo-agencies-uk) and [AEO agencies in the UAE compared](/guides/aeo-agencies-uae). To see what we offer in each market, see [AEO agency in the UK](/aeo-agency-uk) and [AEO agency in Dubai](/aeo-agency-dubai).
 
 ---
 

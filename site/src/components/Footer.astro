@@ -2,6 +2,12 @@
 import { SITE } from '../consts';
 import BrandLogo from './BrandLogo.astro';
 const year = new Date().getFullYear();
+
+/* The identity sentence appears once per page. BaseLayout looks for it in the
+   page body and passes the answer here: a page that already says it gets the
+   founder and the base instead, and a page that does not gets the sentence. */
+interface Props { identity?: boolean; }
+const { identity = true } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -67,11 +73,9 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer-base">
       <p>&copy; {year} {SITE.legalName}.</p>
-      {/* On every page, because the bare name is on every page and it is the
-          bare name an engine is getting wrong. States what Brandure is and
-          nothing else — same constant as the Organization node's
-          disambiguatingDescription, so the two cannot drift. */}
-      <p class="note-sm">{SITE.identityLine}</p>
+      <p class="note-sm">
+        {identity ? SITE.identityLine : 'Founded by Joe Hickman. Based in Dubai, working across the UK and UAE.'}
+      </p>
     </div>
   </div>
 </footer>

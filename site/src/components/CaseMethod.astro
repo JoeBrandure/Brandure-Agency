@@ -2,8 +2,8 @@
 /**
  * "How we measured this", on both case studies: the engines, the kind of
  * question, the two reads and what changed between them, with the full method
- * one link away. Month and year only; the exact read dates are on the figures
- * block above it.
+ * one link away. Month and year only, as are the measurement dates on the
+ * figures block above it.
  */
 interface Props {
   /** Tracked questions at the first and the latest read. */
@@ -23,12 +23,10 @@ const month = (d: string) =>
       <p>
         We asked ChatGPT, Google AI Overviews and Perplexity buying questions
         that don&rsquo;t name the business, and recorded whether each answer
-        named it and which pages it cited. The first read was in November 2026
-        and the latest in December 2026. Between them the set of tracked
-        questions grew from {questions[0]} to {questions[1]}.
-      </p>
-      <p>
-        The stages behind the work, and what we count, are on
+        named it and which pages it cited: first in November 2026, then in
+        December 2026. The set of tracked questions grew from {questions[0]} to{' '}
+        {questions[1]} between reads, so visibility isn&rsquo;t strictly
+        like-for-like. Full method:
         {' '}<a href="/method">how we measure AI visibility</a>.
       </p>
       <p class="note-sm">

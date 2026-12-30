@@ -14,9 +14,11 @@ import { listable } from '../lib/research';
 interface Props {
   /** Heading above the strip. Omit for a strip that sits under one already. */
   heading?: string;
-  lede?: string;
+    lede?: string;
+  /** Titles only, for a page where the research is a footnote to the proof. */
+  compact?: boolean;
 }
-const { heading, lede } = Astro.props;
+const { heading, lede, compact = false } = Astro.props;
 
 const ordered = [...listable(await getCollection('research'))].sort(
   (a, b) => (a.data.piece ?? 99) - (b.data.piece ?? 99),
@@ -34,7 +36,7 @@ const ordered = [...listable(await getCollection('research'))].sort(
       <a class="rstrip__c" href={`/research/${p.id}`}>
         <span class="rstrip__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <span class="rstrip__t">{p.data.title}</span>
-        <span class="rstrip__d">{p.data.summary ?? p.data.description}</span>
+                {!compact && <span class="rstrip__d">{p.data.summary ?? p.data.description}</span>}
         <span class="rstrip__go">Read the research &rarr;</span>
       </a>
     </li>

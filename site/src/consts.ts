@@ -1,6 +1,6 @@
 /** The identity sentence. See the note on SITE.identityLine. */
 const IDENTITY =
-  'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE brands, founded by Joe Hickman.';
+  'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses, founded by Joe Hickman.';
 
 export const SITE = {
   name: 'Brandure',
@@ -49,7 +49,9 @@ export const SITE = {
     'https://www.instagram.com/brandure.agency/',
     'https://clutch.co/profile/brandure-0',
     'https://www.goodfirms.co/company/brandure',
-    'https://www.crunchbase.com/organization/brandure-8762',
+    'https://www.crunchbase.com/organization/brandure-e61a',
+    'https://www.designrush.com/agency/profile/brandure-agency',
+    'https://themanifest.com/company/brandure-0',
     'https://www.sortlist.com/agency/brandure-3',
     'https://www.trustpilot.com/review/brandure.io',
     'https://maps.google.com/?cid=8798909916733823593',

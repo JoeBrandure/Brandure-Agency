@@ -175,6 +175,15 @@ const collectionSchema = {
   </section>
 </BaseLayout>
 
+<style is:global>
+/* Month-and-year labels are longer than the day ranges they replaced. They wrap
+   to a second line, both columns keep one width, and both reserve the second
+   line so the two bars stand on the same baseline. */
+.cs-cols { height: 10.5rem; }
+.cs-cols .cs-col { flex: 0 1 8.5rem; min-width: 0; }
+.cs-cols .cs-col__when { white-space: normal; line-height: 1.4; min-height: 2.8em; }
+</style>
+
 <style>
   /* Two studies, so two large cards: the shot beside the figures from 56rem,
      stacked below it. The old index used the small shared CaseCard, which is

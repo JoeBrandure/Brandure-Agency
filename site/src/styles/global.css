@@ -1828,7 +1828,7 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
   padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border);
   text-align: left; vertical-align: top;
 }
-.rs__body thead th { background: var(--surface-sunk); font-weight: 600; white-space: nowrap; }
+.rs__body thead th { background: var(--surface-sunk); font-weight: 600; white-space: normal; }
 
 .rs__faq { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .rs__faq > h2 { margin-bottom: 1.25rem; }

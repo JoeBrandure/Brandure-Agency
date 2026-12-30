@@ -4,7 +4,6 @@ import { getCollection } from 'astro:content';
 import { SITE } from '../../consts';
 import { GUIDE_ORDER, GUIDE_GROUPS } from '../../data/guides';
 import { readingMinutes } from '../../lib/article';
-import StepStrip from '../../components/viz/StepStrip.astro';
 import CtaBand from '../../components/article/CtaBand.astro';
 
 /* Ordered by the reader's path through them, not by date — all published on
@@ -31,27 +30,13 @@ const markets = GUIDE_GROUPS.filter((g) => g.key !== 'general').map((grp) => ({
   items: grp.slugs.map(bySlug),
 }));
 
-const line = (g: (typeof all)[number]) =>
-  g.data.summary ?? g.data.description ?? g.data.meta_description ?? '';
+/* One line per card. The guide's own lede: it is written to sit under the
+   title without repeating it, which is the job here too. */
+const line = (g: (typeof all)[number]) => {
+  if (!g.data.lede) throw new Error(`/guides: ${g.data.slug} has no lede for its card.`);
+  return g.data.lede;
+};
 const mins = (g: (typeof all)[number]) => readingMinutes(g.body ?? '');
-
-/* The reading session, in order. Each step names the guide it points at, so
-   the sequence and the links cannot drift apart. */
-const SESSION = [
-  { slug: 'answer-engine-optimisation-uk-uae-guide', k: '1', title: 'What AEO is' },
-  { slug: 'check-whether-chatgpt-recommends-your-business', k: '2', title: 'Check ChatGPT' },
-  { slug: 'what-ai-visibility-tools-measure', k: '3', title: 'What the tools measure' },
-  { slug: 'how-to-choose-an-aeo-agency', k: '4', title: 'Choose an agency' },
-].map((s) => {
-  const g = bySlug(s.slug);
-  return {
-    k: s.k,
-    title: s.title,
-    line: line(g),
-    when: `${mins(g)} min read`,
-    href: `/guides/${s.slug}`,
-  };
-});
 
 const schema = {
   '@context': 'https://schema.org',
@@ -87,22 +72,6 @@ const schema = {
         What it costs, who to choose and how to get named by AI, for UK and UAE
         businesses.
       </p>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap-narrow" data-reveal>
-      <div class="prose">
-        <p>
-          These guides explain how AI assistants like ChatGPT, Google AI
-          Overviews and Perplexity decide which businesses to recommend, and
-          what a business can do about it. Each one answers a practical question
-          and draws on our own testing in Dubai, where we ran the same buying
-          questions across the engines and recorded who they named and which
-          sources they cited. The underlying data is on our
-          {' '}<a href="/research">Dubai AI search research</a>.
-        </p>
-      </div>
     </div>
   </section>
 
@@ -182,21 +151,13 @@ const schema = {
     </div>
   </section>
 
-  {/* A FIRST READING SESSION — the four general guides in the order they make
-      sense, which is not the order a card grid implies. */}
-  <section class="section section--tight" aria-labelledby="session-h">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2 id="session-h">A first reading session</h2>
-        <p class="lede">Four guides, in this order, in about an hour.</p>
-      </div>
-      <StepStrip steps={SESSION} />
-      <p class="mt-2">
-        To see what we do in each market, see
-        {' '}<a href="/aeo-agency-uk">AEO agency in the UK</a> and
-        {' '}<a href="/aeo-agency-dubai">AEO agency in Dubai</a>.
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="where">
+        <a class="textlink" href="/research">Our Dubai AI search research</a>
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
       </p>
-      <p class="center-row mt-2"><a class="textlink" href="/research">Our published research &rarr;</a></p>
     </div>
   </section>
 

@@ -201,6 +201,7 @@ const useFullTitle = Boolean(d.titleTag) || (titleTag + SUFFIX).length > 70;
     <header class="rs__head">
       <p class="rs__chip"><span class="cs-chip">Guide</span></p>
       <h1 class="rs__t">{d.h1 ?? d.title}</h1>
+      {d.lede && <p class="lede rs__lede">{d.lede}</p>}
 
       {/* The byline renders as written in front matter rather than behind a
           hardcoded "By". The market guides carry "Brandure | Joe Hickman,

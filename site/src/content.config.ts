@@ -53,6 +53,11 @@ const research = defineCollection({
          description, the slug and the Article headline all stay on `title`,
          because that is the sentence the piece is actually called. */
       titleTag: z.string().optional(),
+      /** The visible H1, where it is shorter than the title. Schema, cards and
+       *  llms.txt keep `title`. */
+      h1: z.string().optional(),
+      /** One line under the H1. */
+      lede: z.string().optional(),
       heroImage: z.string().optional(),
       heroAlt: z.string().optional(),
       /* THE CARD LINE, WHERE IT IS NOT THE META DESCRIPTION. /research and
@@ -154,6 +159,8 @@ const guides = defineCollection({
          if the value already ends in the site name it is used verbatim,
          otherwise the layout appends " — Brandure". */
       titleTag: z.string().optional(),
+      /** One line under the H1. */
+      lede: z.string().optional(),
       meta_description: z.string().optional(),
       description: z.string().optional(),
 

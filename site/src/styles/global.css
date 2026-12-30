@@ -1832,6 +1832,14 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
 
 .rs__faq { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .rs__faq > h2 { margin-bottom: 1.25rem; }
+/* Article H2s sit a clear step below the article's H1. The site's --h2 is for
+   section headings on the service pages, and reaches 64px against the 52px
+   this layout gives its title. */
+:is(.rs__body, .rs__faq, .rs__bio) h2,
+.cs .prose h2 {
+  font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem); line-height: 1.2;
+}
+.rs__lede { margin: 0.9rem 0 1rem; max-width: 54ch; }
 .rs__q { margin-bottom: 1.4rem; }
 .rs__q h3 { margin: 0 0 0.4rem; font-size: var(--h3); }
 .rs__q p { margin: 0; }
@@ -3127,6 +3135,7 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 .cs-h1 { font-size: clamp(1.8rem, 1rem + 2.1vw, 2.6rem); max-width: 30ch; margin-bottom: 0.9rem; }
 .cs-own { margin-bottom: 0.9rem; padding: 0.7rem 0.9rem; }
 .cs-sub { margin-bottom: 1.2rem; }
+.cs-lede { margin: 0 0 0.9rem; }
 .cs-did li { margin-bottom: 0.3rem; }
 @media (min-width: 60rem) {
   .cs-intro { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 2.25rem; }
@@ -3153,8 +3162,7 @@ html:not([data-cur]) .cur-block--usd { display: block; }
    It reflows rather than scrolling because the audit forbids the engine
    matrix scrolling sideways on a phone, and it is right to: at 390px the
    scroller is 348px and the prompt column takes 320 of them, so a reader
-   swipes three engines through a 28px slot. The two-view variant on /method
-   solves that with a card copy; this one solves it without a second copy. */
+   swipes three engines through a 28px slot. */
 @media (max-width: 47.99rem) {
   .rotator--single .table-scroll { overflow: visible; }
   /* .surface-table carries min-width: 64rem and table-layout: fixed for the
@@ -3179,8 +3187,10 @@ html:not([data-cur]) .cur-block--usd { display: block; }
   .rotator--single .surface-table td {
     display: grid; grid-template-columns: minmax(8rem, 10rem) 1fr;
     gap: 0.75rem; align-items: baseline;
-    border: 0; padding: 0.3rem 0; text-align: left;
+    border: 0; padding: 0.3rem 0.5rem; text-align: left;
   }
+  .rotator--single .surface-table td .status { justify-self: start; }
+  .rotator--single .surface-table td .cite { grid-column: 2; margin: 0; }
   .rotator--single .surface-table td::before {
     content: attr(data-h);
     font-family: var(--font-label); font-size: var(--label); color: var(--muted);
@@ -3546,18 +3556,6 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 /* A second figure under the first: the two stack as one card, so the join
    between them carries no rule and no radius. */
 .keyans--second { border-top: 0; border-radius: 0; margin-top: 0; }
-.keyans + .rs__body > p:first-child {
-  background: var(--surface-sunk);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--cobalt);
-  border-top: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
-  padding: 0 1.25rem 1.15rem;
-  margin-top: 0;
-  margin-bottom: 1.75rem;
-  max-width: none;
-  font-size: 1.0625rem;
-}
 
 /* --- FAQ accordion ------------------------------------------------------ */
 /* Built by plugins/rehype-faq-accordion.mjs from the body's own FAQ section,

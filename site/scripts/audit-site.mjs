@@ -586,7 +586,7 @@ for (const view of ['desktop', 'mobile']) {
           '.sstrip__p', '.scan__d', '.pcard__n', '.pcard__who', '.pkg__lede', '.pkg__setup',
           '.plans p', '.plan-both', '.feeds__i', '.feeds__out', '.where', '.center-row',
           '.tst__card blockquote > p', '.ctaband__p', '.cta-card p', '.csx__m', '.csx__go',
-          '.ct-card__k', '.ct-card__v', '.cs-pair__label', '.cs-card__t', '.cs-quote__q p', '.cs-close__more p', '.cs-lead__sub', '.keyans__k', '.keyans__v .cs-cap', '.rs-crumb', '.rs__chip', '.rs__by', '.rs__all', '.rel__t', '[data-form-intro]'];
+          '.ct-card__k', '.ct-card__v', '.cs-pair__label', '.cs-card__t', '.cs-quote__q p', '.cs-close__more p', '.cs-lead__sub', '.keyans__k', '.keyans__v .cs-cap', '.rs-crumb', '.rs__chip', '.rs__lede', '.cs-lede', '.mth-acts__c', '.rcard__body', '.tglance__n', '.tabs__blurb', '.rs__by', '.rs__all', '.rel__t', '[data-form-intro]'];
         for (const n of document.querySelectorAll(CENTRED.map((s) => `main ${s}`).join(','))) {
           if (!shown(n)) continue;
           const c = getComputedStyle(n);

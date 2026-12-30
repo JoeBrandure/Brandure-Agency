@@ -559,11 +559,11 @@ export const SERVICE_FAQS = [
 export const METHOD_FAQS = [
   {
     q: 'What does SCAN stand for?',
-    a: 'Surface, cause, act, net: the four stages behind every Brandure engagement. We surface where you stand, find the cause, act on the fixes, and net out what actually moved.',
+    a: 'Surface, cause, act, net: the four stages behind every Brandure engagement.',
   },
   {
     q: 'Why do you hold some of our questions back?',
-    a: 'We keep a control set of questions we don’t work on. If the questions we’ve worked on move and the control set doesn’t, the movement came from the work, not from the engines changing.',
+    a: 'We keep a control set of questions we don’t work on. If only the questions we’ve worked on move, the movement came from the work.',
   },
   {
     q: 'Which AI engines does SCAN measure?',

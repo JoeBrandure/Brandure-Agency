@@ -78,7 +78,7 @@ const articleSchema = {
 /* The piece's own trail, rather than the one BaseLayout derives. BaseLayout
    names the last crumb after the page's <title>, which on these three carries
    the " | Brandure" suffix a result page needs and a breadcrumb does not. Named
-   from the H1, so the crumb is what the reader sees at the top of the page. */
+   from the piece's title. */
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -128,7 +128,8 @@ const carriesBrand = Boolean(d.titleTag);
   <article class="wrap-narrow rs">
     <header class="rs__head">
       <p class="rs__chip"><span class="cs-chip">Research</span></p>
-      <h1 class="rs__t">{d.title}</h1>
+      <h1 class="rs__t">{d.h1 ?? d.title}</h1>
+      {d.lede && <p class="lede rs__lede">{d.lede}</p>}
 
       <p class="rs__by">
         {/* Agency first, person second: the research is published by
@@ -166,12 +167,9 @@ const carriesBrand = Boolean(d.titleTag);
       <h2 id="bio-h" class="sr-only">About the author</h2>
       <p>
         <strong>Joe Hickman</strong> is the founder of Brandure, a remote AI search
-        optimisation (AEO), SEO and web design agency for UK and UAE businesses. Brandure
-        gets businesses named and cited in ChatGPT, Google AI Overviews and Perplexity. He
-        has a background in paid social across Meta, Google, TikTok and LinkedIn.{' '}
-        <a href="/about">More about Joe</a>. Brandure&rsquo;s{' '}
-        <a href="/#report">free AI visibility report</a> shows where a business currently
-        appears across the engines.
+        optimisation (AEO), SEO and web design agency for UK and UAE businesses, with a
+        background in paid social across Meta, Google, TikTok and LinkedIn.{' '}
+        <a href="/about">More about Joe</a>.
       </p>
     </section>
 

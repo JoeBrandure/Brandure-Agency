@@ -83,9 +83,9 @@ export const MARKET_STATS: Stat[] = [
 export const HOME_STATS: Stat[] = [
   {
     n: '1',
-    suffix: ' billion+',
+    suffix: '\u00a0billion+',
     label: 'people use ChatGPT every week',
-    source: 'OpenAI, September 2026',
+    source: 'OpenAI, August 2026',
     href: 'https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/',
     external: true,
   },

@@ -77,41 +77,36 @@ const CIRC = 2 * Math.PI * R;
         <nav aria-label="Breadcrumb" class="meta rs-crumb">
           <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/case-studies">Case studies</a>
         </nav>
-        <p class="cs-chip">{cs.chip}</p>
-        <h1 class="cs-h1">{cs.headline}</h1>
+        <h1 class="cs-h1">MoneyVS case study</h1>
+        <p class="lede cs-lede">Our own site nearly doubled its share of AI answers, 2.9% to 5.4%, November to December 2026.</p>
 
         <p class="cs-own">
-          MoneyVS is Joe Hickman&rsquo;s own site. He founded Brandure and runs MoneyVS
-          himself, so every figure below comes from our own tracking.
+          MoneyVS is run by Joe Hickman, Brandure&rsquo;s founder, so every figure comes
+          from our own tracking.
         </p>
 
-        <p class="cs-sub">Services: AEO, SEO and web design.</p>
 
         <div class="cs-intro">
           <div class="cs-intro__text">
             <h2>Where it started</h2>
             <p>
               A new, independent site comparing 186 cards from 20 UAE banks (as of December
-              2026). On Day 0 (November 2026), AI answers to unbranded questions named
-              MoneyVS in 2.9% of answers, and it ranked fourth among UAE card comparison
-              sites.
+              2026). In November 2026 it ranked fourth among UAE card comparison sites in AI
+              answers.
             </p>
 
             <h2>What we did</h2>
             <ul class="cs-did">
               <li>
-                Built every card page in one consistent format: fee, minimum salary,
-                welcome offer and earn rates, checked weekly against each bank&rsquo;s own
-                documents.
+                Built every card page in one consistent format, checked weekly against each
+                bank&rsquo;s own documents.
               </li>
               <li>
-                Said plainly who is behind it: an About page and a Method page that name
-                the publisher and founder, with matching structured data on the homepage.
+                Said plainly who is behind it, with matching structured data.
               </li>
-              <li>Kept offers honest: expired offers come off at the weekly update.</li>
               <li>
-                Wrote clear pages for AI to cite: best cards, cards for expats (48
-                compared, as of December 2026) and bank-versus-bank comparisons.
+                Wrote clear pages for AI to cite: best cards, cards for expats (48 compared,
+                as of December 2026) and bank-versus-bank comparisons.
               </li>
             </ul>
           </div>
@@ -133,28 +128,26 @@ const CIRC = 2 * Math.PI * R;
     <!-- 2 — lead numbers -->
     <CaseLead
       heading="Day 0 to now"
-      subheading="Unbranded questions, all engines (ChatGPT, Google AI Overviews and Perplexity). Day 0 = November 2026. Latest = December 2026."
+      subheading="November 2026, then December 2026. Unbranded questions, all three engines."
       beforeLabel="Day 0, November"
       afterLabel="December"
       pairs={[
-        { label: 'Visibility (share of answers naming MoneyVS)', before: '2.9%', after: '5.4%' },
-        { label: 'Share of voice', before: '6.3%', after: '11.5%' },
-        { label: 'Citations of MoneyVS pages', before: '68', after: '195' },
-        { label: 'Mentions', before: '58', after: '116' },
+        { short: 'Visibility', label: 'Visibility (share of answers naming MoneyVS)', before: '2.9%', after: '5.4%' },
+        { short: 'Share of voice', label: 'Share of voice', before: '6.3%', after: '11.5%' },
+        { short: 'Citations', label: 'Citations of MoneyVS pages', before: '68', after: '195' },
+        { short: 'Mentions', label: 'Mentions', before: '58', after: '116' },
       ]}
-      source="From our own tracking: questions that don’t name the business, across all three engines."
-      footnote="The set of tracked questions grew from 40 to 56 between these reads (November to December 2026), so visibility isn’t strictly like-for-like."
     />
 
     <!-- 3 — chart cards -->
     <section class="section section--tight" aria-labelledby="charts-h">
       <div class="wrap">
-        <h2 id="charts-h" class="sr-only">Citations by engine, and share of voice</h2>
+        <h2 id="charts-h" class="sr-only">Results by engine</h2>
         <div class="cs-cards cs-cards--3">
           <div class="card cs-card">
             <p class="cs-big">48 &rarr; 118</p>
             <p class="cs-card__t">
-              Perplexity citations of MoneyVS pages, earlier read (November to December 2026) vs latest read (December 2026).
+              Perplexity citations of MoneyVS pages, earlier read vs latest.
             </p>
             <div class="cs-cols">
               <div class="cs-col">
@@ -168,7 +161,6 @@ const CIRC = 2 * Math.PI * R;
                 <span class="cs-col__when">December 2026</span>
               </div>
             </div>
-            <p class="cs-src">From our own tracking, our own pages, December 2026.</p>
           </div>
 
           <div class="card cs-card">
@@ -185,7 +177,6 @@ const CIRC = 2 * Math.PI * R;
                 </li>
               ))}
             </ul>
-            <p class="cs-src">From our own tracking, December 2026.</p>
           </div>
 
           <div class="card cs-card">
@@ -208,7 +199,6 @@ const CIRC = 2 * Math.PI * R;
                 <text class="cs-ring__t" x="64" y="64" text-anchor="middle" dominant-baseline="central">21.4%</text>
               </svg>
             </div>
-            <p class="cs-src">From our own tracking, December 2026.</p>
           </div>
         </div>
       </div>
@@ -232,7 +222,7 @@ const CIRC = 2 * Math.PI * R;
 
             <div class="card cs-card">
               <h2 class="cs-card__h">Where it stands</h2>
-              <p>
+              <p class="cs-card__t">
                 Google AI Overviews doesn&rsquo;t name or cite the site yet. ChatGPT and
                 Perplexity do.
               </p>
@@ -256,9 +246,8 @@ const CIRC = 2 * Math.PI * R;
     <CaseMethod questions={[40, 56]} published={PUBLISHED} modified={MODIFIED} />
 
     <!-- 5 — closing -->
-    <section class="section section--tight" aria-labelledby="close-h">
+    <section class="section section--tight" aria-label="About Brandure">
       <div class="wrap cs-close">
-        <h2 id="close-h" class="cs-close__t">Services: AEO, SEO and web design.</h2>
         <div class="cs-close__more">
           <p>
             Brandure is a remote AI search optimisation (AEO), SEO and web design agency

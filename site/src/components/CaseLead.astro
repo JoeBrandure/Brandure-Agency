@@ -1,19 +1,23 @@
 ---
 /**
  * The lead numbers block: four before/after pairs, each showing the two dated
- * values side by side.
+ * values side by side, first read then latest, as the line above them says.
+ * The question-set note lives once, in "How we measured this".
  *
  * The pairs deliberately have no percentage badge and no arrow. Two of the
  * four rows are counts taken from question sets of different sizes, so a
  * single "+44%" next to them would be arithmetic presented as a result. The
- * footnote says so.
+ * method block under the charts says so.
  *
  * Under them, the same figures as a real table for a reader or an engine that
  * takes tables. Its Change column is the plain difference between the two
  * values printed beside it: points for a share, a count for a count.
  */
 interface Pair {
+  /** The full measure, for the table. */
   label: string;
+  /** The tile's own one- or two-word name for it. */
+  short: string;
   before: string;
   after: string;
 }
@@ -23,11 +27,9 @@ interface Props {
   beforeLabel: string;
   afterLabel: string;
   pairs: Pair[];
-  source: string;
-  footnote: string;
   id?: string;
 }
-const { heading, subheading, beforeLabel, afterLabel, pairs, source, footnote, id = 'lead' } =
+const { heading, subheading, beforeLabel, afterLabel, pairs, id = 'lead' } =
   Astro.props;
 
 /* The pairs' labels are short because the heading above them carries the year.
@@ -50,14 +52,12 @@ const change = (p: Pair) => {
     <ul class="cs-pairs">
       {pairs.map((p) => (
         <li class="cs-pair">
-          <p class="cs-pair__label">{p.label}</p>
+          <p class="cs-pair__label">{p.short}</p>
           <div class="cs-pair__values">
             <div class="cs-pair__v">
-              <span class="cs-pair__when">{beforeLabel}</span>
               <span class="cs-pair__n cs-pair__n--before">{p.before}</span>
             </div>
             <div class="cs-pair__v">
-              <span class="cs-pair__when">{afterLabel}</span>
               <span class="cs-pair__n">{p.after}</span>
             </div>
           </div>
@@ -65,15 +65,12 @@ const change = (p: Pair) => {
       ))}
     </ul>
 
-    <p class="cs-src">{source}</p>
-    <p class="cs-note">{footnote}</p>
-
     <details class="fa cs-lead__t">
-      <summary class="fa__q">The same figures as a table</summary>
+      <summary class="fa__q">As a table</summary>
       <div class="fa__a prose">
         <div class="table-scroll">
           <table>
-            <caption>Unbranded questions, all three engines: {y(beforeLabel)}, and {y(afterLabel)}</caption>
+            <caption>Unbranded questions, all three engines</caption>
             <thead>
               <tr><th scope="col">Metric</th><th scope="col">{y(beforeLabel)}</th><th scope="col">{y(afterLabel)}</th><th scope="col">Change</th></tr>
             </thead>

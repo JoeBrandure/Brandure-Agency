@@ -30,8 +30,6 @@ export interface Stage {
   a: 'cobalt' | 'violet' | 'teal' | 'deep';
   /** Three concrete actions. Artefacts and checks, not activity. */
   does: string[];
-  /** The specific wrong conclusion this stage prevents. */
-  rules: string;
   when: string;
 }
 
@@ -43,13 +41,11 @@ export const SCAN: Stage[] = [
     a: 'cobalt',
     when: 'Week 1',
     does: [
-      'We agree the questions with you first. The ones someone types when they’re choosing a supplier, not reading around the subject.',
-      'Every question goes to all three engines, signed out, more than once. One run tells you almost nothing.',
+      'We agree the questions with you first: the ones someone types when they’re choosing a supplier.',
+      'Every question goes to all three engines, signed out, more than once.',
       'Every answer gets marked the same way: named with a source, named without one, or not there at all.',
       'Google rankings for the same buying questions, alongside AI visibility.',
     ],
-    rules:
-      'What this settles: why checking ChatGPT alone doesn’t show where you stand. ChatGPT, Google AI Overviews and Perplexity disagree constantly, and one averaged score won’t tell you which is costing you business.',
   },
   {
     k: 'C',
@@ -58,13 +54,11 @@ export const SCAN: Stage[] = [
     a: 'violet',
     when: 'Week 2',
     does: [
-      'It can’t identify you. The AI is unsure who you are or what you sell, so it won’t put your name forward.',
-      'It can’t find anything about you. It knows who you are, but none of the sources it trusts mention you.',
-      'It prefers someone else. It knows you, the mentions exist, and it still names two competitors. This is the hard one, and we’d rather tell you early.',
-      'Site readiness. We check whether search engines and AI assistants can read, render and trust your site: crawler access, page structure, structured data, mobile speed, and whether your pages answer the questions buyers ask. A failing score means the site is part of the cause.',
+      'It can’t identify you. The AI is unsure who you are or what you sell.',
+      'It can’t find anything about you. None of the sources it trusts mention you.',
+      'It prefers someone else. The mentions exist, and it still names two competitors.',
+      'Site readiness. We check crawler access, page structure, structured data, mobile speed, and whether your pages answer the questions buyers ask.',
     ],
-    rules:
-      'What this settles: which of the three problems is keeping you out, because each needs a different fix. Publishing more pages helps with the second problem and does nothing for the other two.',
   },
   {
     k: 'A',
@@ -73,13 +67,11 @@ export const SCAN: Stage[] = [
     a: 'teal',
     when: 'Ongoing',
     does: [
-      'We make the basic facts about your business consistent everywhere an AI can find them. It stops hesitating over who you are.',
-      'We write pages an AI can quote from directly, instead of pages it has to rewrite and therefore skips.',
-      'We go after mentions on the sites your category’s answers are actually built from. This is the slow part, and the part that moves it.',
-      'Rebuild where the site is the blocker. If site readiness fails, the first action is new or rebuilt pages, or a full rebuild, before any other optimisation.'
+      'We make the basic facts about your business consistent everywhere an AI can find them.',
+      'We write pages an AI can quote from directly.',
+      'We go after mentions on the sites your category’s answers are actually built from. This is the part that moves it.',
+      'Rebuild where the site is the blocker, before any other optimisation.',
     ],
-    rules:
-      'What this settles: where the work happens. Most of an AI answer comes from what other sites say about you, so most of the work happens on sites you don’t control.',
   },
   {
     k: 'N',
@@ -93,12 +85,10 @@ export const SCAN: Stage[] = [
     a: 'deep',
     when: 'Monthly',
     does: [
-      'We set aside a group of your questions at the start and never touch them. That gives your category somewhere to show its own movement.',
+      'We set aside a group of your questions at the start and never touch them.',
       'Both groups get measured again together. Same day, same engines, same conditions.',
       'The gap between them is your net gain, and it’s the first number in the report.',
     ],
-    rules:
-      'What this settles: how much of any rise was down to our work. These engines move on their own. Models get updated, competitors do things, sources get re-indexed, so part of any rise is never down to us. We report the share we caused.',
   },
 ];
 
@@ -112,7 +102,7 @@ export const NULL_CASES = [
   {
     t: 'The ones we worked on moved. The ones we left alone didn’t.',
     verdict: 'Net gain. That was us.',
-    d: 'The gap between the two lines is what you paid for. It’s the first number in your report. We set aside a group of questions at the start, so this picture is in every report.',
+    d: 'The gap between the lines is what you paid for.',
     a: 'teal',
     tracked: [18, 22, 30, 44, 58, 70],
     control: [20, 19, 22, 21, 23, 22],
@@ -120,7 +110,7 @@ export const NULL_CASES = [
   {
     t: 'Both moved, by about the same amount.',
     verdict: 'Net zero. Your category moved, we didn’t.',
-    d: 'An AI update or a competitor going quiet lifts everybody at once. Your headline number looks great. Your net number is nothing. That’s what we’ll tell you, even though it costs us the credit.',
+    d: 'An AI update or a competitor going quiet lifts everybody at once. Your net number is nothing.',
     a: 'violet',
     tracked: [18, 26, 36, 48, 60, 68],
     control: [20, 27, 35, 46, 57, 66],
@@ -128,21 +118,9 @@ export const NULL_CASES = [
   {
     t: 'Neither moved.',
     verdict: 'Nothing has worked yet.',
-    d: 'The awkward one. One month like this tells us where to push harder. Three months like this and we change the plan or end it, and we’ll be the ones to raise it.',
+    d: 'One month like this tells us where to push harder. Three months like this and we change the plan or end it.',
     a: 'deep',
     tracked: [18, 20, 19, 21, 20, 22],
     control: [20, 19, 21, 20, 22, 21],
   },
-] as const;
-
-/**
- * What SCAN gives you. This was NOT_SCAN — three cards headed "Not a single
- * visibility score", "Not a dashboard login", "Not a list of what we did".
- * Every one of them named a thing we don't do before naming the thing we do,
- * so a reader skimming the headings read three denials and no offer.
- */
-export const SCAN_GIVES = [
-  { t: 'A score for each engine', d: 'ChatGPT, Google AI Overviews and Perplexity each reported on their own, every time, so you can see which one to fix.' },
-  { t: 'Figures you can check', d: 'Every figure we give you traces back to a run you can look at.' },
-  { t: 'Results first', d: 'The report opens with your net gain on each engine, then explains what caused it.' },
 ] as const;

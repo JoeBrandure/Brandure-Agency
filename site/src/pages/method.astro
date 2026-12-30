@@ -4,12 +4,9 @@ import Testimonials from '../components/Testimonials.astro';
 import EngineMark from '../components/EngineMark.astro';
 import PromptRotator from '../components/PromptRotator.astro';
 import EngineSprite from '../components/EngineSprite.astro';
-import StepStrip from '../components/viz/StepStrip.astro';
-import CardGrid from '../components/viz/CardGrid.astro';
-import Bars from '../components/viz/Bars.astro';
 import { SITE } from '../consts';
 import { TRACKED_MARKS } from '../data/engines';
-import { SCAN, NULL_CASES, SCAN_GIVES } from '../data/method';
+import { SCAN, NULL_CASES } from '../data/method';
 import { METHOD_FAQS } from '../data/content';
 /* The page describes how the AEO service is delivered, so it names the
    service itself as well as the HowTo. Same node as /service and
@@ -29,9 +26,8 @@ import { serviceSchema } from '../lib/schema';
 
    REBUILT ON THE BATCH A–C LAYOUT, 2026-12-29. The four stages were four tall
    bands of running text with a sticky letter tracker riding alongside them;
-   every sentence is still here, but each stage is now a panel with the thing
-   it describes drawn next to it — the engine rows for Surface, the three
-   causes as chips, the four actions as cards, the two groups of bars for Net.
+   each stage is now its one-line intro and a set of numbered cards. The
+   rotator shows Surface at work; the charts in the #net section show Net.
    The tracker went with the bands: it was a floating element over content,
    which the mobile rules no longer allow. */
 
@@ -132,29 +128,12 @@ const TILES = [
   'Monthly net-gain report',
 ];
 
-/* Stage one, drawn: one row per engine, marked the way every answer in the
-   scan is marked. Illustrative values — the label says so. */
-const SURFACE_ROWS = [
-  { e: 'ChatGPT', s: 'Named with a source' },
-  { e: 'Google AI Overviews', s: 'Not there' },
-  { e: 'Perplexity', s: 'Named' },
-] as const;
-
-/* Stage two: the three causes, as the opening clause of each `does` bullet.
-   Taken from the data rather than retyped, so a chip cannot name a cause the
-   bullet beneath it has stopped describing. */
-const CAUSE_CHIPS = SCAN[1].does.slice(0, 3).map((d) => d.split('.')[0]);
-
-/* Stage four: the shape of a report. Two groups, the gap between them is the
-   net gain. Illustrative, and labelled as such. */
-const NET_WORKED = [
-  { label: 'Baseline', n: 18 },
-  { label: 'Re-measure', n: 70 },
-];
-const NET_HELD = [
-  { label: 'Baseline', n: 20 },
-  { label: 'Re-measure', n: 22 },
-];
+/* Every stage is read as numbered cards. Only the causes open on a short name
+   of their own, and that name is set in bold. */
+const lead = (t: string, named: boolean) => {
+  const i = named ? t.indexOf('. ') : -1;
+  return i === -1 ? { head: '', rest: t } : { head: t.slice(0, i + 1), rest: t.slice(i + 1) };
+};
 ---
 <BaseLayout
   title="The SCAN method for AEO, SEO and web design | Brandure"
@@ -174,15 +153,16 @@ const NET_HELD = [
       <div class="mesh__layer mesh__layer--2"><div class="mesh__blob mesh__blob--2"></div></div>
     </div>
     <div class="wrap mth-hero" data-load>
-      <h1 class="mth-word">
-        <span class="sr-only">SCAN — surface, cause, act, net.</span>
+      {/* The letters are decoration and sit outside the heading, so the H1's
+          accessible name is exactly the text a sighted reader sees. */}
+      <div class="mth-word" aria-hidden="true">
         {SCAN.map((s, i) => (
-          <span class:list={['mth-l', `stages--${s.a}`]} style={`--i:${i}`} aria-hidden="true">
+          <span class:list={['mth-l', `stages--${s.a}`]} style={`--i:${i}`}>
             <span class="mth-l__k">{s.k}</span>
-            <span class="mth-l__n">{s.name}</span>
           </span>
         ))}
-      </h1>
+      </div>
+      <h1>SCAN: surface, cause, act, net.</h1>
       <p class="lede">
         Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
           and UAE businesses.
@@ -194,22 +174,6 @@ const NET_HELD = [
         <a class="btn" href="#net">Why the fourth stage matters</a>
         <a class="btn btn--ghost" href="/services">See what you get</a>
       </div>
-    </div>
-  </section>
-
-  <!-- 2. The four stages in one strip, with their timings, before any one of
-       them is opened up. -->
-  <section class="section" id="stages">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2>The four stages, in order</h2>
-        <p class="lede">
-          Each stage answers a question the next one needs. Skip the first and
-          you’re guessing at the problem. Skip the last and you’ll never know
-          whether the middle two did anything.
-        </p>
-      </div>
-      <StepStrip steps={SCAN.map((s) => ({ k: s.k, title: s.name, line: s.d, when: s.when }))} />
     </div>
   </section>
 
@@ -227,69 +191,17 @@ const NET_HELD = [
           <h2 id={`stage-${s.k.toLowerCase()}-h`}>
             <span class="mth-p__no" aria-hidden="true">{s.k}</span>{s.name}
           </h2>
+          <p class="lede">{s.d}</p>
         </div>
 
-        <div class="mth-p">
-          <div class="mth-p__t">
-            <ul class="mth-p__does">
-              {s.does.map((d) => <li set:html={linkify(d)} />)}
-            </ul>
-            <p class="mth-p__rules">{s.rules}</p>
-          </div>
-
-          <div class="mth-p__v">
-            {s.k === 'S' && (
-              <div class="panel">
-                <p class="panel__k">An illustration, not your results</p>
-                <ul class="panel__rows">
-                  {SURFACE_ROWS.map((r) => (
-                    <li class="panel__row">
-                      <span class="panel__e">{r.e}</span>
-                      <span class:list={['panel__dot', r.s !== 'Not there' && 'is-on']} aria-hidden="true"></span>
-                      <span class="panel__s">{r.s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* AN INDEX, NOT A SECOND TELLING. The chips and the action cards
-                are the opening clause of each bullet beside them, so they
-                work as a visual index of the list at the width where the two
-                sit side by side, and read as the same thing said twice at the
-                width where the panel drops underneath. Hidden below 56rem and
-                hidden from screen readers at every width; nothing is lost,
-                because the full sentence is in the list above. */}
-            {s.k === 'C' && (
-              <ul class="mth-chips mth-p__ix" aria-hidden="true">
-                {CAUSE_CHIPS.map((c, n) => (
-                  <li class="mth-chips__c"><span class="mth-chips__n" aria-hidden="true">{n + 1}</span>{c}</li>
-                ))}
-              </ul>
-            )}
-
-            {s.k === 'A' && (
-              <ol class="mth-acts mth-p__ix" aria-hidden="true">
-                {s.does.map((d, n) => (
-                  <li class="mth-acts__c">
-                    <span class="mth-acts__n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
-                    <span class="mth-acts__t">{d.split('.')[0]}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
-
-            {s.k === 'N' && (
-              <div class="panel mth-net">
-                <p class="panel__k">An illustration, no real values</p>
-                <p class="mth-net__g">Questions we worked on</p>
-                <Bars rows={NET_WORKED} outOf={100} ariaLabel="The questions we worked on: baseline 18, re-measure 70" />
-                <p class="mth-net__g">Held-back questions</p>
-                <Bars rows={NET_HELD} outOf={100} ariaLabel="The held-back questions: baseline 20, re-measure 22" />
-              </div>
-            )}
-          </div>
-        </div>
+        <ol class:list={['mth-acts', s.does.length === 3 && 'mth-acts--3']}>
+          {s.does.map((d) => lead(d, s.k === 'C')).map((d, n) => (
+            <li class="mth-acts__c">
+              <span class="mth-acts__n" aria-hidden="true">{n + 1}</span>
+              <span>{d.head && <strong>{d.head}</strong>}<Fragment set:html={linkify(d.rest)} /></span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   ))}
@@ -300,9 +212,8 @@ const NET_HELD = [
       <div class="section-head">
         <h2>Three engines, three separate answers</h2>
         <p class="lede">
-          You get each of these reported on its own, never averaged together.
-          A single visibility score throws away the one thing you need: which
-          engine you’re losing on, and who is winning it.
+          Each is reported on its own, so you can see which engine you’re losing
+          on and who is winning it.
         </p>
       </div>
       <ul class="mth-eng" data-stagger>
@@ -310,7 +221,12 @@ const NET_HELD = [
           <li><EngineMark slug={e.slug} /></li>
         ))}
       </ul>
-      <p class="center-row mt-2"><a class="textlink" href="/case-studies">See it applied in our case studies &rarr;</a></p>
+      <p class="where">
+        <a class="textlink" href="/case-studies">See it applied in our case studies</a>
+        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
+        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
+      </p>
     </div>
   </section>
 
@@ -321,14 +237,10 @@ const NET_HELD = [
       <div class="section-head">
         <h2>The questions we actually test</h2>
         <p class="lede">
-          Stage one in practice. Yours would be written around your category and
-          agreed with you first. These are the questions someone types when
-          they’re close to buying.
+          Examples by sector. Yours would be written around your category.
         </p>
       </div>
-      {/* fullEngineNames: the short form in data/engines.ts is for a column
-          head narrow enough to need one. This page has the room. */}
-      <PromptRotator fullEngineNames />
+      <PromptRotator />
     </div>
   </section>
 
@@ -339,10 +251,8 @@ const NET_HELD = [
       <div class="section-head">
         <h2>Why we hold some of your questions back</h2>
         <p class="lede">
-          These engines move on their own. We leave a group of questions
-          untouched so you can tell these three situations apart. Looking only
-          at the headline number, all three look identical, so we measure the
-          held-back questions too.
+          These engines move on their own. The questions we
+          hold back let you tell these three situations apart.
         </p>
       </div>
 
@@ -377,31 +287,13 @@ const NET_HELD = [
           takes that card's accent, so a coloured swatch here would match none
           of them. Solid against dashed also survives greyscale. */}
       <p class="nul__key">
-        <span class="nul__ki nul__ki--trk">Solid — the prompts we work on</span>
-        {' '}<span class="nul__ki nul__ki--ctl">Dashed — the prompts held back, never touched</span>
+        <span class="nul__ki nul__ki--trk">Solid: questions we work on</span>
+        {' '}<span class="nul__ki nul__ki--ctl">Dashed: questions held back</span>
       </p>
 
       <p class="nul__foot">
-        <strong>This is the part that costs us money.</strong> It means telling
-        you about the months where nothing moved, and giving your category the
-        credit in the months where everything did. We’d rather show you a
-        small number we can stand behind than a big one neither of us can tell
-        apart from luck.
-      </p>
-    </div>
-  </section>
-
-  <!-- 7. What the method hands over. -->
-  <section class="section">
-    <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2>What SCAN gives you</h2>
-      </div>
-      <CardGrid cols={3} items={SCAN_GIVES.map((n) => ({ h: n.t, p: n.d }))} />
-      <p class="where">
-        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
-        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
-        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
+        Every figure traces back to a run you can look at, including the months where
+        nothing moved.
       </p>
     </div>
   </section>
@@ -429,7 +321,7 @@ const NET_HELD = [
       answered a query by naming two review sites and then not reviewing
       anything, and the same answer is on /faq under the question someone
       actually asks. */}
-  <Testimonials picks={['Little Lockets London']} lede="A client, in her own words." />
+  <Testimonials picks={['Little Lockets London']} lede="" />
 
   <!-- 10. CTA. -->
   <section class="section section--tight">
@@ -439,9 +331,7 @@ const NET_HELD = [
         <div>
           <h2>Stage one, on us</h2>
           <p class="lede">
-            The free report is Surface, run on your category. You keep it
-            whether or not you take it any further, and there’s enough in it to
-            act on by yourself.
+            The free report is Surface, run on your category. It’s yours to keep.
           </p>
         </div>
         <a class="btn cta-card__btn" href="/#report">Show me where I stand</a>
@@ -464,13 +354,6 @@ const NET_HELD = [
   }
 
   /* ---------- One stage ---------- */
-  /* The text on the left, the thing it describes on the right. The four bands
-     this replaced stacked the two, so the figure for a stage was a screen
-     below the sentence that explained it. */
-  .mth-p { display: grid; gap: 1.25rem; align-items: start; }
-  @media (min-width: 56rem) { .mth-p { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.25rem; } }
-  .mth-p__t, .mth-p__v { min-width: 0; }
-
   .mth-p__when { margin: 0 0 0.35rem; font-size: var(--small); font-weight: 600; color: var(--sa, var(--accent)); }
   .mth-p__no {
     display: inline-grid; place-items: center; width: 1.7em; height: 1.7em;
@@ -479,56 +362,16 @@ const NET_HELD = [
     font-size: 0.56em; font-weight: 700;
   }
 
-  .mth-p__does { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
-  .mth-p__does li {
-    position: relative; padding-left: 1.15rem;
-    font-size: var(--small); line-height: 1.55;
-  }
-  .mth-p__does li::before {
-    content: ''; position: absolute; left: 0; top: 0.55em;
-    width: 0.42rem; height: 0.42rem; border-radius: 50%;
-    background: var(--sa, var(--accent));
-  }
-  .mth-p__rules {
-    margin: 1.1rem 0 0; padding: 0.95rem 1.15rem; max-width: none;
-    border: 1px solid var(--border); border-left: 3px solid var(--sa, var(--accent));
-    border-radius: var(--radius); background: var(--surface-card);
-    font-size: var(--small);
-  }
-
-  /* Stage two: the three causes, named. */
-  .mth-chips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-  .mth-chips__c {
-    display: flex; gap: 0.7rem; align-items: baseline;
-    padding: 0.85rem 1.05rem; font-size: var(--small);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--surface-card);
-  }
-  .mth-chips__n {
-    flex: none; display: inline-grid; place-items: center;
-    width: 1.5rem; height: 1.5rem; border-radius: 50%;
-    background: color-mix(in srgb, var(--sa, var(--accent)) 14%, transparent);
-    color: var(--sa, var(--accent)); font-size: 0.875rem; font-weight: 700;
-  }
-
-  /* Stage three: the four actions. */
-  .mth-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; counter-reset: a; }
-  @media (min-width: 30rem) { .mth-acts { grid-template-columns: repeat(2, 1fr); } }
+  /* What each stage does, as numbered cards. */
+  .mth-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  @media (min-width: 46rem) { .mth-acts { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 60rem) { .mth-acts--3 { grid-template-columns: repeat(3, 1fr); } }
   .mth-acts__c {
+    max-width: none;
     display: grid; gap: 0.4rem; align-content: start;
     padding: 0.85rem 1rem; font-size: var(--small);
     border: 1px solid var(--border); border-radius: var(--radius);
     background: var(--surface-card);
   }
   .mth-acts__n { font-size: 0.875rem; font-weight: 700; color: var(--sa, var(--accent)); }
-
-  /* Stage four: the two groups, and the gap between them. */
-  .mth-net__g {
-    margin: 1rem 0 0.3rem; font-size: var(--small); font-weight: 600;
-  }
-  .mth-net__g:first-of-type { margin-top: 0.6rem; }
-
-  /* Last, so it beats the display each of those two rules declares. */
-  .mth-p__ix { display: none; }
-  @media (min-width: 56rem) { .mth-p__ix { display: grid; } }
 </style>

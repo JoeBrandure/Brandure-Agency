@@ -101,6 +101,7 @@
 /* /method: the four letters on the centre axis. */
 .mth-hero { justify-items: center; text-align: center; }
 .mth-word { justify-content: center; }
+#main .mth-acts__c { justify-items: center; text-align: center; }
 
 /* ---------- The 85% prize ---------- */
 
@@ -277,3 +278,12 @@
 #main .cs-close { flex-direction: column; justify-content: center; }
 #main .cs-close__more :is(p, li) { text-align: center; margin-inline: auto; }
 #main .cs-close__more ul { justify-content: center; }
+
+/* The two hubs, 2026-12-30: everything in a card or a switch sits on the same
+   axis as the title it belongs to. */
+#main :is(.rcard__body, .rcard__t) { text-align: center; margin-inline: auto; }
+#main .rcard__big { justify-content: center; }
+#main .rcard__body { width: 100%; }
+#main :is(.tglance__n, .tglance__chips) { justify-content: center; }
+#main .tabs__bar { display: flex; width: max-content; margin-inline: auto; }
+#main .tabs__blurb { text-align: center; margin-inline: auto; }

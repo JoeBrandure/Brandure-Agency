@@ -1,31 +1,10 @@
 ---
 import StatusCell from './StatusCell.astro';
-import EngineMark from './EngineMark.astro';
 import { PROMPT_SETS } from '../data/promptsets';
 import { TRACKED_MARKS } from '../data/engines';
 
-/**
- * RESOLVED ONCE, RENDERED TWICE. The wide table and the phone cards are two
- * views of the same rows, so they are built from one array computed here
- * rather than from two walks of the data. That is the whole reason this
- * block exists: the last time the table's headers and its cells were derived
- * separately they fell out of step and three cells ended up under no header.
- * A second rendering of the same facts is exactly where that happens again.
- */
-interface Props {
-  /** One responsive table instead of a wide table plus a phone-card copy.
-   *  The home page asks for a single rendering; /method keeps both, so the
-   *  default is the behaviour that page already had. */
-  single?: boolean;
-  /** Spell the engines out in the column headers. "Google AIO" is the short
-   *  form in data/engines.ts, and the home page names the engines in full. */
-  fullEngineNames?: boolean;
-}
-const { single = false, fullEngineNames = false } = Astro.props;
-
-/* Kept as a map even though data/engines.ts now carries the plural name
-   itself: the short form is what the narrow table columns use, and this is
-   where a page asks for the spelled-out one instead. */
+/* The engines are spelled out in the column heads. "Google AIO" is the short
+   form data/engines.ts keeps for narrower tables. */
 const FULL_NAME: Record<string, string> = {
   chatgpt: 'ChatGPT',
   google: 'Google AI Overviews',
@@ -39,34 +18,19 @@ const SETS = PROMPT_SETS.map((s) => ({
       engine: e,
       ...(row.cells[e.slug] ?? { status: 'absent' as const }),
     }));
-    return { ...row, cells, named: cells.filter((c) => c.status !== 'absent').length };
+    return { ...row, cells };
   }),
 }));
 
 /**
  * Seven prompt sets, one per scanned sector, in one table that swaps between
- * them. It advances on its own and can be driven by the tabs.
- *
- * WHY A COMPONENT AND NOT A GIF. A GIF of this would be a fixed-width raster —
- * blurry on a retina screen, unreadable on a phone, invisible to a screen
- * reader, uncopyable, and several hundred kilobytes for something the browser
- * can draw from a few hundred bytes of markup. This is the same idea built so
- * it stays sharp, stays selectable, and can be paused and stepped through.
- *
- * Auto-advance rules, chosen so it informs rather than teases:
- *   - 7 seconds per set, long enough to read four prompts and their verdicts;
- *   - it stops the moment anyone hovers, focuses or clicks a tab, and does not
- *     restart, because a reader who has taken control should keep it;
- *   - it never starts under prefers-reduced-motion, and it never starts before
- *     the section is on screen.
- *
- * Tabs are real buttons in a tablist, so the whole thing works from the
- * keyboard with arrow keys. With JavaScript off every set is rendered and the
- * first is shown — no blank box.
+ * them on its tabs. Below 48rem each row reflows into a card, in CSS, so the
+ * facts are in the page once. Real buttons in a tablist, so it works from the
+ * keyboard with arrow keys.
  */
 ---
 
-<div class:list={['rotator', single && 'rotator--single']} data-rotator>
+<div class="rotator rotator--single" data-rotator>
   <div class="rotator__bar">
     <div class="rotator__tabs" role="tablist" aria-label="Example prompt sets by sector">
       {SETS.map((s, i) => (
@@ -100,89 +64,38 @@ const SETS = PROMPT_SETS.map((s) => ({
 
       <div class="table-scroll" tabindex="0" role="region" aria-label={`${s.sector} example prompts across ${TRACKED_MARKS.length} answer engines`}>
         <table class="surface-table">
-          <caption class="sr-only">{`${s.sector}: example buyer questions, and what each engine shows`}</caption>
+          <caption class="sr-only">{`${s.sector} questions`}</caption>
           <thead>
             <tr>
               <th scope="col">Prompt</th>
-              <th scope="col" class="col-intent">Intent</th>
               {TRACKED_MARKS.map((e) => (
                 <th scope="col" class="col-engine">
-                  {fullEngineNames
-                    ? <span class="col-engine__full">{FULL_NAME[e.slug] ?? e.name}</span>
-                    : <EngineMark slug={e.slug} short />}
+                  <span class="col-engine__full">{FULL_NAME[e.slug] ?? e.name}</span>
                 </th>
               ))}
-              <th scope="col" class="col-score">Named</th>
             </tr>
           </thead>
           <tbody>
             {s.rows.map((row) => (
               <tr>
                 <th scope="row"><span class="row-label">{row.prompt}</span></th>
-                <td class="col-intent" data-label="Intent" data-h={single ? 'Intent' : undefined}><span class="intent">{row.intent}</span></td>
                 {row.cells.map((cell) => (
-                  <td class={`cell cell--${cell.status}`} data-label={FULL_NAME[cell.engine.slug] ?? cell.engine.name} data-h={single ? (FULL_NAME[cell.engine.slug] ?? cell.engine.name) : undefined}>
+                  <td class={`cell cell--${cell.status}`} data-label={FULL_NAME[cell.engine.slug] ?? cell.engine.name} data-h={FULL_NAME[cell.engine.slug] ?? cell.engine.name}>
                     <StatusCell status={cell.status} />
                     {cell.citation && <span class="cite">{cell.citation}</span>}
                   </td>
                 ))}
-                <td class="col-score" data-label="Named" data-h={single ? 'Named' : undefined}>
-                  <span class="score" style={`--score:${row.named / row.cells.length}`}>
-                    <span class="score__n">{row.named}<span class="score__of">/{row.cells.length}</span></span>
-                    <span class="score__bar" aria-hidden="true"><span></span></span>
-                  </span>
-                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-
-      {/* THE SAME ROWS, STACKED, BELOW 768px. The table is four columns wide
-          and its first column is sticky: measured at 390px the scroller was
-          348px and the prompt column 320 of them, so a reader swiped three
-          engines through a 28px slot. Cards are the same comparison laid out
-          down the page instead of across it.
-
-          A definition list per card, not a grid of divs: each row is a name
-          and its value, so a screen reader reads "ChatGPT: Cited, Legal 500
-          profile" rather than six unlabelled fragments. */}
-      {!single && <ul class="qcards" role="list">
-        {s.rows.map((row) => (
-          <li>
-            <article class="qcard">
-              <p class="qcard__p">{row.prompt}</p>
-              <p class="qcard__i"><span class="intent">{row.intent}</span></p>
-              <dl class="qcard__engines">
-                {row.cells.map((cell) => (
-                  <div class={`qcard__row qcard__row--${cell.status}`}>
-                    <dt class="qcard__eng"><EngineMark slug={cell.engine.slug} short={!fullEngineNames} /></dt>
-                    <dd class="qcard__val">
-                      <StatusCell status={cell.status} />
-                      {cell.citation && <span class="cite">{cell.citation}</span>}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p class="qcard__score">
-                <span class="qcard__scorel">Named</span>
-                <span class="score" style={`--score:${row.named / row.cells.length}`}>
-                  <span class="score__n">{row.named}<span class="score__of">/{row.cells.length}</span></span>
-                  <span class="score__bar" aria-hidden="true"><span></span></span>
-                </span>
-              </p>
-            </article>
-          </li>
-        ))}
-      </ul>}
     </section>
   ))}
 
   <p class="rotator__foot">
     <strong>The prompts are real.</strong> Every status beside them is invented
-    to show the format — none is a finding about a named brand. A real report
-    carries the verbatim prompt set, the market, the date, and the number of
-    runs behind every cell.
+    to show the format.
   </p>
 </div>
 

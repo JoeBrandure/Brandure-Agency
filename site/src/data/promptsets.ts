@@ -71,7 +71,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'legal',
     sector: 'Legal',
     market: 'Dubai',
-    note: 'The city goes in every question here. Nobody hires a law firm in a country they aren’t operating in.',
+    note: 'The city goes in every question here.',
     rows: [
       { prompt: 'Best employment lawyers in Dubai for expat contract disputes', intent: 'Choosing', cells: {
         chatgpt: { status: 'present', citation: 'Legal 500 profile' },
@@ -99,7 +99,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'saas',
     sector: 'B2B SaaS',
     market: null,
-    note: 'No city on purpose. Nobody looks for project software near them, and adding a location would give us a local-services answer instead of the one buyers actually see.',
+    note: 'No city on purpose: nobody looks for software near them.',
     rows: [
       { prompt: 'Best HR software for a 200-person company', intent: 'Choosing', cells: {
         chatgpt: { status: 'present', citation: 'G2 category page' },
@@ -127,7 +127,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'aesthetics',
     sector: 'Aesthetics',
     market: 'UAE',
-    note: 'People want somewhere they can get to, so location matters. Answers here lean heavily on review platforms, not on the clinics’ own sites.',
+    note: 'Answers here lean heavily on review platforms.',
     rows: [
       { prompt: 'Best clinic for lip filler in Dubai Marina', intent: 'Choosing', cells: {
         chatgpt: { status: 'present', citation: 'Google reviews' },
@@ -155,7 +155,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'hospitality',
     sector: 'Hospitality',
     market: 'UK',
-    note: 'Travel is where AI answers took hold first. Booking aggregators supply most of the sources.',
+    note: 'Booking aggregators supply most of the sources.',
     rows: [
       { prompt: 'Best boutique hotels in the Cotswolds for a weekend', intent: 'Choosing', cells: {
         chatgpt: { status: 'present', citation: 'Condé Nast list' },
@@ -183,7 +183,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'manufacturing',
     sector: 'Manufacturing',
     market: 'UK',
-    note: 'Long, specific, technical questions. Exactly the sort that tends to produce an AI summary instead of a list of links.',
+    note: 'Long, specific, technical questions.',
     rows: [
       { prompt: 'UK suppliers of stainless steel pressure vessels to PED standard', intent: 'Discovering', cells: {
         chatgpt: { status: 'partial', citation: 'trade directory' },
@@ -211,7 +211,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'education',
     sector: 'Education',
     market: 'US',
-    note: 'League tables and reference sites supply nearly all of the answers in this category.',
+    note: 'League tables and reference sites supply nearly all of the answers.',
     rows: [
       { prompt: 'Best US universities for an online MBA while working', intent: 'Choosing', cells: {
         chatgpt: { status: 'present', citation: 'US News ranking' },
@@ -239,7 +239,7 @@ export const PROMPT_SETS: PromptSet[] = [
     id: 'automotive',
     sector: 'Automotive',
     market: 'Dubai',
-    note: 'Stock and prices change every week, so answers go stale fast. Worth re-measuring more often than most.',
+    note: 'Stock and prices change every week, so answers go stale fast.',
     rows: [
       { prompt: 'Where to buy a used Range Rover in Dubai with warranty', intent: 'Choosing', cells: {
         chatgpt: { status: 'present', citation: 'Dubizzle' },

@@ -186,14 +186,6 @@ export const PRICING_FAQS = [
     link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
   },
   {
-    q: 'What are Brandure’s monthly fees?',
-    a: 'Core is {0} a month and Growth is {1} a month, excluding VAT.',
-    money: [
-      { aed: 6500, gbp: 1400, usd: 1800 },
-      { aed: 12000, gbp: 2600, usd: 3300 },
-    ],
-  },
-  {
     q: 'Is there a setup fee?',
     a: 'Yes, a one-off AI search and SEO setup of {0}, excluding VAT, completed over ten working days before monthly work starts.',
     money: [{ aed: 3500, gbp: 750, usd: 950 }],

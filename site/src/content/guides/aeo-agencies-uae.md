@@ -36,6 +36,12 @@ Each agency is described on five points:
 
 We didn't score or rank agencies on results we can't verify.
 
+## What should an AI search visibility agency in Dubai actually do?
+
+An AI search visibility agency should do more than add a new label to SEO. At a minimum, it should say whether it improves visibility in ChatGPT, Google AI Overviews and Perplexity separately, whether it includes technical and entity work, and whether third-party citation work is in scope.
+
+That matters in the UAE because many agencies now mention AI search, but not all of them treat AI answers as a separate reporting and delivery problem. If competitors are already being recommended in AI answers, you need to know whether the agency is set up to address that directly.
+
 ## How should you compare AEO agencies in the UAE?
 
 Table: What to compare between AEO agencies in the UAE
@@ -78,7 +84,13 @@ Brandure figures last checked: 29 Dec 2026.
 - **Prices are rarely published.** Of the five that list one, three are SEO package prices rather than AI search specifically.
 - **No agency owns the category yet.** In the AI answers we track, the most-named agency appears in about 5% of answers.
 
-Ask for a baseline before you sign. Our [free AI visibility report](/#report) covers all three engines, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). For the UK, see [AEO agencies serving the UK](/guides/aeo-agencies-uk) and [how much AEO costs in the UK](/guides/aeo-cost-uk). For our own plans, see our [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai) page.
+## How to choose between them
+
+- **If you mainly need SEO, with AI search as a bonus:** a large SEO agency with GEO included (SEO Sherpa, Tenet, Global Media Insight).
+- **If you need Arabic and English:** ask specifically how they handle each language, because AI engines treat them as separate markets (Arab SEO, AIIMS Group).
+- **If AI engines are recommending competitors and you need that changed:** a specialist that reports each engine separately and earns third-party citations. That's the gap Brandure was set up for.
+
+Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk). For our own plans, see our [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai) page.
 
 ## Frequently asked questions
 

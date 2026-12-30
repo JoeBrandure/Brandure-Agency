@@ -1,12 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Testimonials from '../components/Testimonials.astro';
-import ReportForm from '../components/ReportForm.astro';
 import BookForm from '../components/BookForm.astro';
 import { PACKAGES, NOT_SEO, TERMS, SERVICE_FAQS } from '../data/content';
 import { PLANS, SETUP_FEE, ADDONS } from '../data/pricing';
 import Price from '../components/Price.astro';
-import PlanTable from '../components/PlanTable.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
 import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
@@ -26,9 +24,10 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
    published against them still lands.
 
    TRIMMED 2026-12-30. One shape for all three parts: a heading, one line, the
-   cards, one link. Each plan fact is said once, in the plan table, and the
+   cards, one link. Each plan card carries its bullets; /pricing has the
+   side-by-side table. The
    illustration panels and the timeline went with their repeats. The three
-   anchors, #buy, #book and #report are unchanged. */
+   anchors, #buy, #book and #report still land. */
 
 const WEB_PAGE = ADDONS.find((a) => a.key === 'page')!;
 const url = `${SITE.url}/services`;
@@ -119,7 +118,7 @@ const FEEDS = [
         <a class="jump__l" href="#websites">Websites</a>
       </nav>
       <div class="hero-actions">
-        <a class="btn" href="#report">Get a free report</a>
+        <a class="btn" href="/#report">Get a free report</a>
         <a class="btn btn--ghost" href="/pricing">Build your plan</a>
       </div>
     </div>
@@ -271,7 +270,7 @@ const FEEDS = [
             start instead.
           </p>
         </div>
-        <a class="btn cta-card__btn" href="#report">Start with the measurement</a>
+        <a class="btn cta-card__btn" href="/#report">Start with the measurement</a>
       </div>
     </div>
   </section>
@@ -279,9 +278,6 @@ const FEEDS = [
   <section class="section" id="buy">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        {/* No subheading. The cards carry the price and the artefact list, and
-            a lede in between was softening the number before the reader
-            reached it. */}
         <h2>One plan, two sizes.</h2>
       </div>
 
@@ -298,16 +294,16 @@ const FEEDS = [
                 <span class="pkg__pn"><Price m={PLANS.find((x) => x.key === p.key)!.monthly} /></span>
                 <span class="pkg__pu">per month</span>
               </p>
+              <ul class="pkg__gets">
+                {PLANS.find((x) => x.key === p.key)!.bullets.map((b) => <li>{b}</li>)}
+              </ul>
               <a class:list={['btn', !p.primary && 'btn--ghost', 'pkg__cta']} href="#book">{p.cta}</a>
             </div>
           </article>
         ))}
       </div>
 
-      {/* What each plan contains, once. The cards above carry the price. */}
-      <div class="svc-plan-table">
-        <PlanTable caption="Core and Growth, compared" prices={false} />
-      </div>
+      <p class="center-row mt-2"><a class="textlink" href="/pricing">Compare Core and Growth &rarr;</a></p>
 
       <p class="pkg__setup">Plus a one-off <strong><Price m={SETUP_FEE.price} /></strong> AI search and SEO setup, completed in ten working days.</p>
 
@@ -370,25 +366,13 @@ const FEEDS = [
           </details>
         ))}
       </div>
-      <p class="center-row mt-2">
+      {/* The form lives on the home page. This row keeps the id, so a link
+          already published against /services#report still lands on the way
+          to it. */}
+      <p class="center-row mt-2" id="report">
+        <a class="btn" href="/#report">Get your free AI visibility report</a>
         <a class="btn btn--ghost" href="/pricing">See pricing</a>
       </p>
-    </div>
-  </section>
-
-  <section class="section section--sunk" id="report">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div data-reveal>
-          {/* Verbatim copy of the canonical form section on the home page.
-              Keep the two in step — see the note there. */}
-          <h2 class="statement statement--sub" data-split>Find out what AI Search is telling your buyers right now.</h2>
-          <p class="lede">
-            Your category across all three engines. Free, no obligation.
-          </p>
-        </div>
-        <ReportForm id="report-form" heading="Get your free report" />
-      </div>
     </div>
   </section>
 </BaseLayout>
@@ -483,5 +467,4 @@ const FEEDS = [
     background: linear-gradient(112deg, var(--cobalt-deep), var(--cobalt));
     border-color: transparent; color: #fff; font-size: var(--small);
   }
-  .svc-plan-table { margin: 2rem 0 1.5rem; }
 </style>

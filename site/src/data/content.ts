@@ -524,23 +524,14 @@ export const SERVICE_FAQS = [
   /* SELF-CONTAINED, DELIBERATELY. These were one-sentence pointers back to
      the terms line under the plans — fine for a reader scrolling the page,
      useless to an engine, which lifts a single acceptedAnswer and shows it
-     with no page around it. "The full terms are stated beside the plans on
-     this page" answers nothing once it is the whole answer. Both now carry
-     the term themselves.
+     with no page around it.
 
-     They are literal strings rather than compositions of TERM_AND_EXIT. The
-     composed version WAS the repetition that put that paragraph on the page
-     three times, and these are deliberately shorter and plainer than it.
-     That means they can drift: if the six months, the 90-day review or the
-     rolling-monthly tail ever change, TERM_AND_EXIT in data/pricing.ts and
-     these two answers all have to change together. */
+     The term answer is a literal string rather than TERM_AND_EXIT, and
+     shorter than it. If the six months, the 90-day review or the
+     rolling-monthly tail ever change, both have to change together. */
   {
     q: 'Is there a minimum term?',
-    a: 'Yes. There\u2019s a six-month initial term with a 90-day review, then it runs month to month.',
-  },
-  {
-    q: 'Can I leave early?',
-    a: 'Yes, at the 90-day review, if your citation share hasn\u2019t moved against your baseline. After six months it\u2019s rolling monthly.',
+    a: 'Yes. There\u2019s a six-month initial term with a 90-day review, where you can leave if your citation share hasn\u2019t moved against your baseline. After six months it\u2019s rolling monthly.',
   },
   { q: 'How soon will we see results?', a: TIMING_ANSWER },
   { q: 'Which AI engines do you track?', a: ENGINES_ANSWER },

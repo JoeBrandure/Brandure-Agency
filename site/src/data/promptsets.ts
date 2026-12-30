@@ -5,9 +5,9 @@
  * before. A placeholder prompt shows the table's shape and nothing else; a
  * real one shows what the product is, which is the point of the section.
  *
- * SECTORS are the seven scanned in the 13 August 2026 Dubai run —
- * `research/vertical-sprint/scans/2026-08-13-dubai/`. MARKETS are UK, Dubai,
- * UAE and US.
+ * THREE SECTORS, chosen to show the three shapes a prompt set takes: the city
+ * in every question (Legal, Dubai), no city at all (B2B SaaS) and a UK
+ * regional search (Hospitality). It was seven until 2026-12-30.
  *
  * WHAT THESE ARE AND ARE NOT. Every prompt below is real — it is the shape of
  * question a buyer types, and any of them could be run tomorrow. **Every
@@ -20,7 +20,7 @@
  * carries no market: adding a city to a query buyers never localise produces a
  * local-services answer shape that misrepresents how the category is bought.
  * That is the standing rule in CLAUDE.md, and this component follows it rather
- * than quietly attaching a city to all seven.
+ * than quietly attaching a city to every set.
  */
 
 export type CellStatus = 'present' | 'partial' | 'absent';
@@ -124,34 +124,6 @@ export const PROMPT_SETS: PromptSet[] = [
     ],
   },
   {
-    id: 'aesthetics',
-    sector: 'Aesthetics',
-    market: 'UAE',
-    note: 'Answers here lean heavily on review platforms.',
-    rows: [
-      { prompt: 'Best clinic for lip filler in Dubai Marina', intent: 'Choosing', cells: {
-        chatgpt: { status: 'present', citation: 'Google reviews' },
-        google: { status: 'present', citation: 'local pack' },
-        perplexity: { status: 'partial', citation: 'named, unranked' },
-      } },
-      { prompt: 'How much is Botox in Abu Dhabi per unit', intent: 'Pricing', cells: {
-        chatgpt: { status: 'absent' },
-        google: { status: 'partial', citation: 'range only' },
-        perplexity: { status: 'partial', citation: 'range only' },
-      } },
-      { prompt: 'DHA licensed aesthetic doctors for skin boosters', intent: 'Checking', cells: {
-        chatgpt: { status: 'partial', citation: 'DHA register' },
-        google: { status: 'absent' },
-        perplexity: { status: 'absent' },
-      } },
-      { prompt: 'Which UAE clinics do Morpheus8 with good reviews', intent: 'Discovering', cells: {
-        chatgpt: { status: 'present', citation: 'aggregator' },
-        google: { status: 'partial', citation: 'maps only' },
-        perplexity: { status: 'present', citation: 'aggregator' },
-      } },
-    ],
-  },
-  {
     id: 'hospitality',
     sector: 'Hospitality',
     market: 'UK',
@@ -176,90 +148,6 @@ export const PROMPT_SETS: PromptSet[] = [
         chatgpt: { status: 'present', citation: 'trade press' },
         google: { status: 'absent' },
         perplexity: { status: 'partial', citation: 'forum thread' },
-      } },
-    ],
-  },
-  {
-    id: 'manufacturing',
-    sector: 'Manufacturing',
-    market: 'UK',
-    note: 'Long, specific, technical questions.',
-    rows: [
-      { prompt: 'UK suppliers of stainless steel pressure vessels to PED standard', intent: 'Discovering', cells: {
-        chatgpt: { status: 'partial', citation: 'trade directory' },
-        google: { status: 'absent' },
-        perplexity: { status: 'present', citation: 'trade directory' },
-      } },
-      { prompt: 'Lead time for custom CNC machined aluminium parts in the UK', intent: 'Checking', cells: {
-        chatgpt: { status: 'absent' },
-        google: { status: 'absent' },
-        perplexity: { status: 'partial', citation: 'supplier blog' },
-      } },
-      { prompt: 'Cost per unit for injection moulding a 5,000 run', intent: 'Pricing', cells: {
-        chatgpt: { status: 'present', citation: 'supplier guide' },
-        google: { status: 'partial', citation: 'range only' },
-        perplexity: { status: 'absent' },
-      } },
-      { prompt: 'Best ISO 9001 certified contract manufacturers in the Midlands', intent: 'Choosing', cells: {
-        chatgpt: { status: 'absent' },
-        google: { status: 'partial', citation: 'maps only' },
-        perplexity: { status: 'partial', citation: 'directory' },
-      } },
-    ],
-  },
-  {
-    id: 'education',
-    sector: 'Education',
-    market: 'US',
-    note: 'League tables and reference sites supply nearly all of the answers.',
-    rows: [
-      { prompt: 'Best US universities for an online MBA while working', intent: 'Choosing', cells: {
-        chatgpt: { status: 'present', citation: 'US News ranking' },
-        google: { status: 'partial', citation: 'ranking snippet' },
-        perplexity: { status: 'present', citation: 'US News ranking' },
-      } },
-      { prompt: 'Tuition for a part-time masters in data science in California', intent: 'Pricing', cells: {
-        chatgpt: { status: 'partial', citation: 'own fees page' },
-        google: { status: 'absent' },
-        perplexity: { status: 'present', citation: 'own fees page' },
-      } },
-      { prompt: 'Which US business schools accept GMAT waivers', intent: 'Checking', cells: {
-        chatgpt: { status: 'absent' },
-        google: { status: 'absent' },
-        perplexity: { status: 'partial', citation: 'forum thread' },
-      } },
-      { prompt: 'NYU Stern vs Columbia for finance careers', intent: 'Comparing', cells: {
-        chatgpt: { status: 'present', citation: 'Poets&Quants' },
-        google: { status: 'absent' },
-        perplexity: { status: 'absent' },
-      } },
-    ],
-  },
-  {
-    id: 'automotive',
-    sector: 'Automotive',
-    market: 'Dubai',
-    note: 'Stock and prices change every week, so answers go stale fast.',
-    rows: [
-      { prompt: 'Where to buy a used Range Rover in Dubai with warranty', intent: 'Choosing', cells: {
-        chatgpt: { status: 'present', citation: 'Dubizzle' },
-        google: { status: 'partial', citation: 'local pack' },
-        perplexity: { status: 'present', citation: 'Dubizzle' },
-      } },
-      { prompt: 'How much is a 2022 Toyota Land Cruiser in the UAE', intent: 'Pricing', cells: {
-        chatgpt: { status: 'partial', citation: 'range only' },
-        google: { status: 'partial', citation: 'range only' },
-        perplexity: { status: 'present', citation: 'classifieds' },
-      } },
-      { prompt: 'Best dealership for EV servicing in Dubai', intent: 'Discovering', cells: {
-        chatgpt: { status: 'absent' },
-        google: { status: 'absent' },
-        perplexity: { status: 'partial', citation: 'forum thread' },
-      } },
-      { prompt: 'Al-Futtaim vs AGMC for BMW aftersales', intent: 'Comparing', cells: {
-        chatgpt: { status: 'absent' },
-        google: { status: 'absent' },
-        perplexity: { status: 'absent' },
       } },
     ],
   },

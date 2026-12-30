@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CurrencySwitch from '../components/CurrencySwitch.astro';
-import PlanTable from '../components/PlanTable.astro';
+import PlanCards from '../components/PlanCards.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Price from '../components/Price.astro';
 import { SITE } from '../consts';
@@ -9,14 +9,12 @@ import { SITE } from '../consts';
    cards render from PlanCards, which imports PLANS itself. */
 import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT, money } from '../data/pricing';
 import { TESTIMONIALS } from '../data/testimonials';
-import { STAGES } from '../data/content';
 import { stat, DUBAI_AIO_STAT } from '../data/stats';
 import HeroPanel from '../components/article/HeroPanel.astro';
 import CtaBand from '../components/article/CtaBand.astro';
 import CaseCard from '../components/CaseCard.astro';
 import MockAnswers from '../components/viz/MockAnswers.astro';
 import CardGrid from '../components/viz/CardGrid.astro';
-import StepStrip from '../components/viz/StepStrip.astro';
 import Range from '../components/viz/Range.astro';
 /* The shared Service node, which this page narrows to Dubai below. */
 import { serviceSchema } from '../lib/schema';
@@ -37,7 +35,9 @@ import { serviceSchema } from '../lib/schema';
  */
 const url = `${SITE.url}/aeo-agency-dubai`;
 const page = ADDONS.find((a) => a.key === 'page')!;
-const tom = TESTIMONIALS.find((t) => t.brand === 'Lurio')!;
+
+/* A CONFIRMED quote: Marc's own words. See src/data/testimonials.ts. */
+const quote = TESTIMONIALS.find((t) => t.brand === 'Williams International' && t.confirmed)!;
 
 /* THE MARKET RANGE, ONCE. It opens the cost section and the matching FAQ
    answer, so the two cannot say different things. Our own figures interpolate
@@ -377,14 +377,14 @@ const faqSchema = {
   <section class="section section--tight">
     <div class="wrap-narrow" data-reveal>
       <ul class="tst__col dub-quote" role="list">
-        <li class:list={['tst__card', `tst--${tom.accent}`]}>
+        <li class:list={['tst__card', `tst--${quote.accent}`]}>
           <blockquote>
-            <p>{tom.quote}</p>
+            <p>{quote.quote}</p>
             <footer>
-              <span class="tst__mono" aria-hidden="true">{tom.initials}</span>
+              <span class="tst__mono" aria-hidden="true">{quote.initials}</span>
               <span class="tst__who">
-                <cite>{tom.name}</cite>
-                <span class="tst__role">{tom.role} &middot; {tom.brand}</span>
+                <cite>{quote.name}</cite>
+                <span class="tst__role">{quote.role} &middot; {quote.brand}</span>
               </span>
             </footer>
           </blockquote>
@@ -393,8 +393,8 @@ const faqSchema = {
     </div>
   </section>
 
-  {/* WHAT IT COSTS, IN ONE PLACE: the market range, the one plan table with
-      our prices in it, the terms, and where the plans sit on that range. */}
+  {/* WHAT IT COSTS, IN ONE PLACE: the market range, the two plan cards,
+      the terms, and where the plans sit on that range. */}
   <section class="section section--sunk" aria-labelledby="cost-h">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
@@ -402,12 +402,19 @@ const faqSchema = {
         <p class="lede">{DUBAI_RANGE}</p>
       </div>
       <CurrencySwitch />
-      <PlanTable caption="Core and Growth in Dubai (excludes 5% VAT)" />
+
+      {/* The same two cards as /aeo-agency-uk, from the same data. */}
+      <div class="grid grid--2 dub-plans">
+        <PlanCards mode="link" badge={false} />
+      </div>
+      <p class="center-row"><a class="textlink" href="/pricing">Compare Core and Growth &rarr;</a></p>
+
       <p class="note-sm dub-terms">
-        Setup takes 10 working days: technical SEO, schema, AI crawler access, Google Business
-        Profile and your baseline. Website work is added from <Price m={page.price} /> per page.
+        Plus a one-off <strong><Price m={SETUP_FEE.price} /></strong> {SETUP_FEE.name}, done in 10 working
+        days: technical SEO, schema, AI crawler access, Google Business Profile and your baseline.
+        Website work is added from <Price m={page.price} /> per page.
       </p>
-      <p class="note-sm dub-terms">{TERM_AND_EXIT}</p>
+      <p class="note-sm dub-terms">Prices exclude 5% VAT. {TERM_AND_EXIT}</p>
 
       {/* B-6: our two plans against what the market charges, on one axis. The
           band is the one /guides/aeo-cost-uae publishes for an SME programme;
@@ -447,8 +454,11 @@ const faqSchema = {
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2>How it works</h2>
+        <p class="lede">
+          We surface where you stand, find the cause, act on the fixes, and report the net gain
+          every month.
+        </p>
       </div>
-      <StepStrip steps={STAGES.map((st) => ({ k: st.n, title: st.t, line: st.d, when: st.w }))} />
       <p class="center-row mt-2"><a class="textlink" href="/method">How we work &rarr;</a></p>
     </div>
   </section>
@@ -495,6 +505,7 @@ const faqSchema = {
 <style>
   .dub-quote { max-width: 34rem; margin-inline: auto; list-style: none; padding: 0; }
   .dub-col { max-width: var(--wrap-narrow); margin-inline: auto; }
+  .dub-plans { margin: 1rem 0 1.5rem; }
   .dub-terms { text-align: center; margin: 1rem auto 0; max-width: 62ch; }
   .dub-range { margin: 2rem auto 0; }
 </style>

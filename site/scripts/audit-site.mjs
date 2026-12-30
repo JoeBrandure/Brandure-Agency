@@ -101,15 +101,14 @@ const MARKET_COPY = [
 
 /* Sideways scrolling that is the design, not a defect. Each of these is a
    track a reader swipes on purpose, with its own indicator: the sector chips
-   are one scrolling row rather than three wrapped ones, the testimonial
-   track scroll-snaps and has dots under it, and the logo marquee is a
-   marquee. A wide comparison table in a long-form page is allowed to scroll
+   are one scrolling row rather than three wrapped ones, and the logo
+   marquee is a marquee. A wide comparison table in a long-form page is allowed to scroll
    inside its own frame, but only outside the rotator: the allowance is
    written as a descendant selector rather than a bare .table-scroll so that
    putting the engine matrix back on a phone fails this check instead of
    inheriting an exemption written for prose. */
 const DELIBERATE_SCROLLERS = [
-  '.rotator__tabs', '.tst__cols', '.marquee',
+  '.rotator__tabs', '.marquee',
   '.prose .table-scroll', '.rs__body .table-scroll', '.table-figure .table-scroll',
   /* Research and guide evidence tables, which scroll inside themselves rather
      than shrink — the call made when the series was built, on the grounds

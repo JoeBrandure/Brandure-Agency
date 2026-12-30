@@ -59,6 +59,10 @@ Six months on Core = £750 setup + 6 × £1,400 = £9,150, excluding VAT. Six mo
 2. **Third-party work.** Most AI citations come from review platforms, directories, ranked lists, press and Reddit. Placements there are the expensive part.
 3. **Regulated sectors.** Finance, legal and health typically cost 25–40% more for the same scope, because content needs compliance review ([MarGen](https://www.margen.net/aeo-agency-pricing-uk/)).
 
+## How much does AEO cost for a small UK business?
+
+For a local business in a low-competition category, a £800–1,500 starter package that fixes crawler access, schema and key pages can be enough. If competitors are already being recommended in ChatGPT or AI Overviews for your services, you'll usually need third-party citation work, which is what the £2,000+ programmes pay for.
+
 ## How do setup fees and monthly fees compare before you sign?
 
 Schema, crawler access and entity fixes are mostly one-off work. Ask for a baseline, per-engine reporting, and what happens if visibility hasn't moved by day 90.

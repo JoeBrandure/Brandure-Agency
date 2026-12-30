@@ -1822,6 +1822,8 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
    the scroll CONTAINER is itself forced to 54rem, so the page scrolls
    sideways instead of the table — 494px of horizontal overflow at 390px wide.
    The cells still size to their content inside, which is what scrolls. */
+/* 24px before whatever follows a table straight away. */
+.rs__body :is(table, .table-scroll) + :is(p, details) { margin-top: 1.5rem; }
 .rs__body > table,
 .rs__body .table-scroll { display: block; overflow-x: auto; min-width: 0; max-width: 100%; }
 .rs__body th, .rs__body td {
@@ -2345,7 +2347,7 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
   font-size: 0.875rem; font-weight: 700; letter-spacing: normal;
   color: var(--muted);
 }
-.pkg__gets { list-style: none; margin: 0 0 1.3rem; padding: 0; display: grid; gap: 0.55rem; }
+.pkg__gets { list-style: none; margin: 1.1rem 0 1.3rem; padding: 0; display: grid; gap: 0.55rem; }
 .pkg__gets li {
   position: relative; margin: 0; max-width: none; padding-left: 1.5rem;
   font-size: var(--small); line-height: 1.5;
@@ -2548,114 +2550,8 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
 .qcard__score .score { flex-direction: row; align-items: center; gap: 0.55rem; }
 .qcard__score .score__bar { width: 4.5rem; }
 
-/* ---------- Testimonials ----------
-   Three columns scrolling vertically at different speeds, masked at both
-   ends. Rebuilt from a React + framer-motion + Tailwind component: the visual
-   idea is the same, the implementation is three CSS animations. Each column
-   ships once in the HTML; the duplicate the loop needs is cloned at runtime
-   by Motion.astro, so crawlers read every quote once. */
-
-.tst__warn {
-  max-width: 62rem; margin: 0 auto 2rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--status-partial) 12%, transparent);
-  border-left: 3px solid var(--status-partial);
-  font-size: var(--small); line-height: 1.55;
-}
-.tst__warn strong { color: var(--status-partial-deep); }
-
-/* The rolling three-column treatment is a wide-screen flourish. Below 68rem
-   there is no room for three tracks, and the earlier version handled that by
-   hiding columns two and three — which silently dropped four of the six
-   quotes on a phone. Narrow screens get every quote instead, as an ordinary
-   static grid: the whole point of the section is that the words get read. */
-.tst__cols {
-  display: grid; grid-template-columns: 1fr; gap: 1.25rem;
-}
-@media (min-width: 46rem) { .tst__cols { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 68rem) {
-  .tst__cols { grid-template-columns: repeat(3, 1fr); }
-  /* The clipped, masked window only exists while the columns roll. A static
-     grid (no JS, reduced motion, automated agents) shows every card whole. */
-  /* THE WINDOW MUST BE SHORTER THAN ONE LOOP. Each column is cloned once and
-     translated half its own height, so if the window is taller than that half
-     the original and its clone are on screen together — measured at 640px of
-     window against a 488px loop half, which put three quotes on the page
-     twice. 26rem keeps the window inside one pass. */
-  .tst__cols:has(.tst__col[data-looping]) {
-    max-height: 26rem; overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  }
-}
-
+/* ---------- Testimonials ---------- */
 .tst__col { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; align-content: start; }
-/* The duplicate half of each column exists only to make the loop seamless.
-   Where nothing loops it is every quote printed twice, so it goes. */
-@media (max-width: 67.99rem) {
-  .tst__card[aria-hidden='true'] { display: none; }
-}
-/* ---- Phones get a carousel, not three of six quotes ----
-   This used to hide the second card in every column, on the reasoning that
-   six stacked quotes ran 1,800px down a phone. It did halve the section, and
-   it also meant Gary, Marc and Simon never appeared on a phone at all — half
-   the testimonials, including the only real quote, were desktop-only. A
-   swipeable carousel shows one card at a time, so all six cost the height of
-   one.
-
-   The track is .tst__cols itself and the three <ul>s become display: contents,
-   so the six cards are the scroller's own children and each can snap. Laying
-   them out in a single row cannot be done with the <ul> boxes in the way, and
-   moving the cards with script would mean rebuilding the DOM after paint. The
-   role="list" on each column is explicit in the markup, which is what keeps
-   the list semantics a display: contents <ul> would otherwise drop.
-
-   CSS only, at a media query, so there is no shift: the dots are rendered
-   server-side as links to each card and the script only adds smooth scrolling
-   and the current-dot state on top. */
-@media (max-width: 45.99rem) {
-  .tst__cols {
-    display: flex; gap: 1rem;
-    overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    /* The cards carry a shadow; without this the track clips it. */
-    padding: 0.35rem 0.15rem;
-    /* The swipe is the affordance and the dots are the indicator, so the bar
-       itself is noise. It stays keyboard- and wheel-scrollable either way. */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .tst__cols::-webkit-scrollbar { display: none; }
-  .tst__col { display: contents; }
-  /* One card per view. Default row stretch already equalises their heights,
-     so the dots below never move as you swipe. */
-  .tst__card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
-
-  .tst__dots {
-    display: flex; justify-content: center; align-items: center;
-    gap: 0.5rem; height: 2.75rem; margin: 0;
-  }
-  .tst__dot {
-    /* 0.5rem of ink inside a 44px touch target. */
-    display: grid; place-items: center;
-    width: 2.75rem; height: 2.75rem; padding: 0;
-    border: 0; background: none; cursor: pointer; appearance: none;
-    text-decoration: none;
-  }
-  .tst__dot::before {
-    content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%;
-    background: var(--border);
-    transition: background 160ms ease, transform 160ms ease;
-  }
-  .tst__dot[aria-current='true']::before { background: var(--accent); transform: scale(1.4); }
-  .tst__dot:focus-visible { outline: 2px solid var(--focus); outline-offset: -0.5rem; border-radius: var(--radius-sm); }
-}
-/* The dots are a phone affordance. The 2-column grid and the rolling columns
-   above 46rem show every quote without one. */
-@media (min-width: 46rem) {
-  .tst__dots { display: none; }
-}
 
 .tst__card {
   margin: 0; max-width: none;

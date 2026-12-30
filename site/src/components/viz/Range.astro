@@ -177,37 +177,20 @@ const pc = (n: number) => `${Math.max(0, Math.min(100, (n / max) * 100))}%`;
     font-size: var(--label);
     color: var(--muted);
   }
-  /* The two markers can sit close enough to overlap their labels at this
-     width, so they alternate height instead of colliding. */
   @media (max-width: 40rem) {
-    /* Full container width, a bar you can actually see, and labels at the
-       site's 14px floor. The band was 12px text over an 8px bar at 390px. */
-    .rng { width: 100%; }
-    .rng__track { height: 14px; }
+    /* NO SHARED AXIS ON A PHONE, SO NO BARS. At 390px the axis has about
+       300px to carry a range that runs from nothing to twenty thousand, and
+       without an axis every bar is the same length and says nothing. The
+       label and the price stay, as a two-column list, and the two markers
+       become one line of text. The desktop chart is untouched. */
+    .rng { width: 100%; grid-template-columns: minmax(0, 1fr) fit-content(62%); gap: 0.55rem 1rem; }
     .rng__l, .rng__v, .rng__ml, .rng__tick { font-size: var(--label); }
-    /* ONE COLUMN. A value like "£595 and £995 add-ons; bundle from £1,990"
-       does not wrap, so as its own column it sets a floor on the grid's width
-       and pushes the page sideways at 320px. Stacked — label, bar, value — it
-       cannot, and the reading order is the same. */
-    .rng { grid-template-columns: minmax(0, 1fr); row-gap: 0.3rem; }
-    .rng__l, .rng__track, .rng__v { grid-column: 1; }
-    .rng__v { white-space: normal; margin-bottom: 0.35rem; }
-    .rng__row--axis .rng__v, .rng__row--marks .rng__v { display: none; }
-
-    /* NO SHARED AXIS ON A PHONE, SO NO POSITIONS ON IT.
-       At 390px the axis has about 300px to carry a range that runs from
-       nothing to twenty thousand, which puts four tiers into the first
-       third of it and two plan markers on top of each other. Without the
-       axis a part-filled track says nothing, so each band becomes a plain
-       full-width bar with its name above it and its figure below — a list
-       rather than a chart — and the two markers become one line of text
-       built from the same elements. Nothing is added to the markup for
-       this except the unit word; the desktop chart is untouched. */
-    .rng__band { left: 0 !important; right: 0 !important; }
-    .rng__band--open { -webkit-mask-image: none; mask-image: none; border-radius: 999px; }
+    .rng__track:not(.rng__track--marks) { display: none; }
+    .rng__v { white-space: normal; text-align: right; }
+    .rng__row--marks .rng__v { display: none; }
     .rng__row--axis { display: none; }
 
-    .rng__row--marks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; margin-top: 0.9rem; }
+    .rng__row--marks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; margin-top: 0.9rem; }
     .rng__l--mark { margin: 0; }
     .rng__l--mark::after { content: ':'; }
     .rng__track--marks { position: static; display: contents; }

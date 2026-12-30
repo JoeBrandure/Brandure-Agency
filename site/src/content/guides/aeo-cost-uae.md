@@ -61,6 +61,10 @@ Table: Brandure's UAE prices in AED (excludes 5% VAT)
 2. **Whether third-party work is included.** Most of what AI engines cite comes from directories, reviews, ranked lists, press and Reddit. Placements there cost more.
 3. **Languages.** Each language behaves like a separate market in AI answers.
 
+## How much does AEO cost for a small UAE business?
+
+Below about AED 5,000 a month, expect monitoring plus SEO hygiene rather than active work to change what AI says about you. That can be the right choice for a small local business in a quiet category. If competitors are already being named in ChatGPT, Google AI Overviews or Perplexity answers for your services, you'll usually need third-party citation work too, and that's what pushes programmes into the AED 6,000–15,000 band.
+
 ## How do setup fees and monthly fees compare before you sign?
 
 Schema, crawler access and entity fixes are mostly one-off work. Ask for a baseline, per-engine reporting, and what happens if visibility hasn't moved by day 90.

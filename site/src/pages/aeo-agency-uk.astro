@@ -90,13 +90,9 @@ const FAQS = [
     a: 'SEO gets you ranked on Google. AEO gets you named inside AI answers. Most of the groundwork overlaps, so every Brandure plan includes both.',
   },
   {
-    q: 'Which AI engines does Brandure track for UK businesses?',
-    a: 'ChatGPT, Google AI Overviews and Perplexity, each reported separately, because the same business can be named in one and missing from another.',
-  },
-  {
     /* Answers "are you actually in the UK" without claiming premises. */
     q: 'Do you need to be in the UK to work with Brandure?',
-    a: 'No. Tracking, citations, SEO and website work are all done remotely, and calls are on video.',
+    a: 'No. Brandure works with businesses anywhere in the UK, inside and outside London. Tracking, citations, SEO and website work are all done remotely, and calls are on video.',
   },
   {
     /* Mirrors the comparison table above, so the answer and the table cannot
@@ -106,20 +102,8 @@ const FAQS = [
     link: { href: '/guides/aeo-agencies-uk', text: 'AEO agencies in the UK compared' },
   },
   {
-    q: 'What does an AEO, SEO and web design agency do for a UK business?',
-    a: 'It gets you named in AI answers and ranked on Google. Brandure measures where you appear, fixes your content and entity data, and earns third-party citations. Web design is added when the site needs it.',
-  },
-  {
-    q: 'Do you work with businesses outside London?',
-    a: 'Yes. Brandure works with businesses anywhere in the UK, entirely remotely.',
-  },
-  {
     q: 'What is in the monthly report?',
     a: 'Visibility, rankings and AI-referred traffic, engine by engine. Each report shows raw counts, the questions left unchanged beside those worked on, and the prompt list, market, date and run count.',
-  },
-  {
-    q: 'Can website work be added to a plan?',
-    a: `Yes, to a Core or Growth plan, from ${money(page.price!).gbp} per page excluding VAT.`,
   },
 ];
 
@@ -279,27 +263,15 @@ const faqSchema = {
         scales
         cards={[stat('93'), stat('47'), stat('4.4'), UK_LOCKETS_STAT]}
       />
+      <p class="center-row mt-2"><a class="textlink" href="/research">Read our research &rarr;</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap" data-reveal>
-      <div class="section-head">
-        <h2>Why AI search needs its own work</h2>
-        <p class="lede">
-          Each engine reads different sources: directories and listings for one, ranked lists and press for another.
-        </p>
-      </div>
-      <p class="center-row"><a class="textlink" href="/research">Read our research &rarr;</a></p>
-    </div>
-  </section>
-
-  <section class="section section--sunk">
-    <div class="wrap" data-reveal>
       {/* The choose-an-agency table. Prices are in the section that owns them. */}
       <div class="section-head">
         <h2>How to choose an AEO agency in the UK</h2>
-        
       </div>
       <div class="prose uk-col">
         <div class="table-scroll">
@@ -352,7 +324,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--sunk">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2>What we do for UK businesses</h2>

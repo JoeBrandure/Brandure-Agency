@@ -65,7 +65,7 @@ const FOREIGN_PRICE_PAGES = [
      the guide is about. Converting them would misreport what was surveyed. */
   { match: /^\/guides\//, why: 'market figures, quoted in the market currency' },
   { match: /^\/research\//, why: 'surveyed data: hotel rates and competitor pricing' },
-  { match: /^\/aeo-agency-dubai$/, why: 'AED by default and AED-only offers, by design' },
+  { match: /^\/aeo-agency-dubai$/, why: 'the local market range, and our prices quoted beside it, stay in AED' },
 ];
 
 /* Blocks that quote somebody else's figures, wherever they appear. A guide's

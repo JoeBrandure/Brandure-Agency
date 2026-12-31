@@ -30,7 +30,7 @@ import { SITE } from '../consts';
  * all three services and both markets — on the node whose job is to describe
  * one of those three. #service-seo and #service-web already carry their own,
  * so AEO was the only one borrowing a sentence written for something else.
- * SITE.description is now llms.txt's alone; this is the service.
+ * This is the service.
  */
 const SERVICE_DESCRIPTION =
   'AI search optimisation (AEO): getting a business named and cited in ChatGPT, Google AI Overviews and Perplexity, with each engine measured and reported separately.';

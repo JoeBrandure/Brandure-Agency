@@ -44,7 +44,7 @@ Table: AEO prices published by Dubai agencies, December 2026
 | SEO Tech Experts | SEO from AED 2,999 a month; AI Visibility (SEO + GEO) from AED 7,999 | Local SEO at the starting price; AI Visibility adds AI-prompt tracking ([SEO Tech Experts](https://www.seotechexperts.ae/)) |
 | Brandure | AED 6,500 a month (Core) or AED 12,000 (Growth), plus a one-off AED 3,500 setup | AI search (AEO) with SEO included, tracked separately across ChatGPT, Google AI Overviews and Perplexity; website builds available as an add-on ([Brandure pricing](/pricing)) |
 
-Brandure, an [AEO, SEO and web design agency in Dubai](/aeo-agency-dubai), wrote this guide.
+Brandure, an [AEO, SEO and web design agency based in the UAE](/aeo-agency-dubai), wrote this guide.
 
 Table: Brandure's UAE prices in AED (excludes 5% VAT)
 

@@ -108,8 +108,7 @@ const organizationSchema = {
   /* LOCALITY ONLY, no street address. Two PostalAddress entries — a Dubai
      locality and a UK one — came off on 2026-11-19 because they asserted
      offices that do not exist. A single locality went back on 2026-12-08:
-     "Dubai as our base" is visible copy on /about and /aeo-agency-dubai, so
-     the schema may say the same thing. There is still no street address
+     the site says it is based in the UAE, and this is the locality. There is still no street address
      anywhere on the site, and areaServed below remains the claim about where
      the work is sold. */
   address: {
@@ -254,12 +253,10 @@ const allSchemas = [
 ---
 
 <!doctype html>
-{/* data-cur is the build-time default. netlify/edge-functions/currency.ts
-    rewrites it per request from the visitor's country (or their stored
-    choice), so the right currency is in the markup before paint — no flash.
-    If the edge function is ever off, this default is what ships. USD since
-    2026-11: GCC gets AED and the UK gets pounds, and dollars are the more
-    useful figure for everyone else. */}
+{/* data-cur is the currency every page opens in: dollars, for everyone. A
+    choice made in the switch replaces it. netlify/edge-functions/currency.ts
+    stamps that choice in from the cookie, and the head script below applies it
+    from localStorage before first paint where the edge function has not. */}
 <html lang="en-GB" class="no-js" data-cur="usd">
   <head>
     <meta charset="utf-8" />
@@ -271,7 +268,16 @@ const allSchemas = [
         three figures to one. Its own attribute, not .no-js: that class is the
         motion layer's and is re-added when the motion layer fails, which has
         nothing to do with whether the currency switch works. */}
-    <script is:inline>document.documentElement.setAttribute('data-cur-js', '1');</script>
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        r.setAttribute('data-cur-js', '1');
+        try {
+          var c = localStorage.getItem('brandure_cur');
+          if (c === 'usd' || c === 'aed' || c === 'gbp') r.setAttribute('data-cur', c);
+        } catch (e) { /* site data blocked: the page stays in dollars */ }
+      })();
+    </script>
     <ThemeScript />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={interLatinUrl} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={manropeLatinUrl} />

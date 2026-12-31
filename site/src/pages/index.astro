@@ -7,6 +7,7 @@ import { SITE } from '../consts';
 import { allServiceSchemas } from '../lib/schema';
 import { PLANS, SETUP_FEE, ADDONS, TERM_AND_EXIT } from '../data/pricing';
 import Price from '../components/Price.astro';
+import CurrencySwitch from '../components/CurrencySwitch.astro';
 import { FAQS_HOME, STAGES } from '../data/content';
 import { HOME_STATS } from '../data/stats';
 import { PAGE_DESCRIPTIONS } from '../data/descriptions';
@@ -38,6 +39,21 @@ const SERVICES = [
   },
 ];
 
+/* The face of each plan here: who it is for and three bullets. The names and
+   prices come from data/pricing.ts, and each button opens the builder on
+   /pricing with that plan ticked. Without JavaScript the link still lands on
+   the builder. */
+const PLAN_FACE = {
+  core: {
+    for: 'For one category',
+    b: ['2 earned citation placements a month', 'Ongoing SEO for your priority pages', 'Monthly report'],
+  },
+  growth: {
+    for: 'For up to three categories',
+    b: ['4 earned citation placements a month', 'Ongoing SEO for your priority pages', 'Competitor displacement plan'],
+  },
+} as const;
+
 /* The two dated results, number first. Each figure is on the case study it
    links to; the shot comes from the same record that page uses. */
 const shot = (slug: string) => CASE_STUDIES.find((c) => c.slug === slug)!;
@@ -46,7 +62,7 @@ const PROOF = [
     ...shot('moneyvs'),
     n: 'Nearly 2×',
     d: 'MoneyVS’s share of AI answers, 2.9% to 5.4%, November to December 2026',
-    k: 'Our own site, UAE',
+    k: 'Our own site',
   },
   {
     ...shot('little-lockets-london'),
@@ -89,10 +105,10 @@ const faqSchema = {
     </div>
     <div class="wrap hero-grid">
       <div data-load class="is-in">
-        <h1 class="statement" data-split>Get named when your buyers ask AI.</h1>
+        <h1 class="statement" data-split>We get your business seen in AI search</h1>
         <p class="lede">
-          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
-          and UAE businesses.
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency. We
+          help ChatGPT, Google AI Overviews and Perplexity find, trust and name you.
         </p>
         <div class="hero-actions">
           <a class="btn" href="#report">Show me where I stand</a>
@@ -107,18 +123,18 @@ const faqSchema = {
     <div class="wrap">
       <StatsBand
         id="why-h"
-        heading="Buyers are asking AI. Is it naming you?"
+        heading="Why AI search matters now"
         cards={HOME_STATS}
         line="If AI doesn’t name you, you can lose the buyer without it ever showing in your reporting."
       />
     </div>
   </section>
 
-  <!-- 3. WHAT WE DO, then the plans that buy it. -->
+  <!-- 3. WHAT WE DO -->
   <section class="section" aria-labelledby="svc-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2 id="svc-h">AEO, SEO and web design, in one plan.</h2>
+        <h2 id="svc-h">AI search, backed by SEO and web design</h2>
       </div>
 
       <div class="svcs" data-stagger>
@@ -138,18 +154,32 @@ const faqSchema = {
           </div>
         ))}
       </div>
+    </div>
+  </section>
 
-      <p class="where">
-        <span>Working in the UK and Dubai:</span>
-        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
-        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
-        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
-        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
-      </p>
-
-      <div class="card plans">
-        <p class="plans__p"><strong><Price m={PLANS[0].monthly} all /></strong> a month (Core) or <strong><Price m={PLANS[1].monthly} all /></strong> a month (Growth)</p>
-        <p>Each plan has a one-off <Price m={SETUP_FEE.price} all /> AI search and SEO setup.</p>
+  <!-- 4. WHAT IT COSTS. The two prices a buyer needs, monthly and up front. -->
+  <section class="section section--sunk" id="pricing" aria-labelledby="cost-h">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <h2 id="cost-h">What it costs</h2>
+      </div>
+      <CurrencySwitch />
+      <div class="hplan">
+        {PLANS.map((p) => (
+          <article class:list={['pkg__c', p.key === 'growth' ? 'stages--violet' : 'stages--cobalt', 'hplan__c']}>
+            <h3 class="pkg__n">{p.name}</h3>
+            <p class="hplan__for">{PLAN_FACE[p.key].for}</p>
+            <p class="hplan__price"><span class="hplan__big"><Price m={p.monthly} all /></span> <span class="hplan__per">a month</span></p>
+            <p class="hplan__up"><strong>Up front: <Price m={SETUP_FEE.price} all /></strong> one-off setup</p>
+            <ul class="panel__check hplan__b">
+              {PLAN_FACE[p.key].b.map((b) => <li>{b}</li>)}
+            </ul>
+            <a class="btn hplan__cta" href={`/pricing?plan=${p.key}#builder`}>Start with {p.name}</a>
+          </article>
+        ))}
+      </div>
+      <div class="hplan__terms">
+        <p>Prices exclude VAT.</p>
         <p>{TERM_AND_EXIT}</p>
         <p>ChatGPT, Google AI Overviews and Perplexity are each tracked and reported separately every month.</p>
         <p><a class="textlink" href="/pricing">See full pricing &rarr;</a></p>
@@ -157,8 +187,8 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 4. PROOF -->
-  <section class="section section--sunk" aria-labelledby="cases-h">
+  <!-- 5. PROOF -->
+  <section class="section" aria-labelledby="cases-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="cases-h">Real results</h2>
@@ -182,8 +212,8 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 5. HOW IT WORKS. The stages come from the record /method reads. -->
-  <section class="section" aria-labelledby="scan-h">
+  <!-- 6. HOW IT WORKS. The stages come from the record /method reads. -->
+  <section class="section section--sunk" aria-labelledby="scan-h">
     <div class="wrap" data-reveal>
       <div class="section-head">
         <h2 id="scan-h">How it works</h2>
@@ -202,10 +232,10 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 6. TESTIMONIALS -->
+  <!-- 7. TESTIMONIALS -->
   <Testimonials picks={['Williams International', 'Little Lockets London']} />
 
-  <!-- 7. FAQ -->
+  <!-- 8. FAQ -->
   <section class="section section--sunk">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head">
@@ -243,9 +273,24 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
-  .plans { margin-top: clamp(1.75rem, 3vw, 2.5rem); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 0.6rem; justify-items: center; }
-  .plans p { margin: 0; max-width: 62ch; }
-  .plans__p { font-size: var(--h3); line-height: 1.35; }
+  /* Two equal cards on the .pkg__c shell /services uses. The monthly price is
+     the largest text on the card and the up-front price has a row of its own. */
+  .hplan { display: grid; gap: 1.25rem; max-width: 56rem; margin-inline: auto; }
+  @media (min-width: 46rem) { .hplan { grid-template-columns: 1fr 1fr; } }
+  .hplan__c { align-items: center; gap: 0.75rem; padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2rem); text-align: center; }
+  .hplan__c > * { margin: 0; }
+  .hplan__for { color: var(--muted); }
+  .hplan__price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.2rem 0.5rem; }
+  .hplan__big {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.5rem, 2rem + 2.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.03em;
+  }
+  .hplan__per { color: var(--muted); }
+  .hplan__up { width: 100%; padding: 0.75rem 0; border-block: 1px solid var(--border); font-size: 1.0625rem; }
+  .hplan__b { width: 100%; max-width: 21rem; text-align: left; }
+  .hplan__cta { margin-top: auto; }
+  .hplan__terms { display: grid; gap: 0.4rem; margin: 1.5rem auto 0; max-width: 62ch; text-align: center; font-size: var(--small); }
+  .hplan__terms p { margin: 0 auto; }
 
   /* The number is the headline, so it leads and the shot closes the card. */
   .hstat { display: flex; flex-direction: column; gap: 0.5rem; }

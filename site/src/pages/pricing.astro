@@ -34,7 +34,7 @@ import { PAGE_DESCRIPTIONS } from '../data/descriptions';
 /* The last time the words or figures on this page changed. Drives the visible
    "Prices updated" line and the WebPage's dateModified, so the two agree. Not
    a build date: change it when the content changes. */
-const UPDATED = '2026-12-30';
+const UPDATED = '2026-12-31';
 
 const offerId = (k: string) => `${SITE.url}/pricing#offer-${k}`;
 
@@ -104,19 +104,19 @@ const catalogSchema = {
       name: p.name,
       description: p.includes,
       url: `${SITE.url}/pricing`,
-      /* All three currencies. The top-level price stays AED for consumers
-         that read only that; the UnitPriceSpecifications carry the real set.
+      /* All three currencies. The top-level price is in dollars, the currency
+         the page opens in, for consumers that read only that; the UnitPriceSpecifications carry the real set.
          Each is a fixed, rounded price, not a conversion of the others — a
          consumer that treats them as an exchange rate will be wrong, which is
          why they are published as separate specifications rather than one
          price plus a rate. */
-      priceCurrency: 'AED',
-      price: p.monthly.aed,
+      priceCurrency: 'USD',
+      price: p.monthly.usd,
       seller: { '@id': `${SITE.url}/#organization` },
       priceSpecification: [
+        { '@type': 'UnitPriceSpecification', price: p.monthly.usd, priceCurrency: 'USD', unitText: 'MONTH' },
         { '@type': 'UnitPriceSpecification', price: p.monthly.aed, priceCurrency: 'AED', unitText: 'MONTH' },
         { '@type': 'UnitPriceSpecification', price: p.monthly.gbp, priceCurrency: 'GBP', unitText: 'MONTH' },
-        { '@type': 'UnitPriceSpecification', price: p.monthly.usd, priceCurrency: 'USD', unitText: 'MONTH' },
       ],
     })),
     {
@@ -125,13 +125,13 @@ const catalogSchema = {
       name: SETUP_FEE.name,
       description: SETUP_FEE.d,
       url: `${SITE.url}/pricing`,
-      priceCurrency: 'AED',
-      price: SETUP_FEE.price.aed,
+      priceCurrency: 'USD',
+      price: SETUP_FEE.price.usd,
       seller: { '@id': `${SITE.url}/#organization` },
       priceSpecification: [
+        { '@type': 'UnitPriceSpecification', price: SETUP_FEE.price.usd, priceCurrency: 'USD' },
         { '@type': 'UnitPriceSpecification', price: SETUP_FEE.price.aed, priceCurrency: 'AED' },
         { '@type': 'UnitPriceSpecification', price: SETUP_FEE.price.gbp, priceCurrency: 'GBP' },
-        { '@type': 'UnitPriceSpecification', price: SETUP_FEE.price.usd, priceCurrency: 'USD' },
       ],
     },
     ...ADDONS.filter((a) => a.price).map((a) => ({
@@ -140,13 +140,13 @@ const catalogSchema = {
       name: a.label,
       description: a.notes,
       url: `${SITE.url}/pricing`,
-      priceCurrency: 'AED',
-      price: a.price.aed,
+      priceCurrency: 'USD',
+      price: a.price.usd,
       seller: { '@id': `${SITE.url}/#organization` },
       priceSpecification: [
+        { '@type': 'UnitPriceSpecification', price: a.price.usd, priceCurrency: 'USD', ...(a.perPage ? { unitText: 'PAGE' } : {}) },
         { '@type': 'UnitPriceSpecification', price: a.price.aed, priceCurrency: 'AED', ...(a.perPage ? { unitText: 'PAGE' } : {}) },
         { '@type': 'UnitPriceSpecification', price: a.price.gbp, priceCurrency: 'GBP', ...(a.perPage ? { unitText: 'PAGE' } : {}) },
-        { '@type': 'UnitPriceSpecification', price: a.price.usd, priceCurrency: 'USD', ...(a.perPage ? { unitText: 'PAGE' } : {}) },
       ],
     })),
   ],
@@ -160,7 +160,7 @@ const faqSchema = {
   mainEntity: PRICING_FAQS.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: faqText(f, 'gbpFirst') },
+    acceptedAnswer: { '@type': 'Answer', text: faqText(f) },
   })),
 };
 ---
@@ -179,7 +179,7 @@ const faqSchema = {
     <div class="wrap" data-load>
       <h1 class="statement statement--sub" data-split>AEO, SEO and web design pricing</h1>
       <p class="lede">
-        Two monthly plans and a one-off setup, priced in pounds, dirhams and dollars.
+        Two monthly plans and a one-off setup, priced in dollars, dirhams and pounds.
       </p>
       <CurrencySwitch />
     </div>
@@ -189,10 +189,9 @@ const faqSchema = {
   <section class="section section--tight" aria-labelledby="cost-h">
     <div class="wrap-narrow" data-reveal>
       <div class="section-head pr-answer">
-        <h2 id="cost-h">How much does an AEO agency cost in the UK and UAE?</h2>
+        <h2 id="cost-h">How much does an AEO agency cost?</h2>
         <p class="lede">
-          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
-          and UAE businesses. It charges <Price m={core.monthly} /> a month ({core.name}) or
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency. It charges <Price m={core.monthly} /> a month ({core.name}) or
           {' '}<Price m={growth.monthly} /> a month ({growth.name}), plus a one-off
           {' '}<Price m={SETUP_FEE.price} /> AI search and SEO setup.
         </p>
@@ -305,13 +304,6 @@ const faqSchema = {
       <p class="note-sm pr-date">
         Price list updated <time datetime={UPDATED}>{updatedHuman}</time>. Each
         currency has its own fixed price.
-      </p>
-      <p class="where">
-        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>
-        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a>
-        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
-        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
-        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
       </p>
     </div>
   </section>

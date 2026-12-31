@@ -80,7 +80,9 @@ A structured AI visibility audit is a good starting point: it identifies the gap
 
 Dedicated AI visibility trackers run from about US$29 a month to US$500 or more, with most between about US$190 and US$300 for 100 to 150 tracked prompts ([GTM8020, October 2026](https://www.gtm8020.com/blog/ai-visibility-tool-pricing)). SEO suites that add AI tracking start from roughly US$99 to US$199 a month.
 
-Agency programmes cost more because they include the work that moves the numbers. Brandure's Core plan is <span class="cur-aed">AED 6,500</span><span class="cur-gbp">£1,400</span><span class="cur-usd">$1,800</span> a month. For typical agency pricing across each market, see [how much AEO costs in the UAE](/guides/aeo-cost-uae) and [how much AEO costs in the UK](/guides/aeo-cost-uk).
+<div data-currency-switch></div>
+
+Agency programmes cost more because they include the work that moves the numbers. Brandure's Core plan is <span class="cur-usd">$1,800</span><span class="cur-sep"> / </span><span class="cur-aed">AED 6,500</span><span class="cur-sep"> / </span><span class="cur-gbp">£1,400</span> a month. For typical agency pricing across each market, see [how much AEO costs in the UAE](/guides/aeo-cost-uae) and [how much AEO costs in the UK](/guides/aeo-cost-uk).
 
 ## How to benchmark AI visibility
 

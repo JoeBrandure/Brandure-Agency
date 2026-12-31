@@ -2736,6 +2736,8 @@ input:focus-visible, select:focus-visible { border-color: var(--focus); }
    website-work cards). Nothing is ever removed from the page, so a crawler
    reads every figure whatever a visitor has selected. */
 .cur-aed, .cur-gbp, .cur-usd, .cur-sep { display: none; }
+/* "AED 12,000" is one thing: the code and the number never part. */
+.cur-aed, .cur-gbp, .cur-usd { white-space: nowrap; }
 html[data-cur='aed'] .cur-aed { display: inline; }
 html[data-cur='gbp'] .cur-gbp { display: inline; }
 html[data-cur='usd'] .cur-usd { display: inline; }
@@ -2744,7 +2746,7 @@ html:not([data-cur]) .cur-usd { display: inline; }
 
 /* ---------- Price.astro, all-currencies variant ----------
    A single price that does not depend on the switch working. A reader with no
-   JS gets "AED 6,500 / £1,400 / $1,800", because without the switch there is
+   JS gets "$1,800 / AED 6,500 / £1,400", because without the switch there is
    no way for them to ask for the others. Once JS confirms the switch can run
    — data-cur-js, set in the head so this is decided before first paint and
    never reflows — it follows the chosen currency like everything else

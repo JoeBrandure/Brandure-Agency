@@ -13,8 +13,9 @@
  */
 export type Money = { aed: number; gbp: number; usd: number };
 
-/** The three currencies, in the order they are always written and offered. */
-export const CURRENCIES = ['aed', 'gbp', 'usd'] as const;
+/** The three currencies, in the order they are always written and offered:
+ *  dollars first, on every page and for every visitor. */
+export const CURRENCIES = ['usd', 'aed', 'gbp'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
 export const money = (m: Money) => ({
@@ -22,9 +23,7 @@ export const money = (m: Money) => ({
   gbp: `£${m.gbp.toLocaleString('en-GB')}`,
   usd: `$${m.usd.toLocaleString('en-GB')}`,
   /** The form every crawler and AI assistant should be able to quote. */
-  both: `AED ${m.aed.toLocaleString('en-GB')} / £${m.gbp.toLocaleString('en-GB')} / $${m.usd.toLocaleString('en-GB')}`,
-  /** The same three, pounds first, for the pages that lead with pounds. */
-  gbpFirst: `£${m.gbp.toLocaleString('en-GB')} / AED ${m.aed.toLocaleString('en-GB')} / $${m.usd.toLocaleString('en-GB')}`,
+  all: `$${m.usd.toLocaleString('en-GB')} / AED ${m.aed.toLocaleString('en-GB')} / £${m.gbp.toLocaleString('en-GB')}`,
 });
 
 /**
@@ -162,7 +161,7 @@ export const EXAMPLES = [
 export const TERM_AND_EXIT =
   'Six-month initial term with a 90-day review — if your citation share hasn’t moved against your baseline by day 90, you can end the engagement.';
 
-export const VAT_TERMS = `Prices exclude VAT (UAE 5%, UK 20%). ${TERM_AND_EXIT}`;
+export const VAT_TERMS = `Prices exclude VAT. ${TERM_AND_EXIT}`;
 
 /** 5 or more single pages costs more than the up-to-10 rebuild, so the builder
  *  says so rather than letting someone overpay by not noticing. */
@@ -174,16 +173,15 @@ export const PRICING_FAQS = [
        than written out, so it cannot quote a price this file has stopped
        charging. First, because it is the summary someone lands on from a
        search; the three after it take its parts one at a time. */
-    q: 'How much does an AEO agency cost in the UK and UAE?',
-    a: 'Brandure charges {0} a month for Core or {1} a month for Growth, each plus a one-off {2} AI search and SEO setup. For Dubai and the wider UAE, see our {link}. For typical market ranges, see {link2} and {link3}.',
+    q: 'How much does an AEO agency cost?',
+    a: 'Brandure charges {0} a month for Core or {1} a month for Growth, each plus a one-off {2} AI search and SEO setup. For typical market ranges, see {link} and {link2}.',
     money: [
       { aed: 6500, gbp: 1400, usd: 1800 },
       { aed: 12000, gbp: 2600, usd: 3300 },
       { aed: 3500, gbp: 750, usd: 950 },
     ],
-    link: { href: '/aeo-agency-dubai', text: 'AEO agency in Dubai' },
-    link2: { href: '/guides/aeo-cost-uk', text: 'how much AEO costs in the UK' },
-    link3: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
+    link: { href: '/guides/aeo-cost-uk', text: 'how much AEO costs in the UK' },
+    link2: { href: '/guides/aeo-cost-uae', text: 'how much AEO costs in the UAE' },
   },
   {
     q: 'Is there a setup fee?',
@@ -208,7 +206,7 @@ export const PRICING_FAQS = [
   },
   {
     q: 'Do prices include VAT?',
-    a: 'No. UAE prices exclude 5% VAT and UK prices exclude 20% VAT.',
+    a: 'No. All prices exclude VAT.',
   },
 ] as const;
 
@@ -252,21 +250,10 @@ export const WEB_FAQS = [
 ] as const;
 
 /**
- * The geographic defaults. GCC sees AED, the UK sees pounds, everyone else
- * sees dollars — dollars rather than pounds, because a reader in Germany or
- * Singapore has no more use for a GBP figure than a USD one, and USD is the
- * currency they are most likely to be able to price against. Read by the edge
- * function and repeated nowhere else.
- */
-export const AED_COUNTRIES = ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'] as const;
-export const GBP_COUNTRIES = ['GB'] as const;
-export const DEFAULT_CURRENCY = 'usd' as const;
-
-/**
  * An FAQ answer as plain text, with every {n} slot filled with all three
  * currencies. Used for the FAQPage schema and anywhere an answer has to be a
  * string; the page itself renders the same answer through Price so it follows
- * the switch. `order` is the order Price writes the figures in on that page.
+ * the switch. The figures come in the order Price writes them: $, AED, £.
  */
 export const faqText = (f: {
   a: string;
@@ -274,9 +261,9 @@ export const faqText = (f: {
   link?: { href: string; text: string };
   link2?: { href: string; text: string };
   link3?: { href: string; text: string };
-}, order: 'both' | 'gbpFirst' = 'both') => {
+}) => {
   let out = f.money
-    ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)])[order])
+    ? f.a.replace(/\{(\d+)\}/g, (_, i) => money(f.money![Number(i)]).all)
     : f.a;
   /* The link flattens to its anchor text: that is what a reader sees once the
      <a> is stripped, so the schema answer stays the visible answer. */

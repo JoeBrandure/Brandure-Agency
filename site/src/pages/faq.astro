@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReportForm from '../components/ReportForm.astro';
+import CurrencySwitch from '../components/CurrencySwitch.astro';
 import Price from '../components/Price.astro';
 import { FAQS } from '../data/content';
 import { PLANS } from '../data/pricing';
@@ -54,6 +55,7 @@ const faqSchema = {
   <section class="section section--tight" aria-labelledby="quick-h">
     <div class="wrap" data-reveal>
       <h2 id="quick-h" class="sr-only">The short answers</h2>
+      <CurrencySwitch />
       <ul class="fq-tiles">
         <li class="fq-tiles__t">Plans from <Price m={core.monthly} /> a month</li>
         <li class="fq-tiles__t">Setup in 10 working days</li>
@@ -94,8 +96,6 @@ const faqSchema = {
       </div>
       <p class="where">
         <a class="textlink" href="/pricing">AEO, SEO and web design pricing</a>
-        <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
-        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
       </p>
     </div>
   </section>

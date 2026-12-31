@@ -178,7 +178,7 @@ const monthly0 = money(PLANS[0].monthly);
 
           <p class="note-sm pbx__terms">Prices exclude VAT.</p>
           <p class="pbx__cta"><a class="btn" id="pb-cta" href="/services#book">Book a call with this plan</a></p>
-          <p class="note-sm pbx__nojs">See the full price list below for every figure in AED, pounds and dollars.</p>
+          <p class="note-sm pbx__nojs">See the full price list below for every figure in dollars, AED and pounds.</p>
         </div>
       </aside>
     </form>
@@ -199,7 +199,7 @@ const monthly0 = money(PLANS[0].monthly);
        which meant adding dollars would have meant touching all of it and
        getting one line wrong would have been a quiet mispricing. Currencies
        are a list now: adding a fourth means adding it to CUR and fmt. */
-    var CUR = ['aed', 'gbp', 'usd'];
+    var CUR = ['usd', 'aed', 'gbp'];
     var fmt = {
       aed: function (n) { return 'AED ' + n.toLocaleString('en-GB'); },
       gbp: function (n) { return '£' + n.toLocaleString('en-GB'); },
@@ -446,6 +446,14 @@ const monthly0 = money(PLANS[0].monthly);
         { rootMargin: '0px 0px -10% 0px' },
       ).observe(sec);
     }
+
+    /* A link can arrive with a plan already chosen: /pricing?plan=growth#builder,
+       from the two plan cards on the home page. It ticks that radio and
+       nothing else. An unknown value leaves the default, Core. */
+    var want = new URLSearchParams(location.search).get('plan');
+    [].forEach.call(form.querySelectorAll('input[name="plan"]'), function (r) {
+      if (r.value === want) r.checked = true;
+    });
 
     render();
   })();

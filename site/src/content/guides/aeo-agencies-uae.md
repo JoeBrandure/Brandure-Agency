@@ -11,7 +11,7 @@ researchDate: 2026-10-30
 date: 2026-10-31
 updated: 2026-12-29
 ---
-**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes on its own site or what independent write-ups report, with sources linked. Brandure is an AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses; see our [AEO agency in Dubai](/aeo-agency-dubai) page.
+**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes on its own site or what independent write-ups report, with sources linked. Brandure is a remote AI search optimisation (AEO), SEO and web design agency; see our [AEO agency in Dubai](/aeo-agency-dubai) page.
 
 **The short answer:** most Dubai agencies selling AI search add it to an SEO retainer.
 
@@ -90,7 +90,7 @@ Brandure figures last checked: 29 Dec 2026.
 - **If you need Arabic and English:** ask specifically how they handle each language, because AI engines treat them as separate markets (Arab SEO, AIIMS Group).
 - **If AI engines are recommending competitors and you need that changed:** a specialist that reports each engine separately and earns third-party citations. That's the gap Brandure was set up for.
 
-Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk). For our own plans, see our [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai) page.
+Whoever you speak to, ask for a baseline of your current AI visibility on named questions before you sign. Our [free AI visibility report](/#report) does this across ChatGPT, Google AI Overviews and Perplexity, and [how to choose an AEO agency](/guides/how-to-choose-an-aeo-agency) has the full checklist. For prices, see [how much AEO costs in the UAE](/guides/aeo-cost-uae). If you are buying for the UK as well, the same comparison for [AEO agencies serving the UK](/guides/aeo-agencies-uk) is published separately. Typical UK prices are in [how much AEO costs in the UK](/guides/aeo-cost-uk). For our own plans, see our [AEO, SEO and web design agency based in the UAE](/aeo-agency-dubai) page.
 
 ## Frequently asked questions
 

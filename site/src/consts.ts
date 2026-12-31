@@ -1,6 +1,6 @@
 /** The identity sentence. See the note on SITE.identityLine. */
 const IDENTITY =
-  'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses, founded by Joe Hickman.';
+  'Brandure is a remote AI search optimisation (AEO), SEO and web design agency.';
 
 export const SITE = {
   name: 'Brandure',
@@ -83,18 +83,14 @@ export const SITE = {
      Set to null to fall back to promising times by email; nothing else needs
      changing either way. */
   bookingUrl: 'https://calendly.com/joe-brandure/15min' as string | null,
-  /** THE AGENCY IN ONE LINE, FOR llms.txt AND NOTHING ELSE. It also fed the
-   *  #service Service node until 2026-11-23, which is why it had to describe
-   *  one service and three at once; that node has its own description now, so
-   *  this sentence is free to be about the agency. Check the consumers before
-   *  reusing it — a sentence read in two places has to suit both. */
-  description:
-    'Brandure is a remote AI search agency: AI search optimisation (AEO), SEO and web design, for businesses in the UK and the UAE.',
-
   /**
    * WHO WE ARE, IN ONE SENTENCE. Used as the Organization node's
    * disambiguatingDescription, as the footer line, as the "What is Brandure?"
    * answer and in llms.txt, so every one of them says the same thing.
+   *
+   * It names no market. The site sells to the UK and the UAE and does not
+   * need to say so in a sentence about who we are (Joe, 2026-12-31). The two
+   * local pages carry their own versions, and areaServed carries the claim.
    *
    * NOTHING HERE DENIES ANYTHING. Searchable Task 22 (12 November, 160
    * branded answers) found Google AI Overviews naming us first in 0 of 6 runs
@@ -115,11 +111,10 @@ export const SITE = {
    *  the schema and the visible line cannot say different things. */
   disambiguatingDescription: IDENTITY,
 
-  /* The Organization node's own description. Separate from SITE.description,
-     which is the site's meta description and says more than a knowledge
-     panel needs. */
+  /* The Organization node's own description. It opens on the
+     identity sentence and adds what the work gets a business. */
   orgDescription:
-    'Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses. Brandure gets businesses named and cited in the answers ChatGPT, Google AI Overviews and Perplexity give their buyers. Founded by Joe Hickman.',
+    'Brandure is a remote AI search optimisation (AEO), SEO and web design agency. Brandure gets businesses named and cited in the answers ChatGPT, Google AI Overviews and Perplexity give their buyers. Founded by Joe Hickman.',
 
   /* THE LOGO, NOT THE SHARE IMAGE. This was /og/default.png, which is the
      1200×630 Open Graph card — a social banner standing in for a logo, which
@@ -155,7 +150,7 @@ export const POSTHOG = {
  * THE PRIMARY NAV, grouped.
  *
  * Nine flat links had reached the point where they wrapped to three rows on a
- * phone and the header ate 153px of a 320px screen. Four groups and two direct
+ * phone and the header ate 153px of a 320px screen. Three groups and two direct
  * links fit one row to 1,100px and two below it.
  *
  * Every child link is in the HTML on every page: the groups are native
@@ -170,13 +165,6 @@ export const NAV = [
       { href: '/services#ai-search', label: 'AEO' },
       { href: '/services#seo', label: 'SEO' },
       { href: '/ai-ready-websites', label: 'Web design' },
-    ],
-  },
-  {
-    label: 'Markets',
-    items: [
-      { href: '/aeo-agency-uk', label: 'AEO agency UK' },
-      { href: '/aeo-agency-dubai', label: 'AEO agency Dubai' },
     ],
   },
   {

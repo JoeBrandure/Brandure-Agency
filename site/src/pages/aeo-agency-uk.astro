@@ -39,7 +39,9 @@ import Range from '../components/viz/Range.astro';
  * GBP-only duplicate here would add a second, thinner description of the same
  * offers for a consumer to reconcile.
  *
- * DEFAULTS TO GBP, the mirror of Dubai defaulting to AED. Prices render from
+ * OPENS IN DOLLARS, like every page, with the switch above the plan cards.
+ * The market range, the chart and the cost answer stay in pounds: they only
+ * compare in one currency. Prices render from
  * src/data/pricing.ts, so this page cannot quote a figure /pricing does not.
  */
 const url = `${SITE.url}/aeo-agency-uk`;
@@ -196,26 +198,6 @@ const faqSchema = {
   description={pageDescription}
   schemas={[webPageSchema, breadcrumbSchema, ukServiceSchema, faqSchema]}
 >
-  <script is:inline>
-    /* GBP is this page's default, the mirror of AED on /aeo-agency-dubai. A
-       visitor who has already chosen a currency keeps it — a default must not
-       overrule a choice, so every one of the three stored values is honoured
-       and only an unset preference falls through to pounds.
-
-       IT HAS TO RUN BEFORE CurrencySwitch, which reads data-cur to decide
-       which button to press. At the end of the body it would set the prices
-       after the switch had already marked a different button, and the page
-       would show one currency beside a control claiming another. */
-    (function () {
-      var root = document.documentElement;
-      var stored = null;
-      try { stored = localStorage.getItem('brandure_cur'); } catch (e) { /* no choice stored */ }
-      if (stored !== 'aed' && stored !== 'gbp' && stored !== 'usd') {
-        root.setAttribute('data-cur', 'gbp');
-      }
-    })();
-  </script>
-
   {/* B-1: the hero gains a right-hand panel. The H1, the description line and
       the two buttons are the ones that were here. */}
   <HeroPanel crumb="AEO agency in the UK" heading="AEO agency in the UK">

@@ -77,7 +77,7 @@ const squash = (s) => s.replace(/\s+/g, ' ').trim();
  * A price is emitted as three spans, one per currency, and the CSS shows
  * whichever the visitor has chosen. The schema cannot do that — a consumer
  * reading it gets one string — so it carries all three, slash-separated:
- * "AED 600 / £130 / $165". No single rendering of the page ever says that.
+ * "$165 / AED 600 / £130". No single rendering of the page ever says that.
  *
  * Rather than exempt those answers from the check, which would stop the rest
  * of the sentence being checked at all, the three spans are joined here the

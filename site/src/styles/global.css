@@ -3316,7 +3316,13 @@ html:not([data-cur]) .cur-block--usd { display: block; }
 .navmob__cta { display: none; }
 @media (max-width: 29.99rem) {
   .header-cta { display: none !important; }
-  .nav-toggle:checked ~ .site-nav .navmob__cta { display: inline-flex; margin-top: 0.6rem; justify-self: start; }
+  /* It is a button that lives inside the nav, so the nav's own link colour and
+     padding are put back to the button's. --btn-fg is what the header button
+     uses: white in light mode, near-black on the lighter blue of dark mode. */
+  .nav-toggle:checked ~ .site-nav .navmob__cta {
+    display: inline-flex; margin-top: 0.6rem; justify-self: center;
+    color: var(--btn-fg); padding: 0.72rem 1.4rem;
+  }
 }
 
 /* =========================================================================

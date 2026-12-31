@@ -156,13 +156,7 @@ function gitLastmod(fileFromRepoRoot) {
    time; contentDate = the time of the last real content change. A later commit
    takes precedence automatically. Remove an entry once it is superseded. */
 /** @type {Record<string, { ignoredThrough: string, contentDate: string }>} */
-const LASTMOD_NON_CONTENT = {
-  // 9bcd3ef added a publisher and a short breadcrumb name to the markup only.
-  '/privacy': {
-    ignoredThrough: '2026-12-29T22:08:49Z',
-    contentDate: '2026-12-29T18:39:09Z',
-  },
-};
+const LASTMOD_NON_CONTENT = {};
 
 /* The file each URL is actually built from. Guides and research pieces map to
    their Markdown, never to [slug].astro: the template is older than the
@@ -178,7 +172,11 @@ const PAGE_SOURCES = {
   '/aeo-agency-dubai': ['site/src/pages/aeo-agency-dubai.astro'],
   '/aeo-agency-uk': ['site/src/pages/aeo-agency-uk.astro'],
   '/ai-ready-websites': ['site/src/pages/ai-ready-websites.astro'],
+  '/contact': ['site/src/pages/contact.astro'],
   '/faq': ['site/src/pages/faq.astro', 'site/src/data/content.ts'],
+  /* The two cost guides open on a paragraph that lives in a component. */
+  '/guides/aeo-cost-uae': ['site/src/content/guides/aeo-cost-uae.md', 'site/src/components/article/AnswerFirst.astro'],
+  '/guides/aeo-cost-uk': ['site/src/content/guides/aeo-cost-uk.md', 'site/src/components/article/AnswerFirst.astro'],
   '/guides': ['site/src/pages/guides/index.astro'],
   '/method': ['site/src/pages/method.astro'],
   '/pricing': ['site/src/pages/pricing.astro', 'site/src/data/pricing.ts'],

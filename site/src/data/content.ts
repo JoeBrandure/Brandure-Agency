@@ -233,7 +233,7 @@ export const FAQS = [
  */
 const HOME_ANSWERS: Record<string, string> = {
   'What is Brandure?':
-    'Brandure gets businesses named in AI answers and ranked on Google, and builds websites both can read. It was founded by Joe Hickman and is based in Dubai.',
+    'Brandure gets businesses named in AI answers and ranked on Google, and builds websites both can read. It was founded by Joe Hickman and is based in the UAE.',
   'What is answer engine optimisation?':
     'Getting your brand named and recommended inside the answers ChatGPT, Google AI Overviews and Perplexity give. A search engine hands your buyer a list of options; an answer engine hands them a decision.',
   'How is this different from SEO?':
@@ -296,7 +296,7 @@ export const PACKAGES = [
        drawing a contrast against a tier that no longer makes the claim, and
        left English as the only language promise on the site. Category count
        is the real difference between the two tiers, so that is all it says. */
-    honest: 'One category, English, UK or UAE.',
+    honest: 'One category, in English.',
     teaser: [
       'ChatGPT, Google AI Overviews and Perplexity, each tracked separately',
       '2 earned citation placements a month',
@@ -538,8 +538,8 @@ export const SERVICE_FAQS = [
   {
     q: 'How much does it cost?',
     a:
-      `Core is ${money(core.monthly).both} a month and Growth is ${money(growth.monthly).both}, ` +
-      `plus a one-off setup of ${money(SETUP_FEE.price).both}.`,
+      `Core is ${money(core.monthly).all} a month and Growth is ${money(growth.monthly).all}, ` +
+      `plus a one-off setup of ${money(SETUP_FEE.price).all}.`,
   },
   {
     q: 'What happens before we sign anything?',

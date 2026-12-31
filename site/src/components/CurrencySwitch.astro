@@ -1,27 +1,26 @@
 ---
 /**
- * AED / £ override.
+ * $ / AED / £.
  *
- * The default comes from the edge function, which stamps data-cur on <html>
- * from the visitor's country. This lets them disagree with it, and remembers
- * that they did.
+ * Every page opens in dollars, for every visitor, wherever they are. This is
+ * the only thing that changes that: a choice made here is remembered and
+ * applied on every page after it. BaseLayout reads it back before first paint
+ * and the edge function stamps it into the HTML from the cookie.
  *
- * It changes which currency the PLAN CARDS and the BUILDER lead with. It never
- * hides a price: the static price tables print both currencies in every state,
- * so a reader with JS off, or a crawler, sees the whole list either way.
+ * It changes which currency a price is SHOWN in. All three stay in the markup,
+ * so a crawler, or a reader with JS off, still has every figure.
  *
- * DESIGN DECISION FLAGGED FOR JOE: a two-button segmented control, built from
- * the existing .btn--ghost styling and the token palette, sitting above the
- * plan cards. Nothing in the design system covers a toggle of this kind, so
- * this is the most conservative thing that fits rather than a new pattern.
+ * Prices written beside a local market range (the cost and agency guides, and
+ * the cost answer and chart on the two local pages) stay in that market's
+ * currency and do not follow this.
  */
 ---
 <div class="cur" role="group" aria-label="Show prices in">
   <span class="cur__l" id="cur-label">Show prices in</span>
   <div class="cur__set">
+    <button type="button" class="cur__b" data-cur-set="usd" aria-pressed="false">$</button>
     <button type="button" class="cur__b" data-cur-set="aed" aria-pressed="false">AED</button>
     <button type="button" class="cur__b" data-cur-set="gbp" aria-pressed="false">&pound;</button>
-    <button type="button" class="cur__b" data-cur-set="usd" aria-pressed="false">$</button>
   </div>
 </div>
 
@@ -45,7 +44,7 @@
      reader with JS off never sees a control that does nothing. Deliberately
      NOT keyed off .no-js: ThemeScript re-adds that class when the motion layer
      fails to signal, which would hide a working switch. The prices are on the
-     page in both currencies either way. */
+     page in all three currencies either way. */
   .cur:not([data-ready]) { display: none; }
 </style>
 
@@ -64,12 +63,12 @@
       }
     }
 
-    /* A stored choice is authoritative over the edge function's guess. Reading
-       localStorage throws in a private window or with site data blocked, so a
-       failure just leaves the geographic default in place. */
+    /* A stored choice is authoritative. Reading localStorage throws in a
+       private window or with site data blocked, so a failure just leaves
+       whatever the HTML arrived with. */
     var OK = { aed: 1, gbp: 1, usd: 1 };
     var stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) { /* geo default stands */ }
+    try { stored = localStorage.getItem(KEY); } catch (e) { /* the page's own currency stands */ }
     mark(OK[stored] ? stored : root.getAttribute('data-cur') || 'usd');
 
     document.addEventListener('click', function (e) {

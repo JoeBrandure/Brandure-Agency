@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import KeyVisual from '../../components/article/KeyVisual.astro';
 import AnswerFirst from '../../components/article/AnswerFirst.astro';
+import CurrencySwitch from '../../components/CurrencySwitch.astro';
 import { RELATED } from '../../data/related';
 
 /* The route param comes from front matter, not from the filename, because the
@@ -25,8 +26,25 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content } = await render(guide);
 const path = `/guides/${guide.data.slug}`;
+
+/* A guide that quotes a plan price needs the currency switch beside it, and
+   markdown cannot render a component. The guide marks the spot with an empty
+   <div data-currency-switch>, and the rendered HTML is split there. Guides
+   without the marker render as they always have. */
+const MARK = '<div data-currency-switch></div>';
+const marked = guide.body?.includes(MARK);
+const halves = marked ? (guide.rendered?.html ?? '').split(MARK) : [];
+if (marked && halves.length !== 2) {
+  throw new Error(`${guide.id}.md marks a currency switch, but its rendered HTML has ${halves.length - 1} markers.`);
+}
 ---
 <GuideLayout guide={guide} related={RELATED[path] ?? []}>
   <Fragment slot="keyanswer"><AnswerFirst path={path} /><KeyVisual path={path} /></Fragment>
-  <Content />
+  {marked ? (
+    <>
+      <Fragment set:html={halves[0]} />
+      <CurrencySwitch />
+      <Fragment set:html={halves[1]} />
+    </>
+  ) : <Content />}
 </GuideLayout>

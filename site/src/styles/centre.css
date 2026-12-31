@@ -214,7 +214,7 @@
 
 /* --- figures and strips ------------------------------------------------- */
 #main .metric { text-align: center; }
-#main :is(.metric p, .metric__n, .ptiles__t, .fq-tiles__t, .plans p,
+#main :is(.metric p, .metric__n, .ptiles__t, .fq-tiles__t, .hplan__for, .hplan__up, .hplan__terms p,
           .stat-band__terms, .svc-rule, .where) { text-align: center; margin-inline: auto; }
 #main .metric { align-items: center; }
 #main .metric__n { justify-content: center; }

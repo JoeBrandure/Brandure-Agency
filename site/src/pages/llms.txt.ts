@@ -47,48 +47,51 @@ export async function GET(_context: APIContext) {
      that the currency prices are fixed rather than converted — that is a
      code comment in pricing.astro — so it is not claimed here. */
   const pricingDetail =
-    `Core is ${money(PLANS[0].monthly).both} a month, Growth ` +
-    `${money(PLANS[1].monthly).both}, and the ${SETUP_FEE.name} ` +
-    `${money(SETUP_FEE.price).both}. ${TERM_AND_EXIT} A free AI visibility ` +
+    `Core is ${money(PLANS[0].monthly).all} a month, Growth ` +
+    `${money(PLANS[1].monthly).all}, and the ${SETUP_FEE.name} ` +
+    `${money(SETUP_FEE.price).all}. ${TERM_AND_EXIT} A free AI visibility ` +
     `report is offered to anyone not ready to buy.`;
+
+  /* The page descriptions are the pages' own metas, which name the UK and the
+     UAE for search results. This file says who Brandure is without naming a
+     market, so that clause comes off here and nowhere else. */
+  const desc = (p: keyof typeof PAGE_DESCRIPTIONS) =>
+    PAGE_DESCRIPTIONS[p].replace(/,? for UK and UAE (?:brands|businesses)/, '');
 
   const body = `# ${SITE.name}
 
-> ${SITE.description}
+> ${SITE.identityLine}
 
-${SITE.name} is a remote AI search optimisation (AEO), SEO and web design
-agency. It measures where a brand appears in AI-generated answers across
+${SITE.name} measures where a brand appears in AI-generated answers across
 ChatGPT, Google AI Overviews and Perplexity, diagnoses why, and does the
 entity, content and third-party placement work that changes it. Each engine is
 reported separately, because the three disagree with each other materially.
 
-${SITE.identityLine}
+Founded by Joe Hickman. Based in the UAE, working remotely.
 
 ## Pages
 
-- [Home](${SITE.url}/): ${PAGE_DESCRIPTIONS['/']}
-- [Services](${SITE.url}/services): ${PAGE_DESCRIPTIONS['/services']}
-- [AEO agency in Dubai](${SITE.url}/aeo-agency-dubai): the Dubai landing page —
-  what AI search optimisation looks like for a UAE business, local prices in
-  AED, and how the work runs. UAE clients are served remotely.
-- [AEO agency in the UK](${SITE.url}/aeo-agency-uk): the UK landing page — what
-  AI search optimisation looks like for a UK business, prices in GBP, and how
-  the work runs. UK clients are served remotely.
-- [AI-ready websites](${SITE.url}/ai-ready-websites): ${PAGE_DESCRIPTIONS['/ai-ready-websites']}
-- [Pricing](${SITE.url}/pricing): ${PAGE_DESCRIPTIONS['/pricing']} ${pricingDetail}
+- [Home](${SITE.url}/): ${desc('/')}
+- [Services](${SITE.url}/services): ${desc('/services')}
+- [AEO agency in Dubai and the UAE](${SITE.url}/aeo-agency-dubai): the UAE page —
+  what AI search optimisation looks like for a UAE business, what it costs
+  against local prices in AED, and how the work runs.
+- [AEO agency in the UK](${SITE.url}/aeo-agency-uk): the UK page — what AI search
+  optimisation looks like for a UK business, what it costs against local prices
+  in GBP, and how the work runs.
+- [AI-ready websites](${SITE.url}/ai-ready-websites): ${desc('/ai-ready-websites')}
+- [Pricing](${SITE.url}/pricing): ${desc('/pricing')} ${pricingDetail}
 - [Method](${SITE.url}/method): SCAN — surface, cause, act, net. The four stages
   behind every engagement, and why we hold some of your questions back so you
   can see how much of any improvement was actually us.
 - [FAQ](${SITE.url}/faq): Questions about Brandure, an AI search optimisation
-  (AEO), SEO and web design agency for UK and UAE businesses, including where
-  to read reviews.
+  (AEO), SEO and web design agency, including where to read reviews.
 - [Case studies](${SITE.url}/case-studies): real AI search results, measured in ChatGPT, Google AI Overviews and Perplexity.
 ${CASE_STUDIES.map((c) => `- [${c.chipName}](${SITE.url}/case-studies/${c.slug}): ${c.headline}`).join('\n')}
 - [Research](${SITE.url}/research): index of published measurement.
-- [Guides](${SITE.url}/guides): practical guides to answer engine optimisation
-  for UK and UAE businesses.
+- [Guides](${SITE.url}/guides): practical guides to answer engine optimisation.
 - [Contact](${SITE.url}/contact): how to reach Brandure and request the free AI
-  visibility report. Remote across the UK and the UAE, with Dubai as our base.
+  visibility report. Based in the UAE, working remotely.
 
 ## Guides
 

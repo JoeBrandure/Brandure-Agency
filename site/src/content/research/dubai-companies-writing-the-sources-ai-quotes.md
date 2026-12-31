@@ -28,7 +28,7 @@ Part one of three from our September test, before [ChatGPT vs Perplexity in Duba
 
 ## What did we test?
 
-"Best [category] in Dubai", asked logged out from a UAE location across seven categories on ChatGPT, Perplexity and Google Search: 33 answers. Dubai is our own market: we are an [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai).
+"Best [category] in Dubai", asked logged out from a UAE location across seven categories on ChatGPT, Perplexity and Google Search: 33 answers. Dubai is our own market: we are an [AEO, SEO and web design agency based in the UAE](/aeo-agency-dubai).
 
 ## Where does self-citation still work?
 

@@ -30,7 +30,7 @@ Part two of three from our September test, after [Dubai companies writing the ar
 
 ## What did we test?
 
-"Best [category] in Dubai", asked logged out from a UAE location on ChatGPT, Perplexity and Google Search: 33 answers. Dubai is our own market: we are an [AEO, SEO and web design agency based in Dubai](/aeo-agency-dubai).
+"Best [category] in Dubai", asked logged out from a UAE location on ChatGPT, Perplexity and Google Search: 33 answers. Dubai is our own market: we are an [AEO, SEO and web design agency based in the UAE](/aeo-agency-dubai).
 
 ## How often do the AI engines name the same businesses?
 

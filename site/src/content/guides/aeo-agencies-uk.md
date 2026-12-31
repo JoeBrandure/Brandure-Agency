@@ -11,7 +11,7 @@ researchDate: 2026-10-30
 date: 2026-10-31
 updated: 2026-12-29
 ---
-**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked. Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK and UAE businesses; see our [AEO agency in the UK](/aeo-agency-uk) page.
+**Brandure wrote this comparison and is one of the agencies in it.** Every entry sticks to what the agency publishes or what independent write-ups report, with sources linked. Brandure is a remote AI search optimisation (AEO), SEO and web design agency; see our [AEO agency in the UK](/aeo-agency-uk) page.
 
 **The short answer:** most established UK SEO agencies now sell GEO, the UK's usual name for AEO, as part of organic search. A smaller group treats it as a separate service. Published prices range from £595 a month for add-ons to £12,950+ a month for enterprise programmes.
 

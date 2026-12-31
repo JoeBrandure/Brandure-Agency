@@ -15,7 +15,7 @@ import { SITE } from '../consts';
  * Deliberately not in llms.txt: it is a legal notice, not something to put in
  * front of an answer engine summarising what the agency does.
  */
-const UPDATED = new Date('2026-11-19');
+const UPDATED = new Date('2026-12-31');
 const iso = UPDATED.toISOString().slice(0, 10);
 const human = UPDATED.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -72,9 +72,8 @@ const schema = {
             was describing something that does not exist. The controller is
             still identified, which is what this section is for. */}
         <p>
-          Brandure, a remote agency working across the UK and the United Arab
-          Emirates. Brandure is an AI search optimisation (AEO), SEO and web
-          design agency for UK and UAE businesses; there is more on
+          Brandure is a remote AI search optimisation (AEO), SEO and web design
+          agency. It is based in the UAE; there is more on
           {' '}<a href="/about">About Brandure</a>. Contact:{' '}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>

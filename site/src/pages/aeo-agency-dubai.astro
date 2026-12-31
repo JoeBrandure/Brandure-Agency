@@ -24,11 +24,9 @@ import { serviceSchema } from '../lib/schema';
  * Same shape as /ai-ready-websites: hero, prose sections, prices, FAQs. Copy
  * as approved; this file decides structure only.
  *
- * DEFAULTS TO AED. Every other page takes its currency from the edge function
- * or a stored choice. This one is read by people searching for a Dubai agency,
- * so it asks for AED up front — but the switch is still here, and a visitor
- * who has already chosen pounds keeps pounds. The default is a default, not an
- * override.
+ * OPENS IN DOLLARS, like every page, with the switch above the plan cards.
+ * The market range, our plans quoted beside it, the chart and the cost answer
+ * are written in AED and stay in AED: they only compare in one currency.
  *
  * Prices render from src/data/pricing.ts, so this page cannot quote a figure
  * /pricing does not.
@@ -60,7 +58,7 @@ const ENGINE_ROWS = [
   {
     engine: 'ChatGPT',
     reads: 'Leans on the directories and ranked lists your category already has.',
-    work: 'Placements on the Dubai directories and ranked lists it quotes.',
+    work: 'Placements on the UAE directories and ranked lists it quotes.',
   },
   {
     engine: 'Perplexity',
@@ -77,7 +75,7 @@ const ENGINE_ROWS = [
 /* WHAT WE DO, as six cards, one line each. */
 const DO_CARDS = [
   { h: 'Per-engine tracking', p: 'Your buyers’ questions, reported engine by engine every month.' },
-  { h: 'Earned citations', p: 'Placements on the Dubai directories, lists and publications AI quotes.' },
+  { h: 'Earned citations', p: 'Placements on the UAE directories, lists and publications AI quotes.' },
   { h: 'SEO included', p: 'Technical SEO at setup, then ongoing SEO for your priority pages.' },
   { h: 'Google Business Profile and entity fixes', p: 'Your name, category and location, consistent everywhere AI looks.' },
   { h: 'AI-ready websites', p: 'When your site is the blocker, we rebuild the pages that matter.' },
@@ -90,11 +88,11 @@ const FAQS = [
     a: DUBAI_COST_ANSWER,
   },
   {
-    q: 'Is there a setup fee for AEO in Dubai?',
+    q: 'Is there a setup fee for AEO in the UAE?',
     a: `Yes. Brandure charges a one-off ${money(SETUP_FEE.price).aed} AI search and SEO setup on top of your monthly plan, completed in 10 working days, before monthly work starts.`,
   },
   {
-    q: 'What’s the minimum term for a Dubai business?',
+    q: 'What’s the minimum term for a UAE business?',
     a: 'A six-month initial term with a 90-day review. If your citation share hasn’t moved against your baseline by day 90, you can end the engagement. After six months it’s rolling monthly.',
   },
   {
@@ -107,7 +105,7 @@ const FAQS = [
   },
   {
     q: 'Do you work with businesses outside Dubai?',
-    a: 'Yes. We work across the UAE and the UK, with Dubai as our base.',
+    a: 'Yes. We work with businesses across the UAE and the UK, and we’re based in the UAE.',
   },
   {
     /* Was "Jumeirah Village Circle (JVC), Dubai, with a second office in the
@@ -128,7 +126,7 @@ const pageDescription =
 
 /* The last time this page's content changed, shown at the foot of the page and
    used as the WebPage's dateModified. Not a build date. */
-const UPDATED = '2026-12-30';
+const UPDATED = '2026-12-31';
 const updatedHuman = new Date(UPDATED).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric',
 });
@@ -194,7 +192,7 @@ const breadcrumbSchema = {
   '@id': `${url}#breadcrumb`,
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-    { '@type': 'ListItem', position: 2, name: 'AEO agency in Dubai', item: url },
+    { '@type': 'ListItem', position: 2, name: 'AEO agency in Dubai and the UAE', item: url },
   ],
 };
 
@@ -235,36 +233,11 @@ const faqSchema = {
   description={pageDescription}
   schemas={[webPageSchema, breadcrumbSchema, dubaiServiceSchema, faqSchema]}
 >
-  <script is:inline>
-    /* AED is this page's default. A visitor who has already picked pounds
-       keeps pounds — a default must not overrule a choice.
-
-       IT HAS TO RUN BEFORE CurrencySwitch. Sitting at the end of the body, it
-       did not: the switch had already read an unset data-cur, fallen back to
-       pounds and pressed the £ button, and this script then moved the prices
-       to AED underneath it. The page showed AED figures beside a control
-       saying £ was selected. Here it runs first, so the switch reads 'aed'
-       and marks the right button — one source of truth for that state, which
-       is the switch's own. */
-    (function () {
-      var root = document.documentElement;
-      var stored = null;
-      try { stored = localStorage.getItem('brandure_cur'); } catch (e) { /* no choice stored */ }
-      /* Every stored choice is honoured, 'usd' included. The test used to
-         name only 'aed' and 'gbp', so a visitor who had explicitly chosen
-         dollars was pushed back to dirhams on this page alone. A default
-         must not overrule a choice. Matches /aeo-agency-uk. */
-      if (stored !== 'aed' && stored !== 'gbp' && stored !== 'usd') {
-        root.setAttribute('data-cur', 'aed');
-      }
-    })();
-  </script>
-
   {/* B-1: the hero gains a right-hand panel. The H1, the description line and
       the two buttons are the ones that were here; what is new beside them is a
       picture of the problem the page then sells against — one question, three
       engines, three different answers. */}
-  <HeroPanel crumb="AEO agency in Dubai" heading="AEO agency in Dubai">
+  <HeroPanel crumb="AEO agency in Dubai and the UAE" heading="AEO agency in Dubai and the UAE">
     <Fragment slot="panel">
       <MockAnswers
         question="Who’s the best [your category] in [your city]?"
@@ -293,7 +266,7 @@ const faqSchema = {
         <h2 id="who-h">Who Brandure is</h2>
         <p class="lede">
           Brandure is a remote AI search optimisation (AEO), SEO and web design agency for
-          Dubai and UAE businesses. It was founded by Joe Hickman, with Dubai as its base.
+          UAE businesses. It was founded by Joe Hickman and is based in the UAE.
         </p>
       </div>
     </div>
@@ -320,7 +293,7 @@ const faqSchema = {
       <div class="section-head">
         <h2>Why AI search works differently in Dubai</h2>
         <p class="lede">
-          Each engine reads different sources, so a Dubai business can be recommended by one
+          Each engine reads different sources, so a UAE business can be recommended by one
           and missing from the rest.
         </p>
       </div>
@@ -353,7 +326,7 @@ const faqSchema = {
   <section class="section section--sunk">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2>What does an AEO agency do for Dubai businesses?</h2>
+        <h2>What does an AEO agency do for UAE businesses?</h2>
       </div>
       <CardGrid cols={3} items={DO_CARDS} />
       <p class="center-row mt-2"><a class="textlink" href="/ai-ready-websites">How we build AI-ready websites &rarr;</a></p>
@@ -466,12 +439,12 @@ const faqSchema = {
   <section class="section section--tight">
     <div class="wrap" data-reveal>
       <div class="section-head">
-        <h2>How do you measure AEO results in Dubai?</h2>
+        <h2>How do you measure AEO results in the UAE?</h2>
         <p class="lede">
           Named or cited, engine by engine, against a baseline taken at setup. 
         </p>
       </div>
-      {/* No address: we work with Dubai businesses remotely. */}
+      {/* No address: we work with UAE businesses remotely. */}
       <p class="where">
         <span>Phone: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></span>
         <span>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>

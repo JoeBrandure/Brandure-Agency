@@ -130,8 +130,7 @@ const FEEDS = [
       <div class="section-head">
         <h2 id="fits-h">How it fits together</h2>
         <p class="lede">
-          Brandure is a remote AI search optimisation (AEO), SEO and web design agency for UK
-          and UAE businesses.
+          Brandure is a remote AI search optimisation (AEO), SEO and web design agency.
         </p>
       </div>
       <div class="feeds">
@@ -309,13 +308,9 @@ const FEEDS = [
 
       <p class="pkg__setup">{TERMS}</p>
       <p class="center-row mt-1"><a class="textlink" href="/pricing#builder">Build your plan &rarr;</a></p>
-      <p class="where">
+      <p class="where svc-local">
         <a class="textlink" href="/aeo-agency-uk">AEO agency in the UK</a>
-        <a class="textlink" href="/aeo-agency-dubai">AEO agency in Dubai</a>
-        <a class="textlink" href="/guides/aeo-agencies-uk">UK agencies compared</a>
-        <a class="textlink" href="/guides/aeo-agencies-uae">UAE agencies compared</a>
-        <a class="textlink" href="/guides/aeo-cost-uk">AEO cost in the UK</a>
-        <a class="textlink" href="/guides/aeo-cost-uae">AEO cost in the UAE</a>
+        <a class="textlink" href="/aeo-agency-dubai">AEO agency in the UAE</a>
       </p>
     </div>
   </section>
@@ -378,6 +373,10 @@ const FEEDS = [
 </BaseLayout>
 
 <style>
+  /* The two local pages, on one quiet line down to 390px. */
+  .svc-local { gap: 0.35rem 0.9rem; font-size: var(--small); }
+  .svc-local .textlink { font-weight: 400; font-size: inherit; }
+
   /* ---------- Jump targets: deliberately NO scroll-margin-top ----------
      html already carries scroll-padding-top: calc(var(--header-h) + 0.75rem)
      in global.css, and the two properties SUM. Measured on the three section
